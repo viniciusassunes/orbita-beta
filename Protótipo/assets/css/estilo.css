@@ -24,6 +24,7 @@
   --fonte-tamanho-4: 17px;
   --fonte-tamanho-5: 26px;
   --fonte-tamanho-6: 34px;
+  --entrelinha-frase: 1.35;
 
   /* espaços */
   --espaco-1: 4px;
@@ -71,7 +72,7 @@ a { color: var(--cor-azul); }
 .marca { display: flex; align-items: center; justify-content: center; gap: var(--espaco-9); margin: var(--espaco-11) 0 var(--espaco-10); }
 .logo { margin: 0; flex: 0 0 auto; font-size: var(--fonte-tamanho-6); font-weight: 800; letter-spacing: .02em; }
 .logo__imagem { display: block; width: 280px; max-width: 100%; height: auto; }
-.frase { color: var(--cor-texto-2); margin: 0; font-family: var(--fonte-marca); font-weight: 300; font-size: var(--fonte-tamanho-6); line-height: 1; }
+.frase { color: var(--cor-texto-2); margin: 0; font-family: var(--fonte-marca); font-weight: 300; font-size: var(--fonte-tamanho-5); line-height: var(--entrelinha-frase); }
 .atalho { display: block; max-width: 480px; margin: 0 auto; text-decoration: none; color: var(--cor-texto); }
 .atalho__cabecalho { display: flex; align-items: center; gap: var(--espaco-4); margin-bottom: var(--espaco-1); }
 .atalho__icone { width: var(--icone-tamanho); height: var(--icone-tamanho); flex: 0 0 auto; color: var(--cor-texto); }
@@ -89,6 +90,5 @@ a { color: var(--cor-azul); }
 
 @media (max-width: 760px) {
   .marca { flex-direction: column; gap: var(--espaco-6); text-align: center; }
-  .frase { font-size: var(--fonte-tamanho-5); }
 }
 @media (max-width: 600px) { .pagina { padding: var(--espaco-6) var(--espaco-5) var(--espaco-10); } }
