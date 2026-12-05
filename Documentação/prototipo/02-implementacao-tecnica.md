@@ -82,8 +82,32 @@ Como o protótipo aplica o princípio do ADR-06:
 - Nomes de arquivo e pasta em minúsculo, sem acento, com hífen.
 - As pastas e arquivos antigos ainda não seguem a regra de nomes (decisão [U]: não renomear por enquanto).
 
+## Design system no código
+O design (valores e uso) está em `../design/05-design-system.md`. Aqui fica como ele vira código no protótipo, seguindo a convenção acima.
+
+Variáveis no `:root` de `assets/css/estilo.css`:
+| Grupo | Variáveis |
+|---|---|
+| Cores | `--cor-fundo`, `--cor-texto`, `--cor-texto-2`, `--cor-azul`, `--cor-verde`, `--cor-verde-texto`, `--cor-aviso`, `--cor-sombra-escura`, `--cor-sombra-clara` |
+| Fontes | `--fonte-base` (fonte do sistema), `--fonte-marca` (fonte comercial em `assets/fonts/`, fora do Git; nome em `01-correspondencia.md`), `--botao-fonte-tamanho` |
+| Tamanhos | `--fonte-tamanho-1` a `-6` |
+| Frase da capa | `--frase-tamanho`, `--entrelinha-frase`, `--frase-deslocamento` |
+| Espaços | `--espaco-1` a `-11` |
+| Ícones | `--icone-tamanho`, `--icone-voltar-tamanho`, `--icone-botao-tamanho` |
+| Logo do topo | `--logo-topo-largura` |
+| Forma | `--raio`, `--raio-pequeno`, `--sombra-elevada`, `--sombra-pressionada` |
+
+Classes BEM:
+| Tipo | Classes |
+|---|---|
+| Elementos simples | `logo-topo` / `logo-topo__imagem`, `voltar` / `voltar__icone`, `marca`, `logo` / `logo__imagem`, `frase`, `vazio`, `aviso` |
+| Componentes | `botao` (`botao__icone`, `botao__texto`; estados `:active` e `:disabled`), `barra`, `atalho` (`atalho__cabecalho`, `atalho__icone`, `atalho__titulo`, `atalho__texto`), `cartao` |
+| Bloco da tela | `solicitacao` (`__rotulo`, `__titulo`, `__remetente`, `__avatar`, `__meta`, `__corpo`) |
+| Layout | `pagina`, `pagina--capa` |
+| Capa e tela | `entrada.html` (capa), `solicitacao.html` (tela) |
+
 ## Estilo · `assets/css/estilo.css`
-Arquivo único, com as seções base, componentes e telas. Tokens e componentes visuais: ver `../design/05-design-system.md`.
+Arquivo único, com as seções base, componentes e telas. Variáveis e classes: seção "Design system no código" acima; design: `../design/05-design-system.md`.
 
 ## Caminho técnico do e-mail
 1. O solicitante envia um e-mail para a caixa Gmail de teste.
