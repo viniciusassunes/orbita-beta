@@ -50,3 +50,13 @@ Data: 05/12/2026.
 Data: 05/12/2026.
 - **Decisão:** a documentação usa como base apenas a ISO/IEC/IEEE 29148 (requisitos), a ISO 9241-210 (design) e a ISO/IEC/IEEE 42010 (arquitetura).
 - **Consequência:** saem como referência o Atomic Design, o estilo Wiegers e o C4. As figuras continuam, sem citar o C4. Substitui essa parte do ADR-07.
+
+## ADR-10 · Ambientes e configuração [IA>U]
+Data: 05/12/2026.
+- **Decisão:** documentar três ambientes (local, teste e real) e a regra de que tudo o que muda entre eles é configuração, nunca código.
+- **Consequência:** só o local e o teste existem; o real fica pendente. Tirar as palavras-chave do código fica no backlog, porque exige reimplantar o leitor. Ver `10-visao-ambientes.md`.
+
+## ADR-11 · Critério de pronto [IA>U]
+Data: 05/12/2026.
+- **Decisão:** uma lista fixa de 7 itens define quando uma peça está pronta. Ela vale para as peças do sistema e também para a documentação. A lista está em `../requisitos/07-verificacao-e-evidencias.md`.
+- **Consequência:** "pronto" deixa de ser opinião. Na documentação, a prova é a ligação com o que existe.

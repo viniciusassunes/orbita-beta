@@ -8,8 +8,15 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - **Documentação** só em normas ISO: `requisitos/` (ISO/IEC/IEEE 29148), `design/` (ISO 9241-210) e `arquitetura/` (ISO/IEC/IEEE 42010). Glossário em `glossario.md` e passo a passo em `COMO-RODAR.md`. O material anterior está só em `ARQUIVO-TEMPORARIO.md`: consultar apenas se necessário.
 
 ## ▶️ Próxima ação
-1. Ele coloca o leitor novo no ar (ver `COMO-RODAR.md`) e confere que a Entrada leva ao e-mail de teste.
-2. Gerar no Gemini o diagrama de `arquitetura/06-visao-fluxo.md`.
+1. Testar a versão 1: ele coloca o leitor novo no ar (ver `COMO-RODAR.md`) e confere que a Entrada leva ao e-mail de teste. Pronto só conta pelo critério de pronto (`requisitos/07-verificacao-e-evidencias.md`, ADR-11).
+
+## 📋 Backlog (aprovado, ainda não aplicado)
+1. **Catálogo de erros** nos requisitos: primeiro só na documentação; no código, depois e com aprovação dele.
+   - E01 · leitor não responde em 20 s → "Sem conexão agora. Tente de novo."
+   - E02 · link do leitor vazio → aviso "modo exemplo" na tela.
+   - E03 · lista de palavras-chave vazia → o leitor recusa e devolve erro.
+   - E04 · resposta inválida do leitor → "Erro ao ler os e-mails."
+2. **Palavras-chave como configuração:** tirar `PALAVRAS_CHAVE` do `Codigo.gs` (ADR-10). Exige reimplantar o leitor.
 
 ## 🔒 Decisões dele (vigentes)
 - Ver `arquitetura/08-decisoes-e-justificativas.md`.

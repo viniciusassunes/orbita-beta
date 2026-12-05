@@ -13,3 +13,4 @@ Quem são as partes interessadas: ver `../requisitos/02-stakeholders-e-usuarios.
 | P-03 | Como o e-mail chega até a tela? | Devs | Visão de contexto, visão de fluxo |
 | P-04 | Quais peças existem e o que cada uma faz? | Devs, designers | Visão de componentes |
 | P-05 | O que fica exposto? | Equipe de tecnologia | `09-questoes-em-aberto-e-riscos.md` |
+| P-06 | Um teste pode mexer no ambiente real? | Dono do projeto, equipe de tecnologia | Visão de ambientes |
