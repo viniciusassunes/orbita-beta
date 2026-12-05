@@ -4,7 +4,7 @@
 > **Quem lê:** todas as frentes.
 > **Referência:** ISO/IEC 20000-1 (só nomes de seção) · gestão de mudanças e liberação
 
-## Versão 1 · 05/12/2026
+## Versão 1 · 05/12/2026 (commit 62ecc0b)
 **Entrega (leitor e um texto da tela)**
 - Busca na caixa só com as palavras-chave; o limite de quantidade vale depois desse filtro (RF-01, fecha R-06).
 - Ordem cronológica: o mais recente é a maior data e hora da mensagem original (RN-04, fecha R-07).

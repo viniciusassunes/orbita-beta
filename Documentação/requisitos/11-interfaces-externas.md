@@ -14,6 +14,20 @@
 | Forma de acesso e autenticação | a definir. Sem insumo: a caixa institucional e o jeito de acessá-la serão definidos pela equipe de tecnologia (ADR-02). |
 | Limites da caixa institucional (volume, frequência de leitura) | a definir. Sem insumo: ainda não há caixa institucional. |
 
+### O que o servidor de e-mail precisa atender
+Funcionamento exigido de qualquer servidor de e-mail que hospede a caixa de solicitações. Vem do que a versão 1 comprovou; o comportamento do servidor usado no protótipo está em `../prototipo/03-testes-realizados.md` (observações).
+
+| ID | Funcionamento | Tipo | Ligação |
+|---|---|---|---|
+| I-01.1 | Permitir pedir só as conversas que tenham um termo no assunto ou no corpo, com vários termos na mesma busca (um ou outro). | exigência | RF-01, R-06 |
+| I-01.2 | Na busca, não diferenciar acentos nem maiúsculas. Se o servidor diferenciar, o leitor precisa pedir também as variações sem acento. | exigência | RN-01 |
+| I-01.3 | Termo dentro de outra palavra (ex.: "alinhamento" dentro de "desalinhamento"): a RN-01 aceita; a busca do servidor pode achar só palavras inteiras. | a definir: aceitar a limitação ou exigir busca por parte de palavra | RN-01, R-08 |
+| I-01.4 | Informar a data e a hora de recebimento de cada mensagem. A ordem em que o servidor devolve as conversas não importa: o Órbita ordena pela data da mensagem original. | exigência | RN-04 |
+| I-01.5 | Mensagem removida da caixa deixa de ser devolvida na leitura seguinte. | exigência | RF-08 |
+| I-01.6 | Termo que não existe na caixa devolve lista vazia, sem erro. | exigência | RF-06 |
+| I-01.7 | Aceitar um limite de quantidade de conversas por leitura. Se o servidor cortar pela última atividade da conversa, uma conversa com mensagem original mais nova pode ficar de fora. | exigência (limite); a definir (critério de corte) | RF-01, R-09 |
+| I-01.8 | Ler sem alterar nada na caixa: não marcar como lida, não mover, não apagar. | exigência | RN-03 |
+
 ## I-02 · Canal de entrega (leitor → tela)
 | Item | Definição |
 |---|---|

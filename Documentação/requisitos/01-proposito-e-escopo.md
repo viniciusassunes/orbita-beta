@@ -19,4 +19,4 @@ Esse é o sistema inteiro. O que não está nesta lista está fora do escopo.
 Uma tela (Solicitação), aberta a partir de uma capa (Entrada), e um leitor somente leitura que entrega à tela os e-mails identificados (ADR-08). A arquitetura está em `../arquitetura/`.
 
 ## Duas camadas de documentação
-Esta documentação é **neutra**: vale para qualquer lugar e não depende de ferramenta. O que ainda não se sabe aparece como "a definir". Como o protótipo foi feito e testado está em `../prototipo/` (ADR-14).
+Esta é a documentação oficial do **Órbita**. Ela é **neutra**: descreve o funcionamento, vale para qualquer lugar e não descreve ferramenta. Neutra não quer dizer sem marca (ADR-14). O que ainda não se sabe aparece como "a definir". Como o protótipo foi feito e testado está em `../prototipo/` (ADR-14).

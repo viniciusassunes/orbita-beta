@@ -2,7 +2,6 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diário de bordo · Órbita Beta</title>
 <style>
 /* =========================================================
@@ -303,15 +302,6 @@ h1, h2, h3 { color: var(--cor-primaria); line-height: 1.25; }
 .diario__miolo { max-width: var(--largura-texto); margin: 0 auto; }
 .diario__miolo:focus { outline: none; }
 
-@media (max-width: 820px) {
-  .diario { grid-template-columns: 1fr; }
-  .diario__lateral { position: static; height: auto; }
-  .diario__conteudo { padding: var(--espaco-5) var(--espaco-4) var(--espaco-6); }
-  .lateral__lista--versoes { display: flex; flex-wrap: wrap; gap: var(--espaco-1); }
-  .lateral__lista--versoes .lateral__link { margin-bottom: 0; }
-  .cabecalho__titulo { font-size: var(--tamanho-grande); }
-}
-
 @media print {
   .diario { display: block; }
   .diario__lateral, .indice, .pular { display: none; }
@@ -337,7 +327,7 @@ h1, h2, h3 { color: var(--cor-primaria); line-height: 1.25; }
       <ul class="lateral__lista" aria-labelledby="grupo-geral" id="lista-geral"></ul>
 
       <p class="lateral__grupo" id="grupo-versoes">Versões</p>
-      <ul class="lateral__lista lateral__lista--versoes" aria-labelledby="grupo-versoes" id="lista-versoes"></ul>
+      <ul class="lateral__lista" aria-labelledby="grupo-versoes" id="lista-versoes"></ul>
     </nav>
 
     <p class="lateral__rodape">
@@ -366,6 +356,7 @@ const SECOES = [
   { chave: "frase", titulo: "Em uma frase", icone: "💬" },
   { chave: "historia", titulo: "A história", icone: "📖" },
   { chave: "provas", titulo: "O que foi provado", icone: "✅" },
+  { chave: "descobertas", titulo: "O que a caixa de teste ensinou", icone: "🔬", opcional: true },
   { chave: "decisoes", titulo: "Decisões", icone: "🔒" },
   { chave: "pecas", titulo: "Peças LEGO que já encaixam", icone: "🧱" },
   { chave: "depois", titulo: "O que ficou para depois", icone: "📋" },
@@ -478,10 +469,23 @@ const VERSOES = [
     provas: [
       { id: "T-07", oque: "Mesmo com resposta nova no e-mail A, a tela mostrou o B, de mensagem original mais nova.", req: "RN-04" },
       { id: "T-08", oque: "Com limite 1, veio só o e-mail com palavra-chave, nunca os sem palavra-chave.", req: "RF-01" },
-      { id: "T-09", oque: "A busca da caixa de teste ignora acentos.", req: "R-08" },
-      { id: "T-10", oque: "Regressão: e-mail mais novo com palavra-chave na tela, nenhum sem palavra-chave e aviso do E03.", req: "RF-01 a RF-04, RN-06" }
+      { id: "T-09", oque: "A busca da caixa de teste ignora acentos e maiúsculas.", req: "R-08" },
+      { id: "T-10", oque: "Regressão completa: e-mail mais novo com palavra-chave na tela, nenhum sem palavra-chave e aviso do E03.", req: "RF-01 a RF-04, RN-06" },
+      { id: "T-04", oque: "Repetido na regressão: o e-mail apagado sumiu e o próximo mais novo com palavra-chave apareceu.", req: "RF-08" },
+      { id: "Tela vazia", oque: "Com uma palavra-chave que não existe na caixa, a tela mostrou “Nenhuma solicitação encontrada.”", req: "RF-06" }
     ],
     provasNota: "Detalhes de cada teste: Documentação/prototipo/03-testes-realizados.md.",
+    descobertas: [
+      "A busca aceita vários termos de uma vez e devolve só as conversas com algum deles.",
+      "A busca ignora acentos: “reuniao” acha “Reunião”.",
+      "A busca ignora maiúsculas.",
+      "A busca acha palavras inteiras, não parte de palavra (comportamento conhecido, não testado).",
+      "A caixa ordena pela última atividade: uma resposta vinda de fora faz a conversa subir.",
+      "Resposta enviada pela própria caixa de teste não faz a conversa subir.",
+      "Conversa apagada vai para a lixeira e sai da busca na hora.",
+      "Termo que não existe devolve zero conversas, sem erro."
+    ],
+    descobertasNota: "O que vale para qualquer servidor de e-mail: Documentação/requisitos/11-interfaces-externas.md (I-01.1 a I-01.8). Detalhes do protótipo: Documentação/prototipo/03-testes-realizados.md.",
     decisoes: [
       { id: "RN-04", texto: "Mais recente = maior data e hora da mensagem original; nunca a ordem da caixa.", origem: "U" },
       { id: "Escopo", texto: "Versão 1 mexe só no leitor; avisos E01, E02 e E04 ficam para a versão 2.", origem: "IA>U" },
@@ -498,7 +502,7 @@ const VERSOES = [
     ],
     depois: [
       "Próxima: versão 2, com os avisos E01, E02 e E04 na tela.",
-      "Subir a versão 1 ao GitHub."
+      "Decidir se a busca por palavra inteira é aceita ou se o servidor real precisa achar parte de palavra (R-08, I-01.3)."
     ],
     depoisNota: "Passo a passo de cada teste: Documentação/prototipo/03-testes-realizados.md.",
     riscos: [
@@ -508,12 +512,15 @@ const VERSOES = [
     ],
     riscosNota: "Estado e mitigação de cada risco: Documentação/arquitetura/09-questoes-em-aberto-e-riscos.md.",
     onde: {
-      commits: [],
+      commits: [
+        { id: "62ecc0b", texto: "Versão 1 fechada." }
+      ],
       docs: [
         { caminho: "Documentação/PAINEL.md", texto: "Estado de hoje e próxima ação." },
         { caminho: "Documentação/operacao/03-notas-de-versao.md", texto: "Notas da versão 1." },
         { caminho: "Documentação/prototipo/03-testes-realizados.md", texto: "Testes da versão 1." },
-        { caminho: "Documentação/arquitetura/09-questoes-em-aberto-e-riscos.md", texto: "R-06 e R-07 fechados; R-08 e R-09 novos." }
+        { caminho: "Documentação/arquitetura/09-questoes-em-aberto-e-riscos.md", texto: "R-06 e R-07 fechados; R-08 e R-09 novos." },
+        { caminho: "Documentação/requisitos/11-interfaces-externas.md", texto: "O que o servidor de e-mail precisa atender." }
       ]
     },
     tempo: [
@@ -522,7 +529,9 @@ const VERSOES = [
       { quando: "05/12/2026 · 21:26", texto: "Aviso de vazio trocado para “Nenhuma solicitação encontrada.”" },
       { quando: "05/12/2026 · 21:40", texto: "T-07, T-08, T-09 e T-10 rodados. Versão 1 fechada." },
       { quando: "05/12/2026 · 23:30", texto: "Tela vazia com “Nenhuma solicitação encontrada.” comprovada." },
-      { quando: "05/12/2026 · 23:32", texto: "T-04 repetido: e-mail apagado sumiu e o próximo apareceu. Regressão completa." }
+      { quando: "05/12/2026 · 23:32", texto: "T-04 repetido: e-mail apagado sumiu e o próximo apareceu. Regressão completa." },
+      { quando: "05/12/2026 · 23:33", texto: "Versão 1 no GitHub (commit 62ecc0b)." },
+      { quando: "05/12/2026 · 23:40", texto: "Documentação oficial do Órbita: descreve funcionamento, nunca ferramenta; exigências do servidor de e-mail registradas (I-01.1 a I-01.8)." }
     ]
   },
   { id: "v2", nome: "Versão 2", estado: "planejar" },
@@ -636,6 +645,9 @@ const MONTADORES = {
     }).join("");
     return '<ul class="pecas">' + itens + "</ul>";
   },
+  descobertas: function (v) {
+    return '<ol class="itens">' + v.descobertas.map(function (t) { return "<li>" + escapar(t) + "</li>"; }).join("") + "</ol>";
+  },
   depois: function (v) {
     return '<ul class="itens">' + v.depois.map(function (t) { return "<li>" + escapar(t) + "</li>"; }).join("") + "</ul>";
   },
@@ -663,19 +675,20 @@ const MONTADORES = {
   }
 };
 
-const NOTAS = { provas: "provasNota", decisoes: "decisoesNota", depois: "depoisNota", riscos: "riscosNota" };
+const NOTAS = { provas: "provasNota", descobertas: "descobertasNota", decisoes: "decisoesNota", depois: "depoisNota", riscos: "riscosNota" };
 
 /* =========================================================
    TELAS
    ========================================================= */
 
 function telaVersao(v) {
-  const indice = SECOES.map(function (s) {
+  const indice = SECOES.filter(function (s) { return !s.opcional || v[s.chave] !== undefined; }).map(function (s) {
     return '<li><a class="indice__link" href="#' + v.id + "/" + s.chave + '">' + s.titulo + "</a></li>";
   }).join("");
 
   const cartoes = SECOES.map(function (s) {
     const temDado = v[s.chave] !== undefined;
+    if (!temDado && s.opcional) return "";
     const corpo = temDado ? MONTADORES[s.chave](v) : semInsumo(v);
     const nota = temDado && NOTAS[s.chave] ? v[NOTAS[s.chave]] : "";
     return criarCartao(s, corpo, nota, !temDado);

@@ -17,7 +17,7 @@
 | Configuração do ambiente | Valores que mudam de um ambiente para outro (endereço do leitor, palavras-chave, limites), fora do código (ADR-10). |
 | Critério de pronto | Lista de 7 itens que uma peça precisa cumprir para contar como pronta (ADR-11). |
 | Documentação de teste | A pasta `prototipo/`: como o protótipo foi feito e testado, com as ferramentas (ADR-14). |
-| Documentação neutra | As pastas `requisitos/`, `design/`, `arquitetura/`, `operacao/` e `usuario/`: valem para qualquer lugar, sem citar ferramenta (ADR-14). |
+| Documentação neutra | Documentação oficial do Órbita: as pastas `requisitos/`, `design/`, `arquitetura/`, `operacao/` e `usuario/`. Descreve o funcionamento, vale para qualquer lugar e não cita ferramenta. Tem a marca Órbita; neutra não quer dizer sem marca (ADR-14). |
 | Entrada | Capa do sistema, com o atalho para a Solicitação. Não é tela do sistema (ADR-08). |
 | Equidade | Meta de design: resultado equivalente para pessoas com diferentes capacidades, contextos e recursos, e não só acesso (ADR-12). |
 | Equipe de atendimento | Papel de quem recebe e atende as solicitações. É o usuário da tela. |

@@ -75,7 +75,8 @@ Data: 05/12/2026.
 ## ADR-14 · Documentação neutra e documentação de teste [IA>U]
 Data: 05/12/2026.
 - **Contexto:** o sistema ainda é protótipo. Não se sabe como será a integração com a caixa institucional nem os limites dela.
-- **Decisão:** a documentação principal (`requisitos/`, `design/`, `arquitetura/` e, desde o ADR-15, `operacao/` e `usuario/`) é **neutra**: documentação padrão de sistema, aplicável em qualquer lugar, sem citar ferramenta ou marca. O que ainda não se sabe fica descrito de forma neutra, como "a definir". O que é do protótipo (ferramentas, arquivos, valores de teste e testes feitos) fica só em `prototipo/`, ligado por uma tabela de correspondência (`prototipo/01-correspondencia.md`).
+- **Decisão:** a documentação principal (`requisitos/`, `design/`, `arquitetura/` e, desde o ADR-15, `operacao/` e `usuario/`) é **neutra**: documentação padrão de sistema, aplicável em qualquer lugar, sem citar ferramenta. O que ainda não se sabe fica descrito de forma neutra, como "a definir". O que é do protótipo (ferramentas, arquivos, valores de teste e testes feitos) fica só em `prototipo/`, ligado por uma tabela de correspondência (`prototipo/01-correspondencia.md`).
+- **Esclarecimento [U] 05/12/2026:** neutra não quer dizer sem marca. É a documentação oficial do **Órbita**, e a marca Órbita está sempre presente. Neutra quer dizer que ela descreve o **funcionamento** e pode ser aplicada em qualquer lugar; nunca descreve ferramenta nem particularidade do ambiente (qual servidor de e-mail, qual conta, qual caixa). Essas particularidades ficam registradas só em `prototipo/`.
 - **Consequência:** na ida à produção, a pasta `prototipo/` é trocada pela implementação real e as duas camadas viram uma só. Feito em 05/12/2026: documentos neutros sem ferramenta e versões neutras das figuras de componentes, fluxo e ambientes.
 
 ## ADR-15 · Documentação completa para todas as frentes [IA>U]

@@ -104,11 +104,3 @@ a { color: var(--cor-azul); }
 .solicitacao__meta { font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); }
 .solicitacao__corpo { white-space: pre-wrap; margin: var(--espaco-6) 0 0; overflow-wrap: anywhere; }
 
-@media (max-width: 760px) {
-  .logo-topo { position: static; display: block; width: max-content; margin: var(--espaco-6) var(--espaco-5) 0; }
-  .marca { flex-direction: column; gap: var(--espaco-6); text-align: center; }
-}
-@media (max-width: 600px) {
-  .pagina { padding: var(--espaco-6) var(--espaco-5) var(--espaco-10); }
-  .botao { --botao-fonte-tamanho: 17px; --icone-botao-tamanho: 18px; padding: var(--espaco-5); }
-}

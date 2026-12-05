@@ -73,11 +73,19 @@ Antes de todos: o `Codigo.gs` da versão 1 publicado em Gerenciar implantações
 - **Passos:**
   1. Repetir o T-01, o T-02, o T-04 e o T-06 como estão na tabela acima.
 - **Resultado esperado:** os mesmos resultados da versão 0, com um ajuste: onde aparecia "Nenhum e-mail recebido.", agora aparece "Nenhuma solicitação encontrada." (texto trocado na versão 1).
-- **Resultado (05/12/2026): passou no que foi repetido.** A tela mostrou "Reunião D" (o mais novo com palavra-chave) e nenhum "Aviso X" (T-01, T-02). Com `PALAVRAS_CHAVE` = `;`, a tela mostrou o aviso do E03, e o valor voltou para `reunião;alinhamento` (T-06). - **Complemento (05/12/2026, 23:30): tela vazia com o texto novo passou.** `PALAVRAS_CHAVE` = `palavrainexistente` (nenhum e-mail da caixa tem esse termo), clique em "Buscar solicitação": a tela mostrou "Nenhuma solicitação encontrada.". Depois o valor voltou para `reunião;alinhamento`.
+- **Resultado (05/12/2026): passou no que foi repetido.** A tela mostrou "Reunião D" (o mais novo com palavra-chave) e nenhum "Aviso X" (T-01, T-02). Com `PALAVRAS_CHAVE` = `;`, a tela mostrou o aviso do E03, e o valor voltou para `reunião;alinhamento` (T-06).
+- **Complemento (05/12/2026, 23:30): tela vazia com o texto novo passou.** `PALAVRAS_CHAVE` = `palavrainexistente` (nenhum e-mail da caixa tem esse termo), clique em "Buscar solicitação": a tela mostrou "Nenhuma solicitação encontrada.". Depois o valor voltou para `reunião;alinhamento`.
 - **Complemento (05/12/2026, 23:32): T-04 repetido e passou.** Com "Reunião D" na tela, a conversa foi apagada no Gmail (foi para a Lixeira) e, sem recarregar a página, "Buscar solicitação" trocou o cartão pelo próximo mais novo com palavra-chave, "Alinhamento C". Com isso, o T-10 fica completo.
 
 ## Observações do teste
-- Comportamento do Gmail (registrado para a futura troca de servidor de e-mail): conversa apagada vai para a Lixeira e deixa de entrar na busca da caixa de entrada na hora, sem atraso perceptível.
-- Comportamento do Gmail: com um termo que não existe na caixa, a busca devolve zero conversas, sem erro; o leitor responde com lista vazia e a tela mostra o aviso de vazio.
+- Comportamento do Gmail na versão 1 (registrado para a futura troca de servidor de e-mail; exigências neutras em `../requisitos/11-interfaces-externas.md`, I-01.1 a I-01.8):
+  1. A busca aceita vários termos em OR (`in:inbox ("reunião" OR "reuniao" OR "alinhamento")`) e devolve só as conversas com algum deles (T-08).
+  2. A busca ignora acentos: `reuniao` achou "Reunião A", "Reunião B" e "Reunião D" (T-09).
+  3. A busca ignora maiúsculas: `reuniao` achou assuntos com "Reunião" (T-09).
+  4. A busca acha palavras inteiras, não parte de palavra. Fonte: comportamento conhecido do Gmail; não testado no protótipo (R-08).
+  5. A ordem do Gmail é pela última atividade da conversa: uma resposta vinda de fora faz a conversa subir (T-07).
+  6. Resposta enviada pela própria caixa de teste não faz a conversa subir (T-07).
+  7. Conversa apagada vai para a Lixeira e deixa de entrar na busca da caixa de entrada na hora, sem atraso perceptível (T-04, complemento 23:32).
+  8. Termo que não existe na caixa: a busca devolve zero conversas, sem erro; o leitor responde com lista vazia e a tela mostra o aviso de vazio (complemento 23:30).
 - O remetente e o destinatário da caixa de teste apareceram com nome e endereço reais das contas (R-04).
 - T-02 e T-04 registram o texto que existia na versão 0 ("Nenhum e-mail recebido."). Na versão 1 o texto passou a ser "Nenhuma solicitação encontrada." [U] 05/12/2026.
