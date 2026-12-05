@@ -18,6 +18,14 @@ O nome e o endereço reais das contas aparecem na tela Solicitação. Confirmado
 Na simulação de celular, o leitor não respondeu no tempo máximo, duas vezes (05/12/2026). No computador, respondeu normalmente.
 - **Estado:** a confirmar no celular real. Decisão [U] 05/12/2026: fica no backlog (ver PAINEL).
 
+### R-06 · E-mail com palavra-chave fora da leitura
+O leitor lê só até a quantidade máxima de conversas por busca e só depois filtra pela palavra-chave. Se chegarem mais conversas sem palavra-chave do que esse limite, um e-mail com palavra-chave mais antigo não aparece.
+- **Mitigação:** pendente. Proposta [IA]: filtrar já na leitura da caixa, antes do limite (a definir no ambiente real).
+
+### R-07 · "Mais recente" segue a conversa
+A ordem é pela última atividade da conversa, mas a tela mostra a primeira mensagem dela. Uma resposta num e-mail antigo faz esse e-mail antigo aparecer como o mais recente (RN-04).
+- **Mitigação:** pendente. Proposta [IA]: decidir se "mais recente" vale pela conversa ou pela mensagem.
+
 ## Fechados
 
 ### R-02 · Lista vazia libera tudo

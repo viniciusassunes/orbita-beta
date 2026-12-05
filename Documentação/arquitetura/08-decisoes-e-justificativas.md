@@ -4,12 +4,12 @@
 > **Quem lê:** todas as frentes.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · decisões no formato ADR curto
 
-Formato: contexto → decisão → consequência. Origem: [U] decisão dele, [IA>U] proposta aceita por ele.
+Formato: contexto → decisão → consequência. Origem: [U] decisão do dono do projeto, [IA>U] proposta da IA aceita pelo dono do projeto.
 
 ## ADR-01 · Princípio de construção [U]
 Data: até 04/12/2026.
 - **Decisão:** ir do simples ao complexo, em peças que se encaixam, sem desfazer o que já funciona. Nada de lixo nem rascunho antigo.
-- **Consequência:** só entra algo novo quando ele mandar; o que sobra é proposto para remoção.
+- **Consequência:** só entra algo novo quando o dono do projeto mandar; o que sobra é proposto para remoção.
 
 ## ADR-02 · Versão real com caixa dedicada [U]
 Data: até 04/12/2026.
@@ -23,7 +23,8 @@ Data: até 04/12/2026.
 
 ## ADR-04 · Palavras-chave [U]
 Data: até 04/12/2026.
-- **Decisão:** usar as palavras-chave tiradas do e-mail de exemplo, numa lista editável (no protótipo, dentro do código do leitor). A lista vigente está em RN-02 (`../requisitos/03-regras-de-negocio.md`).
+- **Decisão:** usar uma lista editável de palavras-chave, na configuração de cada ambiente, fora do código (RN-02, `../requisitos/03-regras-de-negocio.md`). Os valores do protótipo estão em `../prototipo/01-correspondencia.md`.
+- **Atualização (05/12/2026):** a lista saiu do código do leitor e foi para a configuração (ADR-10). Os valores iniciais, tirados do e-mail de exemplo, foram trocados por palavras que batem com o e-mail de teste.
 - **Consequência:** só passam e-mails com essas palavras no assunto ou no corpo.
 
 ## ADR-05 · Escrita sanitizada [U]
@@ -54,7 +55,7 @@ Data: 05/12/2026.
 ## ADR-10 · Ambientes e configuração [IA>U]
 Data: 05/12/2026.
 - **Decisão:** documentar três ambientes (local, teste e real) e a regra de que tudo o que muda entre eles é configuração, nunca código.
-- **Consequência:** só o local e o teste existem; o real fica pendente. Tirar as palavras-chave do código fica no backlog, porque exige reimplantar o leitor. Ver `10-visao-ambientes.md`.
+- **Consequência:** só o local e o teste existem; o real fica pendente. Tirar as palavras-chave do código ficou no backlog, porque exigia reimplantar o leitor. Feito em 05/12/2026 (T-02b); os limites continuam no código. Ver `10-visao-ambientes.md`.
 
 ## ADR-11 · Critério de pronto [IA>U]
 Data: 05/12/2026.
@@ -63,7 +64,7 @@ Data: 05/12/2026.
 
 ## ADR-12 · Acessibilidade como piso, equidade como meta [U]
 Data: 05/12/2026.
-- **Decisão:** adotar a ISO/IEC 40500 (WCAG 2.0), nível AA, como mínimo, e buscar a equidade: resultado equivalente para pessoas com diferentes capacidades, contextos e recursos. A referência de acessibilidade foi proposta pela IA e aceita por ele [IA>U].
+- **Decisão:** adotar a ISO/IEC 40500 (WCAG 2.0), nível AA, como mínimo, e buscar a equidade: resultado equivalente para pessoas com diferentes capacidades, contextos e recursos. A referência de acessibilidade foi proposta pela IA e aceita pelo dono do projeto [IA>U].
 - **Consequência:** novos RNF-09 a RNF-14, todos pendentes até verificação, menos o que já existe no código. O princípio está em `../design/01-contexto-de-uso.md`. A ISO/IEC 40500 se soma às três normas do ADR-09.
 
 ## ADR-13 · Nada deixa de ser criado por falta de insumo [U]
@@ -74,7 +75,7 @@ Data: 05/12/2026.
 ## ADR-14 · Documentação neutra e documentação de teste [IA>U]
 Data: 05/12/2026.
 - **Contexto:** o sistema ainda é protótipo. Não se sabe como será a integração com a caixa institucional nem os limites dela.
-- **Decisão:** a documentação principal (`requisitos/`, `design/`, `arquitetura/`) é **neutra**: documentação padrão de sistema, aplicável em qualquer lugar, sem citar ferramenta ou marca. O que ainda não se sabe fica descrito de forma neutra, como "a definir". O que é do protótipo (ferramentas, arquivos, valores de teste e testes feitos) fica só em `prototipo/`, ligado por uma tabela de correspondência (`prototipo/01-correspondencia.md`).
+- **Decisão:** a documentação principal (`requisitos/`, `design/`, `arquitetura/` e, desde o ADR-15, `operacao/` e `usuario/`) é **neutra**: documentação padrão de sistema, aplicável em qualquer lugar, sem citar ferramenta ou marca. O que ainda não se sabe fica descrito de forma neutra, como "a definir". O que é do protótipo (ferramentas, arquivos, valores de teste e testes feitos) fica só em `prototipo/`, ligado por uma tabela de correspondência (`prototipo/01-correspondencia.md`).
 - **Consequência:** na ida à produção, a pasta `prototipo/` é trocada pela implementação real e as duas camadas viram uma só. Feito em 05/12/2026: documentos neutros sem ferramenta e versões neutras das figuras de componentes, fluxo e ambientes.
 
 ## ADR-15 · Documentação completa para todas as frentes [IA>U]

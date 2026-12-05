@@ -4,7 +4,7 @@
 > **Quem lê:** design, desenvolvimento e suporte.
 > **Referência:** ISO/IEC/IEEE 29148 (só nomes de seção) · requisitos lógicos de dados
 
-Decisão [U] 05/12/2026: os campos ficam como estão hoje. Houve a proposta de reduzir para remetente, data e hora e texto, e ele a recusou.
+Decisão [U] 05/12/2026: os campos ficam como estão hoje. Houve a proposta de reduzir para remetente, data e hora e texto, e o dono do projeto a recusou.
 
 ![Figura 1 — Modelo de dados](img/modelo-de-dados.svg)
 
@@ -25,4 +25,6 @@ Fonte: elaboração própria, 05/12/2026.
 | Campo | Tipo | Conteúdo |
 |---|---|---|
 | `gerado_em` | data e hora (ISO 8601) | Momento da leitura. |
-| `itens` | lista de e-mails identificados | Mais recente primeiro (RN-04). |
+| `itens` | lista de e-mails identificados | Mais recente primeiro (RN-04). Não vem quando há `erro`. |
+| `erro` | texto (código do catálogo) | Só quando o leitor recusa a leitura. Hoje: `E03`, lista de palavras-chave vazia (RN-06). |
+| `mensagem` | texto | Vem junto com `erro`: o texto que a tela mostra, sem prefixo (`10-catalogo-de-erros.md`). |

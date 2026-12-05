@@ -5,7 +5,7 @@
 > **Referência:** ISO 9241-210 (só nomes de seção)
 
 ## O que já existe no código (não avaliado)
-- Foco visível em links (contorno azul).
+- Foco visível em links e no botão (contorno azul).
 - Idioma da página definido como pt-BR.
 - Logo com nome acessível ("ÓRBITA") na capa; avatar escondido de leitores de tela.
 - Na Solicitação: logo do topo e seta de voltar com `aria-label` ("ÓRBITA, ir para a capa" e "Voltar para a capa"); ícones com `aria-hidden`.

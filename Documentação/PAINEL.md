@@ -1,6 +1,6 @@
 # PAINEL — Órbita Beta
 
-Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado em Desktop/PROTÓTIPO-NOVO; não ler nem gravar sem ordem dele).
+Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado em Desktop/PROTÓTIPO-NOVO; não ler nem gravar sem ordem do dono do projeto).
 
 ## 📍 Onde estamos (05/12/2026)
 - Sistema mínimo, para provar que a lógica funciona (MVP): **1 tela** (Solicitação, que mostra o e-mail recebido), aberta a partir de uma capa (Entrada), e um **leitor** em Google Apps Script que lê a caixa de entrada e só devolve e-mails com palavra-chave. Só lê e mostra. A tela tem o botão **"Buscar solicitação"**, que lê a caixa de novo sem recarregar (RF-08).
@@ -10,17 +10,14 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - **Duas camadas (ADR-14):** documentação **neutra** (as pastas ISO, aplicável em qualquer lugar, sem citar ferramenta) e documentação **de teste** em `prototipo/` (como o protótipo foi feito e testado, com as ferramentas; inclui o passo a passo em `prototipo/04-como-rodar.md`). Em produção, viram uma só. O material anterior está só em `ARQUIVO-TEMPORARIO.md`: consultar apenas se necessário.
 
 ## ▶️ Próxima ação
-1. Testar a versão 0 (pronto só conta pelo critério de pronto: `requisitos/07-verificacao-e-evidencias.md`, ADR-11).
-   - ✅ Tela com o leitor real comprovada em 05/12/2026: a Solicitação mostrou o e-mail de teste mais recente (RF-04).
-   - ✅ Teste de leitura comprovado em 05/12/2026: apagado o e-mail no Gmail, "Buscar solicitação" tirou ele da tela (RF-08).
-   - ✅ Teste do filtro comprovado em 05/12/2026: o e-mail sem palavra-chave não apareceu (RF-02).
-2. **Deixar liso antes da versão 1:** palavras-chave saíram do código e foram para a configuração do leitor, com RN-06/E03 no código. ✅ T-02b e T-06 comprovados em 05/12/2026 (`prototipo/03-testes-realizados.md`). Valor atual: `reunião;alinhamento`. Texto novo do E03 aprovado: falta colar o `Codigo.gs` e publicar nova versão.
+- ✅ **Versão 0 fechada** (05/12/2026, commit 4e84214). Provas em `prototipo/03-testes-realizados.md`.
+1. Definir o escopo da versão 1.
 
 ## 📋 Backlog (aprovado, ainda não aplicado)
-1. **Catálogo de erros:** já documentado em `requisitos/10-catalogo-de-erros.md`; E03 já está no código, faltam E01, E02 e E04, com aprovação dele.
+1. **Catálogo de erros:** já documentado em `requisitos/10-catalogo-de-erros.md`; E03 já está no código, faltam E01, E02 e E04, com aprovação do dono do projeto.
 2. **Leitor no celular (R-05):** testar a Solicitação num celular de verdade e clicar em "Buscar solicitação".
 
-## 🔒 Decisões dele (vigentes)
+## 🔒 Decisões do dono do projeto (vigentes)
 - Ver `arquitetura/08-decisoes-e-justificativas.md`.
 
 ## ⚠️ Riscos

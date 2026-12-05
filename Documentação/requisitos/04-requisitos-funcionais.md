@@ -7,7 +7,7 @@
 | ID | O sistema deve… | Regra | Estado |
 |---|---|---|---|
 | RF-01 | ler a caixa de solicitações, até a quantidade máxima de e-mails por busca, pegando a primeira mensagem de cada conversa e o corpo até o tamanho máximo. Os dois limites são configuração do ambiente. | RN-03 | construído |
-| RF-02 | identificar os e-mails pela palavra-chave e descartar os demais. | RN-01, RN-02, RN-05, RN-06 | construído (RN-06: pendente) |
+| RF-02 | identificar os e-mails pela palavra-chave e descartar os demais. | RN-01, RN-02, RN-05, RN-06 | construído (RN-06: construída e comprovada, T-06) |
 | RF-03 | entregar os e-mails identificados à tela pelo canal de entrega (`11-interfaces-externas.md`, I-02). | RN-05 | construído |
 | RF-04 | mostrar o e-mail identificado mais recente, com os campos do dicionário de dados (`09-dicionario-de-dados.md`). | RN-04 | construído |
 | RF-05 | levar o usuário da capa (Entrada) para a tela Solicitação e de volta. | — | construído |

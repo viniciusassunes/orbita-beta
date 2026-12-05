@@ -9,13 +9,14 @@ A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`, `../
 ## Peças
 | Peça (documentação neutra) | Protótipo (teste) | Produção |
 |---|---|---|
-| Equipe de atendimento | Setor de Comunicação (exemplo fictício). | a definir |
+| Equipe de atendimento | Equipe fictícia, só no e-mail de exemplo (`atendimento@example.com`). | a definir |
 | Caixa de solicitações | Conta Gmail pessoal de teste, caixa de entrada (`in:inbox`). | Caixa institucional dedicada (ADR-02). Forma de acesso: a definir pela equipe de tecnologia. |
 | Leitor somente leitura | Google Apps Script (`Protótipo/apps-script/Codigo.gs`), com o serviço GmailApp. | a definir |
 | Canal de entrega (leitor → interface) | Link de app da web (termina em `/exec`), resposta JSON ou JSONP. | a definir |
 | Interface | Capa e tela em HTML, CSS e JavaScript puros, abertas por duplo clique, sem servidor. | a definir |
 | Configuração do ambiente | `Protótipo/assets/js/config.js` (`leitorUrl`), fora do Git; modelo em `config.exemplo.js`. | a definir |
 | Lista de palavras-chave | Propriedade do script `PALAVRAS_CHAVE` no projeto do Apps Script (Configurações do projeto → Propriedades do script), valores separados por `;`. Fica no leitor, fora do código e fora da URL. [IA>U] 05/12/2026 | configuração do ambiente |
+| Fonte da marca | Monument Extended Light (`assets/fonts/monument-extended-light.ttf`), fonte comercial, fora do Git. | a definir |
 | Repositório de código | GitHub, `viniciusassunes/orbita-beta` (público), ramo `main`. | a definir |
 
 ## Parâmetros
@@ -25,7 +26,7 @@ A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`, `../
 | Quantidade lida por busca | 20 conversas (`LIMITE`). | a definir |
 | Unidade lida | primeira mensagem de cada conversa. | a definir |
 | Tamanho máximo do corpo | 6000 caracteres (`CORPO_MAX`). | a definir |
-| Tempo máximo de espera pelo leitor | 20 s (`app.js`). | a definir |
+| Tempo máximo de espera pelo leitor | 20 s (`app.js`); aviso: "O leitor não respondeu em 20 segundos." | a definir |
 
 ## Por que a lista fica no leitor, e não no `config.js`
 Se a tela mandasse as palavras-chave na chamada, elas iriam em claro na URL e quem tivesse o link poderia pedir qualquer palavra (até uma letra só) e receber a caixa inteira, quebrando a RN-05. Nas Propriedades do script, só quem edita o leitor muda a lista.

@@ -5,11 +5,11 @@
 
 const EXEMPLO = {
   itens: [{
-    assunto: 'Material e divulgação — Encontro XYZ',
+    assunto: 'Pedido de reunião de alinhamento — material de divulgação',
     de_nome: 'Solicitante Exemplo', de_email: 'solicitante@example.com',
-    para: 'Caixa de Comunicação <comunicacao@example.com>',
+    para: 'Equipe de atendimento <atendimento@example.com>',
     data: '2026-10-28T09:18:00-03:00',
-    corpo: 'Olá, pessoal.\n\nEstamos organizando a participação do Departamento Exemplo no Encontro XYZ e precisamos do apoio da Comunicação para preparar o material que será apresentado.\n\nPrecisamos da diagramação do documento e das peças de divulgação para as redes. A publicação deve sair cerca de uma semana antes do encontro, marcado para 12 de novembro.\n\nObrigada pelo apoio.\nSolicitante Exemplo'
+    corpo: 'Olá, equipe.\n\nGostaria de marcar uma reunião de alinhamento para preparar o material de divulgação do próximo evento.\n\nPrecisamos da diagramação do documento e das peças para as redes. A publicação deve sair cerca de uma semana antes do evento.\n\nAgradeço o apoio.\nSolicitante Exemplo'
   }]
 };
 

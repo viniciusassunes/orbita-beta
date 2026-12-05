@@ -31,7 +31,7 @@ Sem insumo: não há guia de marca nem pesquisa com usuários (ADR-13). Por enqu
 ## Motivos de erro (hoje)
 | Situação | Motivo mostrado |
 |---|---|
-| Leitor não responde no tempo máximo | "O leitor não respondeu em 20 segundos." (o número é o valor do protótipo) |
+| Leitor não responde no tempo máximo | "O leitor não respondeu em [tempo máximo de espera] segundos." (o número é o tempo máximo de espera do ambiente; valor do protótipo em `../prototipo/01-correspondencia.md`) |
 | Endereço do leitor não abre | "Não consegui abrir o endereço do leitor." |
 | Lista de palavras-chave vazia (E03) | "Nenhuma palavra-chave cadastrada. Cadastre ao menos uma palavra-chave para buscar as solicitações." (sozinho, sem o texto de erro antes) [U] 05/12/2026 |
 
