@@ -45,7 +45,8 @@
   /* ícones */
   --icone-tamanho: 28px;
   --icone-voltar-tamanho: 32px;
-  --icone-botao-tamanho: 18px;
+  --icone-botao-tamanho: 22px;
+  --botao-fonte-tamanho: 20px;
   --logo-topo-largura: 120px;
 
   --raio: 20px;
@@ -71,7 +72,7 @@ a { color: var(--cor-azul); }
 .logo-topo { position: absolute; top: var(--espaco-7); left: var(--espaco-7); color: var(--cor-texto); }
 .logo-topo__imagem { display: block; width: var(--logo-topo-largura); height: auto; }
 
-.botao { padding: var(--espaco-3) var(--espaco-5); border: 0; border-radius: var(--raio-pequeno); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-azul); font: 700 var(--fonte-tamanho-2) var(--fonte-base); cursor: pointer; display: inline-flex; align-items: center; gap: var(--espaco-3); }
+.botao { padding: var(--espaco-4) var(--espaco-6); border: 0; border-radius: var(--raio-pequeno); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-azul); font: 300 var(--botao-fonte-tamanho)/1 var(--fonte-marca); cursor: pointer; display: inline-flex; align-items: center; gap: var(--espaco-3); }
 .botao__icone { width: var(--icone-botao-tamanho); height: var(--icone-botao-tamanho); flex: 0 0 auto; }
 .botao:active { box-shadow: var(--sombra-pressionada); }
 .botao:disabled { color: var(--cor-texto-2); box-shadow: var(--sombra-pressionada); cursor: progress; }
