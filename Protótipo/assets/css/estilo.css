@@ -61,7 +61,12 @@ a { color: var(--cor-azul); }
 .pagina { max-width: 760px; margin: 0 auto; padding: var(--espaco-9) var(--espaco-7) var(--espaco-11); }
 .pagina--capa { max-width: 1040px; }
 
-.voltar { display: inline-block; margin-bottom: var(--espaco-6); font-weight: 800; letter-spacing: .12em; text-decoration: none; }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); margin-bottom: var(--espaco-6); }
+.voltar { display: inline-block; font-weight: 800; letter-spacing: .12em; text-decoration: none; }
+
+.botao { padding: var(--espaco-3) var(--espaco-5); border: 0; border-radius: var(--raio-pequeno); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-azul); font: 700 var(--fonte-tamanho-2) var(--fonte-base); cursor: pointer; }
+.botao:active { box-shadow: var(--sombra-pressionada); }
+.botao:disabled { color: var(--cor-texto-2); box-shadow: var(--sombra-pressionada); cursor: progress; }
 
 .cartao { background: var(--cor-fundo); border-radius: var(--raio); box-shadow: var(--sombra-elevada); padding: var(--espaco-7); }
 

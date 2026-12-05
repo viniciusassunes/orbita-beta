@@ -23,6 +23,7 @@ Logo (SVG), frase e um atalho para a Solicitação. Não tem script.
 - `carregarEmails`: chama o leitor por JSONP com limite de 20 s. Sem endereço configurado, usa um exemplo fictício.
 - `mostrarSolicitacao`: monta o cartão do e-mail mais recente. O texto do e-mail entra sempre como texto, nunca como HTML.
 - `mostrarVazio` / `mostrarErro`: mensagem quando não há e-mail ou quando o leitor falha.
+- `buscarSolicitacao`: faz a primeira carga e responde ao botão "Buscar solicitação". Desativa o botão, chama `carregarEmails` e redesenha a área do e-mail (`aria-live`), sem recarregar a página (RF-08).
 
 ## Configuração · `assets/js/config.js`
 Só guarda `ORBITA_CONFIG.leitorUrl`, o endereço do leitor. Vazio = dados de exemplo.

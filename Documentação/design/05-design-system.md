@@ -21,7 +21,7 @@ Fonte da verdade dos valores: `Protótipo/assets/css/estilo.css` (`:root`). Aqui
 | Tipo | Componente (classe BEM) |
 |---|---|
 | Elementos simples | `marca` (logo e frase lado a lado; empilham em tela estreita), `logo` / `logo__imagem`, `frase`, `voltar`, `vazio`, `aviso` |
-| Componentes | `atalho` (`atalho__cabecalho`, `atalho__icone`, `atalho__titulo`, `atalho__texto`), `cartao` |
+| Componentes | `botao` (estados `:active` e `:disabled`), `barra` (voltar e Buscar solicitação na mesma linha), `atalho` (`atalho__cabecalho`, `atalho__icone`, `atalho__titulo`, `atalho__texto`), `cartao` |
 | Bloco da tela | `solicitacao` (`__rotulo`, `__titulo`, `__remetente`, `__avatar`, `__meta`, `__corpo`) |
 | Layout | `pagina`, `pagina--capa` |
 | Capa e tela | Entrada (capa), Solicitação (tela) |

@@ -10,10 +10,11 @@ O sistema tem uma tela só, a Solicitação. A Entrada é capa (ADR-08).
 | Peça | Tipo | Arquivo | Conteúdo |
 |---|---|---|
 | Entrada | capa | `entrada.html` | Logo, frase "A cada movimento, caminhos se encontram." e o atalho Solicitação. |
-| Solicitação | tela | `solicitacao.html` | Link "← ÓRBITA" e o cartão do e-mail. |
+| Solicitação | tela | `solicitacao.html` | Link "← ÓRBITA", botão "Buscar solicitação" e o cartão do e-mail. |
 
 ## Navegação
 Entrada → (atalho Solicitação) → Solicitação → (← ÓRBITA) → Entrada.
+Na Solicitação, o botão "Buscar solicitação" busca o e-mail mais recente de novo, sem sair da tela (RF-08).
 
 ## Estados da Solicitação
 | Estado | O que aparece |
@@ -21,7 +22,7 @@ Entrada → (atalho Solicitação) → Solicitação → (← ÓRBITA) → Entra
 | Com e-mail | Cartão com rótulo, avatar com iniciais e os campos do dicionário de dados (`../requisitos/09-dicionario-de-dados.md`). |
 | Sem e-mail | "Nenhum e-mail recebido." |
 | Erro | Aviso "Não foi possível ler os e-mails agora." e o motivo. |
-| Carregando | Pendente: não existe; a tela fica só com o link de voltar. |
+| Carregando | O botão mostra "Buscando…" e fica desativado; a área do e-mail fica marcada como ocupada para o leitor de tela. |
 
 ![Figura 5 — Fluxo de telas](img/fluxo-de-telas.svg)
 

@@ -13,5 +13,6 @@
 | — | RF-05 | Capa (Entrada) e tela Solicitação · links | `07` · RF-05 |
 | — | RF-06 | Tela Solicitação · `mostrarVazio`, `mostrarErro`, `carregarEmails` | `07` · RF-06 |
 | — | RF-07 | Tela Solicitação · `carregarEmails`, `config.js` | `07` · RF-07 |
+| RN-04 | RF-08 | Tela Solicitação · botão `buscar` · `buscarSolicitacao` | `07` · RF-08 |
 
 Componentes: ver `../arquitetura/05-visao-componentes.md`.

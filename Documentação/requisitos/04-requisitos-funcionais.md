@@ -13,5 +13,6 @@
 | RF-05 | levar o usuário da capa (Entrada) para a tela Solicitação e de volta. | — | construído |
 | RF-06 | avisar quando não há e-mail ou quando o leitor falha ou não responde em 20 s. | — | construído |
 | RF-07 | mostrar um e-mail fictício de exemplo quando o endereço do leitor não está configurado. | — | construído |
+| RF-08 | ter um botão "Buscar solicitação" na tela Solicitação que busca de novo no leitor sem recarregar a página. Enquanto busca, mostra "Buscando…" e fica desativado; o novo conteúdo é anunciado ao leitor de tela. [U] | RN-04 | construído |
 
 "Construído" não quer dizer provado: ver `07-verificacao-e-evidencias.md`.

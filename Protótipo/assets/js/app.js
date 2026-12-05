@@ -40,6 +40,7 @@ const formatarData = (iso) => new Date(iso).toLocaleString('pt-BR', { dateStyle:
 const pegarIniciais = (nome) => (nome || '?').split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
 
 const raiz = document.getElementById('conteudo');
+const botaoBuscar = document.getElementById('buscar');
 
 function mostrarVazio() {
   raiz.append(criarElemento('p', { class: 'vazio' }, 'Nenhum e-mail recebido.'));
@@ -62,7 +63,24 @@ function mostrarErro(erro) {
   raiz.append(criarElemento('p', { class: 'aviso' }, 'Não foi possível ler os e-mails agora. ' + erro.message));
 }
 
-carregarEmails().then((dados) => {
-  const maisRecente = dados.itens[0];
-  if (maisRecente) mostrarSolicitacao(maisRecente); else mostrarVazio();
-}).catch(mostrarErro);
+// Busca de novo no leitor sem recarregar a página (RF-08). Também faz a primeira carga.
+function buscarSolicitacao() {
+  botaoBuscar.disabled = true;
+  botaoBuscar.textContent = 'Buscando…';
+  raiz.setAttribute('aria-busy', 'true');
+  carregarEmails().then((dados) => {
+    raiz.replaceChildren();
+    const maisRecente = dados.itens[0];
+    if (maisRecente) mostrarSolicitacao(maisRecente); else mostrarVazio();
+  }).catch((erro) => {
+    raiz.replaceChildren();
+    mostrarErro(erro);
+  }).finally(() => {
+    raiz.removeAttribute('aria-busy');
+    botaoBuscar.disabled = false;
+    botaoBuscar.textContent = 'Buscar solicitação';
+  });
+}
+
+botaoBuscar.addEventListener('click', buscarSolicitacao);
+buscarSolicitacao();

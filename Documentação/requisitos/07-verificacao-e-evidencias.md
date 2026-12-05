@@ -27,10 +27,12 @@ Vale para toda peça do sistema (código e telas) e para a documentação. Uma p
 | RF-05 | navegação manual | — | pendente |
 | RF-06 | leitor fora do ar ou caixa sem palavra-chave | — | pendente |
 | RF-07 | `leitorUrl` vazio | — | pendente |
+| RF-08 | clicar em "Buscar solicitação" no modo exemplo e com o leitor configurado | com o leitor de teste e no modo exemplo: o botão desativa, mostra "Buscando…", troca o cartão inteiro (sem acumular) e volta a "Buscar solicitação" (navegador, 05/12/2026) | parcial: falta o teste de leitura abaixo |
+| RF-08 · teste de leitura | apagar ou arquivar no Gmail o e-mail que está na tela e clicar em "Buscar solicitação" | — | pendente: a solicitação apagada some; aparece a próxima mais recente com palavra-chave ou "Nenhum e-mail recebido." |
 | RNF-01 a RNF-08 | inspeção | — | pendente |
 | RNF-09 | RNF-10 a RNF-14 atendidos | — | pendente |
 | RNF-10 | medição de contraste das cores do `estilo.css` | — | pendente |
 | RNF-11 | navegação manual só com teclado | — | pendente |
-| RNF-12 | teste com leitor de tela | logo: `aria-label="ÓRBITA"` em `entrada.html` | parcial: o anúncio de carregamento e erro está pendente |
+| RNF-12 | teste com leitor de tela | logo: `aria-label="ÓRBITA"` em `entrada.html` | parcial: a área do e-mail tem `aria-live="polite"` e `aria-busy` (RF-08), falta testar com leitor de tela |
 | RNF-13 | zoom de 200% no navegador | — | pendente |
 | RNF-14 | inspeção do código | `lang="pt-BR"` em `entrada.html` e `solicitacao.html` | existe no código, não avaliado |
