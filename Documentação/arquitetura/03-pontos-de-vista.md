@@ -1,0 +1,12 @@
+# 03 · Pontos de vista
+
+> **Para que serve:** definir as regras de cada visão: o que ela mostra e com que tipo de modelo.
+> **Quem lê:** devs e designers.
+> **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção)
+
+| Ponto de vista | Preocupações | Tipo de modelo | Visão |
+|---|---|---|---|
+| Lógico | P-03 | blocos independentes de tecnologia (diagrama) | `04-visao-contexto.md` (Figura 1) |
+| Contexto | P-03 | C4 nível 1 (diagrama + tabelas) | `04-visao-contexto.md` |
+| Componentes | P-01, P-04 | lista de componentes e funções (C4 nível 3) | `05-visao-componentes.md` |
+| Fluxo | P-02, P-03 | sequência numerada (fluxograma) | `06-visao-fluxo.md` |

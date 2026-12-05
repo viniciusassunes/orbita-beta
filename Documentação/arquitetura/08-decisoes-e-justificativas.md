@@ -1,0 +1,42 @@
+# 08 · Decisões e justificativas
+
+> **Para que serve:** registrar as decisões de arquitetura e por que foram tomadas.
+> **Quem lê:** devs e designers.
+> **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · decisões no formato ADR curto
+
+Formato: contexto → decisão → consequência. Origem: [U] decisão dele, [IA>U] proposta aceita por ele.
+
+## ADR-01 · Princípio de construção [U]
+Data: até 04/12/2026.
+- **Decisão:** ir do simples ao complexo, em peças que se encaixam, sem desfazer o que já funciona. Nada de lixo nem rascunho antigo.
+- **Consequência:** só entra algo novo quando ele mandar; o que sobra é proposto para remoção.
+
+## ADR-02 · Versão real com caixa dedicada [U]
+Data: até 04/12/2026.
+- **Decisão:** na prática, uma caixa dedicada só a solicitações recebe os e-mails em cópia.
+- **Consequência:** a segurança fica fora do MVP. Se for para a prática, será institucional, definida pela equipe de tecnologia.
+
+## ADR-03 · Caixa de teste [U]
+Data: até 04/12/2026.
+- **Decisão:** usar um Gmail pessoal, nunca a caixa de trabalho.
+- **Consequência:** os e-mails de teste são fictícios (example.com).
+
+## ADR-04 · Palavras-chave [U]
+Data: até 04/12/2026.
+- **Decisão:** usar as palavras-chave tiradas do e-mail de exemplo, numa lista editável no `Codigo.gs`. A lista vigente está em RN-02 (`../requisitos/03-regras-de-negocio.md`).
+- **Consequência:** só passam e-mails com essas palavras no assunto ou no corpo.
+
+## ADR-05 · Escrita sanitizada [U]
+Data: até 04/12/2026.
+- **Decisão:** escrita sempre técnica e sanitizada, nunca a fala literal.
+- **Consequência:** a documentação usa só papéis, sem nomes reais.
+
+## ADR-06 · Convenção de código [IA>U]
+Data: 05/12/2026.
+- **Decisão:** sem frameworks nem bibliotecas. CSS num `estilo.css` único, com classes BEM, cores, fontes e espaços só em variáveis em português no `:root`, e seções base, componentes e telas. JS com const/let e funções curtas em português; `config.js` só configuração e `app.js` só lógica. Nomes de arquivo e pasta em minúsculo, sem acento, com hífen.
+- **Consequência:** `Codigo.gs` foi para `apps-script/`. Pendente: `Codigo.gs` ainda usa `var`, e as pastas e arquivos antigos ainda não seguem a regra de nomes.
+
+## ADR-07 · Documentação em três normas clássicas [IA>U]
+Data: 05/12/2026.
+- **Decisão:** requisitos na ISO/IEC/IEEE 29148 (com catálogo de regras de negócio à parte), design na ISO 9241-210 com Atomic Design, e arquitetura na ISO/IEC/IEEE 42010 no lugar do arc42. Estrutura completa desde já. Glossário único em `Documentação/glossario.md`.
+- **Consequência:** requisito só em `requisitos/`; arquitetura e design apontam para lá. O que não existe fica "pendente". Substitui a decisão anterior de usar arc42 enxuto (05/12/2026).
