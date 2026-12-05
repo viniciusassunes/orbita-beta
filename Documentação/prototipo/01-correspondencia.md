@@ -4,7 +4,7 @@
 > **Quem lê:** devs, designers e equipe de tecnologia.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · correspondências
 
-A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`) vale para qualquer lugar e não cita ferramenta. Esta pasta registra só o protótipo (ADR-14). Na produção, a coluna "Protótipo" é trocada pela implementação real e as duas camadas viram uma só.
+A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`, `../operacao/`, `../usuario/`) vale para qualquer lugar e não cita ferramenta. Esta pasta registra só o protótipo (ADR-14). Na produção, a coluna "Protótipo" é trocada pela implementação real e as duas camadas viram uma só.
 
 ## Peças
 | Peça (documentação neutra) | Protótipo (teste) | Produção |
@@ -26,12 +26,28 @@ A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`) vale
 | Tamanho máximo do corpo | 6000 caracteres (`CORPO_MAX`). | a definir |
 | Tempo máximo de espera pelo leitor | 20 s (`app.js`). | a definir |
 
+## Ambientes
+| Ambiente (documentação neutra) | Protótipo |
+|---|---|
+| Local | Mac do dono do projeto; capa e tela abertas por duplo clique, com `leitorUrl` vazio. |
+| Teste | Gmail pessoal de teste + leitor publicado como app da web; `leitorUrl` com o link do leitor de teste. |
+| Real | não existe. |
+
+## Restrições do protótipo
+Saíram dos requisitos neutros (ADR-14). Valem só aqui.
+
+| ID | Restrição | Referência |
+|---|---|---|
+| RNF-01 | HTML, CSS e JavaScript puros, sem framework nem biblioteca. | ADR-06 |
+| RNF-03 | A capa e a tela abrem por duplo clique, como arquivos locais, sem servidor. | — |
+| RNF-05 | A caixa de teste é um Gmail pessoal com e-mails fictícios. | ADR-03 |
+
 ## Figuras
 | Figura | Camada |
 |---|---|
 | Figura 1 · visão lógica | neutra |
 | Figura 5 · fluxo de telas | neutra |
-| Figura 7 · modelo de dados | neutra (pendente: tirar os nomes técnicos de campo) |
-| Figuras 2, 3, 4 e 6 · contexto, componentes, fluxo e ambientes | protótipo (pendente: versões neutras) |
+| Figura 7 · modelo de dados | neutra |
+| Figuras 2, 3, 4 e 6 · contexto, componentes, fluxo e ambientes | protótipo, em `img/` (ver `02-implementacao-tecnica.md`). Versões neutras das Figuras 3, 4 e 6: pendentes. A Figura 1 já faz o papel do contexto neutro. |
 
-Todas as figuras foram geradas no Gemini.
+Todas as figuras foram geradas no Gemini; nos documentos neutros, a fonte aparece como "elaboração própria".

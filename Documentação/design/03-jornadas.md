@@ -9,7 +9,7 @@ As etapas vêm do UC-01 (`../requisitos/06-casos-de-uso.md`). Ações e sentimen
 ## Jornada 1 · Ver a solicitação
 | Etapa | Ação do usuário | Ponto de contato | Pensamento e sentimento | Oportunidade |
 |---|---|---|---|---|
-| 1. Chega | Abre a capa (Entrada). | `entrada.html` | sem insumo | sem insumo |
+| 1. Chega | Abre a capa (Entrada). | capa (Entrada) | sem insumo | sem insumo |
 | 2. Entra | Clica no atalho Solicitação. | atalho Solicitação | sem insumo | sem insumo |
 | 3. Lê | Lê o e-mail mais recente. | cartão do e-mail | sem insumo | sem insumo |
 | 4. Atualiza | Clica em "Buscar solicitação". | botão Buscar solicitação | sem insumo | sem insumo |

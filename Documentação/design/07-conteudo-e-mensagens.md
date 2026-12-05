@@ -1,0 +1,37 @@
+# 07 · Conteúdo e mensagens
+
+> **Para que serve:** reunir todos os textos que o usuário vê ou ouve, para design, desenvolvimento e suporte usarem as mesmas palavras.
+> **Quem lê:** design, desenvolvimento e suporte.
+> **Referência:** ISO 9241-210 (só nomes de seção)
+
+## Tom de voz
+Sem insumo: não há guia de marca nem pesquisa com usuários (ADR-13). Por enquanto, frases curtas, no presente, em pt-BR.
+
+## Capa (Entrada)
+| Lugar | Texto |
+|---|---|
+| Frase | "A cada movimento, caminhos se encontram." |
+| Atalho · título | "Solicitação" |
+| Atalho · texto | "Solicitação recebida via e-mail." |
+| Logo · nome acessível | "ÓRBITA" |
+
+## Tela Solicitação
+| Lugar | Texto |
+|---|---|
+| Botão · parado | "Buscar solicitação" |
+| Botão · buscando | "Buscando…" |
+| Cartão · rótulo | "Solicitação" |
+| Cartão · sem assunto | "(sem assunto)" |
+| Cartão · destinatário | "Para: …" |
+| Sem e-mail | "Nenhum e-mail recebido." |
+| Erro | "Não foi possível ler os e-mails agora." seguido do motivo |
+| Logo do topo · nome acessível | "ÓRBITA, ir para a capa" |
+| Seta de voltar · nome acessível | "Voltar para a capa" |
+
+## Motivos de erro (hoje)
+| Situação | Motivo mostrado |
+|---|---|
+| Leitor não responde no tempo máximo | "O leitor não respondeu em 20 segundos." (o número é o valor do protótipo) |
+| Endereço do leitor não abre | "Não consegui abrir o endereço do leitor." |
+
+Mensagens planejadas para cada erro: `../requisitos/10-catalogo-de-erros.md`.

@@ -1,32 +1,25 @@
 # 04 · Visão de contexto
 
 > **Para que serve:** mostrar o sistema, as pessoas e o sistema externo com que ele se relaciona.
-> **Quem lê:** devs e designers.
+> **Quem lê:** todas as frentes.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · ponto de vista Contexto
 
-## Visão lógica
 ![Figura 1 — Visão lógica](img/visao-logica.svg)
 
 **Figura 1 — Visão lógica (independente de tecnologia).**
-Fonte: gerado no Gemini, 05/12/2026.
-
-## Visão de contexto do MVP
-![Figura 2 — Diagrama de contexto](img/visao-contexto.svg)
-
-**Figura 2 — Diagrama de contexto.**
-Fonte: gerado no Gemini, 05/12/2026.
+Fonte: elaboração própria, 05/12/2026.
 
 ## Elementos
 | Elemento | Tipo | Papel |
 |---|---|---|
-| Solicitante | Pessoa | Envia o e-mail com a solicitação (fictício no teste). |
-| Caixa Gmail de teste | Sistema externo | Recebe o e-mail. É uma conta pessoal, só para teste. |
-| Leitor (Google Apps Script) | Componente do Órbita Beta | Somente leitura. Filtra por palavra-chave e devolve JSON por um link de app da web. |
-| Telas no navegador | Componente do Órbita Beta | Capa (Entrada) e tela Solicitação, arquivos HTML locais. A Solicitação chama o leitor. |
+| Solicitante | Pessoa | Envia o e-mail com a solicitação. |
+| Caixa de solicitações | Sistema externo | Caixa de e-mail que recebe as solicitações. Na produção, dedicada (ADR-02). Acesso: `../requisitos/11-interfaces-externas.md`, I-01. |
+| Leitor | Componente do Órbita | Somente leitura. Identifica as solicitações por palavra-chave e as entrega à tela. |
+| Tela e capa | Componente do Órbita | Capa (Entrada) e tela Solicitação, no navegador. A Solicitação pede os e-mails ao leitor. |
 | Usuário (Comunicação) | Pessoa | Abre a Entrada e vê a solicitação. |
 
 ## Relações
-1. Solicitante → Caixa Gmail de teste: envia o e-mail.
-2. Leitor → Caixa Gmail de teste: lê (somente leitura).
-3. Telas → Leitor: pedem os e-mails (JSONP).
-4. Usuário → Telas: abre a capa (Entrada) e vai para a Solicitação.
+1. Solicitante → caixa de solicitações: envia o e-mail.
+2. Leitor → caixa de solicitações: lê (somente leitura).
+3. Tela → leitor: pede os e-mails pelo canal de entrega (I-02).
+4. Usuário → tela: abre a capa (Entrada) e vai para a Solicitação.

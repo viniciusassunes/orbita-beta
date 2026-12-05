@@ -28,8 +28,27 @@ Documentação/
   requisitos/   (ISO/IEC/IEEE 29148) + img/
   design/       (ISO 9241-210) + img/
   arquitetura/  (ISO/IEC/IEEE 42010) + img/
-  prototipo/    (documentação de teste, ADR-14)
+  operacao/     (ISO/IEC 20000-1)
+  usuario/      (ISO/IEC/IEEE 26514)
+  prototipo/    (documentação de teste, ADR-14) + img/
 ```
+
+## Figuras do protótipo
+![Figura 2 — Contexto do protótipo](img/visao-contexto.svg)
+
+**Figura 2 — Contexto do protótipo.** Fonte: gerado no Gemini, 05/12/2026.
+
+![Figura 3 — Componentes do protótipo](img/visao-componentes.svg)
+
+**Figura 3 — Componentes do protótipo.** Fonte: gerado no Gemini, 05/12/2026.
+
+![Figura 4 — Fluxo do e-mail no protótipo, do Gmail até a tela](img/visao-fluxo.svg)
+
+**Figura 4 — Fluxo do e-mail no protótipo, do Gmail até a tela.** Fonte: gerado no Gemini, 05/12/2026.
+
+![Figura 6 — Ambientes do protótipo](img/visao-ambientes.svg)
+
+**Figura 6 — Ambientes do protótipo.** Mesmo código nos três ambientes; só o `config.js` muda. Fonte: gerado no Gemini, 05/12/2026.
 
 ## Leitor · `apps-script/Codigo.gs` (Google Apps Script)
 - `doGet`: entrada do app da web. Devolve JSON, ou JSONP quando recebe `?callback=nome`.
@@ -71,4 +90,6 @@ Arquivo único, com as seções base, componentes e telas. Tokens e componentes 
 
 ## Pendências técnicas do protótipo
 - `Codigo.gs` ainda usa `var` (ADR-06).
-- Com `PALAVRAS_CHAVE` vazia, o leitor devolve a caixa inteira (R-02).
+- Com `PALAVRAS_CHAVE` vazia, o leitor devolve a caixa inteira (R-02; regra neutra RN-06).
+- `LIMITE`, `CORPO_MAX` e os 20 s do `app.js` estão no código, não na configuração (RNF-15).
+- Os erros E01 a E04 ainda não estão no código (`../requisitos/10-catalogo-de-erros.md`).

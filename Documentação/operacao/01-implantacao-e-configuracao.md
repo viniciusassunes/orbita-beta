@@ -1,0 +1,30 @@
+# 01 · Implantação e configuração
+
+> **Para que serve:** dizer como pôr o sistema no ar em qualquer ambiente e o que configurar.
+> **Quem lê:** operação, desenvolvimento e equipe de tecnologia.
+> **Referência:** ISO/IEC 20000-1 (só nomes de seção) · implantação de serviço
+
+## Passos (qualquer ambiente)
+1. Publicar o leitor com acesso **somente leitura** à caixa de solicitações (I-01).
+2. Conferir se o leitor encontra os e-mails com palavra-chave.
+3. Preencher a configuração do ambiente (tabela abaixo).
+4. Disponibilizar a capa e a tela aos usuários.
+5. Abrir a Solicitação e conferir o e-mail mais recente (UC-01).
+6. Registrar a versão em `03-notas-de-versao.md`.
+7. Ao encerrar o uso (apresentação ou teste), desativar o leitor (R-01).
+
+## Configuração do ambiente
+| Item | Obrigatório | Regra |
+|---|---|---|
+| Endereço do leitor | não | Vazio = modo exemplo (RF-07). Nunca vai para o repositório. |
+| Lista de palavras-chave | sim | Nunca vazia (RN-06). |
+| Quantidade máxima por busca | sim | Limite de leitura (RF-01). |
+| Tamanho máximo do corpo | sim | Limite de leitura (RF-01). |
+| Tempo máximo de espera | sim | Depois dele, erro E01 (RNF-04). |
+
+Hoje, no protótipo, só o endereço do leitor é configuração; o resto está no código (`../arquitetura/10-visao-ambientes.md`).
+
+## No ambiente real
+Sem insumo: ainda não há ambiente real. Quem implanta, onde e com que aprovação será definido pela equipe de tecnologia (ADR-02).
+
+Passo a passo do protótipo, com as ferramentas: `../prototipo/04-como-rodar.md`.

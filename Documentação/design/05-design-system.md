@@ -1,10 +1,10 @@
 # 05 · Design system
 
-> **Para que serve:** registrar os tokens e os componentes que existem no `estilo.css`.
+> **Para que serve:** registrar os tokens e os componentes visuais do sistema.
 > **Quem lê:** designers e devs.
 > **Referência:** ISO 9241-210 (só nomes de seção)
 
-Fonte da verdade dos valores: `Protótipo/assets/css/estilo.css` (`:root`). Aqui ficam só os nomes e o uso.
+Aqui ficam só os nomes e o uso. Os valores ficam na folha de estilo do sistema; no protótipo, ver `../prototipo/02-implementacao-tecnica.md`.
 
 ## Tokens
 | Grupo | Tokens | Uso |
@@ -19,7 +19,7 @@ Fonte da verdade dos valores: `Protótipo/assets/css/estilo.css` (`:root`). Aqui
 | Forma | `--raio`, `--raio-pequeno`, `--sombra-elevada`, `--sombra-pressionada` | Cartões em relevo e o clique do atalho. |
 
 ## Componentes
-| Tipo | Componente (classe BEM) |
+| Tipo | Componente (nome) |
 |---|---|
 | Elementos simples | `logo-topo` / `logo-topo__imagem` (link para a capa), `voltar` / `voltar__icone`, `marca` (logo e frase lado a lado; empilham em tela estreita), `logo` / `logo__imagem`, `frase`, `vazio`, `aviso` |
 | Componentes | `botao` (`botao__icone`, `botao__texto`; estados `:active` e `:disabled`), `barra` (voltar e Buscar solicitação na mesma linha), `atalho` (`atalho__cabecalho`, `atalho__icone`, `atalho__titulo`, `atalho__texto`), `cartao` |

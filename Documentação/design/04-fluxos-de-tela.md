@@ -7,10 +7,10 @@
 ## Tela e capa
 O sistema tem uma tela só, a Solicitação. A Entrada é capa (ADR-08).
 
-| Peça | Tipo | Arquivo | Conteúdo |
-|---|---|---|---|
-| Entrada | capa | `entrada.html` | Logo e frase "A cada movimento, caminhos se encontram." lado a lado, e o atalho Solicitação (ícone de envelope e o texto "Solicitação recebida via e-mail."). |
-| Solicitação | tela | `solicitacao.html` | Logo da Órbita no canto superior esquerdo e seta de voltar (os dois levam à capa), botão "Buscar solicitação" com lupa e o cartão do e-mail. |
+| Peça | Tipo | Conteúdo |
+|---|---|---|
+| Entrada | capa | Logo e frase "A cada movimento, caminhos se encontram." lado a lado, e o atalho Solicitação (ícone de envelope e o texto "Solicitação recebida via e-mail."). |
+| Solicitação | tela | Logo da Órbita no canto superior esquerdo e seta de voltar (os dois levam à capa), botão "Buscar solicitação" com lupa e o cartão do e-mail. |
 
 ## Navegação
 Entrada → (atalho Solicitação) → Solicitação → (logo ou seta de voltar) → Entrada.
@@ -21,10 +21,12 @@ Na Solicitação, o botão "Buscar solicitação" busca o e-mail mais recente de
 |---|---|
 | Com e-mail | Cartão com rótulo, avatar com iniciais e os campos do dicionário de dados (`../requisitos/09-dicionario-de-dados.md`). |
 | Sem e-mail | "Nenhum e-mail recebido." |
-| Erro | Aviso "Não foi possível ler os e-mails agora." e o motivo. |
+| Erro | Aviso de erro com o motivo (`../requisitos/10-catalogo-de-erros.md`). |
 | Carregando | O botão mostra "Buscando…" e fica desativado; a área do e-mail fica marcada como ocupada para o leitor de tela. |
 
 ![Figura 5 — Fluxo de telas](img/fluxo-de-telas.svg)
 
 **Figura 5 — Fluxo de telas.** A Entrada aparece como capa; a única tela do sistema é a Solicitação, com o botão "Buscar solicitação" e quatro estados.
-Fonte: gerado no Gemini, 05/12/2026.
+Fonte: elaboração própria, 05/12/2026.
+
+Textos exatos de cada estado: `07-conteudo-e-mensagens.md`.

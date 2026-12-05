@@ -1,36 +1,25 @@
 # 01 · Identificação e visão geral
 
-> **Para que serve:** identificar o sistema e a descrição de arquitetura.
-> **Quem lê:** devs e designers.
+> **Para que serve:** identificar o sistema, a descrição de arquitetura e o mapa da documentação.
+> **Quem lê:** todas as frentes.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção)
 
 | Item | Valor |
 |---|---|
 | Sistema | Órbita Beta (MVP) |
-| Descrição de arquitetura | versão 1, 05/12/2026 |
+| Descrição de arquitetura | versão 2, 05/12/2026 (documentação neutra, ADR-14) |
 | Escopo | Ver `../requisitos/01-proposito-e-escopo.md`. |
 
-## Repositório
-Código e documentação no GitHub: `viniciusassunes/orbita-beta` (público), ramo `main`. Itens marcados com * abaixo ficam fora do Git (`.gitignore`); ver `../COMO-RODAR.md`, passo 0.
+## Mapa da documentação
+| Pasta | Frente | Norma |
+|---|---|---|
+| `requisitos/` | produto e requisitos | ISO/IEC/IEEE 29148 · ISO/IEC 25010 |
+| `design/` | design e experiência | ISO 9241-210 · ISO/IEC 40500 |
+| `arquitetura/` | arquitetura e segurança | ISO/IEC/IEEE 42010 |
+| `operacao/` | implantação, operação e versões | ISO/IEC 20000-1 |
+| `usuario/` | usuário e suporte | ISO/IEC/IEEE 26514 |
+| `prototipo/` | documentação de teste: ferramentas, arquivos e testes do protótipo | — |
+| `glossario.md` | termos de todas as frentes | — |
+| `PAINEL.md` | estado e próxima ação | — |
 
-## Estrutura de pastas
-```
-.gitignore
-Protótipo/
-  entrada.html
-  solicitacao.html
-  apps-script/Codigo.gs
-  assets/css/estilo.css
-  assets/js/app.js
-  assets/js/config.exemplo.js
-  assets/js/config.js *
-  assets/fonts/monument-extended-light.ttf *
-Documentação/
-  PAINEL.md
-  COMO-RODAR.md
-  ARQUIVO-TEMPORARIO.md *
-  glossario.md
-  requisitos/   (ISO/IEC/IEEE 29148) + img/
-  design/       (ISO 9241-210) + img/
-  arquitetura/  (ISO/IEC/IEEE 42010) + img/
-```
+Normas e camadas: ADR-09, ADR-12, ADR-14 e ADR-15. Repositório, pastas e arquivos do protótipo: `../prototipo/02-implementacao-tecnica.md`.

@@ -1,7 +1,7 @@
 # 08 · Decisões e justificativas
 
 > **Para que serve:** registrar as decisões de arquitetura e por que foram tomadas.
-> **Quem lê:** devs e designers.
+> **Quem lê:** todas as frentes.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · decisões no formato ADR curto
 
 Formato: contexto → decisão → consequência. Origem: [U] decisão dele, [IA>U] proposta aceita por ele.
@@ -18,12 +18,12 @@ Data: até 04/12/2026.
 
 ## ADR-03 · Caixa de teste [U]
 Data: até 04/12/2026.
-- **Decisão:** usar um Gmail pessoal, nunca a caixa de trabalho.
+- **Decisão:** usar uma caixa de e-mail pessoal, nunca a caixa de trabalho. Camada: protótipo (ver `../prototipo/01-correspondencia.md`).
 - **Consequência:** os e-mails de teste são fictícios (example.com).
 
 ## ADR-04 · Palavras-chave [U]
 Data: até 04/12/2026.
-- **Decisão:** usar as palavras-chave tiradas do e-mail de exemplo, numa lista editável no `Codigo.gs`. A lista vigente está em RN-02 (`../requisitos/03-regras-de-negocio.md`).
+- **Decisão:** usar as palavras-chave tiradas do e-mail de exemplo, numa lista editável (no protótipo, dentro do código do leitor). A lista vigente está em RN-02 (`../requisitos/03-regras-de-negocio.md`).
 - **Consequência:** só passam e-mails com essas palavras no assunto ou no corpo.
 
 ## ADR-05 · Escrita sanitizada [U]
@@ -34,7 +34,7 @@ Data: até 04/12/2026.
 ## ADR-06 · Convenção de código [IA>U]
 Data: 05/12/2026.
 - **Decisão:** sem frameworks nem bibliotecas. CSS num `estilo.css` único, com classes BEM, cores, fontes e espaços só em variáveis em português no `:root`, e seções base, componentes e telas. JS com const/let e funções curtas em português; `config.js` só configuração e `app.js` só lógica. Nomes de arquivo e pasta em minúsculo, sem acento, com hífen.
-- **Consequência:** `Codigo.gs` foi para `apps-script/`. Pendente: `Codigo.gs` ainda usa `var`, e as pastas e arquivos antigos ainda não seguem a regra de nomes.
+- **Consequência:** camada: protótipo. Detalhes e pendências: `../prototipo/02-implementacao-tecnica.md`. As pastas e arquivos antigos ainda não seguem a regra de nomes (decisão [U]: não renomear por enquanto).
 
 ## ADR-07 · Documentação em três normas clássicas [IA>U]
 Data: 05/12/2026.
@@ -76,3 +76,9 @@ Data: 05/12/2026.
 - **Contexto:** o sistema ainda é protótipo. Não se sabe como será a integração com a caixa institucional nem os limites dela.
 - **Decisão:** a documentação principal (`requisitos/`, `design/`, `arquitetura/`) é **neutra**: documentação padrão de sistema, aplicável em qualquer lugar, sem citar ferramenta ou marca. O que ainda não se sabe fica descrito de forma neutra, como "a definir". O que é do protótipo (ferramentas, arquivos, valores de teste e testes feitos) fica só em `prototipo/`, ligado por uma tabela de correspondência (`prototipo/01-correspondencia.md`).
 - **Consequência:** na ida à produção, a pasta `prototipo/` é trocada pela implementação real e as duas camadas viram uma só. Pendente: tirar as ferramentas dos documentos neutros e gerar versões neutras das Figuras 2, 3, 4 e 6.
+
+## ADR-15 · Documentação completa para todas as frentes [IA>U]
+Data: 05/12/2026.
+- **Contexto:** o sistema é pequeno, mas a documentação precisa servir a todas as frentes de implantação, como a de um sistema de gestão de demandas de grande porte.
+- **Decisão:** somar às normas do ADR-09 e do ADR-12 a ISO/IEC 25010 (características de qualidade dos RNF), a ISO/IEC 20000-1 (operação, em `operacao/`) e a ISO/IEC/IEEE 26514 (documentação do usuário, em `usuario/`). Criar também o catálogo de erros, as interfaces externas, o conteúdo e mensagens e a visão de segurança e privacidade.
+- **Consequência:** cada frente tem seu documento, curto. Onde falta dado, o documento existe e diz "sem insumo" e por quê (ADR-13).
