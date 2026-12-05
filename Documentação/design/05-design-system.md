@@ -2,7 +2,7 @@
 
 > **Para que serve:** registrar os tokens e os componentes que existem no `estilo.css`.
 > **Quem lê:** designers e devs.
-> **Referência:** Atomic Design (átomos, moléculas, organismos, templates, páginas)
+> **Referência:** ISO 9241-210 (só nomes de seção)
 
 Fonte da verdade dos valores: `Protótipo/assets/css/estilo.css` (`:root`). Aqui ficam só os nomes e o uso.
 
@@ -16,12 +16,12 @@ Fonte da verdade dos valores: `Protótipo/assets/css/estilo.css` (`:root`). Aqui
 | Forma | `--raio`, `--raio-pequeno`, `--sombra-elevada`, `--sombra-pressionada` | Cartões em relevo e o clique do atalho. |
 
 ## Componentes
-| Nível | Componente (classe BEM) |
+| Tipo | Componente (classe BEM) |
 |---|---|
-| Átomos | `logo` / `logo__imagem`, `frase`, `voltar`, `vazio`, `aviso` |
-| Moléculas | `atalho` (`atalho__titulo`, `atalho__texto`), `cartao` |
-| Organismos | `solicitacao` (`__rotulo`, `__titulo`, `__remetente`, `__avatar`, `__meta`, `__corpo`) |
-| Templates | `pagina`, `pagina--estreita` |
-| Páginas | Entrada (capa), Solicitação (tela) |
+| Elementos simples | `logo` / `logo__imagem`, `frase`, `voltar`, `vazio`, `aviso` |
+| Componentes | `atalho` (`atalho__titulo`, `atalho__texto`), `cartao` |
+| Bloco da tela | `solicitacao` (`__rotulo`, `__titulo`, `__remetente`, `__avatar`, `__meta`, `__corpo`) |
+| Layout | `pagina`, `pagina--estreita` |
+| Capa e tela | Entrada (capa), Solicitação (tela) |
 
 Convenção de nomes: ver ADR-06 em `../arquitetura/08-decisoes-e-justificativas.md`.

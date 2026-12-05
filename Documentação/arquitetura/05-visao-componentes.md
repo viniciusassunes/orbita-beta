@@ -4,9 +4,9 @@
 > **Quem lê:** devs.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · ponto de vista Componentes
 
-![Figura 3 — Diagrama de componentes (C4 nível 3)](img/visao-componentes.svg)
+![Figura 3 — Diagrama de componentes](img/visao-componentes.svg)
 
-**Figura 3 — Diagrama de componentes (C4 nível 3).**
+**Figura 3 — Diagrama de componentes.**
 Fonte: gerado no Gemini, 05/12/2026.
 
 ## Leitor · `apps-script/Codigo.gs`

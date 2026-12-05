@@ -26,6 +26,6 @@ Documentação/
   ARQUIVO-TEMPORARIO.md
   glossario.md
   requisitos/   (ISO/IEC/IEEE 29148)
-  design/       (ISO 9241-210 + Atomic Design)
+  design/       (ISO 9241-210)
   arquitetura/  (ISO/IEC/IEEE 42010)
 ```

@@ -2,7 +2,7 @@
 
 > **Para que serve:** catálogo das regras que valem independentemente de tela ou código.
 > **Quem lê:** devs e designers.
-> **Referência:** catálogo de regras de negócio no estilo Wiegers, separado dos requisitos
+> **Referência:** ISO/IEC/IEEE 29148 (só nomes de seção) · regras de negócio em catálogo próprio, separado dos requisitos
 
 | ID | Regra | Origem |
 |---|---|---|

@@ -18,5 +18,3 @@
 | ADR | Registro curto de uma decisão: contexto, decisão e consequência. |
 | RN / RF / RNF | Regra de negócio / requisito funcional / requisito não funcional. |
 | UC | Caso de uso. |
-| C4 | Modelo de diagramas de arquitetura em níveis (contexto, contêiner, componente, código). |
-| Atomic Design | Organização de componentes visuais em átomos, moléculas, organismos, templates e páginas. |

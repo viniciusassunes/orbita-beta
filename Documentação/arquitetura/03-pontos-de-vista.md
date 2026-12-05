@@ -7,6 +7,6 @@
 | Ponto de vista | Preocupações | Tipo de modelo | Visão |
 |---|---|---|---|
 | Lógico | P-03 | blocos independentes de tecnologia (diagrama) | `04-visao-contexto.md` (Figura 1) |
-| Contexto | P-03 | C4 nível 1 (diagrama + tabelas) | `04-visao-contexto.md` |
-| Componentes | P-01, P-04 | lista de componentes e funções (C4 nível 3) | `05-visao-componentes.md` |
+| Contexto | P-03 | diagrama de contexto + tabelas | `04-visao-contexto.md` |
+| Componentes | P-01, P-04 | diagrama de componentes + lista de funções | `05-visao-componentes.md` |
 | Fluxo | P-02, P-03 | sequência numerada (fluxograma) | `06-visao-fluxo.md` |

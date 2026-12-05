@@ -2,7 +2,7 @@
 
 > **Para que serve:** mostrar o sistema, as pessoas e o sistema externo com que ele se relaciona.
 > **Quem lê:** devs e designers.
-> **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · ponto de vista Contexto (C4 nível 1)
+> **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · ponto de vista Contexto
 
 ## Visão lógica
 ![Figura 1 — Visão lógica](img/visao-logica.svg)
@@ -11,9 +11,9 @@
 Fonte: gerado no Gemini, 05/12/2026.
 
 ## Visão de contexto do MVP
-![Figura 2 — Diagrama de contexto (C4 nível 1)](img/visao-contexto.svg)
+![Figura 2 — Diagrama de contexto](img/visao-contexto.svg)
 
-**Figura 2 — Diagrama de contexto (C4 nível 1).**
+**Figura 2 — Diagrama de contexto.**
 Fonte: gerado no Gemini, 05/12/2026.
 
 ## Elementos
