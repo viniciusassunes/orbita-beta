@@ -18,6 +18,8 @@
 | Acessibilidade | Capacidade de pessoas com deficiência usarem o sistema. Piso: ISO/IEC 40500 nível AA (ADR-12). |
 | Equidade | Meta de design: resultado equivalente para pessoas com diferentes capacidades, contextos e recursos, e não só acesso (ADR-12). |
 | ISO/IEC 40500 | Norma internacional idêntica à WCAG 2.0, com as regras de acessibilidade para conteúdo web. |
+| Sem insumo | Marca de um campo ou seção que já existe mas ainda não tem dado para ser preenchido (ADR-13). |
+| Pendente | Marca do que ainda falta fazer ou provar. |
 | ADR | Registro curto de uma decisão: contexto, decisão e consequência. |
 | RN / RF / RNF | Regra de negócio / requisito funcional / requisito não funcional. |
 | UC | Caso de uso. |

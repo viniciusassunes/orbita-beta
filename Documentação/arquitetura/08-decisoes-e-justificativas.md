@@ -65,3 +65,8 @@ Data: 05/12/2026.
 Data: 05/12/2026.
 - **Decisão:** adotar a ISO/IEC 40500 (WCAG 2.0), nível AA, como mínimo, e buscar a equidade: resultado equivalente para pessoas com diferentes capacidades, contextos e recursos. A referência de acessibilidade foi proposta pela IA e aceita por ele [IA>U].
 - **Consequência:** novos RNF-09 a RNF-14, todos pendentes até verificação, menos o que já existe no código. O princípio está em `../design/01-contexto-de-uso.md`. A ISO/IEC 40500 se soma às três normas do ADR-09.
+
+## ADR-13 · Nada deixa de ser criado por falta de insumo [U]
+Data: 05/12/2026.
+- **Decisão:** toda parte prevista é criada e documentada, mesmo sem dados. Onde falta dado, escreve-se "sem insumo" e diz-se o que falta.
+- **Consequência:** a estrutura fica completa desde já. "Sem insumo" quer dizer que falta dado para preencher; "pendente" quer dizer que falta fazer ou provar.

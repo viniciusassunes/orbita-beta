@@ -11,5 +11,17 @@
 
 ## Critérios de avaliação
 - **Acessibilidade (piso):** RNF-09 a RNF-14, na ISO/IEC 40500 nível AA. O estado de cada um está em `../requisitos/07-verificacao-e-evidencias.md`.
-- **Equidade (meta):** princípio em `01-contexto-de-uso.md`. Pendente: definir como medir resultado equivalente entre perfis de usuário.
-- Pendente: ainda não há testes com usuários.
+- **Equidade (meta):** princípio em `01-contexto-de-uso.md`. Medição abaixo.
+
+## Medição de equidade
+Resultado equivalente = cada perfil conclui a tarefa UC-01 (ver a solicitação) com sucesso, tempo e esforço comparáveis.
+
+| Perfil | Tarefa | Sucesso | Tempo | Esforço percebido |
+|---|---|---|---|---|
+| Sem deficiência, computador e boa conexão (referência) | UC-01 | sem insumo | sem insumo | sem insumo |
+| Usa só teclado | UC-01 | sem insumo | sem insumo | sem insumo |
+| Usa leitor de tela | UC-01 | sem insumo | sem insumo | sem insumo |
+| Baixa visão (zoom de 200%) | UC-01 | sem insumo | sem insumo | sem insumo |
+| Celular ou conexão lenta | UC-01 | sem insumo | sem insumo | sem insumo |
+
+Sem insumo: ainda não há testes com usuários.
