@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-labelledby="titulo">
+  <title id="titulo">Figura — Modelo de dados (requisitos)</title>
+
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+    <clipPath id="clip-left">
+      <rect x="40" y="170" width="270" height="176" rx="12" ry="12" />
+    </clipPath>
+    <clipPath id="clip-right">
+      <rect x="444" y="110" width="336" height="406" rx="12" ry="12" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="600" fill="#FFFFFF" />
+
+  
+  <text x="500" y="54" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1E293B" text-anchor="middle">Figura — Modelo de dados (requisitos)</text>
+
+  
+  <g>
+    <g clip-path="url(#clip-left)">
+      <rect x="40" y="170" width="270" height="176" fill="#FFFFFF" />
+      <rect x="40" y="170" width="270" height="50" fill="#08427B" />
+      <rect x="40" y="302" width="270" height="44" fill="#F1F5F9" />
+      <line x1="40" y1="260" x2="310" y2="260" stroke="#CBD5E1" stroke-width="1" />
+      <line x1="40" y1="302" x2="310" y2="302" stroke="#CBD5E1" stroke-width="1" />
+      <line x1="178" y1="220" x2="178" y2="346" stroke="#CBD5E1" stroke-width="1" />
+    </g>
+    <rect x="40" y="170" width="270" height="176" rx="12" ry="12" fill="none" stroke="#08427B" stroke-width="2" />
+
+    <text x="175" y="201" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Resposta do leitor</text>
+
+    <text x="56" y="245" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#334155">Nome</text>
+    <text x="194" y="245" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#334155">Tipo</text>
+
+    <text x="56" y="286" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">gerado_em</text>
+    <text x="194" y="286" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">data/hora</text>
+
+    <text x="56" y="328" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">itens</text>
+    <text x="194" y="328" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">lista</text>
+  </g>
+
+  
+  <line x1="310" y1="324" x2="438" y2="324" stroke="#64748B" stroke-width="2" marker-end="url(#arrowhead)" />
+  <text x="374" y="310" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#334155" text-anchor="middle">contém 0..N</text>
+
+  
+  <g>
+    <g clip-path="url(#clip-right)">
+      <rect x="444" y="110" width="336" height="406" fill="#FFFFFF" />
+      <rect x="444" y="110" width="336" height="52" fill="#3B79B8" />
+      <rect x="444" y="246" width="336" height="44" fill="#F1F5F9" />
+      <rect x="444" y="334" width="336" height="44" fill="#F1F5F9" />
+      <rect x="444" y="422" width="336" height="94" fill="#F1F5F9" />
+      <line x1="444" y1="202" x2="780" y2="202" stroke="#CBD5E1" stroke-width="1" />
+      <line x1="444" y1="246" x2="780" y2="246" stroke="#CBD5E1" stroke-width="1" />
+      <line x1="444" y1="290" x2="780" y2="290" stroke="#CBD5E1" stroke-width="1" />
+      <line x1="444" y1="334" x2="780" y2="334" stroke="#CBD5E1" stroke-width="1" />
+      <line x1="444" y1="378" x2="780" y2="378" stroke="#CBD5E1" stroke-width="1" />
+      <line x1="444" y1="422" x2="780" y2="422" stroke="#CBD5E1" stroke-width="1" />
+      <line x1="582" y1="162" x2="582" y2="516" stroke="#CBD5E1" stroke-width="1" />
+    </g>
+    <rect x="444" y="110" width="336" height="406" rx="12" ry="12" fill="none" stroke="#3B79B8" stroke-width="2" />
+
+    <text x="612" y="142" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E-mail</text>
+
+    <text x="462" y="187" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#334155">Nome</text>
+    <text x="598" y="187" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#334155">Tipo</text>
+
+    <text x="462" y="229" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">assunto</text>
+    <text x="598" y="229" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">texto</text>
+
+    <text x="462" y="273" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">de_nome</text>
+    <text x="598" y="273" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">texto</text>
+
+    <text x="462" y="317" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">de_email</text>
+    <text x="598" y="317" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">texto</text>
+
+    <text x="462" y="361" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">para</text>
+    <text x="598" y="361" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">texto</text>
+
+    <text x="462" y="405" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">data</text>
+    <text x="598" y="405" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">data/hora</text>
+
+    <text x="462" y="473" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">corpo</text>
+    <text x="598" y="462" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">texto, até 6000</text>
+    <text x="598" y="482" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#1E293B">caracteres</text>
+  </g>
+
+  
+  <path d="M 780 312 L 875 312 Q 885 312 885 322 L 885 394" fill="none" stroke="#94A3B8" stroke-width="1.75" stroke-dasharray="6 5" />
+
+  <g>
+    <rect x="805" y="394" width="160" height="122" rx="12" ry="12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.75" stroke-dasharray="6 4" />
+    <text x="822" y="424" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#1E293B">Nota: A tela</text>
+    <text x="822" y="444" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1E293B">mostra só o</text>
+    <text x="822" y="464" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1E293B">item mais</text>
+    <text x="822" y="484" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1E293B">recente</text>
+    <text x="822" y="504" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#1E293B">(RN-04).</text>
+  </g>
+</svg>

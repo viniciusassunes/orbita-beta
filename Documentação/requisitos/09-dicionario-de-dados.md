@@ -6,6 +6,11 @@
 
 Decisão [U] 05/12/2026: os campos ficam como estão hoje. Houve a proposta de reduzir para remetente, data e hora e texto, e ele a recusou.
 
+![Figura 7 — Modelo de dados](img/modelo-de-dados.svg)
+
+**Figura 7 — Modelo de dados.** A resposta do leitor contém de 0 a N e-mails; a tela mostra só o mais recente (RN-04).
+Fonte: gerado no Gemini, 05/12/2026.
+
 ## E-mail identificado
 | Campo | Nome no leitor | Tipo | Conteúdo | Aparece na tela |
 |---|---|---|---|---|
