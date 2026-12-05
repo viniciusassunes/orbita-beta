@@ -28,3 +28,9 @@ Vale para toda peça do sistema (código e telas) e para a documentação. Uma p
 | RF-06 | leitor fora do ar ou caixa sem palavra-chave | — | pendente |
 | RF-07 | `leitorUrl` vazio | — | pendente |
 | RNF-01 a RNF-08 | inspeção | — | pendente |
+| RNF-09 | RNF-10 a RNF-14 atendidos | — | pendente |
+| RNF-10 | medição de contraste das cores do `estilo.css` | — | pendente |
+| RNF-11 | navegação manual só com teclado | — | pendente |
+| RNF-12 | teste com leitor de tela | logo: `aria-label="ÓRBITA"` em `entrada.html` | parcial: o anúncio de carregamento e erro está pendente |
+| RNF-13 | zoom de 200% no navegador | — | pendente |
+| RNF-14 | inspeção do código | `lang="pt-BR"` em `entrada.html` e `solicitacao.html` | existe no código, não avaliado |

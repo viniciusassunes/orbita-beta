@@ -60,3 +60,8 @@ Data: 05/12/2026.
 Data: 05/12/2026.
 - **Decisão:** uma lista fixa de 7 itens define quando uma peça está pronta. Ela vale para as peças do sistema e também para a documentação. A lista está em `../requisitos/07-verificacao-e-evidencias.md`.
 - **Consequência:** "pronto" deixa de ser opinião. Na documentação, a prova é a ligação com o que existe.
+
+## ADR-12 · Acessibilidade como piso, equidade como meta [U]
+Data: 05/12/2026.
+- **Decisão:** adotar a ISO/IEC 40500 (WCAG 2.0), nível AA, como mínimo, e buscar a equidade: resultado equivalente para pessoas com diferentes capacidades, contextos e recursos. A referência de acessibilidade foi proposta pela IA e aceita por ele [IA>U].
+- **Consequência:** novos RNF-09 a RNF-14, todos pendentes até verificação, menos o que já existe no código. O princípio está em `../design/01-contexto-de-uso.md`. A ISO/IEC 40500 se soma às três normas do ADR-09.

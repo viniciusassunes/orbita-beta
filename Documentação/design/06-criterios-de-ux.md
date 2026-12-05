@@ -10,4 +10,6 @@
 - Logo com nome acessível ("ÓRBITA"); avatar escondido de leitores de tela.
 
 ## Critérios de avaliação
-Pendente: ainda não há metas nem testes com usuários.
+- **Acessibilidade (piso):** RNF-09 a RNF-14, na ISO/IEC 40500 nível AA. O estado de cada um está em `../requisitos/07-verificacao-e-evidencias.md`.
+- **Equidade (meta):** princípio em `01-contexto-de-uso.md`. Pendente: definir como medir resultado equivalente entre perfis de usuário.
+- Pendente: ainda não há testes com usuários.

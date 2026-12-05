@@ -15,6 +15,9 @@
 | JSONP | Resposta em forma de chamada de função, que deixa a página aberta por duplo clique ler o leitor. |
 | MVP | Versão mínima, feita para provar que a lógica funciona. |
 | BEM | Padrão de nomes de classe CSS: `bloco__elemento--variacao`. |
+| Acessibilidade | Capacidade de pessoas com deficiência usarem o sistema. Piso: ISO/IEC 40500 nível AA (ADR-12). |
+| Equidade | Meta de design: resultado equivalente para pessoas com diferentes capacidades, contextos e recursos, e não só acesso (ADR-12). |
+| ISO/IEC 40500 | Norma internacional idêntica à WCAG 2.0, com as regras de acessibilidade para conteúdo web. |
 | ADR | Registro curto de uma decisão: contexto, decisão e consequência. |
 | RN / RF / RNF | Regra de negócio / requisito funcional / requisito não funcional. |
 | UC | Caso de uso. |
