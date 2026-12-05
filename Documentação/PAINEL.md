@@ -8,7 +8,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - **Documentação** só em normas ISO: `requisitos/` (ISO/IEC/IEEE 29148), `design/` (ISO 9241-210) e `arquitetura/` (ISO/IEC/IEEE 42010). Glossário em `glossario.md` e passo a passo em `COMO-RODAR.md`. O material anterior está só em `ARQUIVO-TEMPORARIO.md`: consultar apenas se necessário.
 
 ## ▶️ Próxima ação
-1. Testar a versão 1: ele coloca o leitor novo no ar (ver `COMO-RODAR.md`) e confere que a Entrada leva ao e-mail de teste. Pronto só conta pelo critério de pronto (`requisitos/07-verificacao-e-evidencias.md`, ADR-11).
+1. Testar a versão 0: ele coloca o leitor novo no ar (ver `COMO-RODAR.md`) e confere que a Entrada leva ao e-mail de teste. Pronto só conta pelo critério de pronto (`requisitos/07-verificacao-e-evidencias.md`, ADR-11).
 
 ## 📋 Backlog (aprovado, ainda não aplicado)
 1. **Catálogo de erros** nos requisitos: primeiro só na documentação; no código, depois e com aprovação dele.
