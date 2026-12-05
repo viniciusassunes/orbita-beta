@@ -8,7 +8,6 @@
 
 **Figura 4 — Fluxograma do e-mail, do Gmail até a tela.**
 Fonte: gerado no Gemini, 05/12/2026.
-Pendente: a figura não tem os passos 10 e 11 (buscar de novo e voltar).
 
 1. O solicitante envia um e-mail para a caixa Gmail de teste.
 2. O usuário abre `entrada.html` e clica no atalho Solicitação.

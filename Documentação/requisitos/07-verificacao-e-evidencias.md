@@ -21,7 +21,7 @@ Vale para toda peça do sistema (código e telas) e para a documentação. Uma p
 | Requisito | Método | Evidência | Estado |
 |---|---|---|---|
 | RF-01 | demonstração com o leitor real | a tela mostrou o e-mail de teste mais recente, lido da caixa de teste (05/12/2026, junto com o RF-04) | comprovado (05/12/2026) |
-| RF-02 | demonstração com e-mail com e sem palavra-chave | com palavra-chave: o e-mail de teste apareceu (05/12/2026) | parcial: falta o e-mail sem palavra-chave, que não pode aparecer |
+| RF-02 | demonstração com e-mail com e sem palavra-chave | com palavra-chave: o e-mail de teste apareceu; sem palavra-chave: o e-mail não apareceu e a tela mostrou "Nenhum e-mail recebido." (teste do dono do projeto com a caixa de teste, 05/12/2026) | comprovado (05/12/2026) |
 | RF-03 | chamar o link `/exec` pela tela | a tela recebeu os e-mails do leitor por JSONP (05/12/2026, junto com o RF-04) | comprovado (05/12/2026) |
 | RF-04 | abrir a Solicitação com o leitor configurado | a tela mostrou o e-mail de teste mais recente, com os campos do dicionário de dados, lido da caixa de teste pelo leitor real (05/12/2026) | comprovado (05/12/2026) |
 | RF-05 | navegação manual: atalho da capa, logo e seta de voltar | — | pendente |

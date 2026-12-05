@@ -1,170 +1,189 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1330" width="960" height="1330" role="img" aria-labelledby="titulo" xmlns:c2pa="http://c2pa.org/manifest">
-  <title id="titulo">Fluxograma: caminho do e-mail do Gmail até a tela</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1490" width="1120" height="1490" role="img" aria-labelledby="titulo">
+  <title id="titulo">Caminho do e-mail: do Gmail até a tela</title>
 
   <defs>
     <style>
-      .bg { fill: #FFFFFF; }
-      .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: #1E293B; text-anchor: middle; }
-      .action { fill: #EFF6FF; stroke: #3B79B8; stroke-width: 1.75; rx: 10; ry: 10; }
-      .action-final { fill: #08427B; stroke: #073B6F; stroke-width: 1.75; rx: 10; ry: 10; }
-      .action-muted { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 1.75; rx: 10; ry: 10; }
-      .action-error { fill: #FEF2F2; stroke: #DC2626; stroke-width: 1.75; rx: 10; ry: 10; }
-      .decision { fill: #FFFFFF; stroke: #08427B; stroke-width: 2; }
-      .text-main { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 500; fill: #1E293B; text-anchor: middle; }
-      .text-bold { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #08427B; text-anchor: middle; }
+      .bg { fill: #F1F5F9; }
+      .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #1E293B; text-anchor: middle; }
+      .step { fill: #3B79B8; stroke: #2F669E; stroke-width: 1.5; rx: 10; ry: 10; }
+      .decision { fill: #08427B; stroke: #073B6F; stroke-width: 1.5; }
+      .muted { fill: #7F8790; stroke: #6B7280; stroke-width: 1.5; rx: 10; ry: 10; }
       .text-white { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 500; fill: #FFFFFF; text-anchor: middle; }
       .text-white-bold { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
-      .text-muted { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 500; fill: #475569; text-anchor: middle; }
-      .text-error { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #991B1B; text-anchor: middle; }
-      .arrow { stroke: #475569; stroke-width: 2; fill: none; }
-      .arrow-error { stroke: #DC2626; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+      .text-white-small { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #EEF2F6; text-anchor: middle; }
+      .arrow { stroke: #64748B; stroke-width: 1.75; fill: none; }
+      .arrow-dashed { stroke: #64748B; stroke-width: 1.75; stroke-dasharray: 6 4; fill: none; }
       .arrow-label { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #334155; text-anchor: middle; }
-      .arrow-label-error { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #B91C1C; text-anchor: middle; }
+      .divider { stroke: #CBD5E1; stroke-width: 1.25; stroke-dasharray: 5 5; }
     </style>
 
     <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
-    </marker>
-
-    <marker id="arrowhead-error" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
     </marker>
   </defs>
 
   
-  <rect class="bg" width="960" height="1330" />
+  <rect class="bg" width="1120" height="1490" />
 
   
-  <text class="title" x="480" y="48">Caminho do e-mail: do Gmail até a tela</text>
-
-  
-  <g>
-    <rect class="action" x="270" y="80" width="380" height="56" />
-    <text class="text-main" x="460" y="104">1. Solicitante envia e-mail para a</text>
-    <text class="text-main" x="460" y="123">caixa Gmail de teste</text>
-  </g>
-  <line class="arrow" x1="460" y1="136" x2="460" y2="164" marker-end="url(#arrowhead)" />
+  <text class="title" x="560" y="48">Caminho do e-mail: do Gmail até a tela</text>
 
   
   <g>
-    <rect class="action" x="270" y="168" width="380" height="56" />
-    <text class="text-main" x="460" y="192">2. Usuário abre "entrada.html"</text>
-    <text class="text-main" x="460" y="211">e clica em "Solicitação"</text>
+    <rect class="step" x="320" y="80" width="380" height="56" />
+    <text class="text-white" x="510" y="104">1. Solicitante envia e-mail para a</text>
+    <text class="text-white" x="510" y="123">caixa Gmail de teste</text>
   </g>
-  <line class="arrow" x1="460" y1="224" x2="460" y2="252" marker-end="url(#arrowhead)" />
+  <line class="arrow" x1="510" y1="136" x2="510" y2="162" marker-end="url(#arrowhead)" />
 
   
   <g>
-    <rect class="action" x="270" y="256" width="380" height="56" />
-    <text class="text-main" x="460" y="280">3. "solicitacao.html" carrega</text>
-    <text class="text-main" x="460" y="299">"config.js" e "app.js"</text>
+    <rect class="step" x="320" y="168" width="380" height="56" />
+    <text class="text-white" x="510" y="192">2. Usuário abre "entrada.html"</text>
+    <text class="text-white" x="510" y="211">e clica no atalho "Solicitação"</text>
   </g>
-  <line class="arrow" x1="460" y1="312" x2="460" y2="340" marker-end="url(#arrowhead)" />
+  <line class="arrow" x1="510" y1="224" x2="510" y2="250" marker-end="url(#arrowhead)" />
 
   
   <g>
-    <polygon class="decision" points="460,344 600,404 460,464 320,404" />
-    <text class="text-bold" x="460" y="399">4. leitorUrl está</text>
-    <text class="text-bold" x="460" y="418">preenchido?</text>
+    <rect class="step" x="320" y="256" width="380" height="68" />
+    <text class="text-white" x="510" y="280">3. "solicitacao.html" carrega "config.js"</text>
+    <text class="text-white" x="510" y="299">e "app.js"; buscarSolicitacao faz</text>
+    <text class="text-white" x="510" y="316">a primeira busca</text>
   </g>
-
-  
-  <polyline class="arrow" points="320,404 140,404 140,472" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="235" y="394">Não</text>
-  <g>
-    <rect class="action-muted" x="40" y="476" width="200" height="56" />
-    <text class="text-muted" x="140" y="509">Usar exemplo fictício</text>
-  </g>
-  <polyline class="arrow" points="140,532 140,1110 326,1110" marker-end="url(#arrowhead)" />
-
-  
-  <line class="arrow" x1="460" y1="464" x2="460" y2="500" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="482" y="486">Sim</text>
+  <line class="arrow" x1="510" y1="324" x2="510" y2="352" marker-end="url(#arrowhead)" />
 
   
   <g>
-    <rect class="action" x="270" y="504" width="380" height="56" />
-    <text class="text-main" x="460" y="528">Chamar o Leitor por JSONP</text>
-    <text class="text-main" x="460" y="547">(limite de 20 s)</text>
+    <polygon class="decision" points="510,358 660,420 510,482 360,420" />
+    <text class="text-white-bold" x="510" y="415">4. leitorUrl está</text>
+    <text class="text-white-bold" x="510" y="434">preenchido?</text>
   </g>
 
   
-  <line class="arrow-error" x1="650" y1="532" x2="736" y2="532" marker-end="url(#arrowhead-error)" />
-  <text class="arrow-label-error" x="693" y="516">Falha ou</text>
-  <text class="arrow-label-error" x="693" y="550">&gt; 20 s</text>
+  <polyline class="arrow" points="360,420 150,420 150,490" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="255" y="410">Não</text>
   <g>
-    <rect class="action-error" x="740" y="504" width="185" height="56" />
-    <text class="text-error" x="832.5" y="537">Mostrar aviso de erro</text>
+    <rect class="step" x="40" y="496" width="220" height="56" />
+    <text class="text-white" x="150" y="529">Usar exemplo fictício</text>
   </g>
+  <polyline class="arrow" points="150,552 150,1130 372,1130" marker-end="url(#arrowhead)" />
 
   
-  <line class="arrow" x1="460" y1="560" x2="460" y2="592" marker-end="url(#arrowhead)" />
-
-  
-  <g>
-    <rect class="action" x="270" y="596" width="380" height="56" />
-    <text class="text-main" x="460" y="620">5. Leitor busca até 20 conversas</text>
-    <text class="text-main" x="460" y="639">na caixa de entrada</text>
-  </g>
-  <line class="arrow" x1="460" y1="652" x2="460" y2="684" marker-end="url(#arrowhead)" />
+  <line class="arrow" x1="510" y1="482" x2="510" y2="516" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="532" y="503">Sim</text>
 
   
   <g>
-    <polygon class="decision" points="460,688 615,756 460,824 305,756" />
-    <text class="text-bold" x="460" y="741">6. Por conversa:</text>
-    <text class="text-bold" x="460" y="760">assunto ou corpo tem</text>
-    <text class="text-bold" x="460" y="779">palavra-chave?</text>
+    <rect class="step" x="320" y="522" width="380" height="56" />
+    <text class="text-white" x="510" y="546">Chamar o Leitor por JSONP</text>
+    <text class="text-white" x="510" y="565">(limite de 20 s)</text>
   </g>
 
   
-  <line class="arrow" x1="615" y1="756" x2="736" y2="756" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="675" y="746">Não</text>
+  <line class="arrow" x1="700" y1="550" x2="774" y2="550" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="738" y="534">Falha ou</text>
+  <text class="arrow-label" x="738" y="568">&gt; 20 s</text>
   <g>
-    <rect class="action-muted" x="740" y="728" width="185" height="56" />
-    <text class="text-muted" x="832.5" y="752">Descartar</text>
-    <text class="text-muted" x="832.5" y="771">(não sai do Google)</text>
+    <rect class="muted" x="780" y="522" width="230" height="56" />
+    <text class="text-white-bold" x="895" y="555">Mostrar aviso de erro</text>
   </g>
 
   
-  <line class="arrow" x1="460" y1="824" x2="460" y2="860" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="482" y="846">Sim</text>
+  <line class="arrow" x1="510" y1="578" x2="510" y2="608" marker-end="url(#arrowhead)" />
 
   
   <g>
-    <rect class="action" x="340" y="864" width="240" height="48" />
-    <text class="text-main" x="460" y="893">Incluir na lista</text>
+    <rect class="step" x="320" y="614" width="380" height="56" />
+    <text class="text-white" x="510" y="638">5. Leitor busca até 20 conversas</text>
+    <text class="text-white" x="510" y="657">na caixa de entrada</text>
   </g>
-  <line class="arrow" x1="460" y1="912" x2="460" y2="944" marker-end="url(#arrowhead)" />
+  <line class="arrow" x1="510" y1="670" x2="510" y2="700" marker-end="url(#arrowhead)" />
 
   
   <g>
-    <rect class="action" x="270" y="948" width="380" height="52" />
-    <text class="text-main" x="460" y="979">7. Leitor devolve a lista de e-mails</text>
-  </g>
-  <line class="arrow" x1="460" y1="1000" x2="460" y2="1046" marker-end="url(#arrowhead)" />
-
-  
-  <g>
-    <polygon class="decision" points="460,1050 590,1110 460,1170 330,1110" />
-    <text class="text-bold" x="460" y="1115">8. Há e-mail?</text>
+    <polygon class="decision" points="510,706 670,776 510,846 350,776" />
+    <text class="text-white-bold" x="510" y="761">6. Por conversa:</text>
+    <text class="text-white-bold" x="510" y="780">assunto ou corpo tem</text>
+    <text class="text-white-bold" x="510" y="799">palavra-chave?</text>
   </g>
 
   
-  <line class="arrow" x1="460" y1="1170" x2="460" y2="1211" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="482" y="1195">Sim</text>
+  <line class="arrow" x1="670" y1="776" x2="774" y2="776" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="722" y="766">Não</text>
   <g>
-    <rect class="action-final" x="285" y="1215" width="350" height="76" />
-    <text class="text-white-bold" x="460" y="1240">Mostrar o mais recente:</text>
-    <text class="text-white" x="460" y="1260">assunto, remetente, data,</text>
-    <text class="text-white" x="460" y="1279">destinatário e corpo</text>
+    <rect class="muted" x="780" y="748" width="230" height="56" />
+    <text class="text-white-bold" x="895" y="772">Descartar</text>
+    <text class="text-white-small" x="895" y="791">(não sai do Google)</text>
   </g>
 
   
-  <polyline class="arrow" points="590,1110 795,1110 795,1211" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="692" y="1100">Não</text>
+  <line class="arrow" x1="510" y1="846" x2="510" y2="880" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="532" y="867">Sim</text>
+
+  
   <g>
-    <rect class="action-muted" x="670" y="1215" width="250" height="76" />
-    <text class="text-muted" x="795" y="1249">Mostrar</text>
-    <text class="text-muted" x="795" y="1269">"Nenhum e-mail recebido."</text>
+    <rect class="step" x="390" y="886" width="240" height="46" />
+    <text class="text-white" x="510" y="914">Incluir na lista</text>
   </g>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphNDkxOWJlNS1hMjkzLTQwMzgtYWJlOC1mNGFiZTUzZGFlNjcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCccN8Qn4dhh+FPDxeWbQLgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmZTViYzk1MS0zODkzLTQxNDAtYTJkMS0yNzg0MGI2YzFjMDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoAwztm4Vneq+tDqx/HRokyAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg8nBApcHgnMlH5StauGZtSLMvP1siMNuiWBneWHi1jnSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDq6+2n5kGBWal8uvmm+dZkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFyt7XmIuhY+VV6vug+7MPf1i5z1W5Etea7d0KbgW94wZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSBRZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE0OTE5YmU1LWEyOTMtNDAzOC1hYmU4LWY0YWJlNTNkYWU2Ny9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjg0NzcwMzg3LWFhZDMtNGVkMy05NzgzLTJmZTk3Mzc1YWZhMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDycEClweCcyUflK1q4Zm1Isy8/WyIw26JYGd5YeLWOdKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggfivfFWH0TZXoslZt2YjLW5sroPreWbXDdhxycbr8lL6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggQcDXphXS7Xv6+26K2sSzVLCViVXQBUlRseho5RDLr8N0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOVRb6hLa7fQTnuE8aAoizHK8KmRNEgNOhOeuDkCXx5pr1ep3q8AmDdvSfllRAXWM+o9Zpyg+U1HPg1z6s/r/pU=</c2pa:manifest></metadata></svg>
+  <line class="arrow" x1="510" y1="932" x2="510" y2="960" marker-end="url(#arrowhead)" />
+
+  
+  <g>
+    <rect class="step" x="320" y="966" width="380" height="52" />
+    <text class="text-white" x="510" y="997">7. Leitor devolve a lista de e-mails</text>
+  </g>
+  <line class="arrow" x1="510" y1="1018" x2="510" y2="1062" marker-end="url(#arrowhead)" />
+
+  
+  <g>
+    <polygon class="decision" points="510,1068 642,1130 510,1192 378,1130" />
+    <text class="text-white-bold" x="510" y="1135">8. Há e-mail?</text>
+  </g>
+
+  
+  <line class="arrow" x1="510" y1="1192" x2="510" y2="1230" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="532" y="1215">Sim</text>
+  <g>
+    <rect class="step" x="320" y="1236" width="380" height="76" />
+    <text class="text-white-bold" x="510" y="1261">Mostrar o mais recente:</text>
+    <text class="text-white-small" x="510" y="1281">assunto, remetente, data,</text>
+    <text class="text-white-small" x="510" y="1299">destinatário e corpo</text>
+  </g>
+
+  
+  <polyline class="arrow" points="642,1130 895,1130 895,1230" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="768" y="1120">Não</text>
+  <g>
+    <rect class="muted" x="780" y="1236" width="230" height="76" />
+    <text class="text-white-bold" x="895" y="1269">Mostrar</text>
+    <text class="text-white-small" x="895" y="1289">"Nenhum e-mail recebido."</text>
+  </g>
+
+  
+  <line class="divider" x1="40" y1="1340" x2="1020" y2="1340" />
+
+  
+  <g>
+    <rect class="step" x="40" y="1366" width="280" height="76" />
+    <text class="text-white-bold" x="180" y="1398">10. Usuário clica no logo</text>
+    <text class="text-white-small" x="180" y="1418">ou na seta de voltar</text>
+  </g>
+  <line class="arrow" x1="320" y1="1404" x2="384" y2="1404" marker-end="url(#arrowhead)" />
+  <g>
+    <rect class="step" x="390" y="1376" width="230" height="56" />
+    <text class="text-white-bold" x="505" y="1409">Volta para entrada.html</text>
+  </g>
+
+  
+  <g>
+    <rect class="step" x="700" y="1362" width="310" height="84" />
+    <text class="text-white-bold" x="855" y="1391">9. Usuário clica em "Buscar solicitação"</text>
+    <text class="text-white-small" x="855" y="1413">O botão mostra "Buscando…"</text>
+    <text class="text-white-small" x="855" y="1431">e fica desativado</text>
+  </g>
+
+  
+  <polyline class="arrow-dashed" points="1010,1404 1068,1404 1068,420 666,420" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="868" y="408">busca de novo, sem recarregar</text>
+</svg>

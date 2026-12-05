@@ -8,7 +8,6 @@
 
 **Figura 3 — Diagrama de componentes.**
 Fonte: gerado no Gemini, 05/12/2026.
-Pendente: a figura não mostra `buscarSolicitacao` (RF-08).
 
 ## Leitor · `apps-script/Codigo.gs`
 - `doGet`: entrada do app da web. Devolve JSON, ou JSONP quando recebe `?callback=nome`.

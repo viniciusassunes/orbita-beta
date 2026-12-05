@@ -12,8 +12,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 1. Testar a versão 0 (pronto só conta pelo critério de pronto: `requisitos/07-verificacao-e-evidencias.md`, ADR-11).
    - ✅ Tela com o leitor real comprovada em 05/12/2026: a Solicitação mostrou o e-mail de teste mais recente (RF-04).
    - ✅ Teste de leitura comprovado em 05/12/2026: apagado o e-mail no Gmail, "Buscar solicitação" tirou ele da tela (RF-08).
-   - ⏳ Pendente: teste do filtro com um e-mail sem palavra-chave, que não pode aparecer (RF-02).
-   - ⏳ Pendente: atualizar as Figuras 3 e 4 com o RF-08.
+   - ✅ Teste do filtro comprovado em 05/12/2026: o e-mail sem palavra-chave não apareceu (RF-02).
 
 ## 📋 Backlog (aprovado, ainda não aplicado)
 1. **Catálogo de erros** nos requisitos: primeiro só na documentação; no código, depois e com aprovação dele.
