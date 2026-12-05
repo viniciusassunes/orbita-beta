@@ -16,4 +16,4 @@ Provar que a lógica funciona (MVP): um e-mail chega, é identificado por palavr
 Esse é o sistema inteiro. O que não está nesta lista está fora do escopo.
 
 ## Visão geral do produto
-Duas telas (Entrada e Solicitação) e um leitor em Google Apps Script. A arquitetura está em `../arquitetura/`.
+Uma tela (Solicitação), aberta a partir de uma capa (Entrada), e um leitor em Google Apps Script. Ver ADR-08. A arquitetura está em `../arquitetura/`.

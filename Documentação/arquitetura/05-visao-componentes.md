@@ -16,7 +16,7 @@ Fonte: gerado no Gemini, 05/12/2026.
 - `tem_palavra_` / `normalizar_`: comparam assunto e corpo com `PALAVRAS_CHAVE` sem diferenciar maiúsculas e acentos.
 - Saída: `{ gerado_em, itens: [{ assunto, de_nome, de_email, para, data, corpo }] }`.
 
-## Tela Entrada · `entrada.html`
+## Capa Entrada · `entrada.html`
 Logo (SVG), frase e um atalho para a Solicitação. Não tem script.
 
 ## Tela Solicitação · `solicitacao.html` + `assets/js/app.js`

@@ -22,11 +22,11 @@ Fonte: gerado no Gemini, 05/12/2026.
 | Solicitante | Pessoa | Envia o e-mail com a solicitação (fictício no teste). |
 | Caixa Gmail de teste | Sistema externo | Recebe o e-mail. É uma conta pessoal, só para teste. |
 | Leitor (Google Apps Script) | Componente do Órbita Beta | Somente leitura. Filtra por palavra-chave e devolve JSON por um link de app da web. |
-| Telas no navegador | Componente do Órbita Beta | Entrada e Solicitação, arquivos HTML locais. A Solicitação chama o leitor. |
+| Telas no navegador | Componente do Órbita Beta | Capa (Entrada) e tela Solicitação, arquivos HTML locais. A Solicitação chama o leitor. |
 | Usuário (Comunicação) | Pessoa | Abre a Entrada e vê a solicitação. |
 
 ## Relações
 1. Solicitante → Caixa Gmail de teste: envia o e-mail.
 2. Leitor → Caixa Gmail de teste: lê (somente leitura).
 3. Telas → Leitor: pedem os e-mails (JSONP).
-4. Usuário → Telas: abre a Entrada e vai para a Solicitação.
+4. Usuário → Telas: abre a capa (Entrada) e vai para a Solicitação.

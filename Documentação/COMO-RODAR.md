@@ -10,14 +10,14 @@
 
 Ao mudar o código: Implantar → Gerenciar implantações → editar → **Nova versão**. O endereço continua o mesmo.
 
-## 2 · Apontar as telas para o leitor
+## 2 · Apontar a tela para o leitor
 Arquivo:
 `Protótipo/assets/js/config.js`
 
-Cole o endereço em `leitorUrl`. Se ficar vazio, as telas mostram o exemplo fictício.
+Cole o endereço em `leitorUrl`. Se ficar vazio, a tela mostra o exemplo fictício.
 
-## 3 · Abrir as telas
-1. Abra `Protótipo/entrada.html` com duplo clique.
+## 3 · Abrir a capa e a tela
+1. Abra a capa, `Protótipo/entrada.html`, com duplo clique.
 2. Clique em Solicitação. Deve aparecer o e-mail de teste mais recente com palavra-chave.
 
 ## 4 · Depois da apresentação

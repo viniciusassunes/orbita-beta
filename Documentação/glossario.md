@@ -6,8 +6,8 @@
 
 | Termo | Significado |
 |---|---|
-| Solicitação | Pedido feito à Comunicação por e-mail. Também é o nome da tela que o mostra. |
-| Entrada | Tela inicial, com o atalho para a Solicitação. |
+| Solicitação | Pedido feito à Comunicação por e-mail. Também é o nome da única tela do sistema, que o mostra. |
+| Entrada | Capa do sistema, com o atalho para a Solicitação. Não é tela do sistema (ADR-08). |
 | Leitor | Script em Google Apps Script que lê a caixa Gmail e devolve JSON. |
 | Palavra-chave | Termo que precisa estar no assunto ou no corpo para o e-mail passar pelo leitor. |
 | Caixa de teste | Conta Gmail pessoal usada só para testes. |

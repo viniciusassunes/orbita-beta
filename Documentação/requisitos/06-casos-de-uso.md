@@ -8,7 +8,7 @@
 - **Ator:** usuário (Comunicação).
 - **Pré-condição:** um e-mail com palavra-chave chegou à caixa de teste.
 - **Fluxo principal:**
-  1. O usuário abre a Entrada.
+  1. O usuário abre a capa (Entrada).
   2. O usuário escolhe Solicitação.
   3. O sistema lê a caixa e identifica o e-mail (RF-01, RF-02, RF-03).
   4. O sistema mostra o e-mail mais recente (RF-04).

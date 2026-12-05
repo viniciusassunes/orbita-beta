@@ -6,7 +6,7 @@
 
 | Papel | Relação com o sistema |
 |---|---|
-| Usuário (Comunicação) | Visualiza o e-mail identificado. É o único usuário das telas. |
+| Usuário (Comunicação) | Visualiza o e-mail identificado. É o único usuário da tela. |
 | Solicitante | Envia o e-mail. Não usa o sistema. No teste, é fictício (example.com). |
 | Dono do projeto | Decide o escopo e aprova as decisões. |
 | Devs e designers | Constroem e mantêm o sistema. |

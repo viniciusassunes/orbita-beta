@@ -8,7 +8,7 @@
 |---|---|---|---|
 | RNF-01 | HTML, CSS e JavaScript puros, sem framework nem biblioteca. | restrição | ADR-06 |
 | RNF-02 | O texto do e-mail entra na tela como texto, nunca como HTML. | segurança | — |
-| RNF-03 | As telas abrem por duplo clique, como arquivos locais, sem servidor. | implantação | — |
+| RNF-03 | A capa e a tela abrem por duplo clique, como arquivos locais, sem servidor. | implantação | — |
 | RNF-04 | O leitor responde em até 20 s; depois disso, a tela mostra erro. | desempenho | RF-06 |
 | RNF-05 | A caixa de teste é um Gmail pessoal com e-mails fictícios. | restrição | ADR-03 |
 | RNF-06 | Segurança fora do MVP. | restrição | ADR-02 |

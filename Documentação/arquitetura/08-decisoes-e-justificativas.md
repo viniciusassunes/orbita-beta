@@ -40,3 +40,8 @@ Data: 05/12/2026.
 Data: 05/12/2026.
 - **Decisão:** requisitos na ISO/IEC/IEEE 29148 (com catálogo de regras de negócio à parte), design na ISO 9241-210 com Atomic Design, e arquitetura na ISO/IEC/IEEE 42010 no lugar do arc42. Estrutura completa desde já. Glossário único em `Documentação/glossario.md`.
 - **Consequência:** requisito só em `requisitos/`; arquitetura e design apontam para lá. O que não existe fica "pendente". Substitui a decisão anterior de usar arc42 enxuto (05/12/2026).
+
+## ADR-08 · Uma tela só; a Entrada é capa [U]
+Data: 05/12/2026.
+- **Decisão:** o sistema tem uma única tela, a Solicitação. A Entrada é capa e não conta como tela do sistema.
+- **Consequência:** requisitos, design e arquitetura falam em "uma tela e uma capa". O código não mudou.

@@ -22,6 +22,6 @@ Fonte da verdade dos valores: `Protótipo/assets/css/estilo.css` (`:root`). Aqui
 | Moléculas | `atalho` (`atalho__titulo`, `atalho__texto`), `cartao` |
 | Organismos | `solicitacao` (`__rotulo`, `__titulo`, `__remetente`, `__avatar`, `__meta`, `__corpo`) |
 | Templates | `pagina`, `pagina--estreita` |
-| Páginas | Entrada, Solicitação |
+| Páginas | Entrada (capa), Solicitação (tela) |
 
 Convenção de nomes: ver ADR-06 em `../arquitetura/08-decisoes-e-justificativas.md`.
