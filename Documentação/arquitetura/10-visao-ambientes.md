@@ -4,6 +4,11 @@
 > **Quem lê:** devs e equipe de tecnologia.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · ponto de vista Ambientes
 
+![Figura 6 — Visão de ambientes](img/visao-ambientes.svg)
+
+**Figura 6 — Visão de ambientes.** Mesmo código nos três ambientes; só o `config.js` muda.
+Fonte: gerado no Gemini, 05/12/2026.
+
 ## Ambientes
 | Ambiente | Onde | Leitor | Estado |
 |---|---|---|---|
