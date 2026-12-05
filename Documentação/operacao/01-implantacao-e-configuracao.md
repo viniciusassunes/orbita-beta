@@ -1,7 +1,7 @@
 # 01 · Implantação e configuração
 
 > **Para que serve:** dizer como pôr o sistema no ar em qualquer ambiente e o que configurar.
-> **Quem lê:** operação, desenvolvimento e equipe de tecnologia.
+> **Quem lê:** desenvolvimento, operação e equipe de tecnologia.
 > **Referência:** ISO/IEC 20000-1 (só nomes de seção) · implantação de serviço
 
 ## Passos (qualquer ambiente)

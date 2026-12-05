@@ -1,7 +1,7 @@
 # 02 · Partes interessadas e preocupações
 
 > **Para que serve:** ligar cada parte interessada às preocupações que a arquitetura precisa responder.
-> **Quem lê:** devs e designers.
+> **Quem lê:** design e desenvolvimento.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção)
 
 Quem são as partes interessadas: ver `../requisitos/02-stakeholders-e-usuarios.md`.

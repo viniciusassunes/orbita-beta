@@ -1,7 +1,7 @@
 # 04 · Fluxos de tela
 
 > **Para que serve:** mostrar a tela do sistema, a capa, a navegação entre elas e os estados da tela.
-> **Quem lê:** designers e devs.
+> **Quem lê:** design e desenvolvimento.
 > **Referência:** ISO 9241-210 (só nomes de seção)
 
 ## Tela e capa
@@ -24,9 +24,9 @@ Na Solicitação, o botão "Buscar solicitação" busca o e-mail mais recente de
 | Erro | Aviso de erro com o motivo (`../requisitos/10-catalogo-de-erros.md`). |
 | Carregando | O botão mostra "Buscando…" e fica desativado; a área do e-mail fica marcada como ocupada para o leitor de tela. |
 
-![Figura 5 — Fluxo de telas](img/fluxo-de-telas.svg)
+![Figura 2 — Fluxo de telas](img/fluxo-de-telas.svg)
 
-**Figura 5 — Fluxo de telas.** A Entrada aparece como capa; a única tela do sistema é a Solicitação, com o botão "Buscar solicitação" e quatro estados.
+**Figura 2 — Fluxo de telas.** A Entrada aparece como capa; a única tela do sistema é a Solicitação, com o botão "Buscar solicitação" e quatro estados.
 Fonte: elaboração própria, 05/12/2026.
 
 Textos exatos de cada estado: `07-conteudo-e-mensagens.md`.

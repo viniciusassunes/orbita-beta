@@ -75,7 +75,7 @@ Data: 05/12/2026.
 Data: 05/12/2026.
 - **Contexto:** o sistema ainda é protótipo. Não se sabe como será a integração com a caixa institucional nem os limites dela.
 - **Decisão:** a documentação principal (`requisitos/`, `design/`, `arquitetura/`) é **neutra**: documentação padrão de sistema, aplicável em qualquer lugar, sem citar ferramenta ou marca. O que ainda não se sabe fica descrito de forma neutra, como "a definir". O que é do protótipo (ferramentas, arquivos, valores de teste e testes feitos) fica só em `prototipo/`, ligado por uma tabela de correspondência (`prototipo/01-correspondencia.md`).
-- **Consequência:** na ida à produção, a pasta `prototipo/` é trocada pela implementação real e as duas camadas viram uma só. Pendente: tirar as ferramentas dos documentos neutros e gerar versões neutras das Figuras 2, 3, 4 e 6.
+- **Consequência:** na ida à produção, a pasta `prototipo/` é trocada pela implementação real e as duas camadas viram uma só. Feito em 05/12/2026: documentos neutros sem ferramenta e versões neutras das figuras de componentes, fluxo e ambientes.
 
 ## ADR-15 · Documentação completa para todas as frentes [IA>U]
 Data: 05/12/2026.

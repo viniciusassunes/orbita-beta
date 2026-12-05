@@ -1,7 +1,7 @@
 # 01 · Propósito e escopo
 
 > **Para que serve:** dizer o que o sistema faz e onde ele termina.
-> **Quem lê:** todas as frentes: produto, design, desenvolvimento, operação e suporte.
+> **Quem lê:** todas as frentes.
 > **Referência:** ISO/IEC/IEEE 29148 (só nomes de seção)
 
 ## Propósito

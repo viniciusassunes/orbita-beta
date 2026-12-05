@@ -1,7 +1,7 @@
 # 03 · Testes realizados no protótipo
 
 > **Para que serve:** registrar como cada teste foi feito de verdade, com as ferramentas, para comparar na ida à produção.
-> **Quem lê:** devs, designers e equipe de tecnologia.
+> **Quem lê:** design, desenvolvimento e equipe de tecnologia.
 > **Referência:** ISO/IEC/IEEE 29148 (só nomes de seção) · verificação
 
 Método neutro, estado e critério de pronto: ver `../requisitos/07-verificacao-e-evidencias.md`. Aqui fica só o teste feito no protótipo.

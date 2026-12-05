@@ -5,7 +5,7 @@
 > **Referência:** ISO/IEC/IEEE 29148 (só nomes de seção)
 
 ## UC-01 · Visualizar a solicitação
-- **Ator:** usuário (Comunicação).
+- **Ator:** usuário (equipe de atendimento).
 - **Pré-condição:** um e-mail com palavra-chave chegou à caixa de solicitações.
 - **Fluxo principal:**
   1. O usuário abre a capa (Entrada).

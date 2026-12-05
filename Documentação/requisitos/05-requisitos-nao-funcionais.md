@@ -1,7 +1,7 @@
 # 05 · Requisitos não funcionais
 
 > **Para que serve:** listar qualidades e restrições que o sistema precisa respeitar.
-> **Quem lê:** desenvolvimento, design, operação e equipe de tecnologia.
+> **Quem lê:** design, desenvolvimento, operação e equipe de tecnologia.
 > **Referência:** ISO/IEC/IEEE 29148 (só nomes de seção) · características de qualidade da ISO/IEC 25010 (ADR-15)
 
 | ID | Requisito | Característica (ISO/IEC 25010) | Referência |

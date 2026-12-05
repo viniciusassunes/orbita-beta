@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 1510" width="1160" height="1510" role="img" aria-labelledby="titulo" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="titulo">Caminho do e-mail: da caixa até a tela</title>
+
+  <defs>
+    <style>
+      .bg { fill: #F1F5F9; }
+      .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #1E293B; text-anchor: middle; }
+      .step-ui { fill: #3B79B8; stroke: #2F669E; stroke-width: 1.5; rx: 10; ry: 10; }
+      .step-reader { fill: #08427B; stroke: #073B6F; stroke-width: 1.5; rx: 10; ry: 10; }
+      .decision { fill: #52657A; stroke: #435466; stroke-width: 1.5; }
+      .state-muted { fill: #52657A; stroke: #435466; stroke-width: 1.5; rx: 10; ry: 10; }
+      .text-white { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 500; fill: #FFFFFF; text-anchor: middle; }
+      .text-white-bold { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .text-white-small { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #EEF2F6; text-anchor: middle; }
+      .arrow { stroke: #64748B; stroke-width: 1.75; fill: none; }
+      .arrow-dashed { stroke: #64748B; stroke-width: 1.75; stroke-dasharray: 6 4; fill: none; }
+      .arrow-label { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #64748B; text-anchor: middle; }
+      .divider { stroke: #CBD5E1; stroke-width: 1.25; stroke-dasharray: 5 5; }
+    </style>
+
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+  </defs>
+
+  
+  <rect class="bg" width="1160" height="1510" />
+
+  
+  <text class="title" x="580" y="48">Caminho do e-mail: da caixa até a tela</text>
+
+  
+  <g>
+    <rect class="step-ui" x="330" y="80" width="380" height="56" />
+    <text class="text-white" x="520" y="104">1. Solicitante envia um e-mail para</text>
+    <text class="text-white" x="520" y="123">a caixa de solicitações</text>
+  </g>
+  <line class="arrow" x1="520" y1="136" x2="520" y2="160" marker-end="url(#arrowhead)" />
+
+  
+  <g>
+    <rect class="step-ui" x="330" y="166" width="380" height="56" />
+    <text class="text-white" x="520" y="190">2. Usuário abre a capa (Entrada) e</text>
+    <text class="text-white" x="520" y="209">clica no atalho Solicitação</text>
+  </g>
+  <line class="arrow" x1="520" y1="222" x2="520" y2="246" marker-end="url(#arrowhead)" />
+
+  
+  <g>
+    <rect class="step-ui" x="330" y="252" width="380" height="56" />
+    <text class="text-white" x="520" y="276">3. A tela lê a configuração do ambiente</text>
+    <text class="text-white" x="520" y="295">e faz a primeira busca</text>
+  </g>
+  <line class="arrow" x1="520" y1="308" x2="520" y2="336" marker-end="url(#arrowhead)" />
+
+  
+  <g>
+    <polygon class="decision" points="520,342 665,400 520,458 375,400" />
+    <text class="text-white-bold" x="520" y="405">4. Leitor configurado?</text>
+  </g>
+
+  
+  <polyline class="arrow" points="375,400 155,400 155,492" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="265" y="390">Não</text>
+  <g>
+    <rect class="step-ui" x="45" y="498" width="220" height="56" />
+    <text class="text-white" x="155" y="531">Usar exemplo fictício</text>
+  </g>
+  <polyline class="arrow" points="155,554 155,1150 382,1150" marker-end="url(#arrowhead)" />
+
+  
+  <line class="arrow" x1="520" y1="458" x2="520" y2="492" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="542" y="479">Sim</text>
+
+  
+  <g>
+    <rect class="step-ui" x="330" y="498" width="380" height="72" />
+    <text class="text-white" x="520" y="521">Pedir os e-mails ao leitor pelo</text>
+    <text class="text-white" x="520" y="540">canal de entrega</text>
+    <text class="text-white-small" x="520" y="558">(com tempo máximo de espera)</text>
+  </g>
+
+  
+  <line class="arrow" x1="710" y1="534" x2="824" y2="534" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="767" y="518">Falha ou passou</text>
+  <text class="arrow-label" x="767" y="552">do tempo máximo</text>
+  <g>
+    <rect class="state-muted" x="830" y="506" width="230" height="56" />
+    <text class="text-white-bold" x="945" y="539">Mostrar aviso de erro</text>
+  </g>
+
+  
+  <line class="arrow" x1="520" y1="570" x2="520" y2="596" marker-end="url(#arrowhead)" />
+
+  
+  <g>
+    <rect class="step-reader" x="330" y="602" width="380" height="56" />
+    <text class="text-white" x="520" y="626">5. Leitor lê a caixa, até a</text>
+    <text class="text-white" x="520" y="645">quantidade máxima por busca</text>
+  </g>
+  <line class="arrow" x1="520" y1="658" x2="520" y2="686" marker-end="url(#arrowhead)" />
+
+  
+  <g>
+    <polygon class="decision" points="520,692 685,762 520,832 355,762" />
+    <text class="text-white-bold" x="520" y="747">6. Por conversa:</text>
+    <text class="text-white-bold" x="520" y="766">assunto ou corpo tem</text>
+    <text class="text-white-bold" x="520" y="785">palavra-chave?</text>
+  </g>
+
+  
+  <line class="arrow" x1="685" y1="762" x2="824" y2="762" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="754" y="752">Não</text>
+  <g>
+    <rect class="state-muted" x="830" y="734" width="230" height="56" />
+    <text class="text-white-bold" x="945" y="758">Descartar</text>
+    <text class="text-white-small" x="945" y="777">(não sai do leitor)</text>
+  </g>
+
+  
+  <line class="arrow" x1="520" y1="832" x2="520" y2="866" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="542" y="853">Sim</text>
+
+  
+  <g>
+    <rect class="step-reader" x="400" y="872" width="240" height="48" />
+    <text class="text-white" x="520" y="901">Incluir na lista</text>
+  </g>
+  <line class="arrow" x1="520" y1="920" x2="520" y2="946" marker-end="url(#arrowhead)" />
+
+  
+  <g>
+    <rect class="step-reader" x="330" y="952" width="380" height="56" />
+    <text class="text-white" x="520" y="976">7. Leitor devolve a lista,</text>
+    <text class="text-white" x="520" y="995">o mais recente primeiro</text>
+  </g>
+  <line class="arrow" x1="520" y1="1008" x2="520" y2="1082" marker-end="url(#arrowhead)" />
+
+  
+  <g>
+    <polygon class="decision" points="520,1088 652,1150 520,1212 388,1150" />
+    <text class="text-white-bold" x="520" y="1155">8. Há e-mail?</text>
+  </g>
+
+  
+  <line class="arrow" x1="520" y1="1212" x2="520" y2="1248" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="542" y="1234">Sim</text>
+  <g>
+    <rect class="step-ui" x="330" y="1254" width="380" height="76" />
+    <text class="text-white-bold" x="520" y="1279">Mostrar o mais recente:</text>
+    <text class="text-white-small" x="520" y="1299">assunto, remetente, data,</text>
+    <text class="text-white-small" x="520" y="1317">destinatário e corpo</text>
+  </g>
+
+  
+  <polyline class="arrow" points="652,1150 945,1150 945,1248" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="798" y="1140">Não</text>
+  <g>
+    <rect class="state-muted" x="830" y="1254" width="230" height="76" />
+    <text class="text-white-bold" x="945" y="1287">Mostrar</text>
+    <text class="text-white-small" x="945" y="1307">'Nenhum e-mail recebido.'</text>
+  </g>
+
+  
+  <line class="divider" x1="45" y1="1364" x2="1070" y2="1364" />
+
+  
+  <g>
+    <rect class="step-ui" x="45" y="1394" width="265" height="68" />
+    <text class="text-white-bold" x="177.5" y="1424">10. Usuário clica no logo</text>
+    <text class="text-white-small" x="177.5" y="1444">ou na seta de voltar</text>
+  </g>
+  <line class="arrow" x1="310" y1="1428" x2="359" y2="1428" marker-end="url(#arrowhead)" />
+  <g>
+    <rect class="step-ui" x="365" y="1404" width="180" height="48" />
+    <text class="text-white-bold" x="455" y="1433">Volta para a capa</text>
+  </g>
+
+  
+  <g>
+    <rect class="step-ui" x="595" y="1394" width="215" height="68" />
+    <text class="text-white-bold" x="702.5" y="1424">9. Usuário clica em</text>
+    <text class="text-white-small" x="702.5" y="1444">'Buscar solicitação'</text>
+  </g>
+  <line class="arrow" x1="810" y1="1428" x2="849" y2="1428" marker-end="url(#arrowhead)" />
+  <g>
+    <rect class="step-ui" x="855" y="1394" width="215" height="68" />
+    <text class="text-white" x="962.5" y="1424">O botão mostra 'Buscando…'</text>
+    <text class="text-white-small" x="962.5" y="1444">e fica desativado</text>
+  </g>
+
+  
+  <polyline class="arrow-dashed" points="1070,1428 1115,1428 1115,400 671,400" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="892" y="388">busca de novo, sem recarregar</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplOTMxNzhiOC0yMzc5LTQ1NDItOTUyMy00M2E2ZDYwM2NhZjcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEfq3yWjOD3gGEjnVPf+noIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozYzlkZGU4Yi1mYTU1LTRkNzEtODc0Yy04MTkzODFlMzFjODVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo+gFncQp/9Un1HaJCO3yKIAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggeYHHoEzoLYuOvMSVYEY488phM+btLQXWBK0JcPplxXekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIj7w+8K634CeaW5LxnCqZ0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKQOowZTJDt21jrs/VDq9QWfGbVFzOAqrsfDbAeFjfY0ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSLGZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU5MzE3OGI4LTIzNzktNDU0Mi05NTIzLTQzYTZkNjAzY2FmNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjhlMTUyYzViLTBiZDgtNDYwMi05MGRhLWM2NGJiNmFkMzg0ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB5gcegTOgti468xJVgRjjzymEz5u0tBdYErQlw+mXFd6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggL29Hl34ApUMnb3bygCfdPHXev48lmvoB5dbvLVDjgrCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggbWeeDpeg7NRwWAx1TNnDF21h7T5O1L48IzPrTnOvVWV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFaen+mrj4ZMC2ALIl6nqLVmtiWjtSyzAKFkN6hsWGwkCFlwitzHf4FJ4bnFlFQaolvMV+/zxsE3BZA4BlxpULI=</c2pa:manifest></metadata></svg>

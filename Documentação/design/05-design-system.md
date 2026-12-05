@@ -1,7 +1,7 @@
 # 05 · Design system
 
 > **Para que serve:** registrar os tokens e os componentes visuais do sistema.
-> **Quem lê:** designers e devs.
+> **Quem lê:** design e desenvolvimento.
 > **Referência:** ISO 9241-210 (só nomes de seção)
 
 Aqui ficam só os nomes e o uso. Os valores ficam na folha de estilo do sistema; no protótipo, ver `../prototipo/02-implementacao-tecnica.md`.

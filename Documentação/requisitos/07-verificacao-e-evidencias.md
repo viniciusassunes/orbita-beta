@@ -1,7 +1,7 @@
 # 07 · Verificação e evidências
 
 > **Para que serve:** registrar como cada requisito é provado e em que estado está.
-> **Quem lê:** desenvolvimento, design, qualidade e operação.
+> **Quem lê:** design, desenvolvimento, qualidade e operação.
 > **Referência:** ISO/IEC/IEEE 29148 (só nomes de seção)
 
 Regra do projeto: código só vale depois de rodar.

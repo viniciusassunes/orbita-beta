@@ -4,9 +4,9 @@
 > **Quem lê:** todas as frentes.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · ponto de vista Contexto
 
-![Figura 1 — Visão lógica](img/visao-logica.svg)
+![Figura 3 — Visão lógica](img/visao-logica.svg)
 
-**Figura 1 — Visão lógica (independente de tecnologia).**
+**Figura 3 — Visão lógica (independente de tecnologia).**
 Fonte: elaboração própria, 05/12/2026.
 
 ## Elementos
@@ -16,7 +16,7 @@ Fonte: elaboração própria, 05/12/2026.
 | Caixa de solicitações | Sistema externo | Caixa de e-mail que recebe as solicitações. Na produção, dedicada (ADR-02). Acesso: `../requisitos/11-interfaces-externas.md`, I-01. |
 | Leitor | Componente do Órbita | Somente leitura. Identifica as solicitações por palavra-chave e as entrega à tela. |
 | Tela e capa | Componente do Órbita | Capa (Entrada) e tela Solicitação, no navegador. A Solicitação pede os e-mails ao leitor. |
-| Usuário (Comunicação) | Pessoa | Abre a Entrada e vê a solicitação. |
+| Usuário (equipe de atendimento) | Pessoa | Abre a Entrada e vê a solicitação. |
 
 ## Relações
 1. Solicitante → caixa de solicitações: envia o e-mail.

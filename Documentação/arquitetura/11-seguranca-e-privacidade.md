@@ -1,7 +1,7 @@
 # 11 · Segurança e privacidade
 
 > **Para que serve:** dizer que dados circulam, o que já protege e o que a produção precisa definir.
-> **Quem lê:** equipe de tecnologia, desenvolvimento e operação.
+> **Quem lê:** desenvolvimento, operação e equipe de tecnologia.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · preocupações P-05 e P-08
 
 Segurança está fora do MVP (RNF-06). Na produção, será institucional e definida pela equipe de tecnologia (ADR-02). Este documento existe para que essa equipe saiba de onde partir.

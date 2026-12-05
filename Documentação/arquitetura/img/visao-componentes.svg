@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 660" width="1760" height="660" role="img" aria-labelledby="titulo" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="titulo">Componentes</title>
+
+  <defs>
+    <style>
+      .bg { fill: #F1F5F9; }
+      .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 28px; font-weight: 700; fill: #1E293B; text-anchor: middle; }
+      .group-leitor { fill: #FFFFFF; fill-opacity: 0.72; stroke: #073B6F; stroke-width: 1.75; stroke-dasharray: 8 6; rx: 12; ry: 12; }
+      .group-tela { fill: #FFFFFF; fill-opacity: 0.72; stroke: #2F669E; stroke-width: 1.75; stroke-dasharray: 8 6; rx: 12; ry: 12; }
+      .group-label-leitor { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #08427B; text-anchor: start; }
+      .group-label-tela { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #3B79B8; text-anchor: start; }
+      .box-leitor { fill: #08427B; stroke: #073B6F; stroke-width: 1.5; rx: 12; ry: 12; }
+      .box-tela { fill: #3B79B8; stroke: #2F669E; stroke-width: 1.5; rx: 12; ry: 12; }
+      .box-slate { fill: #52657A; stroke: #435466; stroke-width: 1.5; rx: 12; ry: 12; }
+      .box-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .box-desc { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #EEF2F6; text-anchor: middle; }
+      .arrow { stroke: #64748B; stroke-width: 1.75; fill: none; }
+      .arrow-label { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: #64748B; text-anchor: middle; }
+      .arrow-label-left { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: #64748B; text-anchor: start; }
+      .arrow-label-right { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: #64748B; text-anchor: end; }
+    </style>
+
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+  </defs>
+
+  
+  <rect class="bg" width="1760" height="660" />
+
+  
+  <text class="title" x="880" y="52">Componentes</text>
+
+  
+  <g>
+    <rect class="box-slate" x="35" y="180" width="185" height="150" />
+    <text class="box-title" x="127.5" y="236">Caixa de</text>
+    <text class="box-title" x="127.5" y="256">solicitações</text>
+    <text class="box-desc" x="127.5" y="286">sistema externo</text>
+  </g>
+
+  
+  <g>
+    <rect class="group-leitor" x="330" y="102" width="735" height="318" />
+    <text class="group-label-leitor" x="352" y="132">Leitor (somente leitura)</text>
+
+    
+    <rect class="box-leitor" x="352" y="180" width="200" height="150" />
+    <text class="box-title" x="452" y="216">Leitura da caixa</text>
+    <text class="box-desc" x="452" y="244">Lê até a quantidade</text>
+    <text class="box-desc" x="452" y="262">máxima por busca;</text>
+    <text class="box-desc" x="452" y="280">primeira mensagem</text>
+    <text class="box-desc" x="452" y="298">de cada conversa.</text>
+
+    
+    <rect class="box-leitor" x="622" y="180" width="200" height="150" />
+    <text class="box-title" x="722" y="212">Filtro por</text>
+    <text class="box-title" x="722" y="232">palavra-chave</text>
+    <text class="box-desc" x="722" y="258">Compara assunto e corpo,</text>
+    <text class="box-desc" x="722" y="276">sem diferenciar maiúsculas</text>
+    <text class="box-desc" x="722" y="294">e acentos.</text>
+
+    
+    <rect class="box-leitor" x="892" y="180" width="150" height="150" />
+    <text class="box-title" x="967" y="232">Entrega</text>
+    <text class="box-desc" x="967" y="260">Devolve só</text>
+    <text class="box-desc" x="967" y="278">os e-mails</text>
+    <text class="box-desc" x="967" y="296">identificados.</text>
+  </g>
+
+  
+  <g>
+    <rect class="group-tela" x="1205" y="102" width="520" height="318" />
+    <text class="group-label-tela" x="1227" y="132">Tela e capa</text>
+
+    
+    <rect class="box-tela" x="1227" y="180" width="210" height="150" />
+    <text class="box-title" x="1332" y="216">Tela Solicitação</text>
+    <text class="box-desc" x="1332" y="244">Carregar, mostrar a</text>
+    <text class="box-desc" x="1332" y="262">solicitação, mostrar</text>
+    <text class="box-desc" x="1332" y="280">vazio ou erro,</text>
+    <text class="box-desc" x="1332" y="298">buscar de novo.</text>
+
+    
+    <rect class="box-tela" x="1522" y="180" width="180" height="150" />
+    <text class="box-title" x="1612" y="226">Capa Entrada</text>
+    <text class="box-desc" x="1612" y="254">Logo, frase e</text>
+    <text class="box-desc" x="1612" y="272">atalho para a</text>
+    <text class="box-desc" x="1612" y="290">Solicitação.</text>
+
+    
+    <path class="arrow" d="M 1372 330 L 1372 362 Q 1372 370 1364 370 L 1316 370 Q 1308 370 1308 362 L 1308 336" marker-end="url(#arrowhead)" />
+    <text class="arrow-label" x="1395" y="394">Buscar solicitação: busca de novo, sem recarregar</text>
+  </g>
+
+  
+  <g>
+    <rect class="box-slate" x="725" y="495" width="400" height="120" />
+    <text class="box-title" x="925" y="534">Configuração do ambiente</text>
+    <text class="box-desc" x="925" y="562">Endereço do leitor, palavras-chave e limites;</text>
+    <text class="box-desc" x="925" y="582">fica fora do repositório.</text>
+  </g>
+
+  
+  
+  <line class="arrow" x1="352" y1="255" x2="226" y2="255" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="280" y="242">lê</text>
+  <text class="arrow-label" x="280" y="274">(somente leitura)</text>
+
+  
+  <line class="arrow" x1="552" y1="255" x2="616" y2="255" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="586" y="242">passa os</text>
+  <text class="arrow-label" x="586" y="274">e-mails</text>
+
+  
+  <line class="arrow" x1="822" y1="255" x2="886" y2="255" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="856" y="242">só os</text>
+  <text class="arrow-label" x="856" y="274">identificados</text>
+
+  
+  <line class="arrow" x1="1227" y1="255" x2="1048" y2="255" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="1135" y="242">pede os e-mails</text>
+  <text class="arrow-label" x="1135" y="274">(canal de entrega)</text>
+
+  
+  <line class="arrow" x1="1522" y1="228" x2="1443" y2="228" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="1480" y="216">atalho</text>
+
+  
+  <line class="arrow" x1="1437" y1="286" x2="1516" y2="286" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="1480" y="306">logo ou seta</text>
+  <text class="arrow-label" x="1480" y="322">de voltar</text>
+
+  
+  <line class="arrow" x1="840" y1="420" x2="840" y2="489" marker-end="url(#arrowhead)" />
+  <text class="arrow-label-right" x="828" y="460">lê palavras-chave e limites</text>
+
+  
+  <polyline class="arrow" points="1260,330 1260,555 1131,555" marker-end="url(#arrowhead)" />
+  <text class="arrow-label-left" x="1272" y="460">lê o endereço do leitor</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1MThlNTVmMi04M2JiLTQ1YzMtODU5Yi1jMDA5Y2Y1OWFlMmMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIztEQg70CV9sD4FjRBYM7wAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphOTEwNTY5Ny1lZTU3LTRjNTctOWRmNS05Njk2NmMwMDA2ZjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonPO9dpp84UPgl7R6vs6dRAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg5q5uKwfhi7uuSLFddL/1Uez7h27o8Iez6bg90fELTyGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDsWQZyvu0O+B2Hz3N02XKgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPAl/4wQVLFN54jJ5rMtDvbxcA7QuhT1XZhdTQBgafOkZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR0gZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjUxOGU1NWYyLTgzYmItNDVjMy04NTliLWMwMDljZjU5YWUyYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFjZTA2MGI5LTY0ZTMtNDE0Mi1hMGM5LWM3MzJmMGI1MWU1MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDmrm4rB+GLu65IsV10v/VR7PuHbujwh7PpuD3R8QtPIaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggbDgSIVF3IPmBREc41vWAdBARkXvqStpdD7dk8vt19r+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg1WEBtKycDSykyolvmcOorobbaDJDEPXDs3TuFvoTHTd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLU3rp6xiYY98Oxqp9ZZ3LFnaL2wKjsXnt6N/YW8mSLB0xS3J/9hNoeiVjTNHLPJtp+HoggaC0Pz/NXGShJYJ8o=</c2pa:manifest></metadata></svg>

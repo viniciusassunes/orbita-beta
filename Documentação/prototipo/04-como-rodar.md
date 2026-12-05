@@ -1,7 +1,7 @@
 # 04 · Como rodar o protótipo
 
 > **Para que serve:** passo a passo para pôr o protótipo no ar com as ferramentas do teste.
-> **Quem lê:** devs.
+> **Quem lê:** desenvolvimento.
 > **Referência:** —
 
 ## 0 · Pegar os arquivos

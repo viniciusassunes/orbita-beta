@@ -1,14 +1,14 @@
 # 09 · Dicionário de dados
 
 > **Para que serve:** definir os campos do e-mail que o sistema lê e mostra. Fonte única desses campos.
-> **Quem lê:** desenvolvimento, design e suporte.
+> **Quem lê:** design, desenvolvimento e suporte.
 > **Referência:** ISO/IEC/IEEE 29148 (só nomes de seção) · requisitos lógicos de dados
 
 Decisão [U] 05/12/2026: os campos ficam como estão hoje. Houve a proposta de reduzir para remetente, data e hora e texto, e ele a recusou.
 
-![Figura 7 — Modelo de dados](img/modelo-de-dados.svg)
+![Figura 1 — Modelo de dados](img/modelo-de-dados.svg)
 
-**Figura 7 — Modelo de dados.** A resposta do leitor contém de 0 a N e-mails; a tela mostra só o mais recente (RN-04).
+**Figura 1 — Modelo de dados.** A resposta do leitor contém de 0 a N e-mails; a tela mostra só o mais recente (RN-04).
 Fonte: elaboração própria, 05/12/2026.
 
 ## E-mail identificado

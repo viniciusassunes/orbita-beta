@@ -1,7 +1,7 @@
 # 03 · Jornadas
 
 > **Para que serve:** mostrar a experiência do usuário de ponta a ponta, com etapas, ações e sentimentos.
-> **Quem lê:** designers e devs.
+> **Quem lê:** design e desenvolvimento.
 > **Referência:** ISO 9241-210 (só nomes de seção)
 
 As etapas vêm do UC-01 (`../requisitos/06-casos-de-uso.md`). Ações e sentimentos estão sem insumo: dependem das personas (`02-personas.md`) e de pesquisa com usuários (ADR-13).

@@ -1,7 +1,7 @@
 # 10 · Catálogo de erros
 
 > **Para que serve:** listar cada erro que o usuário pode ver, a causa e o que o sistema faz.
-> **Quem lê:** desenvolvimento, design, operação e suporte.
+> **Quem lê:** design, desenvolvimento, operação e suporte.
 > **Referência:** ISO/IEC/IEEE 29148 (só nomes de seção) · requisitos de tratamento de erro
 
 Origem: backlog aprovado [IA>U] 05/12/2026. Primeiro só na documentação; no código, depois e com aprovação.

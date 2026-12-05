@@ -1,7 +1,7 @@
 # 01 · Manual do usuário
 
 > **Para que serve:** ensinar quem usa a tela a ver a solicitação, em poucos passos.
-> **Quem lê:** usuário (Comunicação) e suporte.
+> **Quem lê:** suporte e usuário (equipe de atendimento).
 > **Referência:** ISO/IEC/IEEE 26514 (só nomes de seção) · informação para o usuário
 
 ## Para que serve o Órbita

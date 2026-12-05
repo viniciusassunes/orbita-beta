@@ -4,7 +4,10 @@
 > **Quem lê:** desenvolvimento e operação.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · ponto de vista Componentes
 
-**Figura 3 — Diagrama de componentes.** Sem insumo ainda: a versão neutra desta figura ainda não foi gerada (ADR-14). A versão do protótipo está em `../prototipo/02-implementacao-tecnica.md`.
+![Figura 4 — Diagrama de componentes](img/visao-componentes.svg)
+
+**Figura 4 — Diagrama de componentes.**
+Fonte: elaboração própria, 05/12/2026.
 
 ## Leitor
 - **Leitura da caixa:** lê a caixa de solicitações, até a quantidade máxima por busca, pegando a primeira mensagem de cada conversa e o corpo até o tamanho máximo (RF-01).

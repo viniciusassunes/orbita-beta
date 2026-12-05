@@ -1,7 +1,7 @@
 # 02 · Perguntas frequentes
 
 > **Para que serve:** responder as dúvidas mais prováveis de quem usa a tela.
-> **Quem lê:** usuário (Comunicação) e suporte.
+> **Quem lê:** suporte e usuário (equipe de atendimento).
 > **Referência:** ISO/IEC/IEEE 26514 (só nomes de seção) · informação para o usuário
 
 Sem insumo: ainda não há perguntas reais de usuários. As perguntas abaixo vêm das regras do sistema e serão trocadas pelas reais quando houver uso.

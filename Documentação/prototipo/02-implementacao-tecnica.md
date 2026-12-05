@@ -1,7 +1,7 @@
 # 02 · Implementação técnica do protótipo
 
 > **Para que serve:** descrever os arquivos, as funções e o caminho técnico do protótipo.
-> **Quem lê:** devs.
+> **Quem lê:** desenvolvimento.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · visão de implementação
 
 Peças e regras neutras: ver `../arquitetura/`. Correspondência peça a peça: ver `01-correspondencia.md`.
@@ -34,21 +34,21 @@ Documentação/
 ```
 
 ## Figuras do protótipo
-![Figura 2 — Contexto do protótipo](img/visao-contexto.svg)
+![Figura P1 — Contexto do protótipo](img/visao-contexto.svg)
 
-**Figura 2 — Contexto do protótipo.** Fonte: gerado no Gemini, 05/12/2026.
+**Figura P1 — Contexto do protótipo.** Fonte: gerado no Gemini, 05/12/2026.
 
-![Figura 3 — Componentes do protótipo](img/visao-componentes.svg)
+![Figura P2 — Componentes do protótipo](img/visao-componentes.svg)
 
-**Figura 3 — Componentes do protótipo.** Fonte: gerado no Gemini, 05/12/2026.
+**Figura P2 — Componentes do protótipo.** Fonte: gerado no Gemini, 05/12/2026.
 
-![Figura 4 — Fluxo do e-mail no protótipo, do Gmail até a tela](img/visao-fluxo.svg)
+![Figura P3 — Fluxo do e-mail no protótipo, do Gmail até a tela](img/visao-fluxo.svg)
 
-**Figura 4 — Fluxo do e-mail no protótipo, do Gmail até a tela.** Fonte: gerado no Gemini, 05/12/2026.
+**Figura P3 — Fluxo do e-mail no protótipo, do Gmail até a tela.** Fonte: gerado no Gemini, 05/12/2026.
 
-![Figura 6 — Ambientes do protótipo](img/visao-ambientes.svg)
+![Figura P4 — Ambientes do protótipo](img/visao-ambientes.svg)
 
-**Figura 6 — Ambientes do protótipo.** Mesmo código nos três ambientes; só o `config.js` muda. Fonte: gerado no Gemini, 05/12/2026.
+**Figura P4 — Ambientes do protótipo.** Mesmo código nos três ambientes; só o `config.js` muda. Fonte: gerado no Gemini, 05/12/2026.
 
 ## Leitor · `apps-script/Codigo.gs` (Google Apps Script)
 - `doGet`: entrada do app da web. Devolve JSON, ou JSONP quando recebe `?callback=nome`.
@@ -83,10 +83,9 @@ Arquivo único, com as seções base, componentes e telas. Tokens e componentes 
 5. O leitor (`doGet`) busca até 20 conversas em `in:inbox`.
 6. Para cada conversa, pega a primeira mensagem. Se o assunto e o corpo não tiverem palavra-chave, ela é descartada e não sai do Google.
 7. O leitor devolve `callback({ gerado_em, itens })`.
-8. A tela mostra o primeiro item (o mais recente): assunto, remetente, data, destinatário e corpo.
-9. Sem itens → "Nenhum e-mail recebido." Sem resposta em 20 s ou com erro → aviso de erro.
-10. O usuário clica em "Buscar solicitação": `buscarSolicitacao` desativa o botão ("Buscando…"), repete os passos 4 a 9 sem recarregar a página e troca o conteúdo inteiro da área do e-mail (RF-08).
-11. O logo e a seta de voltar levam de volta a `entrada.html` (RF-05).
+8. Há itens? Sim → a tela mostra o primeiro (o mais recente): assunto, remetente, data, destinatário e corpo. Não → "Nenhum e-mail recebido." Sem resposta em 20 s ou com erro → aviso de erro.
+9. O usuário clica em "Buscar solicitação": `buscarSolicitacao` desativa o botão ("Buscando…"), repete os passos 4 a 8 sem recarregar a página e troca o conteúdo inteiro da área do e-mail (RF-08).
+10. O logo e a seta de voltar levam de volta a `entrada.html` (RF-05).
 
 ## Pendências técnicas do protótipo
 - `Codigo.gs` ainda usa `var` (ADR-06).

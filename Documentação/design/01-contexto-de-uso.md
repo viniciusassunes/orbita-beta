@@ -1,12 +1,12 @@
 # 01 · Contexto de uso
 
 > **Para que serve:** descrever quem usa, para quê e em que condições.
-> **Quem lê:** designers e devs.
+> **Quem lê:** design e desenvolvimento.
 > **Referência:** ISO 9241-210 (só nomes de seção)
 
 | Item | Hoje |
 |---|---|
-| Usuário | Equipe de Comunicação (ver `02-personas.md`). |
+| Usuário | Equipe que atende as solicitações (ver `02-personas.md`). |
 | Tarefa | Ver a solicitação que chegou por e-mail (UC-01). |
 | Equipamento | Navegador web. Sem insumo: os equipamentos reais dos usuários ainda não foram levantados. |
 | Ambiente | Sem insumo: ainda não foi observado o uso real. |

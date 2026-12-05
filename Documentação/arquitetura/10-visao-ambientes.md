@@ -4,7 +4,10 @@
 > **Quem lê:** desenvolvimento, operação e equipe de tecnologia.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · ponto de vista Ambientes
 
-**Figura 6 — Visão de ambientes.** Sem insumo ainda: a versão neutra desta figura ainda não foi gerada (ADR-14). A versão do protótipo está em `../prototipo/02-implementacao-tecnica.md`.
+![Figura 6 — Visão de ambientes](img/visao-ambientes.svg)
+
+**Figura 6 — Visão de ambientes.** Mesmo código nos três ambientes; só a configuração muda.
+Fonte: elaboração própria, 05/12/2026.
 
 ## Ambientes
 | Ambiente | Para quê | Caixa e leitor | Estado |

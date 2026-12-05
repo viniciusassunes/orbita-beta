@@ -1,7 +1,7 @@
 # 01 · Correspondência: documentação neutra × protótipo
 
 > **Para que serve:** dizer, peça por peça, o que a documentação neutra descreve e como isso foi feito no protótipo. É a ponte para a ida à produção.
-> **Quem lê:** devs, designers e equipe de tecnologia.
+> **Quem lê:** design, desenvolvimento e equipe de tecnologia.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · correspondências
 
 A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`, `../operacao/`, `../usuario/`) vale para qualquer lugar e não cita ferramenta. Esta pasta registra só o protótipo (ADR-14). Na produção, a coluna "Protótipo" é trocada pela implementação real e as duas camadas viram uma só.
@@ -9,6 +9,7 @@ A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`, `../
 ## Peças
 | Peça (documentação neutra) | Protótipo (teste) | Produção |
 |---|---|---|
+| Equipe de atendimento | Setor de Comunicação (exemplo fictício). | a definir |
 | Caixa de solicitações | Conta Gmail pessoal de teste, caixa de entrada (`in:inbox`). | Caixa institucional dedicada (ADR-02). Forma de acesso: a definir pela equipe de tecnologia. |
 | Leitor somente leitura | Google Apps Script (`Protótipo/apps-script/Codigo.gs`), com o serviço GmailApp. | a definir |
 | Canal de entrega (leitor → interface) | Link de app da web (termina em `/exec`), resposta JSON ou JSONP. | a definir |
@@ -43,11 +44,16 @@ Saíram dos requisitos neutros (ADR-14). Valem só aqui.
 | RNF-05 | A caixa de teste é um Gmail pessoal com e-mails fictícios. | ADR-03 |
 
 ## Figuras
-| Figura | Camada |
-|---|---|
-| Figura 1 · visão lógica | neutra |
-| Figura 5 · fluxo de telas | neutra |
-| Figura 7 · modelo de dados | neutra |
-| Figuras 2, 3, 4 e 6 · contexto, componentes, fluxo e ambientes | protótipo, em `img/` (ver `02-implementacao-tecnica.md`). Versões neutras das Figuras 3, 4 e 6: pendentes. A Figura 1 já faz o papel do contexto neutro. |
+Numeração: figuras neutras de 1 a 6, na ordem de leitura; figuras do protótipo de P1 a P4.
+
+| Figura | Onde | Camada |
+|---|---|---|
+| 1 · modelo de dados | `../requisitos/09-dicionario-de-dados.md` | neutra |
+| 2 · fluxo de telas | `../design/04-fluxos-de-tela.md` | neutra |
+| 3 · visão lógica (faz o papel do contexto neutro) | `../arquitetura/04-visao-contexto.md` | neutra |
+| 4 · componentes | `../arquitetura/05-visao-componentes.md` | neutra |
+| 5 · fluxo do e-mail | `../arquitetura/06-visao-fluxo.md` | neutra |
+| 6 · ambientes | `../arquitetura/10-visao-ambientes.md` | neutra |
+| P1 a P4 · contexto, componentes, fluxo e ambientes | `02-implementacao-tecnica.md` | protótipo |
 
 Todas as figuras foram geradas no Gemini; nos documentos neutros, a fonte aparece como "elaboração própria".

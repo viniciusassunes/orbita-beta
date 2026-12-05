@@ -1,7 +1,7 @@
 # 06 · Critérios de UX
 
 > **Para que serve:** definir como medir se a experiência atende o usuário.
-> **Quem lê:** designers e devs.
+> **Quem lê:** design e desenvolvimento.
 > **Referência:** ISO 9241-210 (só nomes de seção)
 
 ## O que já existe no código (não avaliado)
