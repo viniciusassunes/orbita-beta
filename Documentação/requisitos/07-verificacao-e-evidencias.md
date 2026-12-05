@@ -27,8 +27,8 @@ Vale para toda peça do sistema (código e telas) e para a documentação. Uma p
 | RF-05 | navegação manual | — | pendente |
 | RF-06 | leitor fora do ar ou caixa sem palavra-chave | — | pendente |
 | RF-07 | `leitorUrl` vazio | — | pendente |
-| RF-08 | clicar em "Buscar solicitação" no modo exemplo e com o leitor configurado | com o leitor de teste e no modo exemplo: o botão desativa, mostra "Buscando…", troca o cartão inteiro (sem acumular) e volta a "Buscar solicitação" (navegador, 05/12/2026) | parcial: falta o teste de leitura abaixo |
-| RF-08 · teste de leitura | apagar ou arquivar no Gmail o e-mail que está na tela e clicar em "Buscar solicitação" | — | pendente: a solicitação apagada some; aparece a próxima mais recente com palavra-chave ou "Nenhum e-mail recebido." |
+| RF-08 | clicar em "Buscar solicitação" no modo exemplo e com o leitor configurado | com o leitor de teste e no modo exemplo: o botão desativa, mostra "Buscando…", troca o cartão inteiro (sem acumular) e volta a "Buscar solicitação" (navegador, 05/12/2026) | comprovado (05/12/2026) |
+| RF-08 · teste de leitura | apagar ou arquivar no Gmail o e-mail que está na tela e clicar em "Buscar solicitação" | o e-mail apagado sumiu da tela, que passou a mostrar "Nenhum e-mail recebido." (teste do dono do projeto com a caixa de teste, 05/12/2026) | comprovado (05/12/2026) |
 | RNF-01 a RNF-08 | inspeção | — | pendente |
 | RNF-09 | RNF-10 a RNF-14 atendidos | — | pendente |
 | RNF-10 | medição de contraste das cores do `estilo.css` | — | pendente |
