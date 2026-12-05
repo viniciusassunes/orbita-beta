@@ -24,9 +24,9 @@
   --fonte-tamanho-4: 17px;
   --fonte-tamanho-5: 26px;
   --fonte-tamanho-6: 34px;
-  --frase-tamanho: 27.8px; /* com a entrelinha, 2 linhas = altura das letras do logo */
-  --entrelinha-frase: 1.2;
-  --frase-deslocamento: .07em; /* alinha topo e base da frase às letras do logo */
+  --frase-tamanho: 29.37px; /* com a entrelinha, 2 linhas = altura das letras do logo */
+  --entrelinha-frase: 1.1;
+  --frase-deslocamento: .086em; /* alinha topo e base da frase às letras do logo */
 
   /* espaços */
   --espaco-1: 4px;
