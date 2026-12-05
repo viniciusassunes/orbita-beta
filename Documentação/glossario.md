@@ -41,5 +41,5 @@ Só aparecem em `prototipo/`.
 | Termo | Significado |
 |---|---|
 | App da web | Forma de publicar o leitor do protótipo (Google Apps Script) com um link que termina em `/exec`. |
-| BEM | Padrão de nomes de classe CSS: `bloco__elemento--variacao` (ADR-06). |
+| BEM | Padrão de nomes de classe CSS: `bloco__elemento--variacao`. Usado no protótipo (`prototipo/02-implementacao-tecnica.md`, "Convenção de código"). |
 | JSONP | Resposta em forma de chamada de função, que deixa a página aberta por duplo clique ler o leitor. |

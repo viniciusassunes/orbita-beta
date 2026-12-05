@@ -27,4 +27,4 @@ Aqui ficam só os nomes e o uso. Os valores ficam na folha de estilo do sistema;
 | Layout | `pagina`, `pagina--capa` |
 | Capa e tela | Entrada (capa), Solicitação (tela) |
 
-Convenção de nomes: ver ADR-06 em `../arquitetura/08-decisoes-e-justificativas.md`.
+Convenção de nomes: princípio no ADR-06 (`../arquitetura/08-decisoes-e-justificativas.md`); a convenção do protótipo está em `../prototipo/02-implementacao-tecnica.md`, seção "Convenção de código".

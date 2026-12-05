@@ -34,8 +34,9 @@ Data: até 04/12/2026.
 
 ## ADR-06 · Convenção de código [IA>U]
 Data: 05/12/2026.
-- **Decisão:** sem frameworks nem bibliotecas. CSS num `estilo.css` único, com classes BEM, cores, fontes e espaços só em variáveis em português no `:root`, e seções base, componentes e telas. JS com const/let e funções curtas em português; `config.js` só configuração e `app.js` só lógica. Nomes de arquivo e pasta em minúsculo, sem acento, com hífen.
-- **Consequência:** camada: protótipo. Detalhes e pendências: `../prototipo/02-implementacao-tecnica.md`. As pastas e arquivos antigos ainda não seguem a regra de nomes (decisão [U]: não renomear por enquanto).
+- **Decisão:** todo o código segue uma convenção única e escrita: nomes, organização de arquivos, separação entre configuração e lógica, e valores visuais centralizados em um só lugar. A convenção concreta depende da implementação e fica fora da documentação neutra.
+- **Consequência:** a convenção do protótipo ("como foi feito") está em `../prototipo/02-implementacao-tecnica.md`, seção "Convenção de código". Seguir a convenção faz parte do critério de pronto (ADR-11).
+- **Atualização (05/12/2026):** o texto com ferramentas e regras concretas saiu daqui e foi para `prototipo/` (ADR-14).
 
 ## ADR-07 · Documentação em três normas clássicas [IA>U]
 Data: 05/12/2026.

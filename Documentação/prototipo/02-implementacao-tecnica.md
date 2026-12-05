@@ -74,6 +74,14 @@ Logo (SVG) e frase lado a lado, e um atalho para a Solicitação com ícone de e
 - `assets/js/config.js` (lado da tela): só guarda `ORBITA_CONFIG.leitorUrl`, o endereço do leitor. Vazio = dados de exemplo. Fica fora do Git; o modelo versionado é `config.exemplo.js`.
 - Propriedades do script (lado do leitor): `PALAVRAS_CHAVE`. Ficam no projeto do Apps Script, fora do código e do Git (`01-correspondencia.md`).
 
+## Convenção de código (ADR-06)
+Como o protótipo aplica o princípio do ADR-06:
+- HTML, CSS e JavaScript puros, sem frameworks nem bibliotecas.
+- CSS num `estilo.css` único, com classes BEM (`bloco__elemento--variacao`), cores, fontes e espaços só em variáveis em português no `:root`, e seções base, componentes e telas.
+- JS com `const`/`let` e funções curtas em português; `config.js` só configuração e `app.js` só lógica.
+- Nomes de arquivo e pasta em minúsculo, sem acento, com hífen.
+- As pastas e arquivos antigos ainda não seguem a regra de nomes (decisão [U]: não renomear por enquanto).
+
 ## Estilo · `assets/css/estilo.css`
 Arquivo único, com as seções base, componentes e telas. Tokens e componentes visuais: ver `../design/05-design-system.md`.
 
@@ -92,6 +100,6 @@ Arquivo único, com as seções base, componentes e telas. Tokens e componentes 
 10. O logo e a seta de voltar levam de volta a `entrada.html` (RF-05).
 
 ## Pendências técnicas do protótipo
-- `Codigo.gs` ainda usa `var` (ADR-06).
+- `Codigo.gs` ainda usa `var` (ver "Convenção de código").
 - `LIMITE`, `CORPO_MAX` e os 20 s do `app.js` estão no código, não na configuração (RNF-15).
 - Os erros E01, E02 e E04 ainda não estão no código; o E03 está e foi comprovado (T-06) (`../requisitos/10-catalogo-de-erros.md`).
