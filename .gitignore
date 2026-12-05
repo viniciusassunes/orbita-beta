@@ -7,6 +7,5 @@ Protótipo/assets/js/config.js
 # Fonte comercial: fica só local
 Protótipo/assets/fonts/*.ttf
 
-# Material antigo e pasta a apagar
+# Material antigo
 Documentação/ARQUIVO-TEMPORARIO.md
-Documentação/sistema/
