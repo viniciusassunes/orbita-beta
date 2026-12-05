@@ -9,7 +9,7 @@ O sistema tem uma tela só, a Solicitação. A Entrada é capa (ADR-08).
 
 | Peça | Tipo | Arquivo | Conteúdo |
 |---|---|---|
-| Entrada | capa | `entrada.html` | Logo, frase "A cada movimento, caminhos se encontram" e o atalho Solicitação. |
+| Entrada | capa | `entrada.html` | Logo, frase "A cada movimento, caminhos se encontram." e o atalho Solicitação. |
 | Solicitação | tela | `solicitacao.html` | Link "← ÓRBITA" e o cartão do e-mail. |
 
 ## Navegação
