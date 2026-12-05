@@ -21,7 +21,7 @@ Clique no logo, no canto de cima, ou na seta de voltar.
 ## Mensagens que podem aparecer
 | Mensagem | O que quer dizer | O que fazer |
 |---|---|---|
-| "Nenhum e-mail recebido." | Nenhum e-mail com palavra-chave na caixa. | Esperar e buscar de novo. |
+| "Nenhuma solicitação encontrada." | Nenhum e-mail com palavra-chave na caixa. | Esperar e buscar de novo. |
 | "Não foi possível ler os e-mails agora." | O sistema não conseguiu falar com o leitor. | Buscar de novo. Se continuar, avisar o suporte. |
 | "Nenhuma palavra-chave cadastrada. Cadastre ao menos uma palavra-chave para buscar as solicitações." | O sistema está sem palavras-chave e não busca nada. | Avisar o suporte: quem configura o sistema cadastra as palavras-chave. |
 

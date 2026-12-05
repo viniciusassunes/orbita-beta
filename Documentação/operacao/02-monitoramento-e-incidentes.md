@@ -8,7 +8,7 @@
 | Sinal | Normal | Atenção |
 |---|---|---|
 | O leitor responde | dentro do tempo máximo de espera | E01 repetido |
-| A tela mostra a solicitação | e-mail mais recente com palavra-chave | "Nenhum e-mail recebido." quando há e-mail na caixa |
+| A tela mostra a solicitação | e-mail mais recente com palavra-chave | "Nenhuma solicitação encontrada." quando há e-mail na caixa |
 | A caixa fica igual | nada apagado, movido ou marcado | qualquer mudança feita pelo sistema (fere RN-03) |
 
 Sem insumo: o sistema não tem monitoramento automático nem registro de uso. No MVP, a observação é manual, por quem usa a tela.

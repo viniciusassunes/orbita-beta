@@ -1,15 +1,15 @@
 /**
- * ÓRBITA BETA — leitor de e-mail (SOMENTE LEITURA)
- * Lê os e-mails da caixa de entrada que tenham alguma palavra-chave e devolve JSON.
+ * ÓRBITA BETA — leitor de e-mail (SOMENTE LEITURA) · versão 1
+ * Busca na caixa de entrada só as conversas com alguma palavra-chave, confirma a palavra-chave
+ * na primeira mensagem de cada conversa e devolve JSON, do e-mail mais recente para o mais antigo.
  * Não apaga, não move, não marca como lido e não envia nada.
  */
-var LIMITE = 20;
-var CORPO_MAX = 6000;
+var LIMITE = 20;       // quantidade máxima de conversas por busca (RF-01)
+var CORPO_MAX = 6000;  // tamanho máximo do corpo, em caracteres (RF-01)
 
 // Palavras-chave: ficam na configuração, fora do código (ADR-10, RNF-15).
 // Onde: editor do Apps Script → Configurações do projeto → Propriedades do script.
 // Propriedade PALAVRAS_CHAVE, valores separados por ponto e vírgula. Ex.: reunião;alinhamento
-// O e-mail só passa se o assunto ou o corpo tiver alguma delas (sem diferenciar maiúsculas nem acentos).
 // Lista vazia ou ausente = o leitor recusa a leitura (RN-06, erro E03).
 function lerPalavrasChave_() {
   var valor = PropertiesService.getScriptProperties().getProperty('PALAVRAS_CHAVE') || '';
@@ -47,17 +47,32 @@ function normalizar_(t) {
   return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
-function tem_palavra_(texto, palavras) {
+// Confirmação final da RN-01: assunto ou corpo contém a palavra-chave, sem diferenciar maiúsculas e acentos.
+function temPalavra_(texto, palavras) {
   var n = normalizar_(texto);
   return palavras.some(function (p) { return n.indexOf(normalizar_(p)) >= 0; });
 }
 
+// Monta a busca do Gmail já restrita às palavras-chave (fecha R-06).
+// Cada palavra entra duas vezes: como foi cadastrada e sem acento. Ex.: in:inbox ("reunião" OR "reuniao")
+// A busca do Gmail acha palavras inteiras; quem decide se o e-mail entra é sempre temPalavra_ (R-08).
+function montarBusca_(palavras) {
+  var termos = [];
+  palavras.forEach(function (p) {
+    [p.toLowerCase(), normalizar_(p)].forEach(function (t) {
+      t = t.replace(/"/g, '').trim();
+      if (t && termos.indexOf(t) < 0) termos.push(t);
+    });
+  });
+  return 'in:inbox (' + termos.map(function (t) { return '"' + t + '"'; }).join(' OR ') + ')';
+}
+
 function lerCaixa_(palavras) {
-  var itens = GmailApp.search('in:inbox', 0, LIMITE).map(function (t) {
+  var itens = GmailApp.search(montarBusca_(palavras), 0, LIMITE).map(function (t) {
     var m = t.getMessages()[0]; // primeira mensagem da conversa (a original)
     var assunto = m.getSubject() || '';
     var corpo = (m.getPlainBody() || '').substring(0, CORPO_MAX);
-    if (!tem_palavra_(assunto + '\n' + corpo, palavras)) return null; // sem palavra-chave: não sai do Google
+    if (!temPalavra_(assunto + '\n' + corpo, palavras)) return null; // sem palavra-chave: não sai do Google
     var de = /^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/.exec(m.getFrom() || '');
     return {
       assunto: assunto,
@@ -68,5 +83,9 @@ function lerCaixa_(palavras) {
       corpo: corpo
     };
   }).filter(function (x) { return x !== null; });
+
+  // Ordem cronológica (RN-04, fecha R-07): maior data/hora da mensagem original primeiro,
+  // sem depender da ordem do Gmail. Empate na mesma data/hora: mantém a ordem da busca.
+  itens.sort(function (a, b) { return new Date(b.data).getTime() - new Date(a.data).getTime(); });
   return { gerado_em: new Date().toISOString(), itens: itens };
 }

@@ -44,7 +44,7 @@ const botaoBuscar = document.getElementById('buscar');
 const textoBuscar = botaoBuscar.querySelector('.botao__texto');
 
 function mostrarVazio() {
-  raiz.append(criarElemento('p', { class: 'vazio' }, 'Nenhum e-mail recebido.'));
+  raiz.append(criarElemento('p', { class: 'vazio' }, 'Nenhuma solicitação encontrada.'));
 }
 
 function mostrarSolicitacao(m) {

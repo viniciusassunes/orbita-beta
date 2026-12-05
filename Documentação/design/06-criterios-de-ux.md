@@ -25,6 +25,6 @@ Resultado equivalente = cada perfil conclui a tarefa UC-01 (ver a solicitação)
 | Usa só teclado | UC-01 | sem insumo | sem insumo | sem insumo |
 | Usa leitor de tela | UC-01 | sem insumo | sem insumo | sem insumo |
 | Baixa visão (zoom de 200%) | UC-01 | sem insumo | sem insumo | sem insumo |
-| Celular ou conexão lenta | UC-01 | sem insumo | sem insumo | sem insumo |
+| Conexão lenta | UC-01 | sem insumo | sem insumo | sem insumo |
 
 Sem insumo: ainda não há testes com usuários.

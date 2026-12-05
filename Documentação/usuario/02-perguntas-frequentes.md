@@ -8,8 +8,9 @@ Sem insumo: ainda não há perguntas reais de usuários. As perguntas abaixo vê
 
 | Pergunta | Resposta | Regra |
 |---|---|---|
-| Por que meu e-mail não aparece? | Ele precisa ter uma palavra-chave no assunto ou no texto. E a tela mostra só o mais recente. | RN-01, RN-04 |
-| Por que vejo só um e-mail? | A tela mostra só a última solicitação. | RN-04 |
+| Por que meu e-mail não aparece? | Ele precisa ter uma palavra-chave no assunto ou no texto, escrita como palavra inteira (não dentro de outra palavra). E a tela mostra só o mais recente. | RN-01, RN-04, R-08 |
+| Por que vejo só um e-mail? | A tela mostra só a solicitação mais recente: a que chegou por último. | RN-04 |
+| Respondi um e-mail antigo. Por que ele não voltou para a tela? | Resposta não muda a ordem. Vale a data e a hora em que o primeiro e-mail da conversa chegou. | RN-04 |
 | O Órbita apaga ou responde e-mails? | Não. Ele só lê. | RN-03 |
 | Apaguei o e-mail na caixa. Ele some da tela? | Sim, na próxima vez que você clicar em "Buscar solicitação". | RF-08 |
 | Quem escolhe as palavras-chave? | Quem configura o sistema no seu ambiente. | RN-02 |

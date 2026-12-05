@@ -10,8 +10,9 @@
 Fonte: elaboração própria, 05/12/2026.
 
 ## Leitor
-- **Leitura da caixa:** lê a caixa de solicitações, até a quantidade máxima por busca, pegando a primeira mensagem de cada conversa e o corpo até o tamanho máximo (RF-01).
+- **Leitura da caixa:** pede à caixa de solicitações só as conversas com alguma palavra-chave, até a quantidade máxima por busca, pegando a primeira mensagem de cada conversa e o corpo até o tamanho máximo (RF-01; limitações em R-08 e R-09).
 - **Filtro por palavra-chave:** compara assunto e corpo com a lista de palavras-chave, sem diferenciar maiúsculas e acentos; descarta o resto (RF-02).
+- **Ordenação:** ordena os e-mails identificados do mais recente para o mais antigo (definição exata em RN-04).
 - **Entrega:** devolve pelo canal de entrega a resposta descrita em `../requisitos/09-dicionario-de-dados.md` (RF-03).
 - Nunca altera a caixa (RN-03).
 

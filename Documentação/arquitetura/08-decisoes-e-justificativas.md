@@ -83,3 +83,8 @@ Data: 05/12/2026.
 - **Contexto:** o sistema é pequeno, mas a documentação precisa servir a todas as frentes de implantação, como a de um sistema de gestão de demandas de grande porte.
 - **Decisão:** somar às normas do ADR-09 e do ADR-12 a ISO/IEC 25010 (características de qualidade dos RNF), a ISO/IEC 20000-1 (operação, em `operacao/`) e a ISO/IEC/IEEE 26514 (documentação do usuário, em `usuario/`). Criar também o catálogo de erros, as interfaces externas, o conteúdo e mensagens e a visão de segurança e privacidade.
 - **Consequência:** cada frente tem seu documento, curto. Onde falta dado, o documento existe e diz "sem insumo" e por quê (ADR-13).
+
+## ADR-16 · Protótipo beta testado só no computador [U]
+Data: 05/12/2026.
+- **Decisão:** nesta fase, só se testa o funcionamento, no computador. Celular, comportamento e visual ficam fora do protótipo beta.
+- **Consequência:** saem o R-05, o teste T-05 e o RNF-07 (telas pequenas). Os números não são reaproveitados.

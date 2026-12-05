@@ -23,7 +23,7 @@ Sem insumo: não há guia de marca nem pesquisa com usuários (ADR-13). Por enqu
 | Cartão · rótulo | "Solicitação" |
 | Cartão · sem assunto | "(sem assunto)" |
 | Cartão · destinatário | "Para: …" |
-| Sem e-mail | "Nenhum e-mail recebido." |
+| Sem solicitação | "Nenhuma solicitação encontrada." |
 | Erro | "Não foi possível ler os e-mails agora." seguido do motivo |
 | Logo do topo · nome acessível | "ÓRBITA, ir para a capa" |
 | Seta de voltar · nome acessível | "Voltar para a capa" |

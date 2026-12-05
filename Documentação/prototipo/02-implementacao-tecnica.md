@@ -53,10 +53,11 @@ Documentação/
 ## Leitor · `apps-script/Codigo.gs` (Google Apps Script)
 - `doGet`: entrada do app da web. Devolve JSON, ou JSONP quando recebe `?callback=nome`.
 - `testar`: mostra o resultado no registro de execução do editor.
-- `lerCaixa_`: busca até 20 conversas em `in:inbox` (GmailApp), pega a primeira mensagem de cada uma e corta o corpo em 6000 caracteres.
+- `montarBusca_`: monta a busca do Gmail só com as palavras-chave, cada uma como foi cadastrada (em minúsculas) e sem acento. Ex.: `in:inbox ("reunião" OR "reuniao" OR "alinhamento")`.
+- `lerCaixa_`: busca até 20 conversas com essa busca (GmailApp), pega a primeira mensagem de cada uma, corta o corpo em 6000 caracteres, confirma a palavra-chave e ordena os itens por `data`, da mais nova para a mais antiga (RN-04).
 - `lerPalavrasChave_`: lê a propriedade do script `PALAVRAS_CHAVE` (valores separados por `;`) e descarta itens vazios.
 - `responder_`: lista vazia ou ausente → recusa a leitura e devolve o erro E03 (RN-06); senão, chama `lerCaixa_`.
-- `tem_palavra_` / `normalizar_`: comparam assunto e corpo com a lista sem diferenciar maiúsculas e acentos.
+- `temPalavra_` / `normalizar_`: confirmação final da RN-01: comparam assunto e corpo com a lista sem diferenciar maiúsculas e acentos. Nome trocado de `tem_palavra_` na versão 1 (ADR-06).
 - Saída: `{ gerado_em, itens: [{ assunto, de_nome, de_email, para, data, corpo }] }` ou, com erro, `{ gerado_em, erro: 'E03', mensagem }`.
 
 ## Capa Entrada · `entrada.html`
@@ -83,10 +84,10 @@ Arquivo único, com as seções base, componentes e telas. Tokens e componentes 
 4. `app.js` lê `leitorUrl`:
    - vazio → usa o exemplo fictício e vai para o passo 8;
    - preenchido → injeta um `<script>` com `?callback=orbita_cb_<hora>`.
-5. O leitor (`doGet`) lê a lista de palavras-chave da propriedade do script. Vazia → devolve o erro E03 e vai para o passo 8. Senão, busca até 20 conversas em `in:inbox`.
+5. O leitor (`doGet`) lê a lista de palavras-chave da propriedade do script. Vazia → devolve o erro E03 e vai para o passo 8. Senão, busca até 20 conversas em `in:inbox` que tenham alguma palavra-chave (`montarBusca_`).
 6. Para cada conversa, pega a primeira mensagem. Se o assunto e o corpo não tiverem palavra-chave, ela é descartada e não sai do Google.
-7. O leitor devolve `callback({ gerado_em, itens })`.
-8. Há itens? Sim → a tela mostra o primeiro (o mais recente): assunto, remetente, data, destinatário e corpo. Não → "Nenhum e-mail recebido." Sem resposta em 20 s ou com erro → aviso de erro. Erro avisado pelo leitor (E03) → só a mensagem do leitor, sem prefixo.
+7. O leitor ordena os itens por `data` (mais nova primeiro) e devolve `callback({ gerado_em, itens })`.
+8. Há itens? Sim → a tela mostra o primeiro (o mais recente): assunto, remetente, data, destinatário e corpo. Não → "Nenhuma solicitação encontrada." Sem resposta em 20 s ou com erro → aviso de erro. Erro avisado pelo leitor (E03) → só a mensagem do leitor, sem prefixo.
 9. O usuário clica em "Buscar solicitação": `buscarSolicitacao` desativa o botão ("Buscando…"), repete os passos 4 a 8 sem recarregar a página e troca o conteúdo inteiro da área do e-mail (RF-08).
 10. O logo e a seta de voltar levam de volta a `entrada.html` (RF-05).
 

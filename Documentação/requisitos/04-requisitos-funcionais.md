@@ -6,10 +6,10 @@
 
 | ID | O sistema deve… | Regra | Estado |
 |---|---|---|---|
-| RF-01 | ler a caixa de solicitações, até a quantidade máxima de e-mails por busca, pegando a primeira mensagem de cada conversa e o corpo até o tamanho máximo. Os dois limites são configuração do ambiente. | RN-03 | construído |
+| RF-01 | buscar na caixa de solicitações só as conversas que tenham alguma palavra-chave, até a quantidade máxima de conversas por busca, pegando a primeira mensagem de cada conversa e o corpo até o tamanho máximo. Os dois limites são configuração do ambiente. | RN-01, RN-03 | construído (busca restrita: versão 1, comprovada, T-08) |
 | RF-02 | identificar os e-mails pela palavra-chave e descartar os demais. | RN-01, RN-02, RN-05, RN-06 | construído (RN-06: construída e comprovada, T-06) |
 | RF-03 | entregar os e-mails identificados à tela pelo canal de entrega (`11-interfaces-externas.md`, I-02). | RN-05 | construído |
-| RF-04 | mostrar o e-mail identificado mais recente, com os campos do dicionário de dados (`09-dicionario-de-dados.md`). | RN-04 | construído |
+| RF-04 | mostrar o e-mail identificado mais recente (definição exata em RN-04), com os campos do dicionário de dados (`09-dicionario-de-dados.md`). | RN-04 | construído (ordem cronológica: versão 1, comprovada, T-07) |
 | RF-05 | levar o usuário da capa (Entrada) para a tela Solicitação e de volta. | — | construído |
 | RF-06 | avisar quando não há e-mail ou quando o leitor falha ou não responde no tempo máximo de espera (`10-catalogo-de-erros.md`). | — | construído |
 | RF-07 | mostrar um e-mail fictício de exemplo quando o leitor não está configurado no ambiente. | — | construído |

@@ -14,19 +14,25 @@ No protótipo, o endereço do leitor abre sem login e devolve os e-mails com pal
 O nome e o endereço reais das contas aparecem na tela Solicitação. Confirmado no teste de 05/12/2026 (`../prototipo/03-testes-realizados.md`).
 - **Mitigação:** pendente. Ver `11-seguranca-e-privacidade.md`.
 
-### R-05 · Leitor sem resposta no celular
-Na simulação de celular, o leitor não respondeu no tempo máximo, duas vezes (05/12/2026). No computador, respondeu normalmente.
-- **Estado:** a confirmar no celular real. Decisão [U] 05/12/2026: fica no backlog (ver PAINEL).
+### R-08 · A busca da caixa acha só palavras inteiras
+Desde a versão 1, o leitor pede à caixa só as conversas com palavra-chave e depois confirma a RN-01 na mensagem original. A busca da caixa acha palavras inteiras: a palavra-chave dentro de outra palavra (ex.: "alinhamento" dentro de "desalinhamento") passa na RN-01, mas a busca da caixa pode não trazer, e então o e-mail não aparece. Nunca entra e-mail sem palavra-chave: a confirmação final segue a RN-01.
+- Acentos: sem risco no protótipo. A busca da caixa de teste ignora acentos (T-09, 05/12/2026).
+- **Mitigação:** pendente. Regras de busca da caixa institucional: a definir no ambiente real.
 
-### R-06 · E-mail com palavra-chave fora da leitura
-O leitor lê só até a quantidade máxima de conversas por busca e só depois filtra pela palavra-chave. Se chegarem mais conversas sem palavra-chave do que esse limite, um e-mail com palavra-chave mais antigo não aparece.
-- **Mitigação:** pendente. Proposta [IA]: filtrar já na leitura da caixa, antes do limite (a definir no ambiente real).
-
-### R-07 · "Mais recente" segue a conversa
-A ordem é pela última atividade da conversa, mas a tela mostra a primeira mensagem dela. Uma resposta num e-mail antigo faz esse e-mail antigo aparecer como o mais recente (RN-04).
-- **Mitigação:** pendente. Proposta [IA]: decidir se "mais recente" vale pela conversa ou pela mensagem.
+### R-09 · Limite de quantidade antes da ordem cronológica
+A caixa devolve as conversas pela última atividade (inclui respostas), e a quantidade máxima por busca corta essa lista antes da ordenação da RN-04. Só acontece se houver mais conversas com palavra-chave do que o limite: uma conversa com mensagem original mais nova pode ficar de fora, atrás de conversas mais antigas que receberam resposta.
+- **Mitigação:** pendente. Proposta [IA]: aceitar no protótipo (caixa de teste com poucos e-mails); no ambiente real, a definir junto com os limites da caixa institucional.
 
 ## Fechados
+
+### R-06 · E-mail com palavra-chave fora da leitura
+- **Estado:** fechado no código da versão 1 (05/12/2026): o leitor pede à caixa só as conversas com palavra-chave, e o limite de quantidade passa a valer depois desse filtro (RF-01). Comprovado no T-08 (05/12/2026). Limitação que sobra: R-08.
+
+### R-07 · "Mais recente" segue a conversa
+- **Estado:** fechado no código da versão 1 (05/12/2026): "mais recente" passou a ter definição exata na RN-04 (maior data e hora da mensagem original), e o leitor ordena por ela. Comprovado no T-07 (05/12/2026). Limitação que sobra: R-09.
+
+### R-05 · Fora do escopo
+- **Estado:** retirado em 05/12/2026: teste em celular fora do protótipo beta (ADR-16).
 
 ### R-02 · Lista vazia libera tudo
 - **Estado:** fechado em 05/12/2026. Lista vazia agora faz o leitor recusar a leitura (RN-06, E03), comprovado no teste T-06 (`../prototipo/03-testes-realizados.md`).

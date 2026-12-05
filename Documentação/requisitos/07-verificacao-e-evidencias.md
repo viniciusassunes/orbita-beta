@@ -30,8 +30,10 @@ Como cada teste foi feito no protótipo, com as ferramentas: `../prototipo/03-te
 | RF-07 | leitor não configurado | — | pendente |
 | RF-08 | clicar em "Buscar solicitação" no modo exemplo e com o leitor configurado | T-03 | comprovado (05/12/2026) |
 | RF-08 · teste de leitura | apagar ou arquivar na caixa o e-mail que está na tela e clicar em "Buscar solicitação" | T-04 | comprovado (05/12/2026) |
+| RN-04 · ordem cronológica | dois e-mails com palavra-chave e uma resposta no mais antigo; a tela mostra o de mensagem original mais nova | T-07 | comprovado (05/12/2026, versão 1) |
+| RF-01 · busca restrita | e-mail com palavra-chave mais antigo que outros sem palavra-chave, com a quantidade por busca reduzida | T-08 | comprovado (05/12/2026, versão 1) |
 | RN-06 | deixar a lista de palavras-chave vazia; filtrar com a lista vinda da configuração | T-06 (lista vazia mostra o aviso) e T-02b (filtro vindo da configuração) | comprovado (05/12/2026) |
-| RNF-02, RNF-04, RNF-06 a RNF-08, RNF-15 | inspeção | — | pendente |
+| RNF-02, RNF-04, RNF-06, RNF-08, RNF-15 | inspeção | — | pendente |
 | RNF-09 | RNF-10 a RNF-14 atendidos | — | pendente |
 | RNF-10 | medição de contraste das cores dos tokens (`../design/05-design-system.md`) | — | pendente |
 | RNF-11 | navegação manual só com teclado | — | pendente |

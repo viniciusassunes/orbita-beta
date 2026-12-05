@@ -20,7 +20,7 @@ Na Solicitação, o botão "Buscar solicitação" busca o e-mail mais recente de
 | Estado | O que aparece |
 |---|---|
 | Com e-mail | Cartão com rótulo, avatar com iniciais e os campos do dicionário de dados (`../requisitos/09-dicionario-de-dados.md`). |
-| Sem e-mail | "Nenhum e-mail recebido." |
+| Sem solicitação | "Nenhuma solicitação encontrada." |
 | Erro | Aviso de erro com o motivo (`../requisitos/10-catalogo-de-erros.md`). |
 | Carregando | O botão mostra "Buscando…" e fica desativado; a área do e-mail fica marcada como ocupada para o leitor de tela. |
 

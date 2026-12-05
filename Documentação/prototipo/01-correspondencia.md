@@ -25,6 +25,8 @@ A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`, `../
 | Palavras-chave vigentes | "reunião" e "alinhamento", gravadas como `reunião;alinhamento` (05/12/2026; as anteriores não batiam com o e-mail de teste). | a definir |
 | Quantidade lida por busca | 20 conversas (`LIMITE`). | a definir |
 | Unidade lida | primeira mensagem de cada conversa. | a definir |
+| Busca na caixa (versão 1) | `in:inbox` com as palavras-chave em OR, cada uma em minúsculas e sem acento, entre aspas (`montarBusca_`). A busca do Gmail acha palavras inteiras (R-08) e ignora acentos (T-09, 05/12/2026). | a definir |
+| Critério de ordem (versão 1) | `getDate()` da primeira mensagem da conversa, decrescente, feito no leitor (RN-04). | a definir |
 | Tamanho máximo do corpo | 6000 caracteres (`CORPO_MAX`). | a definir |
 | Tempo máximo de espera pelo leitor | 20 s (`app.js`); aviso: "O leitor não respondeu em 20 segundos." | a definir |
 

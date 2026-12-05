@@ -17,7 +17,7 @@
   - 3b. O leitor falha ou passa do tempo máximo de espera: o sistema avisa o erro (RF-06, `10-catalogo-de-erros.md`).
   - 3c. Leitor não configurado no ambiente: o sistema mostra o exemplo fictício (RF-07).
   - 4a. O usuário clica em "Buscar solicitação": o sistema lê a caixa de novo, sem recarregar a página, e troca o que está na tela (RF-08).
-  - 4b. O e-mail mostrado foi apagado ou arquivado na caixa: na próxima busca ele some, e aparece o próximo mais recente ou "Nenhum e-mail recebido." (RF-08).
+  - 4b. O e-mail mostrado foi apagado ou arquivado na caixa: na próxima busca ele some, e aparece o próximo mais recente ou "Nenhuma solicitação encontrada." (RF-08).
   - 4c. O usuário volta à capa pelo logo ou pela seta de voltar (RF-05).
 - **Pós-condição:** a caixa continua igual (RN-03).
 
