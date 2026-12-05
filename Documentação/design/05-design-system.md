@@ -12,7 +12,7 @@ Fonte da verdade dos valores: `Protótipo/assets/css/estilo.css` (`:root`). Aqui
 | Cores | `--cor-fundo`, `--cor-texto`, `--cor-texto-2`, `--cor-azul`, `--cor-verde`, `--cor-verde-texto`, `--cor-aviso`, `--cor-sombra-escura`, `--cor-sombra-clara` | Fundo neumórfico claro, texto azul-escuro, destaque azul. |
 | Fontes | `--fonte-base` (fonte do sistema), `--fonte-marca` (Monument Extended Light) | A da marca só na frase da Entrada. |
 | Tamanhos | `--fonte-tamanho-1` a `-6` | De rótulo a título. |
-| Frase da capa | `--entrelinha-frase`, `--frase-deslocamento` | Grid da capa: o topo da 1ª linha e a base da 2ª alinham com o topo e a base das letras do logo. |
+| Frase da capa | `--frase-tamanho`, `--entrelinha-frase`, `--frase-deslocamento` | Grid da capa: o topo da 1ª linha e a base da 2ª alinham com o topo e a base das letras do logo. |
 | Espaços | `--espaco-1` a `-11` | Margens e respiros. |
 | Ícones | `--icone-tamanho` | Tamanho dos ícones em SVG (envelope do atalho). |
 | Forma | `--raio`, `--raio-pequeno`, `--sombra-elevada`, `--sombra-pressionada` | Cartões em relevo e o clique do atalho. |
