@@ -54,8 +54,10 @@ Documentação/
 - `doGet`: entrada do app da web. Devolve JSON, ou JSONP quando recebe `?callback=nome`.
 - `testar`: mostra o resultado no registro de execução do editor.
 - `lerCaixa_`: busca até 20 conversas em `in:inbox` (GmailApp), pega a primeira mensagem de cada uma e corta o corpo em 6000 caracteres.
-- `tem_palavra_` / `normalizar_`: comparam assunto e corpo com `PALAVRAS_CHAVE` sem diferenciar maiúsculas e acentos.
-- Saída: `{ gerado_em, itens: [{ assunto, de_nome, de_email, para, data, corpo }] }`.
+- `lerPalavrasChave_`: lê a propriedade do script `PALAVRAS_CHAVE` (valores separados por `;`) e descarta itens vazios.
+- `responder_`: lista vazia ou ausente → recusa a leitura e devolve o erro E03 (RN-06); senão, chama `lerCaixa_`.
+- `tem_palavra_` / `normalizar_`: comparam assunto e corpo com a lista sem diferenciar maiúsculas e acentos.
+- Saída: `{ gerado_em, itens: [{ assunto, de_nome, de_email, para, data, corpo }] }` ou, com erro, `{ gerado_em, erro: 'E03', mensagem }`.
 
 ## Capa Entrada · `entrada.html`
 Logo (SVG) e frase lado a lado, e um atalho para a Solicitação com ícone de envelope. Não tem script.
@@ -64,11 +66,12 @@ Logo (SVG) e frase lado a lado, e um atalho para a Solicitação com ícone de e
 - `solicitacao.html`: logo do topo e seta de voltar (links para a capa), botão "Buscar solicitação" e a área do e-mail (`#conteudo`, `aria-live`).
 - `carregarEmails`: chama o leitor por JSONP com limite de 20 s. Sem endereço configurado, usa um exemplo fictício.
 - `mostrarSolicitacao`: monta o cartão do e-mail mais recente. O texto do e-mail entra sempre como texto, nunca como HTML.
-- `mostrarVazio` / `mostrarErro`: mensagem quando não há e-mail ou quando o leitor falha.
+- `mostrarVazio` / `mostrarErro`: mensagem quando não há e-mail ou quando o leitor falha. Se a resposta traz `erro` (E03), a tela mostra só a mensagem do leitor.
 - `buscarSolicitacao`: faz a primeira carga e responde ao botão "Buscar solicitação". Desativa o botão, chama `carregarEmails` e redesenha a área do e-mail (`aria-live`), sem recarregar a página (RF-08).
 
-## Configuração · `assets/js/config.js`
-Só guarda `ORBITA_CONFIG.leitorUrl`, o endereço do leitor. Vazio = dados de exemplo. Fica fora do Git; o modelo versionado é `config.exemplo.js`.
+## Configuração
+- `assets/js/config.js` (lado da tela): só guarda `ORBITA_CONFIG.leitorUrl`, o endereço do leitor. Vazio = dados de exemplo. Fica fora do Git; o modelo versionado é `config.exemplo.js`.
+- Propriedades do script (lado do leitor): `PALAVRAS_CHAVE`. Ficam no projeto do Apps Script, fora do código e do Git (`01-correspondencia.md`).
 
 ## Estilo · `assets/css/estilo.css`
 Arquivo único, com as seções base, componentes e telas. Tokens e componentes visuais: ver `../design/05-design-system.md`.
@@ -80,15 +83,14 @@ Arquivo único, com as seções base, componentes e telas. Tokens e componentes 
 4. `app.js` lê `leitorUrl`:
    - vazio → usa o exemplo fictício e vai para o passo 8;
    - preenchido → injeta um `<script>` com `?callback=orbita_cb_<hora>`.
-5. O leitor (`doGet`) busca até 20 conversas em `in:inbox`.
+5. O leitor (`doGet`) lê a lista de palavras-chave da propriedade do script. Vazia → devolve o erro E03 e vai para o passo 8. Senão, busca até 20 conversas em `in:inbox`.
 6. Para cada conversa, pega a primeira mensagem. Se o assunto e o corpo não tiverem palavra-chave, ela é descartada e não sai do Google.
 7. O leitor devolve `callback({ gerado_em, itens })`.
-8. Há itens? Sim → a tela mostra o primeiro (o mais recente): assunto, remetente, data, destinatário e corpo. Não → "Nenhum e-mail recebido." Sem resposta em 20 s ou com erro → aviso de erro.
+8. Há itens? Sim → a tela mostra o primeiro (o mais recente): assunto, remetente, data, destinatário e corpo. Não → "Nenhum e-mail recebido." Sem resposta em 20 s ou com erro → aviso de erro. Erro avisado pelo leitor (E03) → só a mensagem do leitor, sem prefixo.
 9. O usuário clica em "Buscar solicitação": `buscarSolicitacao` desativa o botão ("Buscando…"), repete os passos 4 a 8 sem recarregar a página e troca o conteúdo inteiro da área do e-mail (RF-08).
 10. O logo e a seta de voltar levam de volta a `entrada.html` (RF-05).
 
 ## Pendências técnicas do protótipo
 - `Codigo.gs` ainda usa `var` (ADR-06).
-- Com `PALAVRAS_CHAVE` vazia, o leitor devolve a caixa inteira (R-02; regra neutra RN-06).
 - `LIMITE`, `CORPO_MAX` e os 20 s do `app.js` estão no código, não na configuração (RNF-15).
-- Os erros E01 a E04 ainda não estão no código (`../requisitos/10-catalogo-de-erros.md`).
+- Os erros E01, E02 e E04 ainda não estão no código; o E03 está e foi comprovado (T-06) (`../requisitos/10-catalogo-de-erros.md`).

@@ -14,11 +14,11 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
    - ✅ Tela com o leitor real comprovada em 05/12/2026: a Solicitação mostrou o e-mail de teste mais recente (RF-04).
    - ✅ Teste de leitura comprovado em 05/12/2026: apagado o e-mail no Gmail, "Buscar solicitação" tirou ele da tela (RF-08).
    - ✅ Teste do filtro comprovado em 05/12/2026: o e-mail sem palavra-chave não apareceu (RF-02).
+2. **Deixar liso antes da versão 1:** palavras-chave saíram do código e foram para a configuração do leitor, com RN-06/E03 no código. ✅ T-02b e T-06 comprovados em 05/12/2026 (`prototipo/03-testes-realizados.md`). Valor atual: `reunião;alinhamento`. Texto novo do E03 aprovado: falta colar o `Codigo.gs` e publicar nova versão.
 
 ## 📋 Backlog (aprovado, ainda não aplicado)
-1. **Catálogo de erros:** já documentado em `requisitos/10-catalogo-de-erros.md` (com a RN-06); falta no código, com aprovação dele.
-2. **Palavras-chave como configuração:** tirar `PALAVRAS_CHAVE` do `Codigo.gs` (ADR-10). Exige reimplantar o leitor.
-3. **Leitor no celular (R-05):** testar a Solicitação num celular de verdade e clicar em "Buscar solicitação".
+1. **Catálogo de erros:** já documentado em `requisitos/10-catalogo-de-erros.md`; E03 já está no código, faltam E01, E02 e E04, com aprovação dele.
+2. **Leitor no celular (R-05):** testar a Solicitação num celular de verdade e clicar em "Buscar solicitação".
 
 ## 🔒 Decisões dele (vigentes)
 - Ver `arquitetura/08-decisoes-e-justificativas.md`.

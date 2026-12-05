@@ -15,23 +15,26 @@ A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`, `../
 | Canal de entrega (leitor → interface) | Link de app da web (termina em `/exec`), resposta JSON ou JSONP. | a definir |
 | Interface | Capa e tela em HTML, CSS e JavaScript puros, abertas por duplo clique, sem servidor. | a definir |
 | Configuração do ambiente | `Protótipo/assets/js/config.js` (`leitorUrl`), fora do Git; modelo em `config.exemplo.js`. | a definir |
-| Lista de palavras-chave | `PALAVRAS_CHAVE` dentro do `Codigo.gs` (mudar para configuração está no backlog). | configuração do ambiente |
+| Lista de palavras-chave | Propriedade do script `PALAVRAS_CHAVE` no projeto do Apps Script (Configurações do projeto → Propriedades do script), valores separados por `;`. Fica no leitor, fora do código e fora da URL. [IA>U] 05/12/2026 | configuração do ambiente |
 | Repositório de código | GitHub, `viniciusassunes/orbita-beta` (público), ramo `main`. | a definir |
 
 ## Parâmetros
 | Parâmetro (documentação neutra) | Valor no protótipo | Produção |
 |---|---|---|
-| Palavras-chave vigentes | "Encontro XYZ" e "Documento XYZ" (fictícias). | a definir |
+| Palavras-chave vigentes | "reunião" e "alinhamento", gravadas como `reunião;alinhamento` (05/12/2026; as anteriores não batiam com o e-mail de teste). | a definir |
 | Quantidade lida por busca | 20 conversas (`LIMITE`). | a definir |
 | Unidade lida | primeira mensagem de cada conversa. | a definir |
 | Tamanho máximo do corpo | 6000 caracteres (`CORPO_MAX`). | a definir |
 | Tempo máximo de espera pelo leitor | 20 s (`app.js`). | a definir |
 
+## Por que a lista fica no leitor, e não no `config.js`
+Se a tela mandasse as palavras-chave na chamada, elas iriam em claro na URL e quem tivesse o link poderia pedir qualquer palavra (até uma letra só) e receber a caixa inteira, quebrando a RN-05. Nas Propriedades do script, só quem edita o leitor muda a lista.
+
 ## Ambientes
 | Ambiente (documentação neutra) | Protótipo |
 |---|---|
 | Local | Mac do dono do projeto; capa e tela abertas por duplo clique, com `leitorUrl` vazio. |
-| Teste | Gmail pessoal de teste + leitor publicado como app da web; `leitorUrl` com o link do leitor de teste. |
+| Teste | Gmail pessoal de teste + leitor publicado como app da web, com a propriedade `PALAVRAS_CHAVE`; `leitorUrl` com o link do leitor de teste. |
 | Real | não existe. |
 
 ## Restrições do protótipo

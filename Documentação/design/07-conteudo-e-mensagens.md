@@ -33,5 +33,6 @@ Sem insumo: não há guia de marca nem pesquisa com usuários (ADR-13). Por enqu
 |---|---|
 | Leitor não responde no tempo máximo | "O leitor não respondeu em 20 segundos." (o número é o valor do protótipo) |
 | Endereço do leitor não abre | "Não consegui abrir o endereço do leitor." |
+| Lista de palavras-chave vazia (E03) | "Nenhuma palavra-chave cadastrada. Cadastre ao menos uma palavra-chave para buscar as solicitações." (sozinho, sem o texto de erro antes) [U] 05/12/2026 |
 
 Mensagens planejadas para cada erro: `../requisitos/10-catalogo-de-erros.md`.

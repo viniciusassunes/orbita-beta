@@ -13,12 +13,14 @@ O código está no repositório `viniciusassunes/orbita-beta` no GitHub (públic
 ## 1 · Pôr o leitor no ar
 1. Entre em script.google.com com a conta Gmail de **teste**.
 2. Crie um projeto novo e cole todo o conteúdo de `Protótipo/apps-script/Codigo.gs` no editor. Salve.
-3. Escolha a função `testar` e clique em Executar. Autorize o acesso de leitura ao Gmail.
-4. Confira no registro de execução se os e-mails com palavra-chave aparecem.
-5. Clique em Implantar → Nova implantação → tipo **App da web**, com "Executar como: eu" e "Quem pode acessar: qualquer pessoa".
-6. Copie o endereço que termina em `/exec`.
+3. Clique na engrenagem (Configurações do projeto) → Propriedades do script → Adicionar propriedade. Nome: `PALAVRAS_CHAVE`. Valor: as palavras separadas por ponto e vírgula, por exemplo `reunião;alinhamento`. Salve. Sem ela, o leitor recusa a leitura (E03). Para testar a lista vazia, use `;` (o Apps Script não aceita valor vazio).
+4. Volte ao editor, escolha a função `testar` e clique em Executar. Autorize o acesso de leitura ao Gmail.
+5. Confira no registro de execução se os e-mails com palavra-chave aparecem.
+6. Clique em Implantar → Nova implantação → tipo **App da web**, com "Executar como: eu" e "Quem pode acessar: qualquer pessoa".
+7. Copie o endereço que termina em `/exec`.
 
 Ao mudar o código: Implantar → Gerenciar implantações → editar → **Nova versão**. O endereço continua o mesmo.
+Ao mudar só as palavras-chave: edite a propriedade e salve. Vale na próxima busca, sem nova versão.
 
 ## 2 · Apontar a tela para o leitor
 1. Se `config.js` não existir, copie `Protótipo/assets/js/config.exemplo.js` com o nome `config.js`, na mesma pasta.

@@ -17,6 +17,11 @@
 **Problemas conhecidos**
 - R-04: nome e endereço reais aparecem na tela.
 - R-05: sem resposta do leitor na simulação de celular.
-- Catálogo de erros (E01 a E04) e RN-06 ainda não estão no código.
+- Catálogo de erros: E01, E02 e E04 ainda não estão no código.
+
+**Ajuste depois da entrega (05/12/2026)**
+- Lista de palavras-chave saiu do código e foi para a configuração do leitor (RNF-15).
+- RN-06 e E03 no código: lista vazia → leitor recusa a leitura, com o texto aprovado do E03.
+- Provado em 05/12/2026: T-02b (filtro com a lista na configuração) e T-06 (lista vazia).
 
 Ambiente: teste.

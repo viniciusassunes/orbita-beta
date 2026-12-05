@@ -71,6 +71,10 @@ function buscarSolicitacao() {
   raiz.setAttribute('aria-busy', 'true');
   carregarEmails().then((dados) => {
     raiz.replaceChildren();
+    if (dados.erro) {   // erro avisado pelo leitor (ex.: E03): mostra só a mensagem dele, sem prefixo
+      raiz.append(criarElemento('p', { class: 'aviso' }, dados.mensagem));
+      return;
+    }
     const maisRecente = dados.itens[0];
     if (maisRecente) mostrarSolicitacao(maisRecente); else mostrarVazio();
   }).catch((erro) => {

@@ -24,5 +24,5 @@ Tudo o que muda de um ambiente para outro é **configuração, nunca código** (
 | Item | Segue a regra no protótipo? |
 |---|---|
 | Endereço do leitor | sim |
-| Lista de palavras-chave | não: está no código do leitor. Mudança no backlog (ver PAINEL). |
+| Lista de palavras-chave | sim: fica na configuração do leitor, fora do código (`../prototipo/01-correspondencia.md`). |
 | Limites (quantidade por busca, tamanho do corpo, tempo máximo de espera) | não: estão no código. Sem item no backlog ainda. |
