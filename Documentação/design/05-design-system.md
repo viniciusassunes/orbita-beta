@@ -14,14 +14,15 @@ Fonte da verdade dos valores: `Protótipo/assets/css/estilo.css` (`:root`). Aqui
 | Tamanhos | `--fonte-tamanho-1` a `-6` | De rótulo a título. |
 | Frase da capa | `--frase-tamanho`, `--entrelinha-frase`, `--frase-deslocamento` | Grid da capa: o topo da 1ª linha e a base da 2ª alinham com o topo e a base das letras do logo. |
 | Espaços | `--espaco-1` a `-11` | Margens e respiros. |
-| Ícones | `--icone-tamanho` | Tamanho dos ícones em SVG (envelope do atalho). |
+| Ícones | `--icone-tamanho`, `--icone-voltar-tamanho`, `--icone-botao-tamanho` | Ícones em SVG de traço fino: envelope do atalho, seta de voltar e lupa do botão. |
+| Logo do topo | `--logo-topo-largura` | Logo no canto superior esquerdo da Solicitação. |
 | Forma | `--raio`, `--raio-pequeno`, `--sombra-elevada`, `--sombra-pressionada` | Cartões em relevo e o clique do atalho. |
 
 ## Componentes
 | Tipo | Componente (classe BEM) |
 |---|---|
-| Elementos simples | `marca` (logo e frase lado a lado; empilham em tela estreita), `logo` / `logo__imagem`, `frase`, `voltar`, `vazio`, `aviso` |
-| Componentes | `botao` (estados `:active` e `:disabled`), `barra` (voltar e Buscar solicitação na mesma linha), `atalho` (`atalho__cabecalho`, `atalho__icone`, `atalho__titulo`, `atalho__texto`), `cartao` |
+| Elementos simples | `logo-topo` / `logo-topo__imagem` (link para a capa), `voltar` / `voltar__icone`, `marca` (logo e frase lado a lado; empilham em tela estreita), `logo` / `logo__imagem`, `frase`, `vazio`, `aviso` |
+| Componentes | `botao` (`botao__icone`, `botao__texto`; estados `:active` e `:disabled`), `barra` (voltar e Buscar solicitação na mesma linha), `atalho` (`atalho__cabecalho`, `atalho__icone`, `atalho__titulo`, `atalho__texto`), `cartao` |
 | Bloco da tela | `solicitacao` (`__rotulo`, `__titulo`, `__remetente`, `__avatar`, `__meta`, `__corpo`) |
 | Layout | `pagina`, `pagina--capa` |
 | Capa e tela | Entrada (capa), Solicitação (tela) |

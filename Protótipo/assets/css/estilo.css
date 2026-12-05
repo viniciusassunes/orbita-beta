@@ -44,6 +44,9 @@
   /* formas e sombras */
   /* ícones */
   --icone-tamanho: 28px;
+  --icone-voltar-tamanho: 32px;
+  --icone-botao-tamanho: 18px;
+  --logo-topo-largura: 120px;
 
   --raio: 20px;
   --raio-pequeno: 12px;
@@ -62,9 +65,14 @@ a { color: var(--cor-azul); }
 .pagina--capa { max-width: 1040px; }
 
 .barra { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); margin-bottom: var(--espaco-6); }
-.voltar { display: inline-block; font-weight: 800; letter-spacing: .12em; text-decoration: none; }
+.voltar { display: inline-flex; color: var(--cor-azul); }
+.voltar__icone { width: var(--icone-voltar-tamanho); height: var(--icone-voltar-tamanho); }
 
-.botao { padding: var(--espaco-3) var(--espaco-5); border: 0; border-radius: var(--raio-pequeno); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-azul); font: 700 var(--fonte-tamanho-2) var(--fonte-base); cursor: pointer; }
+.logo-topo { position: absolute; top: var(--espaco-7); left: var(--espaco-7); color: var(--cor-texto); }
+.logo-topo__imagem { display: block; width: var(--logo-topo-largura); height: auto; }
+
+.botao { padding: var(--espaco-3) var(--espaco-5); border: 0; border-radius: var(--raio-pequeno); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-azul); font: 700 var(--fonte-tamanho-2) var(--fonte-base); cursor: pointer; display: inline-flex; align-items: center; gap: var(--espaco-3); }
+.botao__icone { width: var(--icone-botao-tamanho); height: var(--icone-botao-tamanho); flex: 0 0 auto; }
 .botao:active { box-shadow: var(--sombra-pressionada); }
 .botao:disabled { color: var(--cor-texto-2); box-shadow: var(--sombra-pressionada); cursor: progress; }
 
@@ -96,6 +104,7 @@ a { color: var(--cor-azul); }
 .solicitacao__corpo { white-space: pre-wrap; margin: var(--espaco-6) 0 0; overflow-wrap: anywhere; }
 
 @media (max-width: 760px) {
+  .logo-topo { position: static; display: block; width: max-content; margin: var(--espaco-6) var(--espaco-5) 0; }
   .marca { flex-direction: column; gap: var(--espaco-6); text-align: center; }
 }
 @media (max-width: 600px) { .pagina { padding: var(--espaco-6) var(--espaco-5) var(--espaco-10); } }

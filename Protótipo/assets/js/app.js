@@ -41,6 +41,7 @@ const pegarIniciais = (nome) => (nome || '?').split(/\s+/).slice(0, 2).map((p) =
 
 const raiz = document.getElementById('conteudo');
 const botaoBuscar = document.getElementById('buscar');
+const textoBuscar = botaoBuscar.querySelector('.botao__texto');
 
 function mostrarVazio() {
   raiz.append(criarElemento('p', { class: 'vazio' }, 'Nenhum e-mail recebido.'));
@@ -66,7 +67,7 @@ function mostrarErro(erro) {
 // Busca de novo no leitor sem recarregar a página (RF-08). Também faz a primeira carga.
 function buscarSolicitacao() {
   botaoBuscar.disabled = true;
-  botaoBuscar.textContent = 'Buscando…';
+  textoBuscar.textContent = 'Buscando…';
   raiz.setAttribute('aria-busy', 'true');
   carregarEmails().then((dados) => {
     raiz.replaceChildren();
@@ -78,7 +79,7 @@ function buscarSolicitacao() {
   }).finally(() => {
     raiz.removeAttribute('aria-busy');
     botaoBuscar.disabled = false;
-    botaoBuscar.textContent = 'Buscar solicitação';
+    textoBuscar.textContent = 'Buscar solicitação';
   });
 }
 
