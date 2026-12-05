@@ -13,6 +13,10 @@
 | Caixa de teste | Conta Gmail pessoal usada só para testes. |
 | App da web | Forma de publicar um Apps Script com um link (`/exec`). |
 | JSONP | Resposta em forma de chamada de função, que deixa a página aberta por duplo clique ler o leitor. |
+| Modo exemplo | Funcionamento da tela sem leitor: com `leitorUrl` vazio, ela mostra um e-mail fictício (RF-07). |
+| Buscar solicitação | Botão da tela Solicitação que lê a caixa de novo sem recarregar a página (RF-08). |
+| Teste de leitura | Teste do RF-08: apagar o e-mail no Gmail e buscar de novo; ele precisa sumir da tela. |
+| Critério de pronto | Lista de 7 itens que uma peça precisa cumprir para contar como pronta (ADR-11). |
 | MVP | Versão mínima, feita para provar que a lógica funciona. |
 | BEM | Padrão de nomes de classe CSS: `bloco__elemento--variacao`. |
 | Acessibilidade | Capacidade de pessoas com deficiência usarem o sistema. Piso: ISO/IEC 40500 nível AA (ADR-12). |

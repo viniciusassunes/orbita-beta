@@ -14,7 +14,7 @@ Fonte: gerado no Gemini, 05/12/2026.
 |---|---|---|---|
 | Local | Mac do dono do projeto; capa e tela abertas por duplo clique. | nenhum: `leitorUrl` vazio, modo exemplo fictício. | existe |
 | Teste | Gmail pessoal de teste + leitor publicado como app da web. | `leitorUrl` com o link do leitor de teste. | existe (o único com leitor) |
-| Real | Caixa dedicada a solicitações. | definido pela equipe de tecnologia. | pendente (ver ADR-02) |
+| Real | Caixa dedicada a solicitações. | definido pela equipe de tecnologia. | sem insumo (ver ADR-02 e ADR-13) |
 
 ## Regra de configuração
 Tudo o que muda de um ambiente para outro é **configuração, nunca código** (ADR-10).

@@ -1,5 +1,11 @@
 # Como rodar
 
+## 0 · Pegar os arquivos
+O código está no repositório `viniciusassunes/orbita-beta` no GitHub (público). Três itens ficam fora do Git (ver `.gitignore`):
+- `Protótipo/assets/js/config.js`: tem o link real do leitor. Crie a partir de `config.exemplo.js` (passo 2).
+- `Protótipo/assets/fonts/monument-extended-light.ttf`: fonte comercial. Sem ela, a frase da capa e o botão usam uma fonte sem serifa do sistema.
+- `Documentação/ARQUIVO-TEMPORARIO.md`: material antigo, só local.
+
 ## 1 · Pôr o leitor no ar
 1. Entre em script.google.com com a conta Gmail de **teste**.
 2. Crie um projeto novo e cole todo o conteúdo de `Protótipo/apps-script/Codigo.gs` no editor. Salve.
@@ -11,16 +17,20 @@
 Ao mudar o código: Implantar → Gerenciar implantações → editar → **Nova versão**. O endereço continua o mesmo.
 
 ## 2 · Apontar a tela para o leitor
-Arquivo:
+1. Se `config.js` não existir, copie `Protótipo/assets/js/config.exemplo.js` com o nome `config.js`, na mesma pasta.
+2. Arquivo:
 `Protótipo/assets/js/config.js`
+3. Cole o endereço em `leitorUrl`. Se ficar vazio, a tela mostra o exemplo fictício.
 
-Cole o endereço em `leitorUrl`. Se ficar vazio, a tela mostra o exemplo fictício.
+Nunca suba o `config.js` para o GitHub: o repositório é público e o link devolve os e-mails (R-01).
 
 ## 3 · Abrir a capa e a tela
 1. Abra a capa, `Protótipo/entrada.html`, com duplo clique.
-2. Clique em Solicitação. Deve aparecer o e-mail de teste mais recente com palavra-chave.
+2. Clique no atalho Solicitação. Deve aparecer o e-mail de teste mais recente com palavra-chave.
+3. Para buscar de novo sem recarregar a página, clique em "Buscar solicitação".
+4. Para voltar à capa, clique no logo ou na seta de voltar.
 
 ## 4 · Depois da apresentação
 Desative a implantação (ver R-01 em `arquitetura/09-questoes-em-aberto-e-riscos.md`).
 
-Estado: o passo a passo completo no Gmail real está pendente (ver R-03).
+Estado: passo a passo usado no teste de 05/12/2026 com a caixa de teste (RF-04 comprovado).

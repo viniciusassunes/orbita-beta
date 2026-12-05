@@ -7,7 +7,10 @@
 ## O que já existe no código (não avaliado)
 - Foco visível em links (contorno azul).
 - Idioma da página definido como pt-BR.
-- Logo com nome acessível ("ÓRBITA"); avatar escondido de leitores de tela.
+- Logo com nome acessível ("ÓRBITA") na capa; avatar escondido de leitores de tela.
+- Na Solicitação: logo do topo e seta de voltar com `aria-label` ("ÓRBITA, ir para a capa" e "Voltar para a capa"); ícones com `aria-hidden`.
+- Botão "Buscar solicitação" é um `<button>` de verdade (Tab e Enter); fica desativado enquanto busca.
+- Área do e-mail com `aria-live="polite"` e `aria-busy` durante a busca, para o leitor de tela anunciar o conteúdo novo.
 
 ## Critérios de avaliação
 - **Acessibilidade (piso):** RNF-09 a RNF-14, na ISO/IEC 40500 nível AA. O estado de cada um está em `../requisitos/07-verificacao-e-evidencias.md`.

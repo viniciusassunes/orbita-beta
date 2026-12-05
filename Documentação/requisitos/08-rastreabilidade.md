@@ -10,7 +10,7 @@
 | RN-01, RN-02, RN-05 | RF-02 | Leitor · `tem_palavra_`, `normalizar_`, `PALAVRAS_CHAVE` | `07` · RF-02 |
 | RN-05 | RF-03 | Leitor · `doGet` | `07` · RF-03 |
 | RN-04 | RF-04 | Tela Solicitação · `mostrarSolicitacao` · dicionário de dados (`09`) | `07` · RF-04 |
-| — | RF-05 | Capa (Entrada) e tela Solicitação · links | `07` · RF-05 |
+| — | RF-05 | Capa (Entrada) · atalho; tela Solicitação · logo do topo e seta de voltar | `07` · RF-05 |
 | — | RF-06 | Tela Solicitação · `mostrarVazio`, `mostrarErro`, `carregarEmails` | `07` · RF-06 |
 | — | RF-07 | Tela Solicitação · `carregarEmails`, `config.js` | `07` · RF-07 |
 | RN-04 | RF-08 | Tela Solicitação · botão `buscar` · `buscarSolicitacao` | `07` · RF-08 |

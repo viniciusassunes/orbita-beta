@@ -8,6 +8,6 @@
 |---|---|---|---|
 | Lógico | P-03 | blocos independentes de tecnologia (diagrama) | `04-visao-contexto.md` (Figura 1) |
 | Contexto | P-03 | diagrama de contexto + tabelas | `04-visao-contexto.md` |
-| Componentes | P-01, P-04 | diagrama de componentes + lista de funções | `05-visao-componentes.md` |
-| Fluxo | P-02, P-03 | sequência numerada (fluxograma) | `06-visao-fluxo.md` |
-| Ambientes | P-06 | tabela de ambientes + regra de configuração | `10-visao-ambientes.md` |
+| Componentes | P-01, P-04 | diagrama de componentes + lista de funções | `05-visao-componentes.md` (Figura 3) |
+| Fluxo | P-02, P-03 | sequência numerada (fluxograma) | `06-visao-fluxo.md` (Figura 4) |
+| Ambientes | P-06 | diagrama de ambientes + tabela + regra de configuração | `10-visao-ambientes.md` (Figura 6) |

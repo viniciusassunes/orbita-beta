@@ -8,8 +8,8 @@
 O sistema tem uma tela só, a Solicitação. A Entrada é capa (ADR-08).
 
 | Peça | Tipo | Arquivo | Conteúdo |
-|---|---|---|
-| Entrada | capa | `entrada.html` | Logo, frase "A cada movimento, caminhos se encontram." e o atalho Solicitação. |
+|---|---|---|---|
+| Entrada | capa | `entrada.html` | Logo e frase "A cada movimento, caminhos se encontram." lado a lado, e o atalho Solicitação (ícone de envelope e o texto "Solicitação recebida via e-mail."). |
 | Solicitação | tela | `solicitacao.html` | Logo da Órbita no canto superior esquerdo e seta de voltar (os dois levam à capa), botão "Buscar solicitação" com lupa e o cartão do e-mail. |
 
 ## Navegação
@@ -27,4 +27,5 @@ Na Solicitação, o botão "Buscar solicitação" busca o e-mail mais recente de
 ![Figura 5 — Fluxo de telas](img/fluxo-de-telas.svg)
 
 **Figura 5 — Fluxo de telas.** A Entrada aparece como capa; a única tela do sistema é a Solicitação.
+Pendente: a figura está desatualizada. Ainda mostra "← ÓRBITA" e não tem o botão "Buscar solicitação" nem o estado "Carregando". Aguarda a versão nova.
 Fonte: gerado no Gemini, 05/12/2026.
