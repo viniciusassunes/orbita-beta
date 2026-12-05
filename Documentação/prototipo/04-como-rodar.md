@@ -1,4 +1,8 @@
-# Como rodar
+# 04 · Como rodar o protótipo
+
+> **Para que serve:** passo a passo para pôr o protótipo no ar com as ferramentas do teste.
+> **Quem lê:** devs.
+> **Referência:** —
 
 ## 0 · Pegar os arquivos
 O código está no repositório `viniciusassunes/orbita-beta` no GitHub (público). Três itens ficam fora do Git (ver `.gitignore`):
@@ -31,6 +35,6 @@ Nunca suba o `config.js` para o GitHub: o repositório é público e o link devo
 4. Para voltar à capa, clique no logo ou na seta de voltar.
 
 ## 4 · Depois da apresentação
-Desative a implantação (ver R-01 em `arquitetura/09-questoes-em-aberto-e-riscos.md`).
+Desative a implantação (ver R-01 em `../arquitetura/09-questoes-em-aberto-e-riscos.md`).
 
 Estado: passo a passo usado no teste de 05/12/2026 com a caixa de teste (RF-04 comprovado).
