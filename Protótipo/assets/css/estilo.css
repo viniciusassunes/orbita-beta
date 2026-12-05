@@ -39,6 +39,9 @@
   --espaco-11: 56px;
 
   /* formas e sombras */
+  /* ícones */
+  --icone-tamanho: 28px;
+
   --raio: 20px;
   --raio-pequeno: 12px;
   --sombra-elevada: 8px 8px 20px var(--cor-sombra-escura), -8px -8px 20px var(--cor-sombra-clara);
@@ -53,7 +56,7 @@ a { color: var(--cor-azul); }
 
 /* ========== componentes ========== */
 .pagina { max-width: 760px; margin: 0 auto; padding: var(--espaco-9) var(--espaco-7) var(--espaco-11); }
-.pagina--estreita { max-width: 640px; }
+.pagina--capa { max-width: 1040px; }
 
 .voltar { display: inline-block; margin-bottom: var(--espaco-6); font-weight: 800; letter-spacing: .12em; text-decoration: none; }
 
@@ -65,10 +68,13 @@ a { color: var(--cor-azul); }
 /* ========== telas ========== */
 
 /* entrada */
-.logo { margin: var(--espaco-7) 0 var(--espaco-3); text-align: center; font-size: var(--fonte-tamanho-6); font-weight: 800; letter-spacing: .02em; }
-.logo__imagem { width: 100%; max-width: 390px; height: auto; }
-.frase { color: var(--cor-texto-2); margin: 0 0 var(--espaco-8); font-family: var(--fonte-marca); font-weight: 300; text-align: center; }
-.atalho { display: block; text-decoration: none; color: var(--cor-texto); }
+.marca { display: flex; align-items: center; justify-content: center; gap: var(--espaco-9); margin: var(--espaco-11) 0 var(--espaco-10); }
+.logo { margin: 0; flex: 0 0 auto; font-size: var(--fonte-tamanho-6); font-weight: 800; letter-spacing: .02em; }
+.logo__imagem { display: block; width: 280px; max-width: 100%; height: auto; }
+.frase { color: var(--cor-texto-2); margin: 0; font-family: var(--fonte-marca); font-weight: 300; font-size: var(--fonte-tamanho-6); line-height: 1; }
+.atalho { display: block; max-width: 480px; margin: 0 auto; text-decoration: none; color: var(--cor-texto); }
+.atalho__cabecalho { display: flex; align-items: center; gap: var(--espaco-4); margin-bottom: var(--espaco-1); }
+.atalho__icone { width: var(--icone-tamanho); height: var(--icone-tamanho); flex: 0 0 auto; color: var(--cor-texto); }
 .atalho__titulo { display: block; font-size: var(--fonte-tamanho-4); font-weight: 800; }
 .atalho__texto { color: var(--cor-texto-2); font-size: var(--fonte-tamanho-2); }
 .atalho:active { box-shadow: var(--sombra-pressionada); }
@@ -81,4 +87,8 @@ a { color: var(--cor-azul); }
 .solicitacao__meta { font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); }
 .solicitacao__corpo { white-space: pre-wrap; margin: var(--espaco-6) 0 0; overflow-wrap: anywhere; }
 
+@media (max-width: 760px) {
+  .marca { flex-direction: column; gap: var(--espaco-6); text-align: center; }
+  .frase { font-size: var(--fonte-tamanho-5); }
+}
 @media (max-width: 600px) { .pagina { padding: var(--espaco-6) var(--espaco-5) var(--espaco-10); } }

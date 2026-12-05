@@ -13,15 +13,16 @@ Fonte da verdade dos valores: `Protótipo/assets/css/estilo.css` (`:root`). Aqui
 | Fontes | `--fonte-base` (fonte do sistema), `--fonte-marca` (Monument Extended Light) | A da marca só na frase da Entrada. |
 | Tamanhos | `--fonte-tamanho-1` a `-6` | De rótulo a título. |
 | Espaços | `--espaco-1` a `-11` | Margens e respiros. |
+| Ícones | `--icone-tamanho` | Tamanho dos ícones em SVG (envelope do atalho). |
 | Forma | `--raio`, `--raio-pequeno`, `--sombra-elevada`, `--sombra-pressionada` | Cartões em relevo e o clique do atalho. |
 
 ## Componentes
 | Tipo | Componente (classe BEM) |
 |---|---|
-| Elementos simples | `logo` / `logo__imagem`, `frase`, `voltar`, `vazio`, `aviso` |
-| Componentes | `atalho` (`atalho__titulo`, `atalho__texto`), `cartao` |
+| Elementos simples | `marca` (logo e frase lado a lado; empilham em tela estreita), `logo` / `logo__imagem`, `frase`, `voltar`, `vazio`, `aviso` |
+| Componentes | `atalho` (`atalho__cabecalho`, `atalho__icone`, `atalho__titulo`, `atalho__texto`), `cartao` |
 | Bloco da tela | `solicitacao` (`__rotulo`, `__titulo`, `__remetente`, `__avatar`, `__meta`, `__corpo`) |
-| Layout | `pagina`, `pagina--estreita` |
+| Layout | `pagina`, `pagina--capa` |
 | Capa e tela | Entrada (capa), Solicitação (tela) |
 
 Convenção de nomes: ver ADR-06 em `../arquitetura/08-decisoes-e-justificativas.md`.
