@@ -22,4 +22,4 @@ O nome e o endereço reais das contas aparecem na tela Solicitação. Confirmado
 
 ## R-05 · Leitor sem resposta no celular
 Na simulação de celular do navegador, o leitor não respondeu em 20 s duas vezes (05/12/2026). No computador, respondeu normalmente.
-- **Estado:** a confirmar no celular real. Decisão [U] 05/12/2026: o dono do projeto testa no aparelho dele antes de qualquer investigação.
+- **Estado:** a confirmar no celular real. Decisão [U] 05/12/2026: fica no backlog (ver PAINEL).

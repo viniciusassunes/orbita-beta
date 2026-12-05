@@ -1,24 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 570" width="1340" height="570" role="img" aria-labelledby="titulo" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 570" width="1340" height="570" role="img" aria-labelledby="titulo">
   <title id="titulo">Órbita Beta (MVP) · Fluxo de telas</title>
 
   <defs>
     <style>
       .bg { fill: #F1F5F9; }
-      .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 28px; font-weight: 700; fill: #1E293B; text-anchor: middle; }
+      .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #1E293B; text-anchor: middle; }
       .screen-dark { fill: #08427B; stroke: #073B6F; stroke-width: 1.5; rx: 12; ry: 12; }
       .screen-mid { fill: #3B79B8; stroke: #2F669E; stroke-width: 1.5; rx: 12; ry: 12; }
       .state-card { fill: #52657A; stroke: #435466; stroke-width: 1.5; rx: 10; ry: 10; }
       .topbar-line { stroke: #FFFFFF; stroke-opacity: 0.25; stroke-width: 1; }
       .dot { fill: #FFFFFF; fill-opacity: 0.4; }
       .ui-pill { fill: #FFFFFF; fill-opacity: 0.16; stroke: #FFFFFF; stroke-opacity: 0.4; stroke-width: 1; rx: 6; ry: 6; }
+      .ui-card { fill: #FFFFFF; fill-opacity: 0.14; stroke: #FFFFFF; stroke-opacity: 0.42; stroke-width: 1.25; rx: 8; ry: 8; }
       .ui-area { fill: #FFFFFF; fill-opacity: 0.12; stroke: #FFFFFF; stroke-opacity: 0.45; stroke-width: 1.25; stroke-dasharray: 5 4; rx: 8; ry: 8; }
       .box-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
-      .state-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .state-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15.5px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
       .box-desc { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #EEF2F6; text-anchor: middle; }
-      .box-quote { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-style: italic; font-weight: 400; fill: #E2E8F0; text-anchor: middle; }
+      .box-quote-left { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-style: italic; font-weight: 400; fill: #E2E8F0; text-anchor: start; }
       .ui-text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #FFFFFF; text-anchor: middle; }
+      .ui-text-left { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #FFFFFF; text-anchor: start; }
       .arrow { stroke: #64748B; stroke-width: 1.75; fill: none; }
-      .arrow-label { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: #334155; text-anchor: middle; }
+      .arrow-label { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: #334155; text-anchor: middle; }
+      .icon-stroke { fill: none; stroke: #FFFFFF; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     </style>
 
     <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -30,88 +33,123 @@
   <rect class="bg" width="1340" height="570" />
 
   
-  <text class="title" x="670" y="56">Órbita Beta (MVP) · Fluxo de telas</text>
+  <text class="title" x="670" y="46">Órbita Beta (MVP) · Fluxo de telas</text>
 
   
   <g>
-    <rect class="screen-dark" x="50" y="175" width="290" height="270" />
+    <rect class="screen-dark" x="40" y="135" width="290" height="295" />
     
-    <circle class="dot" cx="70" cy="193" r="4" />
-    <circle class="dot" cx="84" cy="193" r="4" />
-    <circle class="dot" cx="98" cy="193" r="4" />
-    <line class="topbar-line" x1="50" y1="210" x2="340" y2="210" />
+    <circle class="dot" cx="60" cy="153" r="4" />
+    <circle class="dot" cx="74" cy="153" r="4" />
+    <circle class="dot" cx="88" cy="153" r="4" />
+    <line class="topbar-line" x1="40" y1="169" x2="330" y2="169" />
 
-    <text class="box-title" x="195" y="244">Entrada</text>
-
-    
-    <rect class="ui-pill" x="155" y="262" width="80" height="26" />
-    <text class="ui-text" x="195" y="279">Logo</text>
+    <text class="box-title" x="185" y="198">Entrada</text>
 
     
-    <text class="box-quote" x="195" y="316">"A cada movimento,</text>
-    <text class="box-quote" x="195" y="334">caminhos se encontram."</text>
+    <rect class="ui-pill" x="58" y="216" width="58" height="36" />
+    <text class="ui-text" x="87" y="239">Logo</text>
+
+    <text class="box-quote-left" x="128" y="230">"A cada movimento,</text>
+    <text class="box-quote-left" x="128" y="247">caminhos se encontram."</text>
 
     
-    <rect class="ui-pill" x="110" y="366" width="170" height="36" />
-    <text class="ui-text" x="195" y="389">Atalho: Solicitação</text>
+    <rect class="ui-card" x="58" y="276" width="254" height="128" />
+    
+    <g transform="translate(173, 294)">
+      <rect class="icon-stroke" x="0" y="2" width="24" height="17" rx="2" ry="2" />
+      <polyline class="icon-stroke" points="1,4 12,12 23,4" />
+    </g>
+    <text class="ui-text" x="185" y="340">Solicitação</text>
+    <text class="box-desc" x="185" y="366">Solicitação recebida</text>
+    <text class="box-desc" x="185" y="384">via e-mail.</text>
   </g>
 
   
-  <line class="arrow" x1="340" y1="272" x2="554" y2="272" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="450" y="258">clica no atalho Solicitação</text>
+  
+  <line class="arrow" x1="330" y1="245" x2="549" y2="245" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="442" y="233">clica no card Solicitação</text>
 
   
-  <line class="arrow" x1="560" y1="348" x2="346" y2="348" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="450" y="370">clica em ← ÓRBITA</text>
+  <line class="arrow" x1="555" y1="325" x2="336" y2="325" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="442" y="345">clica no logo ou na</text>
+  <text class="arrow-label" x="442" y="362">seta de voltar</text>
 
   
   <g>
-    <rect class="screen-mid" x="560" y="175" width="290" height="270" />
+    <rect class="screen-mid" x="555" y="135" width="300" height="295" />
     
-    <circle class="dot" cx="580" cy="193" r="4" />
-    <circle class="dot" cx="594" cy="193" r="4" />
-    <circle class="dot" cx="608" cy="193" r="4" />
-    <line class="topbar-line" x1="560" y1="210" x2="850" y2="210" />
+    <circle class="dot" cx="575" cy="153" r="4" />
+    <circle class="dot" cx="589" cy="153" r="4" />
+    <circle class="dot" cx="603" cy="153" r="4" />
+    <line class="topbar-line" x1="555" y1="169" x2="855" y2="169" />
 
-    <text class="box-title" x="705" y="244">Solicitação</text>
-
-    
-    <rect class="ui-pill" x="590" y="264" width="120" height="28" />
-    <text class="ui-text" x="650" y="283">← ÓRBITA</text>
+    <text class="box-title" x="705" y="198">Solicitação</text>
 
     
-    <rect class="ui-area" x="590" y="310" width="230" height="106" />
-    <text class="ui-text" x="705" y="368">Área do e-mail</text>
+    <rect class="ui-pill" x="573" y="212" width="124" height="28" />
+    <g transform="translate(583, 220)">
+      <line class="icon-stroke" x1="12" y1="6" x2="2" y2="6" />
+      <polyline class="icon-stroke" points="6,2 2,6 6,10" />
+    </g>
+    <text class="ui-text-left" x="605" y="231">Logo Órbita</text>
+
+    
+    <rect class="ui-pill" x="573" y="250" width="264" height="32" />
+    <g transform="translate(625, 258)">
+      <circle class="icon-stroke" cx="6.5" cy="6.5" r="5" />
+      <line class="icon-stroke" x1="10.5" y1="10.5" x2="14.5" y2="14.5" />
+    </g>
+    <text class="ui-text-left" x="649" y="271">Buscar solicitação</text>
+
+    
+    <rect class="ui-area" x="573" y="294" width="264" height="118" />
+    <text class="ui-text" x="705" y="358">Área do e-mail</text>
   </g>
 
   
-  <line class="arrow" x1="850" y1="310" x2="905" y2="310" />
-  <text class="arrow-label" x="878" y="298">estados</text>
-  <line class="arrow" x1="905" y1="165" x2="905" y2="455" />
-  <line class="arrow" x1="905" y1="165" x2="954" y2="165" marker-end="url(#arrowhead)" />
-  <line class="arrow" x1="905" y1="310" x2="954" y2="310" marker-end="url(#arrowhead)" />
-  <line class="arrow" x1="905" y1="455" x2="954" y2="455" marker-end="url(#arrowhead)" />
+  <path class="arrow" d="M 755 430 L 755 478 Q 755 486 747 486 L 663 486 Q 655 486 655 478 L 655 436" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="705" y="510">Buscar solicitação: busca de novo, sem recarregar</text>
+
+  
+  <line class="arrow" x1="855" y1="282" x2="915" y2="282" />
+  <text class="arrow-label" x="885" y="271">estados</text>
+
+  <line class="arrow" x1="915" y1="131" x2="915" y2="486" />
+  <line class="arrow" x1="915" y1="131" x2="959" y2="131" marker-end="url(#arrowhead)" />
+  <line class="arrow" x1="915" y1="252" x2="959" y2="252" marker-end="url(#arrowhead)" />
+  <line class="arrow" x1="915" y1="370" x2="959" y2="370" marker-end="url(#arrowhead)" />
+  <line class="arrow" x1="915" y1="486" x2="959" y2="486" marker-end="url(#arrowhead)" />
+
+  
+  
+  <g>
+    <rect class="state-card" x="965" y="80" width="335" height="102" />
+    <text class="state-title" x="1132.5" y="114">Carregando</text>
+    <text class="box-desc" x="1132.5" y="140">Botão mostra "Buscando…"</text>
+    <text class="box-desc" x="1132.5" y="159">e fica desativado</text>
+  </g>
 
   
   <g>
-    <rect class="state-card" x="960" y="102" width="330" height="126" />
-    <text class="state-title" x="1125" y="138">Com e-mail</text>
-    <text class="box-desc" x="1125" y="168">Rótulo, assunto, avatar com iniciais,</text>
-    <text class="box-desc" x="1125" y="188">remetente, data, destinatário e corpo</text>
+    <rect class="state-card" x="965" y="198" width="335" height="108" />
+    <text class="state-title" x="1132.5" y="234">Com e-mail</text>
+    <text class="box-desc" x="1132.5" y="261">Rótulo, assunto, avatar com iniciais,</text>
+    <text class="box-desc" x="1132.5" y="280">remetente, data, destinatário e corpo</text>
   </g>
 
   
   <g>
-    <rect class="state-card" x="960" y="255" width="330" height="110" />
-    <text class="state-title" x="1125" y="296">Sem e-mail</text>
-    <text class="box-desc" x="1125" y="326">"Nenhum e-mail recebido."</text>
+    <rect class="state-card" x="965" y="322" width="335" height="96" />
+    <text class="state-title" x="1132.5" y="361">Sem e-mail</text>
+    <text class="box-desc" x="1132.5" y="388">"Nenhum e-mail recebido."</text>
   </g>
 
   
   <g>
-    <rect class="state-card" x="960" y="395" width="330" height="120" />
-    <text class="state-title" x="1125" y="432">Erro</text>
-    <text class="box-desc" x="1125" y="460">"Não foi possível ler os e-mails agora."</text>
-    <text class="box-desc" x="1125" y="480">e o motivo</text>
+    <rect class="state-card" x="965" y="434" width="335" height="104" />
+    <text class="state-title" x="1132.5" y="468">Erro</text>
+    <text class="box-desc" x="1132.5" y="495">"Não foi possível ler os e-mails agora."</text>
+    <text class="box-desc" x="1132.5" y="514">e o motivo</text>
   </g>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyMjhjMGU2Yi1iZWM3LTQwZDUtOGQ0ZS0yMDhmOTliMTA4OTIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEI+QQYXLVXXax0aVIGb5zIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowMDNmZTEyYS1mNDMwLTQxNDEtYmMzNy01ODczYzg3YTQzZGJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoGK0A0GYvFlF8dw4ZlKwqpAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggRJBteiFkZYzLMGQ4KRjfmdM5rgF83XtMNponeQzhW9+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNvMNovHb6pKKSIZDQ5wXR8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGDIZFMWxtatHk5z0iLYtX6C76OM1hZPm9T6X/DNZrdVZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRahZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjIyOGMwZTZiLWJlYzctNDBkNS04ZDRlLTIwOGY5OWIxMDg5Mi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmM2MGM3YTAwLTI1YjktNGY5MS1hN2QyLTM2MzhlNDM4NTE1Y3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBEkG16IWRljMswZDgpGN+Z0zmuAXzde0w2mid5DOFb36JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggegISpM4NAo+ntCxRoC4XSTE91NaJoY0O0kIO80Qm2ZWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggcjvndabWtzEbSBfEbO1UA1KRZkElmA/TRHqM8xgimrZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKdI2gw9Qy187gyBpYy9+FwBZ3uOH6UujScBa6KdQdT2PlyYfQCMoi2Ix8tHbO9lu0sVrjlp8pYsNLjZAcbRjrk=</c2pa:manifest></metadata></svg>
+</svg>

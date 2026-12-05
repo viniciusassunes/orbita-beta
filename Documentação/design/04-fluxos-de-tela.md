@@ -26,6 +26,5 @@ Na Solicitação, o botão "Buscar solicitação" busca o e-mail mais recente de
 
 ![Figura 5 — Fluxo de telas](img/fluxo-de-telas.svg)
 
-**Figura 5 — Fluxo de telas.** A Entrada aparece como capa; a única tela do sistema é a Solicitação.
-Pendente: a figura está desatualizada. Ainda mostra "← ÓRBITA" e não tem o botão "Buscar solicitação" nem o estado "Carregando". Aguarda a versão nova.
+**Figura 5 — Fluxo de telas.** A Entrada aparece como capa; a única tela do sistema é a Solicitação, com o botão "Buscar solicitação" e quatro estados.
 Fonte: gerado no Gemini, 05/12/2026.

@@ -13,8 +13,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
    - ✅ Tela com o leitor real comprovada em 05/12/2026: a Solicitação mostrou o e-mail de teste mais recente (RF-04).
    - ✅ Teste de leitura comprovado em 05/12/2026: apagado o e-mail no Gmail, "Buscar solicitação" tirou ele da tela (RF-08).
    - ⏳ Pendente: teste do filtro com um e-mail sem palavra-chave, que não pode aparecer (RF-02).
-   - ⏳ Pendente: abrir a Solicitação no celular de verdade e clicar em "Buscar solicitação" (R-05).
-   - ⏳ Pendente: figuras novas para o fluxo de telas (Figura 5) e atualizar as Figuras 3 e 4 com o RF-08.
+   - ⏳ Pendente: atualizar as Figuras 3 e 4 com o RF-08.
 
 ## 📋 Backlog (aprovado, ainda não aplicado)
 1. **Catálogo de erros** nos requisitos: primeiro só na documentação; no código, depois e com aprovação dele.
@@ -23,9 +22,10 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
    - E03 · lista de palavras-chave vazia → o leitor recusa e devolve erro.
    - E04 · resposta inválida do leitor → "Erro ao ler os e-mails."
 2. **Palavras-chave como configuração:** tirar `PALAVRAS_CHAVE` do `Codigo.gs` (ADR-10). Exige reimplantar o leitor.
+3. **Leitor no celular (R-05):** testar a Solicitação num celular de verdade e clicar em "Buscar solicitação".
 
 ## 🔒 Decisões dele (vigentes)
 - Ver `arquitetura/08-decisoes-e-justificativas.md`.
 
 ## ⚠️ Riscos
-- Ver `arquitetura/09-questoes-em-aberto-e-riscos.md`. Aberto: R-05, leitor sem resposta no celular, a confirmar no celular real.
+- Ver `arquitetura/09-questoes-em-aberto-e-riscos.md`. Aberto: R-05, leitor sem resposta no celular, no backlog.
