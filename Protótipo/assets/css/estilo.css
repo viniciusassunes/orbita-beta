@@ -125,6 +125,8 @@ a { color: var(--cor-azul); }
 .resposta__formulario[hidden] { display: none; }
 .resposta__rotulo { font-size: var(--fonte-tamanho-1); letter-spacing: .08em; text-transform: uppercase; color: var(--cor-texto-2); font-weight: 700; }
 .resposta__ajuda { margin: 0; font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); overflow-wrap: anywhere; }
+.resposta__conferencia { margin: 0; font-size: var(--fonte-tamanho-1); color: var(--cor-texto-2); overflow-wrap: anywhere; } /* v4: De, Para e Assunto, só para conferência */
+.resposta__campo-destaque { color: var(--cor-azul); font-weight: 700; } /* De e Para: destaque por cor e peso juntos */
 .resposta__campo { width: 100%; min-height: var(--campo-altura-minima); padding: var(--espaco-5); border: 0; border-radius: var(--raio); background: var(--cor-fundo); box-shadow: var(--sombra-pressionada); color: var(--cor-texto); font: var(--fonte-tamanho-3)/1.5 var(--fonte-base); resize: vertical; }
 .resposta__campo[aria-invalid="true"] { outline: 2px solid var(--cor-azul); }
 .resposta__situacao { margin: 0; font-size: var(--fonte-tamanho-2); }

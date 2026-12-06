@@ -166,6 +166,19 @@ function montarEnderecoResposta(m, texto) {
   return montarEnderecoGmail(partes);
 }
 
+// Linha de conferência da resposta: De (conta que responde, se configurada), Para e Assunto, com De e Para em destaque [U].
+function montarConferencia(m) {
+  const conta = ((window.ORBITA_CONFIG || {}).contaResposta || '').trim();
+  const campos = [['De', conta], ['Para', m.de_email], ['Assunto', montarAssuntoResposta(m.assunto)]].filter(([, valor]) => valor);
+  const linha = criarElemento('p', { class: 'resposta__conferencia' });
+  campos.forEach(([rotulo, valor], i) => {
+    if (i) linha.append(' · ');
+    if (rotulo === 'Assunto') linha.append(rotulo + ': ' + valor);   // assunto fica discreto
+    else linha.append(criarElemento('span', { class: 'resposta__campo-destaque' }, rotulo + ': ' + valor));
+  });
+  return linha;
+}
+
 function mostrarResposta(m) {
   const abrir = criarElemento('button', { class: 'botao botao--largo', type: 'button' });
   abrir.innerHTML = ICONE_RESPONDER;   // só o ícone fixo; o texto entra como texto
@@ -181,10 +194,10 @@ function mostrarResposta(m) {
   const cancelar = criarElemento('button', { class: 'botao botao--secundario', type: 'button' }, 'Cancelar');
   const formulario = criarElemento('form', { class: 'resposta__formulario', novalidate: '' },
     criarElemento('label', { class: 'resposta__rotulo', for: 'resposta-texto' }, 'Resposta'),
+    // Texto para o usuário [U] 06/12/2026; Para e Assunto ficam numa linha pequena, só para conferência.
     criarElemento('p', { class: 'resposta__ajuda', id: 'resposta-ajuda' },
-      'Para: ' + m.de_email + ' · Assunto: ' + montarAssuntoResposta(m.assunto) +
-      '. Ao clicar em "Responder via e-mail", o seu e-mail abre numa nova aba com a resposta pronta. Confira e envie por lá.' +
-      ' No fim do e-mail vai a pergunta "Sua demanda foi entregue?", com os links Sim e Não para o solicitante responder.'),
+      'Escreva sua resposta abaixo. A resposta será enviada pela sua caixa de e-mail.'),
+    montarConferencia(m),
     campo, situacao,
     criarElemento('div', { class: 'resposta__acoes' }, enviar, marcar, cancelar), informacao, sucesso);
   formulario.hidden = true;
