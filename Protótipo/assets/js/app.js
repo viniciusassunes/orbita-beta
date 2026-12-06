@@ -344,7 +344,7 @@ function buscarSolicitacao(avisoFinal) {
         mostrarResposta(maisRecente);   // sem e-mail na tela, a seção de resposta não aparece (RF-09)
         mostrarEncerrar(maisRecente);
       }
-      if (typeof avisoFinal === 'string') areaResposta.append(criarElemento('section', { class: 'resposta' },
+      if (typeof avisoFinal === 'string') areaResposta.append(criarElemento('section', { class: 'resposta resposta--aviso' },
         criarElemento('p', { class: 'resposta__sucesso', role: 'status' }, avisoFinal)));
     } else {
       mostrarVazio();

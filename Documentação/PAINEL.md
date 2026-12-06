@@ -30,6 +30,9 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - Na tela, botão **"Encerrar demanda"** com justificativa obrigatória; vale como o último evento (mesma regra da entrega: vale o mais recente) e fica registrado: a justificativa e que a demanda foi encerrada.
 - Na tela, a faixa "encerrada" usa o mesmo verde da "entregue": para o sistema, as duas são sucesso. É mecânica de tela, por enquanto, não regra conceitual [U] 06/12/2026.
 - A equipe pode encerrar **qualquer** demanda, inclusive a contestada. Encerrou, está encerrado: sem exceção [U] 06/12/2026.
+- Decisão [U] 06/12/2026 20:15: o solicitante confirma pelos **dois jeitos**: os links da v3 (e-mail separado, ligado pelo código) ou escrevendo Sim ou Não em resposta ao e-mail da equipe. O primeiro Sim, de qualquer um dos dois, encerra.
+- Decisão [U] 06/12/2026 20:17: quando a equipe encerra, o solicitante recebe o e-mail de encerramento **com a justificativa** (cópia para a caixa).
+- Decisão [U] 06/12/2026 20:39: os campos calculados pelo leitor (v3: `entrega`, `entrega_em`; v4: `estado`, `encerrada_em`, `encerrada_por`, `justificativa`, `primeiro_sim_em`) são **elementos internos e temporários**: existem só para validar a funcionalidade, não aparecem ao usuário como campos (a tela mostra só a faixa) e não são gravados em lugar nenhum. Campo ou situação novos só depois de debater com o dono do projeto.
 - Decisão [U] 06/12/2026 19:53: o leitor deixa de ser **somente leitura** na v4 (ganha permissão de enviar e checa a caixa sozinho). Substitui a regra de 05/12 (RN-03 muda na v4).
 
 ## 📋 Backlog (aprovado, ainda não aplicado)

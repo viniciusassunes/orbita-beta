@@ -66,7 +66,7 @@ a { color: var(--cor-azul); }
 :focus-visible { outline: 3px solid var(--cor-azul); outline-offset: 3px; }
 
 /* ========== componentes ========== */
-.pagina { max-width: 760px; margin: 0 auto; padding: var(--espaco-9) var(--espaco-7) var(--espaco-11); }
+.pagina { max-width: 880px; margin: 0 auto; padding: var(--espaco-9) var(--espaco-7) var(--espaco-11); }
 .pagina--capa { max-width: 1040px; }
 
 .barra { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); margin-bottom: var(--espaco-6); }
@@ -116,6 +116,10 @@ a { color: var(--cor-azul); }
 
 /* resposta (versão 2: abaixo do cartão da solicitação) */
 .resposta { margin-top: var(--espaco-7); }
+/* ações abaixo do cartão (versão 4): Responder e Encerrar lado a lado; o formulário aberto e o aviso ocupam a linha toda */
+.acoes { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--espaco-6); margin-top: var(--espaco-7); }
+.acoes > .resposta { flex: 1 1 0; min-width: 300px; margin-top: 0; }
+.acoes > .resposta:has(.resposta__formulario:not([hidden])), .acoes > .resposta--aviso { flex-basis: 100%; }
 .resposta__formulario { display: flex; flex-direction: column; gap: var(--espaco-4); }
 .resposta__formulario[hidden] { display: none; }
 .resposta__rotulo { font-size: var(--fonte-tamanho-1); letter-spacing: .08em; text-transform: uppercase; color: var(--cor-texto-2); font-weight: 700; }
