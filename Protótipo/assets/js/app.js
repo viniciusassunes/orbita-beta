@@ -69,12 +69,15 @@ function mostrarSolicitacao(m) {
 
 /* ---------- Confirmação de entrega (versão 3: RF-12 a RF-14, RN-10 a RN-12) ---------- */
 
-// Ícones da faixa de entrega: pessoa + sinal (relógio = aguardando, check = validada, x = contestada).
-// Desenho base: ícone "pessoa com relógio" enviado pelo dono do projeto; check e x seguem o mesmo traço.
+// Ícones da faixa: uma FORMA própria para cada mensagem [U] 06/12/2026, no traço fino dos botões.
+// recebida = bandeja de entrada · sem (aguardando) = ampulheta · sim (validada) = círculo com check
+// nao (contestada) = triângulo de alerta · encerrada = caixa de arquivo (a mesma do botão Encerrar).
 const ICONES_ENTREGA = {
-  sem: '<svg class="entrega__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="m9 10c-2.757 0-5-2.243-5-5s2.243-5 5-5 5 2.243 5 5-2.243 5-5 5zm0-9c-2.206 0-4 1.794-4 4s1.794 4 4 4 4-1.794 4-4-1.794-4-4-4z"></path><path d="m9.08 21h-8.58c-.276 0-.5-.224-.5-.5v-4c0-2.481 2.019-4.5 4.5-4.5h5.76c.276 0 .5.224.5.5s-.224.5-.5.5h-5.76c-1.93 0-3.5 1.57-3.5 3.5v3.5h8.08c.276 0 .5.224.5.5s-.224.5-.5.5z"></path><path d="m17.5 24c-3.584 0-6.5-2.916-6.5-6.5s2.916-6.5 6.5-6.5 6.5 2.916 6.5 6.5-2.916 6.5-6.5 6.5zm0-12c-3.032 0-5.5 2.468-5.5 5.5s2.468 5.5 5.5 5.5 5.5-2.468 5.5-5.5-2.468-5.5-5.5-5.5z"></path><path d="m19.5 20c-.128 0-.256-.049-.354-.146l-2-2c-.093-.094-.146-.221-.146-.354v-3c0-.276.224-.5.5-.5s.5.224.5.5v2.793l1.854 1.854c.195.195.195.512 0 .707-.098.097-.226.146-.354.146z"></path></svg>',
-  sim: '<svg class="entrega__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="m9 10c-2.757 0-5-2.243-5-5s2.243-5 5-5 5 2.243 5 5-2.243 5-5 5zm0-9c-2.206 0-4 1.794-4 4s1.794 4 4 4 4-1.794 4-4-1.794-4-4-4z"></path><path d="m9.08 21h-8.58c-.276 0-.5-.224-.5-.5v-4c0-2.481 2.019-4.5 4.5-4.5h5.76c.276 0 .5.224.5.5s-.224.5-.5.5h-5.76c-1.93 0-3.5 1.57-3.5 3.5v3.5h8.08c.276 0 .5.224.5.5s-.224.5-.5.5z"></path><path d="m17.5 24c-3.584 0-6.5-2.916-6.5-6.5s2.916-6.5 6.5-6.5 6.5 2.916 6.5 6.5-2.916 6.5-6.5 6.5zm0-12c-3.032 0-5.5 2.468-5.5 5.5s2.468 5.5 5.5 5.5 5.5-2.468 5.5-5.5-2.468-5.5-5.5-5.5z"></path><path d="M14.8 17.7l1.8 1.8 3.6-3.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-  nao: '<svg class="entrega__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="m9 10c-2.757 0-5-2.243-5-5s2.243-5 5-5 5 2.243 5 5-2.243 5-5 5zm0-9c-2.206 0-4 1.794-4 4s1.794 4 4 4 4-1.794 4-4-1.794-4-4-4z"></path><path d="m9.08 21h-8.58c-.276 0-.5-.224-.5-.5v-4c0-2.481 2.019-4.5 4.5-4.5h5.76c.276 0 .5.224.5.5s-.224.5-.5.5h-5.76c-1.93 0-3.5 1.57-3.5 3.5v3.5h8.08c.276 0 .5.224.5.5s-.224.5-.5.5z"></path><path d="m17.5 24c-3.584 0-6.5-2.916-6.5-6.5s2.916-6.5 6.5-6.5 6.5 2.916 6.5 6.5-2.916 6.5-6.5 6.5zm0-12c-3.032 0-5.5 2.468-5.5 5.5s2.468 5.5 5.5 5.5 5.5-2.468 5.5-5.5-2.468-5.5-5.5-5.5z"></path><path d="M15.5 15.5l4 4M19.5 15.5l-4 4" fill="none" stroke="currentColor" stroke-linecap="round"></path></svg>'
+  recebida: '<svg class="entrega__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5 5.6 6a1.5 1.5 0 0 1 1.4-1h10a1.5 1.5 0 0 1 1.4 1L21 13.5V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"></path><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"></path></svg>',
+  sem: '<svg class="entrega__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12"></path><path d="M7 3v3.5a5 5 0 0 0 2.2 4.1L12 12l2.8-1.4A5 5 0 0 0 17 6.5V3"></path><path d="M7 21v-3.5a5 5 0 0 1 2.2-4.1L12 12l2.8 1.4a5 5 0 0 1 2.2 4.1V21"></path></svg>',
+  sim: '<svg class="entrega__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12.5 2.8 2.8L16.5 9.5"></path></svg>',
+  nao: '<svg class="entrega__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21.5 20h-19z"></path><path d="M12 10v4.5"></path><path d="M12 17.3v.1"></path></svg>',
+  encerrada: '<svg class="entrega__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path><path d="M10 13h4"></path></svg>'
 };
 
 // RF-14: situação da entrega, dita pelo solicitante, numa faixa acima do cartão. Ícone + linha principal + linha pequena.
@@ -84,7 +87,7 @@ const SITUACOES_ENTREGA = {
   // Antes de a equipe responder [U] 06/12/2026: só a chegada, com data e hora da solicitação.
   recebida: { principal: 'Última solicitação recebida.', detalhe: (data, m) => 'Recebida em ' + formatarData(m.data) + '.' },
   sem: { principal: 'Aguardando a confirmação do solicitante.', detalhe: () => 'Depois que a resposta é enviada, cabe ao solicitante validar ou contestar a entrega.' },
-  // Versão 4 (RF-18): encerrada vale acima de tudo. Mesmo verde da entrega validada: as duas são sucesso.
+  // Versão 4 (RF-18): encerrada vale acima de tudo. Azul-escuro da marca [U] 06/12/2026 (substitui "mesmo verde da validada").
   encerrada: { principal: 'Demanda encerrada.', detalhe: (data, m) => m.encerrada_por === 'equipe'
     ? 'Encerrada pela equipe em ' + data + '. Justificativa: ' + (m.justificativa || '')
     : 'Encerrada em ' + data + ', depois que o solicitante validou a entrega.' }
@@ -99,7 +102,7 @@ function montarEntrega(m) {
   const situacao = SITUACOES_ENTREGA[chave];
   const quando = estaEncerrada(m) ? m.encerrada_em : m.entrega_em;
   const faixa = criarElemento('div', { class: 'entrega entrega--' + chave });
-  faixa.innerHTML = ICONES_ENTREGA[chave === 'encerrada' ? 'sim' : chave === 'recebida' ? 'sem' : chave];   // só o ícone fixo; o texto entra como texto
+  faixa.innerHTML = ICONES_ENTREGA[chave];   // só o ícone fixo; o texto entra como texto
   faixa.append(criarElemento('div', { class: 'entrega__texto' },
     criarElemento('p', { class: 'entrega__principal' }, situacao.principal),
     criarElemento('p', { class: 'entrega__detalhe' }, situacao.detalhe(quando ? formatarData(quando) : '', m))));

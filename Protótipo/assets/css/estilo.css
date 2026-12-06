@@ -151,6 +151,6 @@ a { color: var(--cor-azul); }
 .entrega__detalhe { margin: 0; /* v4: sem espaço acima [U] */ font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); }
 .entrega--sim { background: var(--cor-verde); color: var(--cor-verde-texto); }
 .entrega--sim .entrega__icone { color: var(--cor-verde-texto); }
-/* encerrada (versão 4): mesmo verde da entrega validada; para o sistema, as duas são sucesso */
-.entrega--encerrada { background: var(--cor-verde); color: var(--cor-verde-texto); }
-.entrega--encerrada .entrega__icone { color: var(--cor-verde-texto); }
+/* encerrada (versão 4): azul-escuro da marca, texto claro [U] (antes: mesmo verde da validada) */
+.entrega--encerrada { background: var(--cor-texto); color: var(--cor-fundo); }
+.entrega--encerrada .entrega__icone, .entrega--encerrada .entrega__detalhe { color: var(--cor-fundo); }
