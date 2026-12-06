@@ -278,7 +278,8 @@ function enviarEncerramento_(id, por, justificativa, quando) {
     : 'Você confirmou a entrega em ' + formatarDataEmail_(quando) + '. Por isso, esta demanda foi encerrada.';
   var link = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(caixa) +
     '&su=' + encodeURIComponent(assuntoNovaDemanda_()) +
-    '&body=' + encodeURIComponent('Nova solicitação para o departamento ' + lerDepartamento_() + '.\n\n');
+    // Cursor do Gmail fica sempre no início do corpo: linhas em branco primeiro (lugar de escrever), recado no fim [U].
+    '&body=' + encodeURIComponent('\n\n\nNova solicitação para o departamento ' + lerDepartamento_() + '.');
   // Texto puro: é o que o leitor lê (marca, justificativa, código). HTML: o mesmo texto, com o link escondido atrás de
   // "Abrir nova solicitação" no lugar do endereço longo (v4 [U]: o link cru ficava feio).
   var corpo = MARCA_ENCERRAMENTO + '\n\n' + motivo + '\n\n' +
