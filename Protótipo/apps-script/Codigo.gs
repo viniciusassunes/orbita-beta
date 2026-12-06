@@ -279,7 +279,8 @@ function enviarEncerramento_(id, por, justificativa, quando) {
   var link = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(caixa) +
     '&su=' + encodeURIComponent(assuntoNovaDemanda_()) +
     // Cursor do Gmail fica sempre no início do corpo: linhas em branco primeiro (lugar de escrever), recado no fim [U].
-    '&body=' + encodeURIComponent('\n\n\nNova solicitação para o departamento ' + lerDepartamento_() + '.');
+    // O Gmail apara quebras de linha no INÍCIO do corpo; o espaço invisível (\u00A0) na 1ª linha segura as linhas em branco.
+    '&body=' + encodeURIComponent('\u00A0\n\n\nNova solicitação para o departamento ' + lerDepartamento_() + '.');
   // Texto puro: é o que o leitor lê (marca, justificativa, código). HTML: o mesmo texto, com o link escondido atrás de
   // "Abrir nova solicitação" no lugar do endereço longo (v4 [U]: o link cru ficava feio).
   var corpo = MARCA_ENCERRAMENTO + '\n\n' + motivo + '\n\n' +
