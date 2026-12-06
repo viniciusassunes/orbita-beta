@@ -10,7 +10,7 @@
  * para a caixa. Esse e-mail é o registro: o leitor o reconhece pela primeira linha "Demanda encerrada.".
  * Roda sozinho pela função processarEncerramentos (acionador de tempo). Não apaga, não move e não marca como lido.
  * Versão 5: liga a solicitação ao número da CAU (sistema de atendimento da tecnologia). A CAU chega depois, como
- * e-mail com "CAU <número>" no assunto e o mesmo texto do pedido. Ela nunca é solicitação (RN-19); o leitor a liga
+ * e-mail com a chave "CAU-<número>" no assunto e o mesmo texto do pedido. Ela nunca é solicitação (RN-19); o leitor a liga
  * à solicitação cujo texto está contido no texto da CAU (RN-20). Só leitura: nada muda na caixa.
  */
 var LIMITE = 20;       // quantidade máxima de conversas por busca (RF-01)
@@ -89,7 +89,7 @@ function testarCaus() {
   });
   Logger.log('Solicitações: ' + r.itens.length);
   r.itens.forEach(function (i) {
-    Logger.log(JSON.stringify({ assunto: i.assunto, data: i.data, cau: i.cau || 'ainda sem número' }));
+    Logger.log(JSON.stringify({ assunto: i.assunto, data: i.data, cau: i.cau || 'registro não identificado' }));
   });
 }
 
@@ -156,10 +156,11 @@ function ehConfirmacao_(assunto) {
   return normalizar_(assunto).trim().indexOf(normalizar_(PREFIXO_CONFIRMACAO)) === 0;
 }
 
-// v5 (RN-19): e-mail de CAU = assunto com a palavra "CAU" seguida de espaço ou dois-pontos e do número (só dígitos).
-// Ex.: "CAU 12345 · Pedido de reunião". Devolve o número, ou null se não for CAU. Sem diferenciar maiúsculas.
+// v5 (RN-19): e-mail de CAU = assunto com a chave "CAU-<número>": CAU, traço e o número (só dígitos), sem espaço.
+// Ex.: "CAU-12345 · Pedido de reunião". Formato SUPOSTO para o teste [U]; o formato real e o critério real
+// (e-mail vindo da caixa do sistema que cria a CAU) ficam a definir. Devolve o número, ou null. Sem diferenciar maiúsculas.
 function numeroCau_(assunto) {
-  var r = /(?:^|[^a-z0-9])cau[:\s]+(\d+)(?![0-9])/.exec(normalizar_(assunto));
+  var r = /(?:^|[^a-z0-9])cau-(\d+)(?![0-9])/.exec(normalizar_(assunto));
   return r ? r[1] : null;
 }
 

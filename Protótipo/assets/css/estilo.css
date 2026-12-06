@@ -1,6 +1,8 @@
 /* ÓRBITA · estilo único das telas.
    Convenção: classes em BEM (bloco__elemento--variacao); cores, fontes e espaços só nas variáveis do :root. */
 
+/* Outfit: texto corrido (v5 [U]). Licença livre SIL OFL 1.1 (arquivo OFL-outfit.txt ao lado), hospedada aqui, sem serviço externo. */
+@font-face { font-family: 'Outfit'; src: url('../fonts/outfit.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Monument Extended'; src: url('../fonts/monument-extended-light.ttf') format('truetype'); font-weight: 300; }
 
 :root {
@@ -16,7 +18,7 @@
   --cor-sombra-clara: #FAFBFE;
 
   /* fontes */
-  --fonte-base: -apple-system, "Segoe UI", system-ui, sans-serif;
+  --fonte-base: 'Outfit', -apple-system, "Segoe UI", system-ui, sans-serif; /* v5 [U]: Outfit no texto corrido; botões seguem na fonte da marca */
   --fonte-marca: 'Monument Extended', sans-serif;
   --fonte-tamanho-1: 12px;
   --fonte-tamanho-2: 14px;

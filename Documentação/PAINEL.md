@@ -19,7 +19,8 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - ✅ **Versão 2 fechada** (06/12/2026, commit 017880a): resposta rústica, T-11 a T-19 em `prototipo/03-testes-realizados.md` (10 descobertas do Gmail).
 - ✅ **Versão 3 fechada** (06/12/2026; em construção: commit a5bae68; fechamento: commit cc42eda): confirmação de entrega, T-22 a T-24 em `prototipo/03-testes-realizados.md`. O leitor foi corrigido no T-22 (busca com e sem acento, remetente decodificado: R-17).
 - ✅ **Versão 4 fechada** (06/12/2026; commits 97bb731, fd4f74c, 6f1ff3f, c724f2e, 30f7145, 4d39dc3, c254598, 56b486a; fechamento: este commit): encerramento da demanda, T-25 a T-29 na ficha `operacao/versoes/v4.md`, diagramas `v4-fluxo` e `v4-estados`.
-1. **Começar por aqui:** planejar a versão 5 (escopo a definir com o dono do projeto). Documentação enxuta (ADR-19): PAINEL + ficha `operacao/versoes/v5.md` + diagramas da versão (mínimo 1).
+- 🔧 **Versão 5 em construção** (06/12/2026): ligar a demanda ao número da CAU (sistema de atendimento da tecnologia). Escopo [U]: só a CAU. Código no protótipo; testes T-30 em diante.
+1. **Começar por aqui:** testar a versão 5 (T-30). Documentação enxuta (ADR-19): PAINEL + ficha `operacao/versoes/v5.md` + diagramas da versão (mínimo 1).
 2. Operação: o acionador de teste deve ficar em 5 min (ou ser apagado) fora das sessões de teste; em 1 min, estoura a cota diária da conta comum.
 3. Risco do ambiente de teste: a conta pessoal (solicitante) está com o armazenamento quase cheio; se encher, os envios param.
 4. Pendências da v2 que não bloquearam o fechamento: T-20 (texto novo do E03), T-21 (marcar como respondida), passo 2 do T-18. Revisão da v2 com as figuras 1 a 6 e P1 a P4 atualizadas: 06/12/2026, commit 4c4498b.
@@ -40,7 +41,15 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 ## 📐 Fechamento de ciclo [U] 06/12/2026 22:41
 - A documentação completa (os documentos ISO, as demais figuras, o Diário e o design/05) só será feita se a equipe quiser dar continuidade ao projeto. Até lá, cada versão tem só PAINEL + ficha + diagramas da versão (mínimo 1, sem limite).
 
+## 🧭 Versão 5 · decisões já tomadas [U] 06/12/2026
+- A demanda precisa ser ligada a 3 ambientes: e-mail (pronto), CAU (v5) e um 3º ambiente de gestão de projetos (v6).
+- A CAU chega depois do pedido: a tecnologia faz a triagem e manda à caixa do departamento um e-mail com o mesmo texto do pedido e o número da CAU. A demanda entra sem número; o sistema captura o número quando a CAU chega.
+- Ordem da regra [U]: 1) o e-mail tem a palavra CAU; 2) traz o número; 3) o texto é comparado com as solicitações para achar a correspondente.
+- Identificação automática, sem botão [U]. A tela mostra o número da solicitação exibida; os casos com várias solicitações se provam pela função de diagnóstico do leitor.
+
 ## 📋 Backlog (aprovado, ainda não aplicado)
+- **Ordem das próximas versões [U] 06/12/2026:** v6 = 3º ambiente (gestão de projetos); depois, a lista de solicitações.
+- **Lista de solicitações (opção A aprovada [U]):** banco temporário em JS, só na memória do navegador, alimentado pelo leitor (até 20 itens), sem gravar nada e sem armazenamento local. Vem depois da v6. Substitui o item 4 abaixo quanto à ordem (antes: "depois do registro").
 1. **Envio e confirmação direto pelo Órbita:** meta final; versão posterior à 3 (ADR-17). Inclui a resposta com botões Sim e Não no lugar dos links longos (R-14) [U] 06/12/2026.
 2. ✅ **"Resposta enviada" na faixa:** feito na v4 (faixa "recebida" antes da resposta; "aguardando" diz "Resposta enviada em …").
 3. **Registro:** etapa própria; vai servir à resposta e a outras partes do sistema (R-13) [U].
