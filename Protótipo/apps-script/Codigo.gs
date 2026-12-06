@@ -18,7 +18,14 @@ var LIMITE_RESPOSTAS = 50;   // quantidade máxima de conversas de resposta da e
 var JUSTIFICATIVA_MAX = 500; // tamanho máximo da justificativa de encerramento, em caracteres (v4)
 var MARCA_ENCERRAMENTO = 'Demanda encerrada.';     // primeira linha exata do e-mail de encerramento (v4)
 var ROTULO_CODIGO = 'Código da demanda:';          // linha da resposta da equipe que leva o código (v4)
-var PREFIXO_NOVA_DEMANDA = 'Nova demanda:';        // início do assunto aberto pelo link "Abrir nova demanda" (v4, RN-18)
+// v4 (RN-18): nome do departamento, na configuração (Propriedades do script → DEPARTAMENTO). Sem valor = "ABC" (fictício).
+// O link "Abrir nova demanda" abre o assunto "Solicitação <departamento>"; assunto que começa assim é solicitação.
+function lerDepartamento_() {
+  return (PropertiesService.getScriptProperties().getProperty('DEPARTAMENTO') || 'ABC').trim();
+}
+function assuntoNovaDemanda_() {
+  return 'Solicitação ' + lerDepartamento_();
+}
 
 // Palavras-chave: ficam na configuração, fora do código (ADR-10, RNF-15).
 // Onde: editor do Apps Script → Configurações do projeto → Propriedades do script.
@@ -114,8 +121,10 @@ function montarBusca_(palavras) {
       if (t && termos.indexOf(t) < 0) termos.push(t);
     });
   });
-  // RN-18: assunto "Nova demanda:" também entra (com e sem acento, como as outras buscas por assunto).
-  return 'in:inbox (' + termos.map(function (t) { return '"' + t + '"'; }).join(' OR ') + ' OR subject:"nova demanda")' +
+  // RN-18: assunto "Solicitação <departamento>" também entra (com e sem acento: no leitor, subject: sem acento não acha o acentuado, R-17).
+  var marca = assuntoNovaDemanda_().toLowerCase().replace(/"/g, '');
+  return 'in:inbox (' + termos.map(function (t) { return '"' + t + '"'; }).join(' OR ') +
+    ' OR subject:"' + marca + '" OR subject:"' + normalizar_(marca) + '")' +
     ' -subject:"confirmação de entrega" -subject:"confirmacao de entrega"';   // confirmações ficam fora (RN-10)
 }
 
@@ -124,9 +133,9 @@ function ehConfirmacao_(assunto) {
   return normalizar_(assunto).trim().indexOf(normalizar_(PREFIXO_CONFIRMACAO)) === 0;
 }
 
-// RN-18: o assunto começa com "Nova demanda:" (link do e-mail de encerramento) = solicitação, mesmo sem palavra-chave.
+// RN-18: o assunto começa com "Solicitação <departamento>" (link do e-mail de encerramento) = solicitação, mesmo sem palavra-chave.
 function ehNovaDemanda_(assunto) {
-  return normalizar_(assunto).trim().indexOf(normalizar_(PREFIXO_NOVA_DEMANDA)) === 0;
+  return normalizar_(assunto).trim().indexOf(normalizar_(assuntoNovaDemanda_())) === 0;
 }
 
 // O Gmail às vezes devolve remetente/destinatário com < > " escritos como &lt; &gt; &quot; (ex.: nome entre aspas).
@@ -266,8 +275,8 @@ function enviarEncerramento_(id, por, justificativa, quando) {
     'Esta demanda está encerrada. Respostas novas nesta conversa não serão consideradas.\n\n' +
     'Precisa de algo novo? Abrir nova demanda:\n' +
     'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(caixa) +
-    '&su=' + encodeURIComponent(PREFIXO_NOVA_DEMANDA + ' ') +
-    '&body=' + encodeURIComponent('Olá, equipe.\n\nDescreva aqui o que você precisa:\n') + '\n\n' +
+    '&su=' + encodeURIComponent(assuntoNovaDemanda_()) +
+    '&body=' + encodeURIComponent('Nova solicitação para o departamento ' + lerDepartamento_() + '.\n\n') + '\n\n' +
     ROTULO_CODIGO + ' ' + id;
   m.reply(corpo, { cc: caixa });
   return true;
