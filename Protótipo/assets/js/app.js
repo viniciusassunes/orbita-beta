@@ -75,7 +75,7 @@ function montarVinculos(m) {
   const temCau = Boolean(m.cau);
   return criarElemento('div', { class: 'solicitacao__vinculos' },
     criarElemento('span', { class: 'vinculo' + (temCau ? '' : ' vinculo--pendente') },
-      temCau ? 'CAU: ' + m.cau : 'CAU: ainda sem número'));
+      temCau ? 'CAU: ' + m.cau : 'CAU: registro não identificado'));
 }
 
 /* ---------- Confirmação de entrega (versão 3: RF-12 a RF-14, RN-10 a RN-12) ---------- */
