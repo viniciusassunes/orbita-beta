@@ -47,7 +47,7 @@
   --icone-voltar-tamanho: 28px;
   --voltar-tamanho: 56px; /* círculo do botão de voltar */
   --icone-entrega-tamanho: 32px;
-  --icone-botao-tamanho: 20px;
+  --icone-botao-tamanho: 26px; /* ícone dos botões (ajuste visual da v4: era 20px, pequeno para o texto) */
   --icone-responder-ajuste: -2px; /* sobe o ícone de responder para alinhar ao texto */
   --botao-fonte-tamanho: 20px; /* texto dos botões (ajuste visual da v3: era 24px) */
   --logo-topo-largura: 120px;

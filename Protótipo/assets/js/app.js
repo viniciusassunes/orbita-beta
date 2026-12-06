@@ -249,8 +249,13 @@ function encerrarExemplo(parametros) {
   return { ok: true, ja_estava_encerrada: ja, exemplo: true };
 }
 
+// Ícone de encerrar: caixa de arquivo, no mesmo traço do ícone de responder.
+const ICONE_ENCERRAR = '<svg class="botao__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path><path d="M10 13h4"></path></svg>';
+
 function mostrarEncerrar(m) {
-  const abrir = criarElemento('button', { class: 'botao botao--largo botao--secundario', type: 'button' }, 'Encerrar demanda');
+  const abrir = criarElemento('button', { class: 'botao botao--largo botao--secundario', type: 'button' });
+  abrir.innerHTML = ICONE_ENCERRAR;   // só o ícone fixo; o texto entra como texto
+  abrir.append(criarElemento('span', { class: 'botao__texto' }, 'Encerrar demanda'));
   const campo = criarElemento('textarea', { class: 'resposta__campo', id: 'encerrar-texto', rows: '4', maxlength: '500', 'aria-describedby': 'encerrar-ajuda encerrar-situacao' });
   const situacao = criarElemento('p', { class: 'resposta__situacao', id: 'encerrar-situacao', role: 'status' });
   const confirmar = criarElemento('button', { class: 'botao', type: 'submit' }, 'Confirmar encerramento');
