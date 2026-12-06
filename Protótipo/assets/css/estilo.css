@@ -135,7 +135,7 @@ a { color: var(--cor-azul); }
 .resposta__campo[aria-invalid="true"] { outline: 2px solid var(--cor-azul); }
 .resposta__situacao { margin: 0; font-size: var(--fonte-tamanho-2); }
 .resposta__situacao:empty { display: none; }
-.resposta__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-5); }
+.resposta__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-5); margin-top: var(--espaco-5); } /* v4: espaço entre a caixa de texto e os botões (resposta e encerramento) */
 .resposta__acoes .botao { white-space: nowrap; } /* texto do botão nunca quebra; os botões descem de linha se faltar espaço */
 .resposta__informacao, .resposta__sucesso { margin: 0; padding: var(--espaco-5) var(--espaco-6); border-radius: var(--raio-pequeno); font-size: var(--fonte-tamanho-4); font-weight: 700; }
 .resposta__informacao { background: var(--cor-aviso); color: var(--cor-texto); border-left: var(--espaco-2) solid var(--cor-azul); }
