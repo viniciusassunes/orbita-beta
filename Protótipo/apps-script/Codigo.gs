@@ -21,7 +21,7 @@ var LIMITE_RESPOSTAS = 50;   // quantidade máxima de conversas de resposta da e
 var JUSTIFICATIVA_MAX = 500; // tamanho máximo da justificativa de encerramento, em caracteres (v4)
 var MARCA_ENCERRAMENTO = 'Demanda encerrada.';     // primeira linha exata do e-mail de encerramento (v4)
 var ROTULO_CODIGO = 'Código da demanda:';          // linha da resposta da equipe que leva o código (v4)
-var LIMITE_CAU = 50;   // quantidade máxima de conversas com CAU lidas por busca (v5)
+var LIMITE_CAU = 50;   // quantidade de conversas mais recentes da caixa de entrada lidas em busca de CAU (v5)
 // v4 (RN-18): nome do departamento, na configuração (Propriedades do script → DEPARTAMENTO). Sem valor = "ABC" (fictício).
 // O link "Abrir nova demanda" abre o assunto "Solicitação <departamento>"; assunto que começa assim é solicitação.
 function lerDepartamento_() {
@@ -173,7 +173,9 @@ function textoComparavel_(t) {
 // Um número aparece uma vez só: vale o primeiro e-mail com aquele número.
 function lerCaus_(caixa) {
   var lista = [], vistos = {};
-  GmailApp.search('in:inbox subject:cau', 0, LIMITE_CAU).forEach(function (t) {
+  // T-30: a busca do Gmail no leitor NÃO acha "CAU-12345" com subject:cau (o traço junta "cau-12345" num termo só).
+  // Por isso a busca não filtra: lê as conversas mais recentes da caixa de entrada e quem decide é numeroCau_.
+  GmailApp.search('in:inbox', 0, LIMITE_CAU).forEach(function (t) {
     t.getMessages().forEach(function (m) {
       if (enderecoDe_(m.getFrom()) === caixa) return;
       var assunto = m.getSubject() || '';
