@@ -7,7 +7,7 @@
 
 const EXEMPLO = {
   itens: [{
-    id: 'exemplo', entrega: null, entrega_em: null,
+    id: 'exemplo', entrega: null, entrega_em: null, cau: '12345', cau_em: '2026-10-28T10:02:00-03:00',
     estado: 'aberta', encerrada_em: null, encerrada_por: null, justificativa: null,
     assunto: 'Pedido de reunião de alinhamento — material de divulgação',
     de_nome: 'Solicitante Exemplo', de_email: 'solicitante@example.com',
@@ -64,7 +64,18 @@ function mostrarSolicitacao(m) {
         criarElemento('strong', {}, m.de_nome || m.de_email),
         criarElemento('div', { class: 'solicitacao__meta' }, m.de_email + ' · ' + formatarData(m.data)))),
     criarElemento('div', { class: 'solicitacao__meta' }, 'Para: ' + m.para),
+    montarVinculos(m),
     criarElemento('div', { class: 'solicitacao__corpo' }, m.corpo)));
+}
+
+/* ---------- Vínculos com outros ambientes (versão 5: RF-20) ---------- */
+// Uma etiqueta por ambiente ligado à demanda. v5: CAU. Próximo ambiente entra como mais uma etiqueta.
+// O número vem do leitor (campo interno e temporário "cau"); a tela só mostra o texto.
+function montarVinculos(m) {
+  const temCau = Boolean(m.cau);
+  return criarElemento('div', { class: 'solicitacao__vinculos' },
+    criarElemento('span', { class: 'vinculo' + (temCau ? '' : ' vinculo--pendente') },
+      temCau ? 'CAU: ' + m.cau : 'CAU: ainda sem número'));
 }
 
 /* ---------- Confirmação de entrega (versão 3: RF-12 a RF-14, RN-10 a RN-12) ---------- */

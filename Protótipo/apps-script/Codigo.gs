@@ -1,5 +1,5 @@
 /**
- * ÓRBITA BETA — leitor de e-mail · versão 4
+ * ÓRBITA BETA — leitor de e-mail · versão 5
  * Busca na caixa de entrada só as conversas com alguma palavra-chave, confirma a palavra-chave
  * na primeira mensagem de cada conversa e devolve JSON, do e-mail mais recente para o mais antigo.
  * Versão 3: e-mail cujo assunto começa com "Confirmação de entrega:" nunca é solicitação (RN-10);
@@ -9,6 +9,9 @@
  * Encerrar = enviar o e-mail de encerramento na conversa da solicitação, para o solicitante e com cópia
  * para a caixa. Esse e-mail é o registro: o leitor o reconhece pela primeira linha "Demanda encerrada.".
  * Roda sozinho pela função processarEncerramentos (acionador de tempo). Não apaga, não move e não marca como lido.
+ * Versão 5: liga a solicitação ao número da CAU (sistema de atendimento da tecnologia). A CAU chega depois, como
+ * e-mail com "CAU <número>" no assunto e o mesmo texto do pedido. Ela nunca é solicitação (RN-19); o leitor a liga
+ * à solicitação cujo texto está contido no texto da CAU (RN-20). Só leitura: nada muda na caixa.
  */
 var LIMITE = 20;       // quantidade máxima de conversas por busca (RF-01)
 var CORPO_MAX = 6000;  // tamanho máximo do corpo, em caracteres (RF-01)
@@ -18,6 +21,7 @@ var LIMITE_RESPOSTAS = 50;   // quantidade máxima de conversas de resposta da e
 var JUSTIFICATIVA_MAX = 500; // tamanho máximo da justificativa de encerramento, em caracteres (v4)
 var MARCA_ENCERRAMENTO = 'Demanda encerrada.';     // primeira linha exata do e-mail de encerramento (v4)
 var ROTULO_CODIGO = 'Código da demanda:';          // linha da resposta da equipe que leva o código (v4)
+var LIMITE_CAU = 50;   // quantidade máxima de conversas com CAU lidas por busca (v5)
 // v4 (RN-18): nome do departamento, na configuração (Propriedades do script → DEPARTAMENTO). Sem valor = "ABC" (fictício).
 // O link "Abrir nova demanda" abre o assunto "Solicitação <departamento>"; assunto que começa assim é solicitação.
 function lerDepartamento_() {
@@ -72,6 +76,23 @@ function testarRespostasEscritas() {
   lista.forEach(function (c) { Logger.log(JSON.stringify(c)); });
 }
 
+// v5: rode no editor para ver cada CAU lida, o número e a qual solicitação ficou ligada (RF-19, RN-20).
+// A tela mostra só a solicitação mais recente; os casos com mais de uma solicitação se provam aqui.
+function testarCaus() {
+  var palavras = lerPalavrasChave_();
+  if (!palavras.length) { Logger.log('Sem palavra-chave (E03).'); return; }
+  var r = lerCaixa_(palavras);
+  Logger.log('CAUs lidas: ' + r.caus.length);
+  r.caus.forEach(function (c) {
+    Logger.log(JSON.stringify({ cau: c.numero, recebida_em: c.data, assunto: c.assunto,
+      ligada_a: c.ligada ? c.ligada.assunto + ' (' + c.ligada.id + ', ' + c.ligada.data + ')' : 'nenhuma solicitação' }));
+  });
+  Logger.log('Solicitações: ' + r.itens.length);
+  r.itens.forEach(function (i) {
+    Logger.log(JSON.stringify({ assunto: i.assunto, data: i.data, cau: i.cau || 'ainda sem número' }));
+  });
+}
+
 // v4: função do acionador de tempo. Para cada solicitação com Sim e ainda aberta, envia o encerramento (RN-14).
 // Também pode ser rodada à mão no editor; o Registro de execução mostra o que foi encerrado.
 function processarEncerramentos() {
@@ -97,7 +118,9 @@ function responder_() {
     return { gerado_em: new Date().toISOString(), erro: 'E03',
       mensagem: 'Nenhuma palavra-chave cadastrada. Cadastre ao menos uma palavra-chave para buscar as solicitações.' };
   }
-  return lerCaixa_(palavras);
+  var r = lerCaixa_(palavras);
+  delete r.caus;   // v5: a lista de CAUs é só para testarCaus(); a tela recebe o número dentro de cada solicitação
+  return r;
 }
 
 function normalizar_(t) {
@@ -131,6 +154,59 @@ function montarBusca_(palavras) {
 // RN-10: o assunto começa com "Confirmação de entrega:" (sem diferenciar maiúsculas e acentos).
 function ehConfirmacao_(assunto) {
   return normalizar_(assunto).trim().indexOf(normalizar_(PREFIXO_CONFIRMACAO)) === 0;
+}
+
+// v5 (RN-19): e-mail de CAU = assunto com a palavra "CAU" seguida de espaço ou dois-pontos e do número (só dígitos).
+// Ex.: "CAU 12345 · Pedido de reunião". Devolve o número, ou null se não for CAU. Sem diferenciar maiúsculas.
+function numeroCau_(assunto) {
+  var r = /(?:^|[^a-z0-9])cau[:\s]+(\d+)(?![0-9])/.exec(normalizar_(assunto));
+  return r ? r[1] : null;
+}
+
+// v5 (RN-20): texto comparável = sem acentos, em minúsculas, só letras e números, separados por um espaço.
+function textoComparavel_(t) {
+  return normalizar_(t).replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+// v5 (RF-19): lê os e-mails de CAU da caixa de entrada (todas as mensagens de cada conversa, menos as da própria caixa).
+// Um número aparece uma vez só: vale o primeiro e-mail com aquele número.
+function lerCaus_(caixa) {
+  var lista = [], vistos = {};
+  GmailApp.search('in:inbox subject:cau', 0, LIMITE_CAU).forEach(function (t) {
+    t.getMessages().forEach(function (m) {
+      if (enderecoDe_(m.getFrom()) === caixa) return;
+      var assunto = m.getSubject() || '';
+      var numero = numeroCau_(assunto);
+      if (!numero) return;
+      lista.push({ numero: numero, assunto: assunto, data: m.getDate(), texto: textoComparavel_(m.getPlainBody()), ligada: null });
+    });
+  });
+  lista.sort(function (a, b) { return a.data.getTime() - b.data.getTime(); });   // mais antiga primeiro
+  return lista.filter(function (c) {
+    if (vistos[c.numero]) return false;
+    vistos[c.numero] = true;
+    return true;
+  });
+}
+
+// v5 (RN-20): cada CAU, da mais antiga para a mais nova, liga-se a UMA solicitação:
+// a mais antiga que ainda não tem número, é anterior à CAU e tem o texto contido no texto da CAU.
+// Solicitação sem texto (corpo vazio) nunca é ligada. CAU sem solicitação correspondente fica sem ligação.
+function ligarCaus_(itens, caus) {
+  var porData = itens.slice().sort(function (a, b) { return new Date(a.data).getTime() - new Date(b.data).getTime(); });
+  caus.forEach(function (c) {
+    for (var i = 0; i < porData.length; i++) {
+      var item = porData[i];
+      if (item.cau) continue;
+      if (new Date(item.data).getTime() >= c.data.getTime()) continue;
+      var texto = textoComparavel_(item.corpo);
+      if (!texto || c.texto.indexOf(texto) < 0) continue;
+      item.cau = c.numero;                      // interno e temporário: só a tela mostra
+      item.cau_em = c.data.toISOString();
+      c.ligada = { id: item.id, assunto: item.assunto, data: item.data };
+      return;
+    }
+  });
 }
 
 // RN-18: o assunto começa com "Solicitação <departamento>" (link do e-mail de encerramento) = solicitação, mesmo sem palavra-chave.
@@ -320,6 +396,7 @@ function lerCaixa_(palavras) {
     var assunto = m.getSubject() || '';
     var corpo = (m.getPlainBody() || '').substring(0, CORPO_MAX);
     if (ehConfirmacao_(assunto)) return null;   // confirmação nunca é solicitação (RN-10)
+    if (numeroCau_(assunto)) return null;       // e-mail de CAU nunca é solicitação (RN-19, v5)
     if (enderecoDe_(m.getFrom()) === caixa) return null;   // conversa aberta pela própria caixa nunca é solicitação (RN-17)
     if (!ehNovaDemanda_(assunto) && !temPalavra_(assunto + '\n' + corpo, palavras)) return null; // sem palavra-chave nem marca: não sai do Google
     var de = /^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/.exec(desescapar_(m.getFrom()));
@@ -335,7 +412,9 @@ function lerCaixa_(palavras) {
       estado: enc ? 'encerrada' : 'aberta',            // v4
       encerrada_em: enc ? enc.em : null,
       encerrada_por: enc ? enc.por : null,             // 'solicitante' (primeiro Sim) ou 'equipe'
-      justificativa: enc ? enc.justificativa : null
+      justificativa: enc ? enc.justificativa : null,
+      cau: null,                                       // v5: número da CAU (null = ainda sem número)
+      cau_em: null
     };
   }).filter(function (x) { return x !== null; });
 
@@ -349,5 +428,7 @@ function lerCaixa_(palavras) {
     var r = enviadas[item.id.toLowerCase()];
     item.resposta_enviada_em = r ? r.toISOString() : null;   // interno e temporário: só decide a faixa
   });
-  return { gerado_em: new Date().toISOString(), itens: itens };
+  var caus = lerCaus_(caixa);
+  ligarCaus_(itens, caus);
+  return { gerado_em: new Date().toISOString(), itens: itens, caus: caus };
 }
