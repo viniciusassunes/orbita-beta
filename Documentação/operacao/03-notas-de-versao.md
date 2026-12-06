@@ -4,7 +4,7 @@
 > **Quem lê:** todas as frentes.
 > **Referência:** ISO/IEC 20000-1 (só nomes de seção) · gestão de mudanças e liberação
 
-## Versão 3 · 06/12/2026 (em construção: commit a5bae68)
+## Versão 3 · 06/12/2026 (commit cc42eda; em construção: a5bae68)
 **Entrega**
 - A resposta preparada leva, no fim, a pergunta "Sua demanda foi entregue?" com os links Sim e Não, que abrem a confirmação pronta para a caixa de solicitações (RF-12, RN-12).
 - O leitor separa as confirmações das solicitações e liga cada uma à sua solicitação pelo código e pelo remetente; vale a mais recente (RF-13, RN-10, RN-11). Continua somente leitura. **Exige publicar nova versão do leitor.**

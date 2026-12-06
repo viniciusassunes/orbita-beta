@@ -20,7 +20,7 @@ Funcionamento exigido de qualquer servidor de e-mail que hospede a caixa de soli
 | ID | Funcionamento | Tipo | Ligação |
 |---|---|---|---|
 | I-01.1 | Permitir pedir só as conversas que tenham um termo no assunto ou no corpo, com vários termos na mesma busca (um ou outro). | exigência | RF-01, R-06 |
-| I-01.2 | Na busca, não diferenciar acentos nem maiúsculas. Se o servidor diferenciar, o leitor precisa pedir também as variações sem acento. | exigência | RN-01 |
+| I-01.2 | Na busca, não diferenciar acentos nem maiúsculas. Se o servidor diferenciar, o leitor precisa pedir também as variações sem acento. Comprovado: a busca pelo canal de integração pode diferenciar mesmo quando a tela do serviço não diferencia (T-22). | exigência | RN-01, R-17 |
 | I-01.3 | Termo dentro de outra palavra (ex.: "alinhamento" dentro de "desalinhamento"): a RN-01 aceita; a busca do servidor pode achar só palavras inteiras. | a definir: aceitar a limitação ou exigir busca por parte de palavra | RN-01, R-08 |
 | I-01.4 | Informar a data e a hora de recebimento de cada mensagem. A ordem em que o servidor devolve as conversas não importa: o Órbita ordena pela data da mensagem original. | exigência | RN-04 |
 | I-01.5 | Mensagem removida da caixa deixa de ser devolvida na leitura seguinte. | exigência | RF-08 |
@@ -28,7 +28,8 @@ Funcionamento exigido de qualquer servidor de e-mail que hospede a caixa de soli
 | I-01.7 | Aceitar um limite de quantidade de conversas por leitura. Se o servidor cortar pela última atividade da conversa, uma conversa com mensagem original mais nova pode ficar de fora. | exigência (limite); a definir (critério de corte) | RF-01, R-09 |
 | I-01.8 | Ler sem alterar nada na caixa: não marcar como lida, não mover, não apagar. | exigência | RN-03 |
 | I-01.9 | Dar a cada mensagem um código único e estável, que não muda entre leituras. | exigência (versão 3) | RN-11 |
-| I-01.10 | Permitir excluir da busca as mensagens com um termo no assunto, e buscar só por termo no assunto. | exigência (versão 3) | RN-10, RF-13 |
+| I-01.10 | Permitir excluir da busca as mensagens com um termo no assunto, e buscar só por termo no assunto. | exigência (versão 3; atendida no protótipo pedindo as formas com e sem acento, T-22) | RN-10, RF-13 |
+| I-01.11 | Devolver remetente e destinatário em texto simples. Se vierem codificados (ex.: sinais trocados por códigos), o leitor decodifica antes de comparar. | exigência (versão 3; no protótipo chegaram codificados, T-22) | RN-11, R-17 |
 
 ## I-02 · Canal de entrega (leitor → tela)
 | Item | Definição |

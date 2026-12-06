@@ -60,6 +60,10 @@ A mesma busca pode achar um e-mail na tela do serviço e não achar pela integra
 - **Confirmado (06/12/2026, T-22 passo 7):** a confirmação não ligava por causa disso.
 - **Mitigação:** o leitor busca as duas formas do termo e decodifica o endereço antes de comparar. Regra para o ambiente real: conferir cada busca pela integração, não só na tela.
 
+### R-18 · Confirmações antigas saem da leitura
+O leitor lê só uma quantidade máxima de conversas de confirmação por busca (RF-13), e as confirmações ficam acumuladas na caixa. Passado esse número, as confirmações mais antigas deixam de ser lidas e a solicitação delas volta a "aguardando", sem aviso.
+- **Mitigação:** sem efeito no protótipo (poucas confirmações). Resolve-se com o registro (backlog): a entrega fica gravada e não depende de reler a caixa. Até lá, limite configurável.
+
 ## Fechados
 
 ### R-06 · E-mail com palavra-chave fora da leitura

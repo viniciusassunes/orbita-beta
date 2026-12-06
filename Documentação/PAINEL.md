@@ -16,11 +16,21 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - ✅ **Versão 0 fechada** (05/12/2026, commit 4e84214). Provas em `prototipo/03-testes-realizados.md`.
 - ✅ **Versão 1 fechada** (05/12/2026, commit 62ecc0b): busca só com palavra-chave (fecha R-06), ordem cronológica pela RN-04 (fecha R-07), `temPalavra_`, aviso de vazio "Nenhuma solicitação encontrada.". T-07, T-08, T-09 e T-10 em `prototipo/03-testes-realizados.md`.
 - ✅ **Versão 2 fechada** (06/12/2026, commit 017880a): resposta rústica, T-11 a T-19 em `prototipo/03-testes-realizados.md` (10 descobertas do Gmail).
-- ✅ **Versão 3 fechada** (06/12/2026; em construção: commit a5bae68; fechamento: commit a registrar): confirmação de entrega, T-22 a T-24 em `prototipo/03-testes-realizados.md`. O leitor foi corrigido no T-22 (busca com e sem acento, remetente decodificado: R-17).
-1. **Começar por aqui:** planejar a versão 4. Antes, confirmar com o dono do projeto o tamanho da documentação da v4 ("mínimo aceitável" × documentação completa da instrução 11).
+- ✅ **Versão 3 fechada** (06/12/2026; em construção: commit a5bae68; fechamento: commit cc42eda): confirmação de entrega, T-22 a T-24 em `prototipo/03-testes-realizados.md`. O leitor foi corrigido no T-22 (busca com e sem acento, remetente decodificado: R-17).
+1. **Começar por aqui:** planejar a versão 4 (decisões já tomadas abaixo). Documentação da v4 pela regra enxuta (ADR-19): PAINEL + ficha `operacao/versoes/v4.md` (modelo em `operacao/04-modelo-ficha-de-versao.md`) + no mínimo 1 diagrama só da v4, tipo livre, mas contando a história inteira: entrada, processamento e saída (novo em azul, contexto em cinza).
 2. Ajuste visual anotado: com a janela estreita, o botão de voltar fica em cima do logo.
 3. Risco do ambiente de teste: a conta pessoal (solicitante) está com o armazenamento quase cheio; se encher, os envios param.
 4. Pendências da v2 que não bloquearam o fechamento: T-20 (texto novo do E03), T-21 (marcar como respondida), passo 2 do T-18. Revisão da v2 com as figuras 1 a 6 e P1 a P4 atualizadas: 06/12/2026, commit 4c4498b.
+
+## 🧭 Versão 4 · decisões já tomadas [U] 06/12/2026
+- O leitor passa a **enviar** e a **rodar sozinho** (sem depender de alguém abrir a tela).
+- O solicitante responde Sim ou Não **na mesma conversa** da resposta.
+- O **primeiro Sim encerra** a demanda.
+- Ao encerrar, sai um e-mail de encerramento automático, **sem a opção Não** e com "Abrir nova demanda".
+- Na tela, botão **"Encerrar demanda"** com justificativa obrigatória; vale como o último evento (mesma regra da entrega: vale o mais recente) e fica registrado: a justificativa e que a demanda foi encerrada.
+- Na tela, a faixa "encerrada" usa o mesmo verde da "entregue": para o sistema, as duas são sucesso. É mecânica de tela, por enquanto, não regra conceitual [U] 06/12/2026.
+- A equipe pode encerrar **qualquer** demanda, inclusive a contestada. Encerrou, está encerrado: sem exceção [U] 06/12/2026.
+- Decisão [U] 06/12/2026 19:53: o leitor deixa de ser **somente leitura** na v4 (ganha permissão de enviar e checa a caixa sozinho). Substitui a regra de 05/12 (RN-03 muda na v4).
 
 ## 📋 Backlog (aprovado, ainda não aplicado)
 1. **Envio e confirmação direto pelo Órbita:** meta final; versão posterior à 3 (ADR-17). Inclui a resposta com botões Sim e Não no lugar dos links longos (R-14) [U] 06/12/2026.
@@ -30,7 +40,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 5. **Catálogo de erros:** já documentado em `requisitos/10-catalogo-de-erros.md`; E03 e E05 no código, E06 como proteção; faltam E01, E02 e E04 (versão a definir).
 
 ## 🔒 Decisões do dono do projeto (vigentes)
-- Ver `arquitetura/08-decisoes-e-justificativas.md`.
+- Ver `arquitetura/08-decisoes-e-justificativas.md`. Documentação a partir da v4: ADR-19 (enxuta: PAINEL + ficha da versão + no mínimo 1 diagrama da versão; o resto só no fechamento de ciclo).
 
 ## ⚠️ Riscos
 - Ver `arquitetura/09-questoes-em-aberto-e-riscos.md`.

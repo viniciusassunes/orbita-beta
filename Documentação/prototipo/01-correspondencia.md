@@ -34,8 +34,8 @@ A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`, `../
 | Critério de ordem (versão 1) | `getDate()` da primeira mensagem da conversa, decrescente, feito no leitor (RN-04). | a definir |
 | Tamanho máximo do corpo | 6000 caracteres (`CORPO_MAX`). | a definir |
 | Tempo máximo de espera pelo leitor | 20 s (`app.js`); aviso: "O leitor não respondeu em 20 segundos." | a definir |
-| Busca de solicitações (versão 3) | a busca da versão 1 + ` -subject:"confirmacao de entrega"`; e `ehConfirmacao_` descarta no código o que escapar (RN-10). | a definir |
-| Busca de confirmações (versão 3) | `in:inbox subject:"confirmacao de entrega"`, até 50 conversas (`LIMITE_CONFIRMACOES`), todas as mensagens de cada conversa. | a definir |
+| Busca de solicitações (versão 3) | a busca da versão 1 + ` -subject:"confirmação de entrega" -subject:"confirmacao de entrega"` (com e sem acento, R-17); e `ehConfirmacao_` descarta no código o que escapar (RN-10). | a definir |
+| Busca de confirmações (versão 3) | `in:inbox (subject:"confirmação de entrega" OR subject:"confirmacao de entrega")`, até 50 conversas (`LIMITE_CONFIRMACOES`), todas as mensagens de cada conversa. | a definir |
 | Tamanho máximo da resposta | sem limite na tela [U]. Limite do endereço do Gmail medido no T-16: entre ~7.200 e ~8.400 caracteres codificados (~3.750 caracteres de texto com acentos abre; ~4.375 dá erro 400) (R-12). Na versão 3, a pergunta de entrega ocupa cerca de 1.000 caracteres a mais (resposta com assunto curto, T-22): o texto possível diminui (R-14). | a definir |
 
 ## Por que a lista fica no leitor, e não no `config.js`
