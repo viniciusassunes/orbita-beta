@@ -258,6 +258,10 @@ function lerEncerramento_(thread, caixa) {
   return null;
 }
 
+function escaparHtml_(t) {
+  return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 function formatarDataEmail_(d) {
   return Utilities.formatDate(d, Session.getScriptTimeZone(), "dd/MM/yyyy 'às' HH:mm");
 }
@@ -268,17 +272,25 @@ function enviarEncerramento_(id, por, justificativa, quando) {
   var caixa = enderecoCaixa_();
   var m = GmailApp.getMessageById(id);
   if (lerEncerramento_(m.getThread(), caixa)) return false;
+  // Texto direto [U] 06/12/2026: o que aconteceu, por quê e o que fazer se precisar de algo novo.
   var motivo = por === 'equipe'
     ? 'A equipe de atendimento encerrou esta demanda em ' + formatarDataEmail_(quando) + '.\nJustificativa: ' + justificativa
-    : 'O solicitante confirmou a entrega em ' + formatarDataEmail_(quando) + '.';
-  var corpo = MARCA_ENCERRAMENTO + '\n\n' + motivo + '\n\n' +
-    'Esta demanda está encerrada. Respostas novas nesta conversa não serão consideradas.\n\n' +
-    'Precisa de algo novo? Abrir nova demanda:\n' +
-    'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(caixa) +
+    : 'Você confirmou a entrega em ' + formatarDataEmail_(quando) + '. Por isso, esta demanda foi encerrada.';
+  var link = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(caixa) +
     '&su=' + encodeURIComponent(assuntoNovaDemanda_()) +
-    '&body=' + encodeURIComponent('Nova solicitação para o departamento ' + lerDepartamento_() + '.\n\n') + '\n\n' +
+    '&body=' + encodeURIComponent('Nova solicitação para o departamento ' + lerDepartamento_() + '.\n\n');
+  // Texto puro: é o que o leitor lê (marca, justificativa, código). HTML: o mesmo texto, com o link escondido atrás de
+  // "Abrir nova solicitação" no lugar do endereço longo (v4 [U]: o link cru ficava feio).
+  var corpo = MARCA_ENCERRAMENTO + '\n\n' + motivo + '\n\n' +
+    'Respostas a este e-mail não reabrem a demanda.\n\n' +
+    'Precisa de algo novo? Abra uma nova solicitação por este link:\n' + link + '\n\n' +
     ROTULO_CODIGO + ' ' + id;
-  m.reply(corpo, { cc: caixa });
+  var html = '<p><strong>' + MARCA_ENCERRAMENTO + '</strong></p>' +
+    '<p>' + escaparHtml_(motivo).replace(/\n/g, '<br>') + '</p>' +
+    '<p>Respostas a este e-mail não reabrem a demanda.</p>' +
+    '<p>Precisa de algo novo? <a href="' + escaparHtml_(link) + '">Abrir nova solicitação</a></p>' +
+    '<p style="color:#666">' + ROTULO_CODIGO + ' ' + escaparHtml_(id) + '</p>';
+  m.reply(corpo, { cc: caixa, htmlBody: html });
   return true;
 }
 

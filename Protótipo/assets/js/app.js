@@ -82,15 +82,15 @@ const ICONES_ENTREGA = {
 
 // RF-14: situação da entrega, dita pelo solicitante, numa faixa acima do cartão. Ícone + linha principal + linha pequena.
 const SITUACOES_ENTREGA = {
-  sim: { principal: 'Entrega validada pelo solicitante.', detalhe: (data) => 'Validada em ' + data + '.' },
-  nao: { principal: 'O solicitante contestou a entrega.', detalhe: (data) => 'Contestada em ' + data + '.' },
-  // Antes de a equipe responder [U] 06/12/2026: só a chegada, com data e hora da solicitação.
-  recebida: { principal: 'Última solicitação recebida.', detalhe: (data, m) => 'Recebida em ' + formatarData(m.data) + '.' },
-  sem: { principal: 'Aguardando a confirmação do solicitante.', detalhe: () => 'Depois que a resposta é enviada, cabe ao solicitante validar ou contestar a entrega.' },
+  // v4 [U]: mensagens diretas, que dizem o que aconteceu e o que vem a seguir.
+  recebida: { principal: 'Última solicitação recebida.', detalhe: (data, m) => 'Recebida em ' + formatarData(m.data) + '. A equipe ainda não respondeu.' },
+  sem: { principal: 'Aguardando a confirmação do solicitante.', detalhe: (data, m) => 'Resposta enviada em ' + formatarData(m.resposta_enviada_em) + '. Falta o solicitante dizer se a demanda foi entregue.' },
+  sim: { principal: 'Entrega validada pelo solicitante.', detalhe: (data) => 'Validada em ' + data + '. A demanda será encerrada automaticamente em instantes.' },
+  nao: { principal: 'O solicitante contestou a entrega.', detalhe: (data) => 'Contestada em ' + data + '. Responda de novo ou encerre a demanda.' },
   // Versão 4 (RF-18): encerrada vale acima de tudo. Azul-escuro da marca [U] 06/12/2026 (substitui "mesmo verde da validada").
   encerrada: { principal: 'Demanda encerrada.', detalhe: (data, m) => m.encerrada_por === 'equipe'
     ? 'Encerrada pela equipe em ' + data + '. Justificativa: ' + (m.justificativa || '')
-    : 'Encerrada em ' + data + ', depois que o solicitante validou a entrega.' }
+    : 'Encerrada em ' + data + ', depois que o solicitante confirmou a entrega.' }
 };
 
 const estaEncerrada = (m) => m.estado === 'encerrada';
@@ -264,7 +264,7 @@ function mostrarResposta(m) {
       return;
     }
     aba.opener = null;   // a aba do e-mail não controla o Órbita
-    avisar('A resposta foi aberta numa nova aba do e-mail. Confira e envie por lá.', false);
+    avisar('Sua resposta abriu numa nova aba do e-mail. Confira e clique em Enviar por lá.', false);
     marcar.hidden = false;
   });
 
@@ -295,10 +295,10 @@ function mostrarEncerrar(m) {
   const textoConfirmar = confirmar.querySelector('.botao__texto');
   const cancelar = criarBotao('botao botao--secundario', 'button', ICONE_CANCELAR, 'Cancelar');
   const formulario = criarElemento('form', { class: 'resposta__formulario', novalidate: '' },
-    criarElemento('label', { class: 'resposta__rotulo', for: 'encerrar-texto' }, 'Justificativa do encerramento'),
+    criarElemento('label', { class: 'resposta__rotulo', for: 'encerrar-texto' }, 'Justificativa'),
     criarElemento('p', { class: 'resposta__ajuda', id: 'encerrar-ajuda' },
-      'Obrigatória, até 500 caracteres. Encerrar é definitivo: a demanda não muda mais. ' +
-      'O solicitante recebe o e-mail de encerramento com a justificativa, com cópia para a caixa.'),
+      'Explique por que a demanda está sendo encerrada (até 500 caracteres). A justificativa vai por e-mail para o solicitante. ' +
+      'Depois de encerrada, a demanda não pode ser reaberta.'),
     campo, situacao, criarElemento('div', { class: 'resposta__acoes' }, confirmar, cancelar));
   formulario.hidden = true;
 
@@ -327,7 +327,7 @@ function mostrarEncerrar(m) {
       if (r.erro) throw new Error(r.mensagem);
       buscarSolicitacao(r.exemplo ? 'Modo de exemplo: demanda encerrada só nesta tela. Nenhum e-mail foi enviado.'
         : r.ja_estava_encerrada ? 'Esta demanda já estava encerrada. Nada foi enviado de novo.'
-        : 'Demanda encerrada. O e-mail de encerramento foi enviado ao solicitante.');
+        : 'Demanda encerrada. O solicitante vai receber um e-mail com a justificativa.');
     }).catch((erro) => {
       avisar('Não foi possível encerrar agora. ' + erro.message);
       confirmar.disabled = false;
