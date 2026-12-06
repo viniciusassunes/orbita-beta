@@ -37,6 +37,16 @@ function testar() {
   Logger.log(JSON.stringify(responder_(), null, 2));
 }
 
+// Rode no editor para ver cada confirmação lida: remetente cru, endereço extraído, resposta e código (RF-13).
+function testarConfirmacoes() {
+  var lista = lerConfirmacoes_();
+  Logger.log('Confirmações lidas: ' + lista.length);
+  lista.forEach(function (c) {
+    Logger.log(JSON.stringify({ assunto: c.assunto, de_bruto: c.de_bruto, de_email: c.de_email,
+      resposta: c.resposta, codigo: c.codigo, data: c.data }));
+  });
+}
+
 // Sem palavra-chave configurada, nada é lido (RN-06, E03).
 function responder_() {
   var palavras = lerPalavrasChave_();
@@ -69,7 +79,7 @@ function montarBusca_(palavras) {
     });
   });
   return 'in:inbox (' + termos.map(function (t) { return '"' + t + '"'; }).join(' OR ') + ')' +
-    ' -subject:"confirmacao de entrega"';   // confirmações ficam fora da busca de solicitações (RN-10)
+    ' -subject:"confirmação de entrega" -subject:"confirmacao de entrega"';   // confirmações ficam fora (RN-10)
 }
 
 // RN-10: o assunto começa com "Confirmação de entrega:" (sem diferenciar maiúsculas e acentos).
@@ -77,24 +87,33 @@ function ehConfirmacao_(assunto) {
   return normalizar_(assunto).trim().indexOf(normalizar_(PREFIXO_CONFIRMACAO)) === 0;
 }
 
+// O Gmail às vezes devolve remetente/destinatário com < > " escritos como &lt; &gt; &quot; (ex.: nome entre aspas).
+function desescapar_(t) {
+  return (t || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+}
+
 // Endereço de e-mail puro, em minúsculas. Ex.: "Nome <pessoa@example.com>" → pessoa@example.com
 function enderecoDe_(texto) {
-  var m = /<([^>]+)>/.exec(texto || '');
-  return (m ? m[1] : (texto || '')).trim().toLowerCase();
+  var t = desescapar_(texto);
+  var m = /<([^>]+)>/.exec(t) || /[^\s<>"',;]+@[^\s<>"',;]+/.exec(t);
+  return (m ? (m[1] || m[0]) : t).trim().toLowerCase();
 }
 
 // Lê as confirmações (RF-13). Assunto válido (RN-11):
 //   Confirmação de entrega: Sim · Ref. <código> · <assunto original>   (ou Não no lugar de Sim)
 // Uma conversa pode juntar várias confirmações de mesmo assunto: lê todas as mensagens.
+// A busca leva as duas formas: no leitor, subject: sem acento NÃO acha o assunto com acento (T-22).
 function lerConfirmacoes_() {
   var lista = [];
-  GmailApp.search('in:inbox subject:"confirmacao de entrega"', 0, LIMITE_CONFIRMACOES).forEach(function (t) {
+  GmailApp.search('in:inbox (subject:"confirmação de entrega" OR subject:"confirmacao de entrega")', 0, LIMITE_CONFIRMACOES).forEach(function (t) {
     t.getMessages().forEach(function (m) {
       var assunto = m.getSubject() || '';
       if (!ehConfirmacao_(assunto)) return;
       var r = /^confirmacao de entrega:\s*(sim|nao)\b.*?\bref\.?\s*([0-9a-z]+)/.exec(normalizar_(assunto).trim());
       if (!r) return;   // assunto alterado: não liga a nenhuma solicitação
-      lista.push({ resposta: r[1], codigo: r[2], de_email: enderecoDe_(m.getFrom()), data: m.getDate() });
+      lista.push({ resposta: r[1], codigo: r[2], de_email: enderecoDe_(m.getFrom()), data: m.getDate(),
+        de_bruto: m.getFrom(), assunto: assunto });   // de_bruto e assunto: só para testarConfirmacoes()
     });
   });
   return lista;
@@ -104,7 +123,7 @@ function lerConfirmacoes_() {
 function ligarConfirmacao_(item, confirmacoes) {
   var valida = null;
   confirmacoes.forEach(function (c) {
-    if (c.codigo !== item.id.toLowerCase() || c.de_email !== item.de_email.toLowerCase()) return;
+    if (c.codigo !== item.id.toLowerCase() || c.de_email !== enderecoDe_(item.de_email)) return;
     if (!valida || c.data.getTime() > valida.data.getTime()) valida = c;
   });
   item.entrega = valida ? valida.resposta : null;           // 'sim', 'nao' ou null (sem confirmação)
@@ -118,13 +137,13 @@ function lerCaixa_(palavras) {
     var corpo = (m.getPlainBody() || '').substring(0, CORPO_MAX);
     if (ehConfirmacao_(assunto)) return null;   // confirmação nunca é solicitação (RN-10)
     if (!temPalavra_(assunto + '\n' + corpo, palavras)) return null; // sem palavra-chave: não sai do Google
-    var de = /^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/.exec(m.getFrom() || '');
+    var de = /^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/.exec(desescapar_(m.getFrom()));
     return {
       id: m.getId(),   // código da solicitação: liga a confirmação (RN-11)
       assunto: assunto,
       de_nome: de ? de[1].trim() : '',
-      de_email: de ? de[2].trim() : (m.getFrom() || '').trim(),
-      para: m.getTo(),
+      de_email: de ? de[2].trim() : enderecoDe_(m.getFrom()),
+      para: desescapar_(m.getTo()),
       data: m.getDate().toISOString(),
       corpo: corpo
     };

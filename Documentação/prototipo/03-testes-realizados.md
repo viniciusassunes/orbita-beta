@@ -106,6 +106,9 @@ Antes de todos: o `Codigo.gs` da versão 1 publicado em Gerenciar implantações
   5. Na conta do solicitante, o link abre a conta da janela em que o e-mail foi aberto (uma janela por conta) (T-22 passo 6).
   6. Ao enviar a confirmação, a aba fecha sozinha, como na resposta (T-22 passo 6).
   7. O código da mensagem (`getId()`) tem 16 caracteres hexadecimais (`1a2493067081b7f3`).
+  8. **A busca do leitor (Apps Script) trata acento diferente da busca na tela do Gmail:** `subject:"confirmacao de entrega"` (sem acento) acha o e-mail na tela, mas no `GmailApp.search` devolve 0; com acento, devolve 1 (T-22 passo 7). Por isso a busca do leitor leva as duas formas.
+  9. **O remetente pode vir "escapado":** `getFrom()` devolveu `"Nome" &lt;endereço&gt;` (com `&lt;`/`&gt;`/`&quot;` no lugar de `<`, `>`, `"`), e `getTo()` também, quando o nome vem entre aspas. O leitor desfaz isso antes de comparar (`desescapar_`).
+  10. Uma confirmação enviada pela própria caixa para ela mesma aparece na caixa de entrada (T-24 b).
 - O remetente e o destinatário da caixa de teste apareceram com nome e endereço reais das contas (R-04).
 - T-02 e T-04 registram o texto que existia na versão 0 ("Nenhum e-mail recebido."). Na versão 1 o texto passou a ser "Nenhuma solicitação encontrada." [U] 05/12/2026.
 
@@ -247,7 +250,7 @@ Antes de todos:
   5. Clicar em "Buscar solicitação".
 - **Resultado esperado:** passo 3: faixa verde com ✓ "Solicitação marcada como respondida.". Passo 4: abre o Gmail de novo e volta a faixa azul. Passo 5: a seção fecha e a marcação some (nada foi gravado).
 
-## Testes da versão 3 (em andamento, 06/12/2026)
+## Testes da versão 3 (executados em 06/12/2026)
 Antes de todos:
 - O `Codigo.gs` da versão 3 publicado em Gerenciar implantações → ✏ → Nova versão, com Descrição "v3 · confirmação de entrega (Sim/Não)" (mesmo link).
 - `contaResposta` = caixa de teste; `PALAVRAS_CHAVE` = `reunião;alinhamento`.
@@ -262,13 +265,21 @@ Antes de todos:
   4. Responder pela tela com "Teste v3: demanda entregue." e "Responder via e-mail". **Passou**: corpo com "---", "Sua demanda foi entregue?", "Sim: https://…" e "Não: https://…".
   5. Enviar. **Passou**: chegou à conta pessoal com os links clicáveis (longos, R-14).
   6. Na conta pessoal, clicar em "Sim" e enviar. **Passou**: Para = caixa de teste; Assunto "Confirmação de entrega: Sim · Ref. 1a2493067081b7f3 · Reunião F · ponta a ponta"; corpo "Sim, a minha demanda foi entregue." + "Envie este e-mail sem mudar o assunto" (sem ponto). Enviado da conta pessoal; a aba fechou; chegou à caixa de teste.
-  7. Na Solicitação, "Buscar solicitação". **Pendente**.
-- **Resultado esperado do passo 7:** continua "Reunião F · ponta a ponta" (a confirmação não vira solicitação, RN-10) e a faixa fica verde: "Entrega validada pelo solicitante." / "Validada em [data e hora do envio]."
+  7. Na Solicitação, "Buscar solicitação". **Falhou na 1ª vez, passou depois da correção.**
+     - 1ª vez: o cartão continuou "Reunião F · ponta a ponta" (RN-10 ok), mas a faixa ficou "aguardando". A resposta crua do leitor trazia `"entrega":null`.
+     - Diagnóstico no editor (função temporária, já removida): a busca sem acento devolvia 0 conversas, e o remetente vinha escapado (observações 8 e 9).
+     - Correção no `Codigo.gs`: busca com e sem acento (em `lerConfirmacoes_` e no `-subject` de `montarBusca_`), `desescapar_` e `enderecoDe_` mais robusto, e a função `testarConfirmacoes` (mostra o que foi lido). Rodada no editor: "Confirmações lidas: 1", resposta `sim`, código certo. Publicada nova versão.
+     - 2ª vez: **passou**. "Entrega validada pelo solicitante." / "Validada em 6 de dez. de 2026, 04:39." (hora de Brasília do envio).
+- **Resultado (06/12/2026): passou**, depois da correção.
+- **Ajuste visual anotado:** com a janela estreita, o botão redondo de voltar fica em cima do logo.
 
-### T-23 · Confirmação Não · RF-14, RN-11 (a executar)
+### T-23 · Confirmação Não · RF-14, RN-11
 - **Passos:** na mesma resposta, clicar em "Não", enviar e buscar.
 - **Resultado esperado:** "O solicitante contestou a entrega." (vale a mais recente, RN-11).
+- **Resultado (06/12/2026): passou.** "O solicitante contestou a entrega." / "Contestada em 6 de dez. de 2026, 16:35.": o Não, mais recente, tomou o lugar do Sim.
+- **Ocorrência:** a conta pessoal mostrou o aviso de armazenamento quase cheio ("em breve não será possível enviar"). Se encher, os testes de envio param.
 
-### T-24 · Casos de recusa · RN-11, R-15 (a executar)
-- **Passos:** (a) confirmação com o assunto alterado; (b) confirmação pronta enviada da caixa de teste ou de outra conta.
+### T-24 · Casos de recusa · RN-11, R-15
+- **Passos:** (a) da conta pessoal, "Confirmação de entrega: Sim · Reunião F · ponta a ponta" (sem o "Ref."); (b) da caixa de teste para ela mesma, o assunto Sim completo e certo, com o código.
 - **Resultado esperado:** nenhuma das duas muda a faixa, e nenhuma aparece como solicitação.
+- **Resultado (06/12/2026): passou.** Depois de cada envio e de "Buscar solicitação", a faixa continuou "contestou… 16:35" e o cartão continuou "Reunião F · ponta a ponta".

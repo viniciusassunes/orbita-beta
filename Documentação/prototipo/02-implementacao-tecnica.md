@@ -40,11 +40,11 @@ Documentação/
 
 ![Figura P2 — Componentes do protótipo](img/visao-componentes.svg)
 
-**Figura P2 — Componentes do protótipo.** Fonte: gerado no Gemini, 06/12/2026 (versão 2).
+**Figura P2 — Componentes do protótipo.** Fonte: gerado no Gemini, 06/12/2026 (versão 3).
 
-![Figura P3 — Fluxo da solicitação no protótipo, do Gmail até a resposta](img/visao-fluxo.svg)
+![Figura P3 — Fluxo da solicitação no protótipo, do Gmail até a confirmação de entrega](img/visao-fluxo.svg)
 
-**Figura P3 — Fluxo da solicitação no protótipo, do Gmail até a resposta.** Fonte: gerado no Gemini, 06/12/2026 (versão 2).
+**Figura P3 — Fluxo da solicitação no protótipo, do Gmail até a confirmação de entrega.** Fonte: gerado no Gemini, 06/12/2026 (versão 3).
 
 ![Figura P4 — Ambientes do protótipo](img/visao-ambientes.svg)
 
@@ -52,16 +52,16 @@ Documentação/
 
 ## Leitor · `apps-script/Codigo.gs` (Google Apps Script)
 - `doGet`: entrada do app da web. Devolve JSON, ou JSONP quando recebe `?callback=nome`.
-- `testar`: mostra o resultado no registro de execução do editor.
+- `testar`: mostra o resultado no registro de execução do editor. `testarConfirmacoes`: mostra cada confirmação lida (remetente cru, endereço extraído, resposta e código).
 - `montarBusca_`: monta a busca do Gmail só com as palavras-chave, cada uma como foi cadastrada (em minúsculas) e sem acento. Ex.: `in:inbox ("reunião" OR "reuniao" OR "alinhamento")`.
 - `lerCaixa_`: busca até 20 conversas com essa busca (GmailApp), pega a primeira mensagem de cada uma, corta o corpo em 6000 caracteres, confirma a palavra-chave e ordena os itens por `data`, da mais nova para a mais antiga (RN-04).
 - `lerPalavrasChave_`: lê a propriedade do script `PALAVRAS_CHAVE` (valores separados por `;`) e descarta itens vazios.
 - `responder_`: lista vazia ou ausente → recusa a leitura e devolve o erro E03 (RN-06); senão, chama `lerCaixa_`.
 - `temPalavra_` / `normalizar_`: confirmação final da RN-01: comparam assunto e corpo com a lista sem diferenciar maiúsculas e acentos. Nome trocado de `tem_palavra_` na versão 1 (ADR-06).
 - Versão 3 · confirmação de entrega:
-  - `PREFIXO_CONFIRMACAO` = `'Confirmação de entrega:'`; `ehConfirmacao_(assunto)`: o assunto normalizado começa com o prefixo normalizado (RN-10). `montarBusca_` ganhou ` -subject:"confirmacao de entrega"`, e `lerCaixa_` descarta confirmações que escapem da busca.
-  - `lerConfirmacoes_`: busca `in:inbox subject:"confirmacao de entrega"` (até `LIMITE_CONFIRMACOES` = 50 conversas), lê **todas** as mensagens (o Gmail junta confirmações de mesmo assunto numa conversa) e extrai, do assunto normalizado, `sim|nao` e o código com `/^confirmacao de entrega:\s*(sim|nao)\b.*?\bref\.?\s*([0-9a-z]+)/`. Assunto fora do formato é ignorado.
-  - `enderecoDe_`: tira o endereço puro, em minúsculas, de "Nome <endereço>".
+  - `PREFIXO_CONFIRMACAO` = `'Confirmação de entrega:'`; `ehConfirmacao_(assunto)`: o assunto normalizado começa com o prefixo normalizado (RN-10). `montarBusca_` ganhou ` -subject:"confirmação de entrega" -subject:"confirmacao de entrega"` (as duas formas: observação 8 do T-22), e `lerCaixa_` descarta confirmações que escapem da busca.
+  - `lerConfirmacoes_`: busca `in:inbox (subject:"confirmação de entrega" OR subject:"confirmacao de entrega")` (até `LIMITE_CONFIRMACOES` = 50 conversas), lê **todas** as mensagens (o Gmail junta confirmações de mesmo assunto numa conversa) e extrai, do assunto normalizado, `sim|nao` e o código com `/^confirmacao de entrega:\s*(sim|nao)\b.*?\bref\.?\s*([0-9a-z]+)/`. Assunto fora do formato é ignorado.
+  - `desescapar_`: troca `&lt;` `&gt;` `&quot;` `&#39;` `&amp;` pelos sinais (o Gmail às vezes devolve o remetente assim). `enderecoDe_`: desfaz isso e tira o endereço puro, em minúsculas, de "Nome <endereço>" (ou o primeiro `x@y` do texto). `lerCaixa_` também usa `desescapar_` no remetente e no "Para".
   - `ligarConfirmacao_(item, confirmacoes)`: vale a confirmação de maior data com o mesmo código (`id`) e o mesmo remetente (`de_email`) (RN-11). Grava em `item.entrega` (`'sim'`, `'nao'` ou `null`) e `item.entrega_em`.
 - Saída: `{ gerado_em, itens: [{ id, assunto, de_nome, de_email, para, data, corpo, entrega, entrega_em }] }` ou, com erro, `{ gerado_em, erro: 'E03', mensagem }`. `id` = `getId()` da primeira mensagem (versão 3).
 

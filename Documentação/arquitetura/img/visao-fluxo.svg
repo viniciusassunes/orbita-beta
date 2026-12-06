@@ -1,282 +1,369 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1400" width="1680" height="1400" role="img" aria-labelledby="titulo" xmlns:c2pa="http://c2pa.org/manifest">
-  <title id="titulo">Fluxo da solicitação: da caixa até a resposta</title>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1960 1410" width="1960" height="1410" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
   <defs>
-    <style>
-      .bg { fill: #F1F5F9; }
-      .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 28px; font-weight: 700; fill: #1E293B; text-anchor: middle; }
-      .step-main { fill: #08427B; rx: 10; ry: 10; }
-      .step-reply { fill: #3B79B8; rx: 10; ry: 10; }
-      .decision { fill: #52657A; }
-      .warn-box { fill: #FFFFFF; stroke: #7F8790; stroke-width: 1.75; rx: 10; ry: 10; }
-      .band-frame { fill: none; stroke: #7F8790; stroke-width: 1.75; stroke-dasharray: 8 6; rx: 14; ry: 14; }
-      .band-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #1E293B; text-anchor: start; }
-      .text-white { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 500; fill: #FFFFFF; text-anchor: middle; }
-      .text-white-bold { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
-      .text-warn { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: #334155; text-anchor: middle; }
-      .text-warn-bold { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #334155; text-anchor: middle; }
-      .arrow { stroke: #64748B; stroke-width: 1.75; fill: none; }
-      .arrow-dashed { stroke: #64748B; stroke-width: 1.75; stroke-dasharray: 6 4; fill: none; }
-      .arrow-label { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #334155; text-anchor: middle; }
-      .arrow-label-start { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #334155; text-anchor: start; }
-      .divider { stroke: #7F8790; stroke-width: 1.25; stroke-dasharray: 5 5; }
-    </style>
-
-    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B" />
     </marker>
   </defs>
 
   
-  <rect class="bg" width="1680" height="1400" />
+  <rect width="1960" height="1410" fill="#F1F5F9" />
 
   
-  <text class="title" x="840" y="48">Fluxo da solicitação: da caixa até a resposta</text>
+  <text x="40" y="48" font-size="24" font-weight="700" fill="#1E293B">Fluxo da solicitação: da caixa até a confirmação de entrega</text>
+  <line x1="40" y1="66" x2="1920" y2="66" stroke="#7F8790" stroke-width="1" stroke-opacity="0.45" />
 
+  
+  
   
 
   
-  <g>
-    <rect class="step-main" x="290" y="80" width="380" height="54" />
-    <text class="text-white" x="480" y="103">1. Solicitante envia um e-mail para</text>
-    <text class="text-white" x="480" y="121">a caixa de solicitações.</text>
-  </g>
-  <line class="arrow" x1="480" y1="134" x2="480" y2="156" marker-end="url(#arrowhead)" />
+  <rect x="130" y="90" width="400" height="54" rx="8" fill="#08427B" />
+  <text x="146" y="113" font-size="12.5" fill="#FFFFFF">
+    <tspan x="146" dy="0" font-weight="700">1.</tspan>
+    <tspan dx="4">Solicitante envia um e-mail para a caixa</tspan>
+    <tspan x="146" dy="17">de solicitações.</tspan>
+  </text>
+  <line x1="330" y1="144" x2="330" y2="162" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
 
   
-  <g>
-    <rect class="step-main" x="290" y="162" width="380" height="54" />
-    <text class="text-white" x="480" y="185">2. Usuário abre a capa (Entrada) e</text>
-    <text class="text-white" x="480" y="203">clica no atalho Solicitação.</text>
-  </g>
-  <line class="arrow" x1="480" y1="216" x2="480" y2="238" marker-end="url(#arrowhead)" />
+  <rect x="130" y="168" width="400" height="54" rx="8" fill="#08427B" />
+  <text x="146" y="191" font-size="12.5" fill="#FFFFFF">
+    <tspan x="146" dy="0" font-weight="700">2.</tspan>
+    <tspan dx="4">Usuário abre a capa (Entrada) e clica no</tspan>
+    <tspan x="146" dy="17">atalho Solicitação.</tspan>
+  </text>
+  <line x1="330" y1="222" x2="330" y2="240" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
 
   
-  <g>
-    <rect class="step-main" x="290" y="244" width="380" height="54" />
-    <text class="text-white" x="480" y="267">3. A tela lê a configuração do ambiente</text>
-    <text class="text-white" x="480" y="285">e faz a primeira busca.</text>
-  </g>
-  <line class="arrow" x1="480" y1="298" x2="480" y2="332" marker-end="url(#arrowhead)" />
+  <rect x="130" y="246" width="400" height="54" rx="8" fill="#08427B" />
+  <text x="146" y="269" font-size="12.5" fill="#FFFFFF">
+    <tspan x="146" dy="0" font-weight="700">3.</tspan>
+    <tspan dx="4">A tela lê a configuração do ambiente e faz</tspan>
+    <tspan x="146" dy="17">a primeira busca.</tspan>
+  </text>
+  <line x1="330" y1="300" x2="330" y2="318" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
 
   
-  <g>
-    <polygon class="decision" points="480,338 615,392 480,446 345,392" />
-    <text class="text-white-bold" x="480" y="397">4. Leitor configurado?</text>
-  </g>
+  <polygon points="330,324 446,366 330,408 214,366" fill="#52657A" />
+  <text x="330" y="362" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">
+    <tspan x="330" dy="0">4. Leitor</tspan>
+    <tspan x="330" dy="16">configurado?</tspan>
+  </text>
 
   
-  <polyline class="arrow" points="345,392 150,392 150,468" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="248" y="382">Não</text>
-  <g>
-    <rect class="step-main" x="55" y="474" width="190" height="54" />
-    <text class="text-white" x="150" y="506">Usar exemplo fictício</text>
-  </g>
-  <polyline class="arrow" points="150,528 150,1045 348,1045" marker-end="url(#arrowhead)" />
+  <path d="M 214 366 L 116 366 L 116 426" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="168" y="358" font-size="11.5" font-weight="700" text-anchor="middle" fill="#334155">Não</text>
+  <rect x="44" y="432" width="144" height="56" rx="8" fill="#08427B" />
+  <text x="116" y="456" font-size="12" text-anchor="middle" fill="#FFFFFF">
+    <tspan x="116" dy="0">Usar exemplo</tspan>
+    <tspan x="116" dy="16">fictício</tspan>
+  </text>
+  
+  <path d="M 116 488 L 116 994 L 228 994" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="124" y="750" font-size="11" fill="#334155">vai ao 8</text>
 
   
-  <line class="arrow" x1="480" y1="446" x2="480" y2="472" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="500" y="464">Sim</text>
+  <line x1="330" y1="408" x2="330" y2="426" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="342" y="422" font-size="11.5" font-weight="700" fill="#334155">Sim</text>
+  <rect x="200" y="432" width="260" height="66" rx="8" fill="#08427B" />
+  <text x="214" y="453" font-size="12" fill="#FFFFFF">
+    <tspan x="214" dy="0">Pedir os e-mails ao leitor pelo</tspan>
+    <tspan x="214" dy="16">canal de entrega (com tempo</tspan>
+    <tspan x="214" dy="16">máximo de espera).</tspan>
+  </text>
 
   
-  <g>
-    <rect class="step-main" x="290" y="478" width="380" height="66" />
-    <text class="text-white" x="480" y="501">Pedir os e-mails ao leitor pelo</text>
-    <text class="text-white" x="480" y="519">canal de entrega</text>
-    <text class="text-white" x="480" y="536">(com tempo máximo de espera)</text>
-  </g>
+  <line x1="460" y1="465" x2="528" y2="465" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="494" y="446" font-size="10.5" text-anchor="middle" fill="#334155">
+    <tspan x="494" dy="0">Falha ou</tspan>
+    <tspan x="494" dy="13">tempo máx.</tspan>
+  </text>
+  <rect x="536" y="436" width="176" height="58" rx="8" fill="#FFFFFF" stroke="#7F8790" stroke-width="1.8" />
+  <text x="624" y="469" font-size="12" font-weight="600" text-anchor="middle" fill="#334155">Mostrar aviso de erro</text>
 
   
-  <line class="arrow" x1="670" y1="511" x2="744" y2="511" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="842.5" y="476">Falha ou passou do tempo máximo</text>
-  <g>
-    <rect class="warn-box" x="750" y="484" width="185" height="54" />
-    <text class="text-warn-bold" x="842.5" y="516">Mostrar aviso de erro</text>
-  </g>
-
-  <line class="arrow" x1="480" y1="544" x2="480" y2="572" marker-end="url(#arrowhead)" />
+  <line x1="330" y1="498" x2="330" y2="524" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
 
   
-  <g>
-    <rect class="step-main" x="290" y="578" width="380" height="58" />
-    <text class="text-white" x="480" y="603">5. Leitor busca só conversas com</text>
-    <text class="text-white" x="480" y="621">palavra-chave, até o limite.</text>
-  </g>
+  <rect x="200" y="530" width="260" height="64" rx="8" fill="#08427B" />
+  <text x="214" y="551" font-size="12" fill="#FFFFFF">
+    <tspan x="214" dy="0" font-weight="700">5.</tspan>
+    <tspan dx="4">Leitor busca só conversas com</tspan>
+    <tspan x="214" dy="16">palavra-chave, até o limite.</tspan>
+  </text>
 
   
-  <line class="arrow" x1="670" y1="607" x2="744" y2="607" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="708" y="592">Lista vazia</text>
-  <g>
-    <rect class="warn-box" x="750" y="580" width="185" height="54" />
-    <text class="text-warn-bold" x="842.5" y="603">Aviso do catálogo,</text>
-    <text class="text-warn" x="842.5" y="621">sem buscar</text>
-  </g>
-
-  <line class="arrow" x1="480" y1="636" x2="480" y2="664" marker-end="url(#arrowhead)" />
-
-  
-  <g>
-    <polygon class="decision" points="480,670 635,734 480,798 325,734" />
-    <text class="text-white-bold" x="480" y="720">6. Por conversa:</text>
-    <text class="text-white-bold" x="480" y="738">assunto ou corpo tem</text>
-    <text class="text-white-bold" x="480" y="756">palavra-chave?</text>
-  </g>
+  <line x1="460" y1="562" x2="528" y2="562" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="494" y="544" font-size="10.5" text-anchor="middle" fill="#334155">
+    <tspan x="494" dy="0">Lista</tspan>
+    <tspan x="494" dy="13">vazia</tspan>
+  </text>
+  <rect x="536" y="532" width="176" height="60" rx="8" fill="#FFFFFF" stroke="#7F8790" stroke-width="1.8" />
+  <text x="624" y="558" font-size="11.5" font-weight="600" text-anchor="middle" fill="#334155">
+    <tspan x="624" dy="0">Aviso do catálogo,</tspan>
+    <tspan x="624" dy="16">sem buscar</tspan>
+  </text>
 
   
-  <line class="arrow" x1="635" y1="734" x2="744" y2="734" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="690" y="724">Não</text>
-  <g>
-    <rect class="warn-box" x="750" y="707" width="185" height="54" />
-    <text class="text-warn-bold" x="842.5" y="730">Descartar</text>
-    <text class="text-warn" x="842.5" y="748">(não sai do leitor)</text>
-  </g>
+  <line x1="330" y1="594" x2="330" y2="616" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
 
   
-  <line class="arrow" x1="480" y1="798" x2="480" y2="826" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="500" y="817">Sim</text>
+  <polygon points="330,622 478,672 330,722 182,672" fill="#52657A" />
+  <text x="330" y="660" font-size="11.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">
+    <tspan x="330" dy="0">6. Por conversa:</tspan>
+    <tspan x="330" dy="15">assunto ou corpo tem</tspan>
+    <tspan x="330" dy="15">palavra-chave?</tspan>
+  </text>
 
   
-  <g>
-    <rect class="step-main" x="370" y="832" width="220" height="44" />
-    <text class="text-white" x="480" y="859">Incluir na lista</text>
-  </g>
-  <line class="arrow" x1="480" y1="876" x2="480" y2="900" marker-end="url(#arrowhead)" />
+  <line x1="478" y1="672" x2="528" y2="672" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="502" y="664" font-size="11.5" font-weight="700" text-anchor="middle" fill="#334155">Não</text>
+  <rect x="536" y="642" width="176" height="60" rx="8" fill="#FFFFFF" stroke="#7F8790" stroke-width="1.8" />
+  <text x="624" y="668" font-size="11.5" font-weight="600" text-anchor="middle" fill="#334155">
+    <tspan x="624" dy="0">Descartar</tspan>
+    <tspan x="624" dy="16">(não sai do leitor)</tspan>
+  </text>
 
   
-  <g>
-    <rect class="step-main" x="290" y="906" width="380" height="54" />
-    <text class="text-white" x="480" y="929">7. Leitor ordena pela data da</text>
-    <text class="text-white" x="480" y="947">mensagem original e devolve.</text>
-  </g>
-  <line class="arrow" x1="480" y1="960" x2="480" y2="988" marker-end="url(#arrowhead)" />
+  <line x1="330" y1="722" x2="330" y2="744" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="342" y="738" font-size="11.5" font-weight="700" fill="#334155">Sim</text>
+  <rect x="250" y="750" width="160" height="36" rx="8" fill="#08427B" />
+  <text x="330" y="772" font-size="12" font-weight="600" text-anchor="middle" fill="#FFFFFF">Incluir na lista</text>
 
   
-  <g>
-    <polygon class="decision" points="480,994 605,1045 480,1096 355,1045" />
-    <text class="text-white-bold" x="480" y="1050">8. Há e-mail?</text>
-  </g>
+  <line x1="330" y1="786" x2="330" y2="810" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
 
   
-  <line class="arrow" x1="605" y1="1045" x2="744" y2="1045" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="675" y="1035">Não</text>
-  <g>
-    <rect class="warn-box" x="750" y="1014" width="185" height="62" />
-    <text class="text-warn-bold" x="842.5" y="1039">Mostrar 'Nenhuma</text>
-    <text class="text-warn-bold" x="842.5" y="1057">solicitação encontrada.'</text>
-  </g>
+  <rect x="148" y="816" width="364" height="106" rx="8" fill="#08427B" />
+  <text x="162" y="838" font-size="12" fill="#FFFFFF">
+    <tspan x="162" dy="0" font-weight="700">7.</tspan>
+    <tspan dx="4">Leitor ordena pela data da mensagem original,</tspan>
+    <tspan x="162" dy="16">liga a cada solicitação a confirmação de entrega</tspan>
+    <tspan x="162" dy="16">válida mais recente (mesmo código e mesmo</tspan>
+    <tspan x="162" dy="16">remetente) e devolve. E-mails com assunto</tspan>
+    <tspan x="162" dy="16">"Confirmação de entrega:" nunca entram.</tspan>
+  </text>
 
   
-  <line class="arrow" x1="480" y1="1096" x2="480" y2="1128" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="500" y="1117">Sim</text>
+  <line x1="330" y1="922" x2="330" y2="946" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
 
   
-  <g>
-    <rect class="step-main" x="290" y="1134" width="380" height="72" />
-    <text class="text-white-bold" x="480" y="1158">Mostrar o mais recente:</text>
-    <text class="text-white" x="480" y="1177">assunto, remetente, data,</text>
-    <text class="text-white" x="480" y="1195">destinatário e corpo</text>
-  </g>
+  <polygon points="330,952 424,994 330,1036 236,994" fill="#52657A" />
+  <text x="330" y="998" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">8. Há e-mail?</text>
 
   
-  <line class="divider" x1="55" y1="1238" x2="935" y2="1238" />
+  <path d="M 236 994 L 116 994 L 116 1062" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="180" y="986" font-size="11.5" font-weight="700" text-anchor="middle" fill="#334155">Não</text>
+  <rect x="34" y="1068" width="170" height="64" rx="8" fill="#FFFFFF" stroke="#7F8790" stroke-width="1.8" />
+  <text x="119" y="1090" font-size="11.5" font-weight="600" text-anchor="middle" fill="#334155">
+    <tspan x="119" dy="0">Mostrar "Nenhuma</tspan>
+    <tspan x="119" dy="16">solicitação</tspan>
+    <tspan x="119" dy="16">encontrada."</tspan>
+  </text>
 
   
-  <g>
-    <rect class="step-main" x="55" y="1266" width="420" height="76" />
-    <text class="text-white-bold" x="265" y="1294">9. Usuário clica em "Buscar solicitação":</text>
-    <text class="text-white" x="265" y="1314">o botão mostra "Buscando…" e fica desativado</text>
-  </g>
-  
-  <polyline class="arrow-dashed" points="55,1304 22,1304 22,318 474,318" marker-end="url(#arrowhead)" />
-  <text class="arrow-label-start" x="34" y="308">volta ao 4, sem recarregar</text>
+  <line x1="330" y1="1036" x2="330" y2="1062" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="342" y="1054" font-size="11.5" font-weight="700" fill="#334155">Sim</text>
+  <rect x="220" y="1068" width="400" height="92" rx="8" fill="#08427B" />
+  <text x="236" y="1090" font-size="12" fill="#FFFFFF">
+    <tspan x="236" dy="0">Mostrar a faixa de entrega (aguardando, validada</tspan>
+    <tspan x="236" dy="17">ou contestada) e, abaixo, o mais recente: assunto,</tspan>
+    <tspan x="236" dy="17">remetente, data, destinatário e corpo.</tspan>
+  </text>
 
   
-  <g>
-    <rect class="step-main" x="515" y="1266" width="420" height="76" />
-    <text class="text-white-bold" x="725" y="1298">10. Usuário clica no logo ou na seta de voltar:</text>
-    <text class="text-white" x="725" y="1318">volta para a capa.</text>
-  </g>
+  <line x1="330" y1="1160" x2="330" y2="1194" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="130" y="1200" width="400" height="68" rx="8" fill="#08427B" />
+  <text x="146" y="1222" font-size="12" fill="#FFFFFF">
+    <tspan x="146" dy="0" font-weight="700">9.</tspan>
+    <tspan dx="4">Usuário clica em "Buscar solicitação": o botão</tspan>
+    <tspan x="146" dy="17">mostra "Buscando…" e fica desativado; volta ao 4,</tspan>
+    <tspan x="146" dy="17">sem recarregar.</tspan>
+  </text>
 
   
-  <polyline class="arrow" points="670,1170 960,1170 960,180 1018,180" marker-end="url(#arrowhead)" />
+  <path d="M 130 1234 L 18 1234 L 18 314 L 322 314" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow)" />
+  <text x="12" y="780" font-size="11" font-weight="600" text-anchor="middle" fill="#334155" transform="rotate(-90 12 780)">volta ao 4, sem recarregar</text>
 
   
-  <g>
-    <rect class="band-frame" x="985" y="80" width="655" height="1262" />
-    <text class="band-title" x="1010" y="114">Resposta</text>
+  <line x1="330" y1="1268" x2="330" y2="1296" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="130" y="1302" width="400" height="54" rx="8" fill="#08427B" />
+  <text x="146" y="1325" font-size="12" fill="#FFFFFF">
+    <tspan x="146" dy="0" font-weight="700">10.</tspan>
+    <tspan dx="4">Usuário clica no logo ou na seta de voltar:</tspan>
+    <tspan x="146" dy="17">volta para a capa.</tspan>
+  </text>
 
-    
-    <rect class="step-reply" x="1024" y="148" width="360" height="64" />
-    <text class="text-white" x="1204" y="177">11. Aparece o botão</text>
-    <text class="text-white-bold" x="1204" y="196">"Responder solicitação".</text>
+  
+  
+  
+  <rect x="752" y="90" width="564" height="1266" rx="12" fill="none" stroke="#7F8790" stroke-width="1.4" stroke-dasharray="6 4" />
+  <text x="774" y="118" font-size="15" font-weight="700" fill="#1E293B">Faixa: Resposta</text>
 
-    <line class="arrow" x1="1204" y1="212" x2="1204" y2="246" marker-end="url(#arrowhead)" />
+  
+  <path d="M 620 1114 L 730 1114 L 730 174 L 782 174" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
 
-    
-    <rect class="step-reply" x="1024" y="252" width="360" height="68" />
-    <text class="text-white" x="1204" y="281">12. Usuário clica: abre a caixa de texto,</text>
-    <text class="text-white" x="1204" y="300">com para e assunto.</text>
+  
+  <rect x="790" y="146" width="332" height="56" rx="8" fill="#3B79B8" />
+  <text x="806" y="179" font-size="12.5" fill="#FFFFFF">
+    <tspan font-weight="700">11.</tspan>
+    <tspan dx="4">Aparece o botão "Responder solicitação".</tspan>
+  </text>
+  <line x1="956" y1="202" x2="956" y2="230" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
 
-    <line class="arrow" x1="1204" y1="320" x2="1204" y2="354" marker-end="url(#arrowhead)" />
+  
+  <rect x="790" y="236" width="332" height="62" rx="8" fill="#3B79B8" />
+  <text x="806" y="261" font-size="12.5" fill="#FFFFFF">
+    <tspan x="806" dy="0" font-weight="700">12.</tspan>
+    <tspan dx="4">Usuário clica: abre a caixa de texto, com</tspan>
+    <tspan x="806" dy="17">para e assunto.</tspan>
+  </text>
+  <line x1="956" y1="298" x2="956" y2="326" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
 
-    
-    <rect class="step-reply" x="1024" y="360" width="360" height="68" />
-    <text class="text-white" x="1204" y="389">13. Usuário escreve e clica em</text>
-    <text class="text-white-bold" x="1204" y="408">"Responder via e-mail".</text>
+  
+  <rect x="790" y="332" width="332" height="62" rx="8" fill="#3B79B8" />
+  <text x="806" y="357" font-size="12.5" fill="#FFFFFF">
+    <tspan x="806" dy="0" font-weight="700">13.</tspan>
+    <tspan dx="4">Usuário escreve e clica em "Responder</tspan>
+    <tspan x="806" dy="17">via e-mail".</tspan>
+  </text>
+  <line x1="956" y1="394" x2="956" y2="420" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
 
-    <line class="arrow" x1="1204" y1="428" x2="1204" y2="466" marker-end="url(#arrowhead)" />
+  
+  <polygon points="956,426 1052,468 956,510 860,468" fill="#52657A" />
+  <text x="956" y="464" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">
+    <tspan x="956" dy="0">Resposta</tspan>
+    <tspan x="956" dy="16">vazia?</tspan>
+  </text>
 
-    
-    <polygon class="decision" points="1204,472 1334,530 1204,588 1074,530" />
-    <text class="text-white-bold" x="1204" y="535">Resposta vazia?</text>
+  
+  <line x1="1052" y1="468" x2="1098" y2="468" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="1074" y="460" font-size="11.5" font-weight="700" text-anchor="middle" fill="#334155">Sim</text>
+  <rect x="1106" y="436" width="190" height="64" rx="8" fill="#FFFFFF" stroke="#7F8790" stroke-width="1.8" />
+  <text x="1201" y="464" font-size="11.5" font-weight="600" text-anchor="middle" fill="#334155">
+    <tspan x="1201" dy="0">"Escreva a resposta</tspan>
+    <tspan x="1201" dy="16">antes de enviar."</tspan>
+  </text>
+  <path d="M 1201 436 L 1201 363 L 1130 363" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)" />
 
-    
-    <line class="arrow" x1="1334" y1="530" x2="1414" y2="530" marker-end="url(#arrowhead)" />
-    <text class="arrow-label" x="1374" y="520">Sim</text>
-    <rect class="warn-box" x="1420" y="498" width="195" height="64" />
-    <text class="text-warn-bold" x="1517.5" y="526">"Escreva a resposta</text>
-    <text class="text-warn-bold" x="1517.5" y="545">antes de enviar."</text>
-    <polyline class="arrow-dashed" points="1517.5,498 1517.5,394 1390,394" marker-end="url(#arrowhead)" />
-    <text class="arrow-label" x="1454" y="384">volta ao 13</text>
+  
+  <line x1="956" y1="510" x2="956" y2="540" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="968" y="530" font-size="11.5" font-weight="700" fill="#334155">Não</text>
 
-    
-    <line class="arrow" x1="1204" y1="588" x2="1204" y2="634" marker-end="url(#arrowhead)" />
-    <text class="arrow-label" x="1224" y="616">Não</text>
+  
+  <rect x="790" y="546" width="332" height="114" rx="8" fill="#3B79B8" />
+  <text x="806" y="569" font-size="12" fill="#FFFFFF">
+    <tspan x="806" dy="0" font-weight="700">14.</tspan>
+    <tspan dx="4">A tela abre em nova aba o serviço de e-mail</tspan>
+    <tspan x="806" dy="17">do usuário, já preenchido (para, "Re:" + assunto,</tspan>
+    <tspan x="806" dy="17">texto e, no fim, "Sua demanda foi entregue?"</tspan>
+    <tspan x="806" dy="17">com os links Sim e Não).</tspan>
+  </text>
 
-    
-    <rect class="step-reply" x="1024" y="640" width="360" height="84" />
-    <text class="text-white" x="1204" y="667">14. A tela abre em nova aba o serviço</text>
-    <text class="text-white" x="1204" y="686">de e-mail do usuário, já preenchido</text>
-    <text class="text-white" x="1204" y="705">(para, "Re:" + assunto, texto).</text>
+  
+  <line x1="1122" y1="603" x2="1158" y2="603" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="1140" y="584" font-size="10.5" text-anchor="middle" fill="#334155">
+    <tspan x="1140" dy="0">Aba</tspan>
+    <tspan x="1140" dy="12">bloqueada</tspan>
+  </text>
+  <rect x="1166" y="570" width="130" height="66" rx="8" fill="#FFFFFF" stroke="#7F8790" stroke-width="1.8" />
+  <text x="1231" y="598" font-size="11.5" font-weight="600" text-anchor="middle" fill="#334155">
+    <tspan x="1231" dy="0">Aviso;</tspan>
+    <tspan x="1231" dy="16">o texto fica.</tspan>
+  </text>
 
-    
-    <line class="arrow" x1="1384" y1="682" x2="1454" y2="682" marker-end="url(#arrowhead)" />
-    <text class="arrow-label" x="1420" y="666">Aba</text>
-    <text class="arrow-label" x="1420" y="699">bloqueada</text>
-    <rect class="warn-box" x="1460" y="655" width="155" height="54" />
-    <text class="text-warn-bold" x="1537.5" y="678">Aviso,</text>
-    <text class="text-warn" x="1537.5" y="696">o texto fica</text>
+  
+  <line x1="956" y1="660" x2="956" y2="692" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
 
-    <line class="arrow" x1="1204" y1="724" x2="1204" y2="764" marker-end="url(#arrowhead)" />
+  
+  <rect x="790" y="698" width="332" height="66" rx="8" fill="#3B79B8" />
+  <text x="806" y="723" font-size="12" fill="#FFFFFF">
+    <tspan x="806" dy="0" font-weight="700">15.</tspan>
+    <tspan dx="4">Usuário confere e envia no serviço de e-mail;</tspan>
+    <tspan x="806" dy="17">a resposta chega ao solicitante.</tspan>
+  </text>
 
-    
-    <rect class="step-reply" x="1024" y="770" width="360" height="72" />
-    <text class="text-white" x="1204" y="801">15. Usuário confere e envia no serviço</text>
-    <text class="text-white" x="1204" y="820">de e-mail; a resposta chega ao solicitante.</text>
+  
+  <line x1="956" y1="764" x2="956" y2="798" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
 
-    <line class="arrow" x1="1204" y1="842" x2="1204" y2="882" marker-end="url(#arrowhead)" />
+  
+  <rect x="790" y="804" width="332" height="66" rx="8" fill="#3B79B8" />
+  <text x="806" y="829" font-size="12" fill="#FFFFFF">
+    <tspan x="806" dy="0" font-weight="700">16.</tspan>
+    <tspan dx="4">Usuário clica em "Marcar como respondida":</tspan>
+    <tspan x="806" dy="17">mensagem de sucesso, nada é gravado.</tspan>
+  </text>
 
-    
-    <rect class="step-reply" x="1024" y="888" width="360" height="72" />
-    <text class="text-white" x="1204" y="919">16. Usuário clica em "Marcar como</text>
-    <text class="text-white" x="1204" y="938">respondida": mensagem de sucesso, nada é gravado.</text>
+  
+  <rect x="790" y="914" width="332" height="72" rx="8" fill="#3B79B8" />
+  <text x="806" y="940" font-size="12" fill="#FFFFFF">
+    <tspan x="806" dy="0" font-weight="700">17.</tspan>
+    <tspan dx="4">"Cancelar" fecha a caixa e apaga o texto;</tspan>
+    <tspan x="806" dy="17">"Buscar solicitação" também fecha a resposta.</tspan>
+  </text>
 
-    
-    <line class="divider" x1="1015" y1="1020" x2="1615" y2="1020" />
+  
+  
+  
+  <rect x="1364" y="90" width="556" height="1266" rx="12" fill="none" stroke="#7F8790" stroke-width="1.4" stroke-dasharray="6 4" />
+  <text x="1386" y="118" font-size="15" font-weight="700" fill="#1E293B">Faixa: Confirmação de entrega</text>
 
-    
-    <rect class="step-reply" x="1024" y="1060" width="590" height="84" />
-    <text class="text-white-bold" x="1319" y="1094">17. "Cancelar" fecha a caixa e apaga o texto;</text>
-    <text class="text-white" x="1319" y="1116">"Buscar solicitação" também fecha a resposta.</text>
-  </g>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3NWQ3MTZhMi03YjNmLTQ4ZTctYTA3YS02NjMzMmJjNWJjODgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCt106vDpTh/Jkj/qDYJk1QAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0ZGI1ODM0MC02NWY4LTRhZGItOTliMi1kMmFjOTMxN2MxYzRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoNAfVFiOiQ0m6r9ossfbj7gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggiVT9NzjbnGTec2ewUosnoPyLpzAyqZZHANOOMwIPP1GkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHkGJO1MBbYDFB6dut22I2MAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFCwwdhNK9REEhVpbhZbXn+ESxeUIcNDlTRYv0lRc59bZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTPoZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc1ZDcxNmEyLTdiM2YtNDhlNy1hMDdhLTY2MzMyYmM1YmM4OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmU5NDNiYTc0LWU1ZWItNGJjZi1hMTkwLWE5MjY3ZjFmYTg0ZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCJVP03ONucZN5zZ7BSiyeg/IunMDKplkcA044zAg8/UaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggZOU1XCG9mvgbU1DqYZqgEBTUwgIK/9g1WM8o2Flm4cOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggERhEQ14n6d1ooFfEgcv1xduvVd4MENSALt89DtPoptl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQE2GUroV+Kxmxi92gwpCQTYQ13WKmY4txATRaWmleH+3TqCvW+EbhzRvGu23msQmfxmkbwCQIqCJu6KVDftlSCY=</c2pa:manifest></metadata></svg>
+  
+  <path d="M 1122 731 L 1340 731 L 1340 198 L 1392 198" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <rect x="1400" y="146" width="484" height="102" rx="8" fill="#FFFFFF" stroke="#3B79B8" stroke-width="2" />
+  <text x="1416" y="172" font-size="12.5" fill="#1E293B">
+    <tspan x="1416" dy="0" font-weight="700">18.</tspan>
+    <tspan dx="4">Solicitante clica em Sim ou Não: o serviço de e-mail dele</tspan>
+    <tspan x="1416" dy="18">abre a confirmação pronta para a caixa de solicitações, com o</tspan>
+    <tspan x="1416" dy="18">assunto "Confirmação de entrega: Sim · Ref. [código] · [assunto]".</tspan>
+  </text>
+  <line x1="1642" y1="248" x2="1642" y2="282" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <rect x="1400" y="288" width="484" height="56" rx="8" fill="#FFFFFF" stroke="#3B79B8" stroke-width="2" />
+  <text x="1416" y="321" font-size="12.5" fill="#1E293B">
+    <tspan font-weight="700">19.</tspan>
+    <tspan dx="4">Solicitante envia sem mudar o assunto.</tspan>
+  </text>
+  <line x1="1642" y1="344" x2="1642" y2="378" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <rect x="1400" y="384" width="484" height="72" rx="8" fill="#FFFFFF" stroke="#3B79B8" stroke-width="2" />
+  <text x="1416" y="412" font-size="12.5" fill="#1E293B">
+    <tspan x="1416" dy="0" font-weight="700">20.</tspan>
+    <tspan dx="4">Usuário clica em "Buscar solicitação" (volta ao 4); no 7,</tspan>
+    <tspan x="1416" dy="18">a confirmação é ligada à solicitação.</tspan>
+  </text>
+  <line x1="1642" y1="456" x2="1642" y2="494" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <polygon points="1642,500 1762,548 1642,596 1522,548" fill="#52657A" />
+  <text x="1642" y="544" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">
+    <tspan x="1642" dy="0">21. Confirmação</tspan>
+    <tspan x="1642" dy="16">válida?</tspan>
+  </text>
+
+  
+  <path d="M 1522 548 L 1510 548 L 1510 640" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="1494" y="608" font-size="11.5" font-weight="700" text-anchor="end" fill="#334155">Sim</text>
+  <rect x="1400" y="646" width="228" height="114" rx="8" fill="#FFFFFF" stroke="#3B79B8" stroke-width="2" />
+  <text x="1414" y="672" font-size="12" fill="#1E293B">
+    <tspan x="1414" dy="0" font-weight="700">Faixa atualizada:</tspan>
+    <tspan x="1414" dy="18">"Entrega validada pelo</tspan>
+    <tspan x="1414" dy="17">solicitante." ou "O solicitante</tspan>
+    <tspan x="1414" dy="17">contestou a entrega."</tspan>
+  </text>
+
+  
+  <path d="M 1762 548 L 1774 548 L 1774 640" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="1788" y="608" font-size="11.5" font-weight="700" fill="#334155">Não</text>
+  <rect x="1656" y="646" width="228" height="114" rx="8" fill="#FFFFFF" stroke="#7F8790" stroke-width="1.8" />
+  <text x="1670" y="672" font-size="12" fill="#334155">
+    <tspan x="1670" dy="0" font-weight="700">Assunto mudado ou</tspan>
+    <tspan x="1670" dy="17" font-weight="700">outro remetente:</tspan>
+    <tspan x="1670" dy="19">faixa continua "Aguardando a</tspan>
+    <tspan x="1670" dy="17">confirmação do solicitante."</tspan>
+  </text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowNGZjNDg1ZC1lOWMzLTQ1MTktYWZkNi1jZTUyZGQwMzMxNzAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBmErVQaQ3z7qyZNyJbOm6IAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmZmQyNzQzYy01ODc1LTRjZmEtYmExMC03ZWM1ZjVjMDEyMGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNogpckyp6eTzZZoVgwC2sF5gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggnTD/rNTmaHWdAbpUYXhJ6CZA1B4nTyEYBP7HwlRgVqOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaH0t71m0TZkb2rkXvY83gcwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEGoIMllJvZUNI3BeFBx62746+XWMg6DPl4ym/xLzrwXZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUggZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjA0ZmM0ODVkLWU5YzMtNDUxOS1hZmQ2LWNlNTJkZDAzMzE3MC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJiNWQ4NzI3LTQ5NmYtNGYyZC1hMmMzLWVlYzY0MDUyNjFhYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCdMP+s1OZodZ0BulRheEnoJkDUHidPIRgE/sfCVGBWo6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggewWHT5jYJ5M9bdh0gTZ1qZiqwwkrwyfGQ+po8f0vXBmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggbkrDnOX3+1Uxzv8FNOvazQKiAkhMljSmJx+OJQ94HTh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLbyFXbEgZ5oEBl/lsXJJVLMYcrwzn7588tladU5v24hOQjM59TDG+aPotx4zio0z6wLWpZJcjo+ELilBi8Op0Q=</c2pa:manifest></metadata></svg>

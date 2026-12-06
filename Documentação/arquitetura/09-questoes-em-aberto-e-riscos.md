@@ -49,11 +49,16 @@ A abertura preenchida do serviço de e-mail só aceita texto puro: os links Sim 
 
 ### R-15 · Assunto alterado ou confirmação de outra conta
 Se o solicitante mudar o assunto da confirmação, ou enviar de outra conta, a confirmação não liga a nada (RN-11) e a faixa continua "aguardando", sem aviso.
-- **Mitigação:** o corpo da confirmação pede "Envie este e-mail sem mudar o assunto". Teste dos casos de recusa: T-24 (pendente).
+- **Mitigação:** o corpo da confirmação pede "Envie este e-mail sem mudar o assunto". Recusa comprovada em 06/12/2026 (T-24): assunto alterado e outra conta não mudam a faixa. Falta o aviso: aceito na versão 3.
 
 ### R-16 · A confirmação depende do serviço de e-mail do solicitante
 O link abre a escrita de e-mail de um serviço específico. Solicitante que usa outro serviço pode não conseguir abrir a confirmação pronta.
 - **Mitigação:** pendente. No protótipo, o solicitante usa o mesmo serviço da caixa (`../prototipo/01-correspondencia.md`). No ambiente real: a definir; resolve-se com a resposta enviada pelo Órbita (ADR-18).
+
+### R-17 · A busca do serviço de e-mail varia conforme o canal
+A mesma busca pode achar um e-mail na tela do serviço e não achar pela integração do leitor (ex.: diferença de acento). Endereços também podem chegar codificados.
+- **Confirmado (06/12/2026, T-22 passo 7):** a confirmação não ligava por causa disso.
+- **Mitigação:** o leitor busca as duas formas do termo e decodifica o endereço antes de comparar. Regra para o ambiente real: conferir cada busca pela integração, não só na tela.
 
 ## Fechados
 

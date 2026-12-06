@@ -4,7 +4,7 @@
 > **Quem lê:** todas as frentes.
 > **Referência:** ISO/IEC 20000-1 (só nomes de seção) · gestão de mudanças e liberação
 
-## Versão 3 · em andamento (06/12/2026)
+## Versão 3 · 06/12/2026 (em construção: commit a5bae68)
 **Entrega**
 - A resposta preparada leva, no fim, a pergunta "Sua demanda foi entregue?" com os links Sim e Não, que abrem a confirmação pronta para a caixa de solicitações (RF-12, RN-12).
 - O leitor separa as confirmações das solicitações e liga cada uma à sua solicitação pelo código e pelo remetente; vale a mais recente (RF-13, RN-10, RN-11). Continua somente leitura. **Exige publicar nova versão do leitor.**
@@ -13,11 +13,16 @@
 - Nova configuração do ambiente: quantidade máxima de conversas de confirmação por busca.
 
 **Provado**
-- T-22 passos 1 a 6 passaram em 06/12/2026: leitor novo publicado; faixa "aguardando" na tela real; resposta com a pergunta e os links; resposta recebida pelo solicitante com links clicáveis; confirmação Sim enviada pelo solicitante e recebida na caixa.
+- T-22 passou em 06/12/2026: leitor novo publicado; faixa "aguardando" na tela real; resposta com a pergunta e os links; confirmação Sim enviada pelo solicitante e recebida; depois de uma correção no leitor, a faixa "Entrega validada pelo solicitante.".
+- T-23 passou: o Não, mais recente, virou "O solicitante contestou a entrega.".
+- T-24 passou: assunto alterado e confirmação de outra conta não mudam a faixa.
+- Figuras 2, 4, 5, P2 e P3 atualizadas com a faixa e a confirmação.
 
-**Pendente para fechar**
-- T-22 passo 7 (buscar e ver "Entrega validada pelo solicitante."; a confirmação não pode virar solicitação), T-23 (Não), T-24 (casos de recusa).
-- Figuras 2, 4, 5 e P2, P3 desatualizadas (faixa e confirmação).
+**Correção durante os testes**
+- O leitor não achava a confirmação: a busca pela integração não junta forma com e sem acento, e o remetente chegava codificado (R-17). Corrigido: busca com as duas formas e endereço decodificado. **Exige publicar nova versão do leitor.**
+
+**Ajuste anotado (não aplicado)**
+- Com a janela estreita, o botão de voltar fica em cima do logo.
 
 ## Versão 2 · 06/12/2026 (commit 017880a)
 **Entrega (só a tela; o leitor não muda)**

@@ -1,13 +1,13 @@
 # 06 · Visão de fluxo
 
-> **Para que serve:** mostrar o caminho da solicitação, da caixa até a tela e da tela até a resposta ao solicitante.
+> **Para que serve:** mostrar o caminho da solicitação, da caixa até a tela, da tela até a resposta ao solicitante e de volta, com a confirmação de entrega.
 > **Quem lê:** desenvolvimento, operação e suporte.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · ponto de vista Fluxo
 
-![Figura 5 — Fluxo da solicitação, da caixa até a resposta](img/visao-fluxo.svg)
+![Figura 5 — Fluxo da solicitação, da caixa até a confirmação de entrega](img/visao-fluxo.svg)
 
-**Figura 5 — Fluxo da solicitação, da caixa até a resposta.**
-Fonte: elaboração própria, 06/12/2026 (versão 2).
+**Figura 5 — Fluxo da solicitação, da caixa até a confirmação de entrega.**
+Fonte: elaboração própria, 06/12/2026 (versão 3).
 
 1. O solicitante envia um e-mail para a caixa de solicitações.
 2. O usuário abre a capa (Entrada) e clica no atalho Solicitação.

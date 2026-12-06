@@ -7,7 +7,7 @@
 ![Figura 4 — Diagrama de componentes](img/visao-componentes.svg)
 
 **Figura 4 — Diagrama de componentes.**
-Fonte: elaboração própria, 06/12/2026 (versão 2).
+Fonte: elaboração própria, 06/12/2026 (versão 3).
 
 ## Leitor
 - **Leitura da caixa:** pede à caixa de solicitações só as conversas com alguma palavra-chave, até a quantidade máxima por busca, pegando a primeira mensagem de cada conversa e o corpo até o tamanho máximo (RF-01; limitações em R-08 e R-09).

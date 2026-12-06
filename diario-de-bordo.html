@@ -637,7 +637,7 @@ const VERSOES = [
   {
     id: "v3",
     nome: "Versão 3",
-    estado: "aberta",
+    estado: "fechada",
     data: "06/12/2026",
     apelido: "A informação volta",
     frase: "A resposta pergunta “Sua demanda foi entregue?”; quem pediu clica em Sim ou Não, e o Órbita mostra a resposta dele numa faixa acima da solicitação.",
@@ -666,30 +666,37 @@ const VERSOES = [
     provas: [
       { id: "T-22 · 1 a 3", oque: "Leitor novo publicado; a tela real mostrou a faixa “aguardando”.", req: "RF-14" },
       { id: "T-22 · 4 a 5", oque: "A resposta saiu com a pergunta e os links, e chegou a quem pediu com os links clicáveis.", req: "RF-12, RN-12" },
-      { id: "T-22 · 6", oque: "Quem pediu clicou em Sim: a confirmação abriu pronta e chegou à caixa.", req: "RN-12" }
+      { id: "T-22 · 6", oque: "Quem pediu clicou em Sim: a confirmação abriu pronta e chegou à caixa.", req: "RN-12" },
+      { id: "T-22 · 7", oque: "Depois de corrigir o leitor, a faixa ficou verde: “Entrega validada pelo solicitante.”; a confirmação não virou pedido.", req: "RF-13, RF-14, RN-10" },
+      { id: "T-23", oque: "Quem pediu clicou em Não: a faixa virou “O solicitante contestou a entrega.”; vale a mais recente.", req: "RF-14, RN-11" },
+      { id: "T-24", oque: "Assunto mexido e “Sim” de outra conta foram ignorados: a faixa não mudou.", req: "RN-11, R-15" }
     ],
     provasNota: "Detalhes de cada teste: Documentação/prototipo/03-testes-realizados.md.",
     descobertas: [
       "Um endereço escrito no texto chega como link clicável.",
       "O ponto final colado no link fica fora dele.",
       "O e-mail aberto por link só aceita texto puro: não dá para esconder o endereço atrás da palavra “Sim”.",
-      "Um link de e-mail dentro de outro link de e-mail funciona, com acentos e “·” intactos."
+      "Um link de e-mail dentro de outro link de e-mail funciona, com acentos e “·” intactos.",
+      "A busca feita pelo leitor não junta palavra com e sem acento, ao contrário da busca na tela: o leitor procura as duas formas.",
+      "O endereço de quem enviou pode chegar com os sinais < > trocados por códigos: o leitor desfaz antes de comparar."
     ],
     descobertasNota: "Detalhes do protótipo: Documentação/prototipo/03-testes-realizados.md (observações da versão 3).",
     depois: [
-      "Fechar a versão 3: T-22 passo 7 (faixa verde e confirmação fora da lista), T-23 (Não) e T-24 (casos de recusa).",
-      "Figuras 2, 4, 5 e P2, P3 com a faixa e a confirmação.",
+      "Ajuste: com a janela estreita, o botão de voltar fica em cima do logo.",
       "Depois: resposta com botões Sim e Não, enviada pelo Órbita; “Resposta enviada” quando o leitor enxergar a resposta da caixa."
     ],
     depoisNota: "Passo a passo de cada teste: Documentação/prototipo/03-testes-realizados.md.",
     riscos: [
       { id: "R-14", texto: "Os links Sim e Não aparecem longos e crus." },
       { id: "R-15", texto: "Assunto mudado ou confirmação de outra conta não liga a nada, sem aviso." },
-      { id: "R-16", texto: "O link abre a escrita de um serviço de e-mail específico." }
+      { id: "R-16", texto: "O link abre a escrita de um serviço de e-mail específico." },
+      { id: "R-17", texto: "A mesma busca pode achar o e-mail na tela e não achar pelo leitor." }
     ],
     riscosNota: "Estado e mitigação de cada risco: Documentação/arquitetura/09-questoes-em-aberto-e-riscos.md.",
     onde: {
-      commits: [],
+      commits: [
+        { id: "a5bae68", texto: "Versão 3 em construção." }
+      ],
       docs: [
         { caminho: "Documentação/PAINEL.md", texto: "Estado de hoje e próxima ação." },
         { caminho: "Documentação/requisitos/03-regras-de-negocio.md", texto: "RN-10, RN-11 e RN-12." },
@@ -704,7 +711,11 @@ const VERSOES = [
       { quando: "06/12/2026 · 06:40", texto: "Leitor novo publicado; a faixa “aguardando” apareceu na tela real." },
       { quando: "06/12/2026 · 07:31", texto: "Textos, lugar da faixa e ajuste visual pelo mockup do dono do projeto." },
       { quando: "06/12/2026 · 07:40", texto: "T-22 passos 4 a 6: a confirmação Sim foi e voltou pelo e-mail." },
-      { quando: "06/12/2026 · 07:45", texto: "Documentação da versão 3 atualizada. Faltam T-22 passo 7, T-23 e T-24." }
+      { quando: "06/12/2026 · 07:45", texto: "Documentação da versão 3 atualizada. Faltam T-22 passo 7, T-23 e T-24." },
+      { quando: "06/12/2026 · 17:05", texto: "Figuras 2, 4, 5, P2 e P3 refeitas com a faixa de entrega e a confirmação." },
+      { quando: "06/12/2026 · 19:28", texto: "T-22 passo 7 falhou: diagnóstico achou a busca sem acento e o remetente codificado." },
+      { quando: "06/12/2026 · 19:33", texto: "Leitor corrigido e publicado: faixa verde na tela (T-22 passou)." },
+      { quando: "06/12/2026 · 19:39", texto: "T-23 (Não) e T-24 (recusas) passaram. Versão 3 fechada." }
     ]
   },
   { id: "v4", nome: "Versão 4", estado: "planejar" },
