@@ -70,7 +70,7 @@ a { color: var(--cor-azul); }
 .pagina--capa { max-width: 1040px; }
 
 .barra { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); margin-bottom: var(--espaco-6); }
-.voltar { display: inline-flex; align-items: center; justify-content: center; width: var(--voltar-tamanho); height: var(--voltar-tamanho); border-radius: 50%; background: var(--cor-aviso); color: var(--cor-azul); }
+.voltar { display: inline-flex; align-items: center; justify-content: center; width: var(--voltar-tamanho); height: var(--voltar-tamanho); border-radius: 50%; background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-azul); } /* v4: neomorfismo padrão dos cartões e botões (antes: fundo --cor-aviso) */
 .voltar__icone { width: var(--icone-voltar-tamanho); height: var(--icone-voltar-tamanho); }
 
 .logo-topo { position: absolute; top: var(--espaco-7); left: var(--espaco-7); color: var(--cor-texto); }
