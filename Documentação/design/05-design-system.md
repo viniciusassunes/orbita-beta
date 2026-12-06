@@ -44,7 +44,7 @@ Aqui ficam o design: valores, uso, componentes e estados. Como isso vira código
 ## Forma
 | Token | Valor | Uso |
 |---|---|---|
-| Raio | 20 px | Cartões e botão. |
+| Raio | 20 px | Cartões e botões. |
 | Raio pequeno | 12 px | Elementos menores. |
 | Sombra elevada | relevo de 8 px com desfoque de 20 px, escura embaixo à direita e clara em cima à esquerda | Cartões em relevo. |
 | Sombra pressionada | relevo interno de 4 px com desfoque de 10 px | Clique do atalho e do botão; fundo da caixa de texto. |
@@ -60,7 +60,7 @@ Aqui ficam o design: valores, uso, componentes e estados. Como isso vira código
 | | Frase | Frase da capa, na fonte da marca. |
 | | Vazio | Mensagem quando não há solicitação. |
 | | Aviso | Mensagem de erro ou de aviso. Pode ter duas linhas: a principal, para o usuário, e uma linha pequena, em texto secundário e no menor tamanho, com a informação técnica (E03). |
-| Componentes | Botão | Ícone de lupa e texto. Estados: normal, pressionado e desativado ("Buscando…"). |
+| Componentes | Botão | Texto, com ícone opcional antes (lupa em "Buscar solicitação", seta de responder em "Responder solicitação"). Estados: normal, pressionado e desativado ("Buscando…"). |
 | | Botão largo | Variação do botão com a largura do cartão e conteúdo centralizado. Usado em "Responder solicitação". |
 | | Botão secundário | Variação do botão com texto na cor de texto secundário. Usado em "Cancelar". |
 | | Informação | Próximo passo em destaque: fundo de aviso, texto principal, borda esquerda de 6 px na cor de destaque, tamanho 4, negrito, sinal ↗ antes. Usada depois de "Responder via e-mail". |

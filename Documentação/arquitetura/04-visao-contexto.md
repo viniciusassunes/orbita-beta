@@ -7,7 +7,7 @@
 ![Figura 3 — Visão lógica](img/visao-logica.svg)
 
 **Figura 3 — Visão lógica (independente de tecnologia).**
-Fonte: elaboração própria, 05/12/2026.
+Fonte: elaboração própria, 06/12/2026 (versão 2).
 
 ## Elementos
 | Elemento | Tipo | Papel |
@@ -26,5 +26,3 @@ Fonte: elaboração própria, 05/12/2026.
 4. Usuário → tela: abre a capa (Entrada) e vai para a Solicitação.
 5. Tela → serviço de e-mail do usuário: abre a escrita da resposta, já preenchida (I-04).
 6. Usuário → serviço de e-mail → solicitante: o usuário confere e envia a resposta.
-
-A Figura 3 ainda não mostra o serviço de e-mail do usuário: será atualizada no fechamento da versão 2.

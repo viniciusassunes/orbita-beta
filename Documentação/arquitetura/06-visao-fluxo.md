@@ -1,13 +1,13 @@
 # 06 · Visão de fluxo
 
-> **Para que serve:** mostrar o caminho do e-mail, da caixa até a tela.
+> **Para que serve:** mostrar o caminho da solicitação, da caixa até a tela e da tela até a resposta ao solicitante.
 > **Quem lê:** desenvolvimento, operação e suporte.
 > **Referência:** ISO/IEC/IEEE 42010 (só nomes de seção) · ponto de vista Fluxo
 
-![Figura 5 — Fluxo do e-mail, da caixa até a tela](img/visao-fluxo.svg)
+![Figura 5 — Fluxo da solicitação, da caixa até a resposta](img/visao-fluxo.svg)
 
-**Figura 5 — Fluxo do e-mail, da caixa até a tela.**
-Fonte: elaboração própria, 05/12/2026.
+**Figura 5 — Fluxo da solicitação, da caixa até a resposta.**
+Fonte: elaboração própria, 06/12/2026 (versão 2).
 
 1. O solicitante envia um e-mail para a caixa de solicitações.
 2. O usuário abre a capa (Entrada) e clica no atalho Solicitação.
@@ -27,10 +27,8 @@ Fonte: elaboração própria, 05/12/2026.
 12. O usuário clica: o botão some e abre a caixa de texto, com o foco nela e o aviso de para e assunto (RN-08).
 13. O usuário escreve e clica em "Responder via e-mail". Resposta vazia (RN-07) → aviso E05 e volta ao passo 13.
 14. A tela monta a resposta pela RN-08 e abre, em nova aba, a escrita do serviço de e-mail do usuário, na conta que responde (RF-10, I-04). Aba bloqueada → aviso E06, o texto fica.
-15. A tela avisa que a resposta foi aberta e mostra "Marcar como respondida"; o texto continua na caixa. O usuário confere e envia no serviço de e-mail.
-15a. O usuário clica em "Marcar como respondida": a tela mostra a mensagem de sucesso. Nada é gravado e dá para responder de novo (RF-11, RN-09).
-16. "Cancelar" fecha a caixa e apaga o texto. "Buscar solicitação" fecha a seção e descarta o texto.
-
-A Figura 5 cobre os passos 1 a 10; os passos 11 a 16 entram nela no fechamento da versão 2.
+15. A tela avisa que a resposta foi aberta e mostra "Marcar como respondida"; o texto continua na caixa. O usuário confere e envia no serviço de e-mail, e a resposta chega ao solicitante.
+16. O usuário clica em "Marcar como respondida": a tela mostra a mensagem de sucesso. Nada é gravado e dá para responder de novo (RF-11, RN-09).
+17. "Cancelar" fecha a caixa e apaga o texto. "Buscar solicitação" fecha a seção e descarta o texto.
 
 Caminho técnico no protótipo: `../prototipo/02-implementacao-tecnica.md`. Estado de prova: `../requisitos/07-verificacao-e-evidencias.md`.

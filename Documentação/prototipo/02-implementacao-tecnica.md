@@ -36,19 +36,19 @@ Documentação/
 ## Figuras do protótipo
 ![Figura P1 — Contexto do protótipo](img/visao-contexto.svg)
 
-**Figura P1 — Contexto do protótipo.** Fonte: gerado no Gemini, 05/12/2026.
+**Figura P1 — Contexto do protótipo.** Fonte: gerado no Gemini, 06/12/2026 (versão 2).
 
 ![Figura P2 — Componentes do protótipo](img/visao-componentes.svg)
 
-**Figura P2 — Componentes do protótipo.** Fonte: gerado no Gemini, 05/12/2026.
+**Figura P2 — Componentes do protótipo.** Fonte: gerado no Gemini, 06/12/2026 (versão 2).
 
-![Figura P3 — Fluxo do e-mail no protótipo, do Gmail até a tela](img/visao-fluxo.svg)
+![Figura P3 — Fluxo da solicitação no protótipo, do Gmail até a resposta](img/visao-fluxo.svg)
 
-**Figura P3 — Fluxo do e-mail no protótipo, do Gmail até a tela.** Fonte: gerado no Gemini, 05/12/2026.
+**Figura P3 — Fluxo da solicitação no protótipo, do Gmail até a resposta.** Fonte: gerado no Gemini, 06/12/2026 (versão 2).
 
 ![Figura P4 — Ambientes do protótipo](img/visao-ambientes.svg)
 
-**Figura P4 — Ambientes do protótipo.** Mesmo código nos três ambientes; só o `config.js` muda. Fonte: gerado no Gemini, 05/12/2026.
+**Figura P4 — Ambientes do protótipo.** Mesmo código nos três ambientes; só a configuração muda (`config.js` na tela e `PALAVRAS_CHAVE` no leitor). Fonte: gerado no Gemini, 06/12/2026 (versão 2).
 
 ## Leitor · `apps-script/Codigo.gs` (Google Apps Script)
 - `doGet`: entrada do app da web. Devolve JSON, ou JSONP quando recebe `?callback=nome`.
@@ -71,8 +71,8 @@ Logo (SVG) e frase lado a lado, e um atalho para a Solicitação com ícone de e
 - `mostrarAvisoDoLeitor`: se a resposta traz `erro`, mostra o aviso do código em `AVISOS_DO_LEITOR` (E03: linha principal `aviso__principal` + linha pequena `aviso__detalhe`). Código sem texto na tabela → mostra a `mensagem` do leitor. Assim o texto do E03 mudou sem nova versão do leitor; a `mensagem` antiga do `Codigo.gs` fica só como reserva.
 - `buscarSolicitacao`: faz a primeira carga e responde ao botão "Buscar solicitação". Desativa o botão, chama `carregarEmails` e redesenha a área do e-mail (`aria-live`), sem recarregar a página (RF-08). Também esvazia `#resposta` (fecha a resposta e descarta o texto).
 - Versão 2 · resposta rústica (área `#resposta`, fora do `aria-live` do e-mail, para o leitor de tela não reler o formulário):
-  - `mostrarResposta(m)`: só é chamada quando há e-mail. Monta a seção com o botão largo "Responder solicitação" e um `<form>` escondido (`hidden`) com `<label>`, aviso de para e assunto, `<textarea>`, situação (`role="status"`) e os botões "Responder via e-mail" (`submit`) e "Cancelar". Abrir esconde o botão e põe o foco no `<textarea>`; "Cancelar" limpa, fecha e devolve o foco.
-  - Envio (`submit`): `trim()` no texto; vazio → aviso E05, `aria-invalid="true"` e foco (RN-07). Senão, `window.open(endereço, '_blank')`; `null` → aviso E06; senão `aba.opener = null` informação "aberta numa nova aba" em `resposta__informacao` (abaixo dos botões, fundo `--cor-aviso`, borda `--cor-azul`, ↗) e o botão "Marcar como respondida" aparece (`hidden = false`). Esse botão (RF-11) troca a informação pela mensagem de sucesso em `resposta__sucesso` (fundo `--cor-verde`, texto `--cor-verde-texto`, ✓); não grava nada nem desativa nada (RN-09). "Cancelar" esconde o botão de novo. Erros ficam em `resposta__situacao`, junto da caixa. O texto fica na caixa.
+  - `mostrarResposta(m)`: só é chamada quando há e-mail. Monta a seção com o botão largo "Responder solicitação" e um `<form>` escondido (`hidden`) com `<label>`, aviso de para e assunto, `<textarea>`, situação (`role="status"`), os botões "Responder via e-mail" (`submit`), "Marcar como respondida" (escondido até abrir o e-mail) e "Cancelar", e as linhas de informação e de sucesso (`role="status"`). Abrir esconde o botão e põe o foco no `<textarea>`; "Cancelar" limpa, fecha e devolve o foco.
+  - Envio (`submit`): `trim()` no texto; vazio → aviso E05, `aria-invalid="true"` e foco (RN-07). Senão, `window.open(endereço, '_blank')`; `null` → aviso E06; senão `aba.opener = null` e mostra a informação "aberta numa nova aba" em `resposta__informacao` (abaixo dos botões, fundo `--cor-aviso`, borda `--cor-azul`, ↗) e o botão "Marcar como respondida" aparece (`hidden = false`). Esse botão (RF-11) troca a informação pela mensagem de sucesso em `resposta__sucesso` (fundo `--cor-verde`, texto `--cor-verde-texto`, ✓); não grava nada nem desativa nada (RN-09). "Cancelar" esconde o botão de novo. Erros ficam em `resposta__situacao`, junto da caixa. O texto fica na caixa.
   - `montarAssuntoResposta`: "Re: " + assunto, sem repetir se já começar com "re:" (sem diferenciar maiúsculas); vazio → "Re:" (RN-08).
   - `montarEnderecoResposta`: monta `https://mail.google.com/mail/?view=cm&fs=1&to=…&su=…&body=…` com `encodeURIComponent` em cada valor e, se `contaResposta` estiver preenchido, `&authuser=…`.
 
@@ -129,10 +129,10 @@ Arquivo único, com as seções base, componentes e telas. Variáveis e classes:
 8. Há itens? Sim → a tela mostra o primeiro (o mais recente): assunto, remetente, data, destinatário e corpo. Não → "Nenhuma solicitação encontrada." Sem resposta em 20 s ou com erro → aviso de erro. Erro avisado pelo leitor (E03) → aviso do catálogo em duas linhas, sem prefixo (`mostrarAvisoDoLeitor`).
 9. O usuário clica em "Buscar solicitação": `buscarSolicitacao` desativa o botão ("Buscando…"), repete os passos 4 a 8 sem recarregar a página e troca o conteúdo inteiro da área do e-mail (RF-08).
 10. O logo e a seta de voltar levam de volta a `entrada.html` (RF-05).
-11. Versão 2: com e-mail na tela, `mostrarResposta` põe a seção em `#resposta`. "Responder via e-mail" confere a RN-07 e abre o Gmail em nova aba com `montarEnderecoResposta` (conta de `contaResposta`). O usuário confere e envia pelo Gmail. O leitor (`Codigo.gs`) não muda.
+11. Versão 2: com e-mail na tela, `mostrarResposta` põe a seção em `#resposta`. "Responder via e-mail" confere a RN-07 e abre o Gmail em nova aba com `montarEnderecoResposta` (conta de `contaResposta`). O usuário confere e envia pelo Gmail; ao enviar, o Gmail fecha a aba sozinho e volta para a tela.
+12. Versão 2: "Marcar como respondida" troca a informação pela mensagem de sucesso, só na tela (RF-11, RN-09). O leitor (`Codigo.gs`) não muda.
 
 ## Pendências técnicas do protótipo
 - `Codigo.gs` ainda usa `var` (ver "Convenção de código").
 - `LIMITE`, `CORPO_MAX` e os 20 s do `app.js` estão no código, não na configuração (RNF-15).
-- As figuras P1 a P3 ainda não mostram a resposta (versão 2); atualizar no fechamento.
 - Os erros E01, E02 e E04 ainda não estão no código; o E03 está e foi comprovado (T-06) (`../requisitos/10-catalogo-de-erros.md`).

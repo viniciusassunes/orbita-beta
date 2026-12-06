@@ -4,7 +4,7 @@
 > **Quem lê:** todas as frentes.
 > **Referência:** ISO/IEC 20000-1 (só nomes de seção) · gestão de mudanças e liberação
 
-## Versão 2 · 06/12/2026 (fechada; commit: ver histórico do GitHub, "Versão 2 fechada")
+## Versão 2 · 06/12/2026 (commit 017880a)
 **Entrega (só a tela; o leitor não muda)**
 - Resposta rústica (tratativa), abaixo do cartão: botão "Responder solicitação", caixa de texto, "Responder via e-mail" e "Cancelar" (RF-09).
 - "Responder via e-mail" abre o serviço de e-mail do usuário em nova aba, já preenchido: para, "Re:" + assunto e o texto (RF-10, RN-08). O usuário confere e envia.
@@ -27,12 +27,14 @@
 - **T-19 (ponta a ponta) passou em 06/12/2026: a solicitação chegou, foi lida, foi respondida pela tela e a resposta chegou ao solicitante. Espinha dorsal comprovada.**
 - Ficaram a executar, sem bloquear o fechamento [U]: T-20 (texto novo do E03), T-21 (marcar como respondida) e o passo 2 do T-18 (buscar com a resposta aberta). Detalhes: `../prototipo/03-testes-realizados.md`.
 
+**Revisão da versão 2 (06/12/2026)**
+- Documentação revisada (termos, numeração, glossário, estados de prova) e figuras 1 a 6 e P1 a P4 atualizadas com a resposta.
+
 **Problemas conhecidos**
 - R-10: a resposta sai como e-mail novo, fora da conversa (confirmado no T-13).
-- R-11: sem a conta configurada, abre a conta padrão do navegador.
+- R-11: sem a conta configurada, abre a conta padrão do navegador; com a conta configurada mas sem login nela, abre outra conta sem avisar.
 - R-12: resposta longa (acima de ~3.750 caracteres com acentos no protótipo) não abre no serviço de e-mail. Aceito na versão 2 [U].
 - R-13: o Órbita não registra que a solicitação foi respondida ("Marcar como respondida" é só visual).
-- As figuras 2, 3, 4, 5 e P1 a P3 ainda não mostram a resposta.
 
 Ambiente: teste.
 

@@ -5,7 +5,7 @@
 > **Referência:** ISO 9241-210 (só nomes de seção)
 
 ## O que já existe no código (não avaliado)
-- Foco visível em links e no botão (contorno azul).
+- Foco visível em links, botões e na caixa de texto (contorno azul).
 - Idioma da página definido como pt-BR.
 - Logo com nome acessível ("ÓRBITA") na capa; avatar escondido de leitores de tela.
 - Na Solicitação: logo do topo e seta de voltar com `aria-label` ("ÓRBITA, ir para a capa" e "Voltar para a capa"); ícones com `aria-hidden`.
@@ -18,14 +18,14 @@
 - **Equidade (meta):** princípio em `01-contexto-de-uso.md`. Medição abaixo.
 
 ## Medição de equidade
-Resultado equivalente = cada perfil conclui a tarefa UC-01 (ver a solicitação) com sucesso, tempo e esforço comparáveis.
+Resultado equivalente = cada perfil conclui as tarefas UC-01 (ver a solicitação) e UC-02 (responder a solicitação) com sucesso, tempo e esforço comparáveis.
 
 | Perfil | Tarefa | Sucesso | Tempo | Esforço percebido |
 |---|---|---|---|---|
-| Sem deficiência, computador e boa conexão (referência) | UC-01 | sem insumo | sem insumo | sem insumo |
-| Usa só teclado | UC-01 | sem insumo | sem insumo | sem insumo |
-| Usa leitor de tela | UC-01 | sem insumo | sem insumo | sem insumo |
-| Baixa visão (zoom de 200%) | UC-01 | sem insumo | sem insumo | sem insumo |
-| Conexão lenta | UC-01 | sem insumo | sem insumo | sem insumo |
+| Sem deficiência, computador e boa conexão (referência) | UC-01, UC-02 | sem insumo | sem insumo | sem insumo |
+| Usa só teclado | UC-01, UC-02 | sem insumo | sem insumo | sem insumo |
+| Usa leitor de tela | UC-01, UC-02 | sem insumo | sem insumo | sem insumo |
+| Baixa visão (zoom de 200%) | UC-01, UC-02 | sem insumo | sem insumo | sem insumo |
+| Conexão lenta | UC-01, UC-02 | sem insumo | sem insumo | sem insumo |
 
 Sem insumo: ainda não há testes com usuários.

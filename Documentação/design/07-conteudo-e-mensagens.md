@@ -45,7 +45,7 @@ Regra dos avisos [U] 06/12/2026: todo aviso diz ao usuário o que aconteceu, em 
 | Aviso de para e assunto | "Para: [endereço do remetente] · Assunto: [assunto da resposta]. Ao clicar em "Responder via e-mail", o seu e-mail abre numa nova aba com a resposta pronta. Confira e envie por lá." |
 | Botão · abrir o e-mail | "Responder via e-mail" [U] 06/12/2026 (antes "Enviar resposta": o botão não envia, só abre o e-mail) |
 | Botão · cancelar | "Cancelar" |
-| Resposta vazia (E05) | "Escreva a resposta antes de enviar." [IA] |
+| Resposta vazia (E05) | "Escreva a resposta antes de enviar." [IA>U] 06/12/2026 |
 | Aberta no e-mail (informação em destaque) | "A resposta foi aberta numa nova aba do e-mail. Confira e envie por lá." [IA] |
 | Botão · marcar | "Marcar como respondida" [IA>U] 06/12/2026 |
 | Marcada (sucesso) | "Solicitação marcada como respondida." [IA>U] 06/12/2026 |

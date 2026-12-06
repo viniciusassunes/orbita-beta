@@ -37,6 +37,9 @@ Funcionamento exigido de qualquer servidor de e-mail que hospede a caixa de soli
 | Endereço do leitor | Configuração do ambiente; fora do repositório. |
 | Controle de acesso | a definir. Sem insumo: segurança fora do MVP (ADR-02); risco em R-01. |
 
+## I-03 · Usuário
+A tela e a capa estão em `../design/04-fluxos-de-tela.md`.
+
 ## I-04 · Serviço de e-mail do usuário (versão 2)
 Programa ou site de e-mail em que o usuário escreve e envia os próprios e-mails. O Órbita só abre a tela de escrever dele, já preenchida; quem envia é o usuário (RF-10).
 
@@ -48,7 +51,7 @@ Programa ou site de e-mail em que o usuário escreve e envia os próprios e-mail
 | Forma de acesso e autenticação | A do próprio usuário no serviço de e-mail. Na produção: a definir pela equipe de tecnologia (ADR-02). |
 
 ### O que o serviço de e-mail precisa atender
-Vem da versão 2. O comportamento do serviço usado no protótipo será registrado em `../prototipo/03-testes-realizados.md` (T-11 a T-18).
+Vem da versão 2. O comportamento do serviço usado no protótipo está em `../prototipo/03-testes-realizados.md` (observações da versão 2, T-11 a T-19).
 
 | ID | Funcionamento | Tipo | Ligação |
 |---|---|---|---|
@@ -57,8 +60,5 @@ Vem da versão 2. O comportamento do serviço usado no protótipo será registra
 | I-04.3 | Permitir escolher a conta que abre, quando o usuário tem mais de uma, e avisar quando a conta pedida não estiver disponível. | exigência (no protótipo: escolha atendida só com login na conta; sem login, abre outra conta sem avisar, T-14) | RF-10, R-11 |
 | I-04.4 | Tamanho máximo do corpo que chega preenchido. | a definir. No protótipo, medido no T-16: o limite é do endereço de abertura (entre ~7.200 e ~8.400 caracteres codificados); acima dele, não abre | R-12 |
 | I-04.5 | A resposta entrar na mesma conversa da solicitação. | a definir: no protótipo, a abertura preenchida cria um e-mail novo, fora da conversa (T-13); ver R-10 | R-10 |
-
-## I-03 · Usuário
-A tela e a capa estão em `../design/04-fluxos-de-tela.md`.
 
 Como cada interface foi feita no protótipo: `../prototipo/01-correspondencia.md`.

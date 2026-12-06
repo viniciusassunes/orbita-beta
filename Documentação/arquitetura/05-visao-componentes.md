@@ -7,7 +7,7 @@
 ![Figura 4 — Diagrama de componentes](img/visao-componentes.svg)
 
 **Figura 4 — Diagrama de componentes.**
-Fonte: elaboração própria, 05/12/2026.
+Fonte: elaboração própria, 06/12/2026 (versão 2).
 
 ## Leitor
 - **Leitura da caixa:** pede à caixa de solicitações só as conversas com alguma palavra-chave, até a quantidade máxima por busca, pegando a primeira mensagem de cada conversa e o corpo até o tamanho máximo (RF-01; limitações em R-08 e R-09).
@@ -31,7 +31,5 @@ Guarda o que muda entre ambientes: endereço do leitor, palavras-chave, limites 
 
 ## Estilo
 Tokens e componentes visuais: `../design/05-design-system.md`.
-
-A Figura 4 ainda não mostra a resposta: será atualizada no fechamento da versão 2.
 
 Funções e arquivos do protótipo: `../prototipo/02-implementacao-tecnica.md`.

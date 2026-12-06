@@ -7,7 +7,7 @@
 | Item | Valor |
 |---|---|
 | Sistema | Órbita Beta (MVP) |
-| Descrição de arquitetura | versão 2, 05/12/2026 (documentação neutra, ADR-14) |
+| Descrição de arquitetura | atualizada com a versão 2 do sistema, 06/12/2026 (documentação neutra, ADR-14) |
 | Escopo | Ver `../requisitos/01-proposito-e-escopo.md`. |
 
 ## Mapa da documentação

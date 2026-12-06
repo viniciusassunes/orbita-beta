@@ -573,13 +573,13 @@ const VERSOES = [
     ],
     provas: [
       { id: "T-11", oque: "O botão abre a caixa de texto abaixo do cartão; Cancelar fecha e apaga.", req: "RF-09" },
-      { id: "T-12", oque: "O e-mail abriu em nova aba com para, assunto “Re:” e texto preenchidos.", req: "RF-10, RN-08" },
-      { id: "T-13", oque: "Resposta vazia não abriu o e-mail e a tela avisou.", req: "RN-07, E05" },
+      { id: "T-12", oque: "Resposta vazia não abriu o e-mail e a tela avisou.", req: "RN-07, E05" },
+      { id: "T-13", oque: "O e-mail abriu em nova aba com para, assunto “Re:” e texto preenchidos, e a resposta chegou.", req: "RF-10, RN-08" },
       { id: "T-14", oque: "Sem a conta escolhida logada, o e-mail abriu na conta logada, sem perguntar.", req: "R-11" },
       { id: "T-15", oque: "Acentos, símbolos e quebras de linha chegaram iguais no e-mail.", req: "RN-08" },
       { id: "T-16", oque: "Texto muito longo: o e-mail recusa abrir (erro), não corta.", req: "R-12" },
       { id: "T-17", oque: "Com janelas novas bloqueadas, o clique abriu a aba mesmo assim.", req: "E06" },
-      { id: "T-18", oque: "Trocar de solicitação ou buscar de novo limpa a resposta.", req: "RF-09" },
+      { id: "T-18", oque: "Regressão: leitor real, tela vazia e aviso E03 continuam certos; sem solicitação, o botão Responder não aparece.", req: "RF-01 a RF-04, RF-09" },
       { id: "T-19", oque: "Ponta a ponta: o pedido chegou, apareceu na tela, foi respondido e a resposta chegou a quem pediu.", req: "Espinha dorsal" }
     ],
     provasNota: "Detalhes de cada teste: Documentação/prototipo/03-testes-realizados.md.",
@@ -597,19 +597,20 @@ const VERSOES = [
     depois: [
       "Versão 3: quem pediu confirma por e-mail se a demanda foi entregue (sim/não).",
       "Testes pendentes: T-20 (novo aviso do E03), T-21 (Marcar como respondida) e T-18 passo 2.",
-      "Atualizar as figuras com a resposta.",
       "Depois: envio e confirmação direto pelo Órbita; registrar e listar as solicitações; avisos E01, E02 e E04."
     ],
     depoisNota: "Passo a passo de cada teste: Documentação/prototipo/03-testes-realizados.md.",
     riscos: [
       { id: "R-10", texto: "A resposta sai como e-mail novo e pode chegar fora da conversa do pedido." },
-      { id: "R-11", texto: "Sem a conta configurada, o e-mail abre na conta padrão do navegador." },
-      { id: "R-12", texto: "Resposta muito longa pode chegar cortada." },
+      { id: "R-11", texto: "O e-mail pode abrir em outra conta, sem avisar, se a conta que responde não estiver logada no navegador." },
+      { id: "R-12", texto: "Resposta muito longa não abre no e-mail (dá erro); não chega cortada." },
       { id: "R-13", texto: "O Órbita não registra que a solicitação foi respondida." }
     ],
     riscosNota: "Estado e mitigação de cada risco: Documentação/arquitetura/09-questoes-em-aberto-e-riscos.md.",
     onde: {
-      commits: [],
+      commits: [
+        { id: "017880a", texto: "Versão 2 fechada." }
+      ],
       docs: [
         { caminho: "Documentação/PAINEL.md", texto: "Estado de hoje e próxima ação." },
         { caminho: "Documentação/requisitos/04-requisitos-funcionais.md", texto: "RF-09, RF-10 e RF-11." },
@@ -627,7 +628,9 @@ const VERSOES = [
       { quando: "06/12/2026 · 01:25", texto: "Novo texto do E03, em linguagem de usuário." },
       { quando: "06/12/2026 · 02:40", texto: "T-19 ponta a ponta passou: a resposta chegou a quem pediu." },
       { quando: "06/12/2026 · 02:56", texto: "“Marcar como respondida” e faixas de informação e sucesso aplicadas." },
-      { quando: "06/12/2026 · 02:57", texto: "Versão 3 redefinida: confirmação de recebimento pelo remetente. Versão 2 fechada." }
+      { quando: "06/12/2026 · 02:57", texto: "Versão 3 redefinida: confirmação de recebimento pelo remetente. Versão 2 fechada." },
+      { quando: "06/12/2026 · 03:02", texto: "Versão 2 no GitHub (commit 017880a)." },
+      { quando: "06/12/2026 · 06:20", texto: "Revisão da versão 2: documentação corrigida e as 10 figuras atualizadas com a resposta." }
     ]
   },
   { id: "v3", nome: "Versão 3", estado: "planejar", frase: "Confirmação do remetente: quem pediu responde por e-mail se a demanda foi entregue (sim/não)." },

@@ -4,7 +4,7 @@
 > **Quem lê:** design e desenvolvimento.
 > **Referência:** ISO 9241-210 (só nomes de seção)
 
-As etapas vêm do UC-01 (`../requisitos/06-casos-de-uso.md`). Ações e sentimentos estão sem insumo: dependem das personas (`02-personas.md`) e de pesquisa com usuários (ADR-13).
+As etapas vêm dos casos de uso (`../requisitos/06-casos-de-uso.md`): UC-01 na jornada 1 e UC-02 na jornada 2. Ações e sentimentos estão sem insumo: dependem das personas (`02-personas.md`) e de pesquisa com usuários (ADR-13).
 
 ## Jornada 1 · Ver a solicitação
 | Etapa | Ação do usuário | Ponto de contato | Pensamento e sentimento | Oportunidade |
@@ -16,7 +16,7 @@ As etapas vêm do UC-01 (`../requisitos/06-casos-de-uso.md`). Ações e sentimen
 | 5. Sai | Volta pela seta ou pelo logo. | logo e seta de voltar | sem insumo | sem insumo |
 
 ## Jornada 2 · Responder a solicitação (versão 2)
-As etapas vêm do UC-02. Ações e sentimentos: sem insumo, pelo mesmo motivo da jornada 1.
+Ações e sentimentos: sem insumo, pelo mesmo motivo da jornada 1.
 
 | Etapa | Ação do usuário | Ponto de contato | Pensamento e sentimento | Oportunidade |
 |---|---|---|---|---|

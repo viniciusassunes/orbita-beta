@@ -14,9 +14,9 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 ## ▶️ Próxima ação
 - ✅ **Versão 0 fechada** (05/12/2026, commit 4e84214). Provas em `prototipo/03-testes-realizados.md`.
 - ✅ **Versão 1 fechada** (05/12/2026, commit 62ecc0b): busca só com palavra-chave (fecha R-06), ordem cronológica pela RN-04 (fecha R-07), `temPalavra_`, aviso de vazio "Nenhuma solicitação encontrada.". T-07, T-08, T-09 e T-10 em `prototipo/03-testes-realizados.md`.
-- ✅ **Versão 2 fechada** (06/12/2026): resposta rústica, T-11 a T-19 em `prototipo/03-testes-realizados.md` (10 descobertas do Gmail). Commit no GitHub: "Versão 2 fechada".
+- ✅ **Versão 2 fechada** (06/12/2026, commit 017880a): resposta rústica, T-11 a T-19 em `prototipo/03-testes-realizados.md` (10 descobertas do Gmail).
 1. Planejar a **versão 3**: o remetente confirma o recebimento por e-mail ("Sua demanda foi entregue? sim/não") [U] 06/12/2026.
-2. Pendências da v2 que não bloquearam o fechamento: T-20 (texto novo do E03), T-21 (marcar como respondida), passo 2 do T-18; figuras 2, 3, 4, 5 e P1 a P3 com a resposta (prompts do Gemini).
+2. Pendências da v2 que não bloquearam o fechamento: T-20 (texto novo do E03), T-21 (marcar como respondida), passo 2 do T-18. Figuras 1 a 6 e P1 a P4 atualizadas com a resposta em 06/12/2026 (revisão da v2).
 
 ## 📋 Backlog (aprovado, ainda não aplicado)
 1. **Versão 3:** confirmação do remetente por e-mail (sim/não), ainda na linha rústica (ADR-17, atualização de 06/12/2026).

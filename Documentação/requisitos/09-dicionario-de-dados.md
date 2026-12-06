@@ -8,8 +8,8 @@ Decisão [U] 05/12/2026: os campos ficam como estão hoje. Houve a proposta de r
 
 ![Figura 1 — Modelo de dados](img/modelo-de-dados.svg)
 
-**Figura 1 — Modelo de dados.** A resposta do leitor contém de 0 a N e-mails; a tela mostra só o mais recente (RN-04).
-Fonte: elaboração própria, 05/12/2026.
+**Figura 1 — Modelo de dados.** A resposta do leitor contém de 0 a N e-mails; a tela mostra só o mais recente (RN-04) e monta a partir dele a resposta preparada, que não é gravada.
+Fonte: elaboração própria, 06/12/2026 (versão 2).
 
 ## E-mail identificado
 | Campo | Identificador | Tipo | Conteúdo | Aparece na tela |

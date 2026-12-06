@@ -1,6 +1,6 @@
 # 01 · Manual do usuário
 
-> **Para que serve:** ensinar quem usa a tela a ver a solicitação, em poucos passos.
+> **Para que serve:** ensinar quem usa a tela a ver e responder a solicitação, em poucos passos.
 > **Quem lê:** suporte e usuário (equipe de atendimento).
 > **Referência:** ISO/IEC/IEEE 26514 (só nomes de seção) · informação para o usuário
 

@@ -101,7 +101,7 @@ Antes de todos: o `Codigo.gs` da versão 1 publicado em Gerenciar implantações
 - O remetente e o destinatário da caixa de teste apareceram com nome e endereço reais das contas (R-04).
 - T-02 e T-04 registram o texto que existia na versão 0 ("Nenhum e-mail recebido."). Na versão 1 o texto passou a ser "Nenhuma solicitação encontrada." [U] 05/12/2026.
 
-## Testes da versão 2 (em execução)
+## Testes da versão 2 (executados em 06/12/2026; T-20, T-21 e o passo 2 do T-18 a executar)
 Nos testes abaixo, "Enviar resposta" é o nome que o botão tinha quando eles rodaram; desde 06/12/2026 ele se chama "Responder via e-mail" [U].
 Antes de todos:
 - O leitor (`Codigo.gs`) **não muda** na versão 2: nada a publicar no Apps Script.
@@ -202,14 +202,6 @@ Antes de todos:
   - Ocorrência: numa troca de valor, o valor foi escrito no campo Propriedade (o nome), e a propriedade `PALAVRAS_CHAVE` deixou de existir. A tela mostrou o E03: confirma que **propriedade ausente = lista vazia = E03** (RN-06). O valor foi refeito em seguida.
   - Passo 2 do plano (buscar com a resposta aberta e um texto escrito): não informado nesta rodada.
 
-### T-20 · Novo aviso do E03 · E03, RN-06
-- **Objetivo:** provar o texto novo do E03 na tela (aprovado em 06/12/2026).
-- **Passos:**
-  1. No Apps Script, em Propriedades do script, trocar **só o campo Valor** de `PALAVRAS_CHAVE` para `;` e salvar.
-  2. Na Solicitação, clicar em "Buscar solicitação".
-  3. Voltar **só o campo Valor** para `reunião;alinhamento` e salvar.
-- **Resultado esperado:** aviso em duas linhas: principal "Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação." e, embaixo, menor e mais clara, "A busca ainda não tem palavras-chave. Peça ao responsável pelo sistema para cadastrar pelo menos uma.". Sem o botão "Responder solicitação".
-
 ### T-19 · Ponta a ponta: a espinha dorsal · RF-01 a RF-04, RF-10, RN-08
 - **Objetivo:** provar o caminho inteiro, de verdade: a solicitação chega, é lida, é respondida e a resposta chega ao solicitante (entrada → processamento → saída). [U] 06/12/2026: é a prova principal do alpha e o último teste da versão 2.
 - **Papéis:** conta pessoal = solicitante; caixa de teste = caixa de solicitações e conta de quem atende.
@@ -228,6 +220,14 @@ Antes de todos:
 - **Resultado parcial (06/12/2026):** passos 1 a 7 passaram: o e-mail F chegou à caixa de teste, a tela mostrou, o Gmail abriu preenchido na caixa de teste e a resposta foi enviada. Ao enviar, a aba do Gmail fechou sozinha e voltou para a tela do Órbita. A confirmação na tela passou despercebida (letra pequena, acima dos botões): ganhou destaque abaixo dos botões [U]. Passo 8: ver resultado abaixo.
 - **Registrar:** a resposta chegou na mesma conversa do pedido F ou separada (R-10)? Quanto tempo levou para chegar? Depois de "Buscar solicitação", a tela continua com "Reunião F · ponta a ponta" (R-13)?
 - **Resultado (06/12/2026): passou. Espinha dorsal comprovada de ponta a ponta.** A resposta "Re: Reunião F · ponta a ponta" chegou à conta pessoal. Conversa, tempo de chegada e R-13: não registrados nesta rodada.
+
+### T-20 · Novo aviso do E03 · E03, RN-06
+- **Objetivo:** provar o texto novo do E03 na tela (aprovado em 06/12/2026).
+- **Passos:**
+  1. No Apps Script, em Propriedades do script, trocar **só o campo Valor** de `PALAVRAS_CHAVE` para `;` e salvar.
+  2. Na Solicitação, clicar em "Buscar solicitação".
+  3. Voltar **só o campo Valor** para `reunião;alinhamento` e salvar.
+- **Resultado esperado:** aviso em duas linhas: principal "Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação." e, embaixo, menor e mais clara, "A busca ainda não tem palavras-chave. Peça ao responsável pelo sistema para cadastrar pelo menos uma.". Sem o botão "Responder solicitação".
 
 ### T-21 · Marcar como respondida · RF-11, RN-09
 - **Objetivo:** provar o retorno visual de "Marcar como respondida" e que ele não impede responder de novo.

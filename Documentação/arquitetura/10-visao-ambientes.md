@@ -7,7 +7,7 @@
 ![Figura 6 — Visão de ambientes](img/visao-ambientes.svg)
 
 **Figura 6 — Visão de ambientes.** Mesmo código nos três ambientes; só a configuração muda.
-Fonte: elaboração própria, 05/12/2026.
+Fonte: elaboração própria, 06/12/2026 (versão 2).
 
 ## Ambientes
 | Ambiente | Para quê | Caixa e leitor | Estado |
@@ -24,5 +24,6 @@ Tudo o que muda de um ambiente para outro é **configuração, nunca código** (
 | Item | Segue a regra no protótipo? |
 |---|---|
 | Endereço do leitor | sim |
+| Conta que responde (versão 2) | sim |
 | Lista de palavras-chave | sim: fica na configuração do leitor, fora do código (`../prototipo/01-correspondencia.md`). |
 | Limites (quantidade por busca, tamanho do corpo, tempo máximo de espera) | não: estão no código. Sem item no backlog ainda. |

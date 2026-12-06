@@ -1,159 +1,191 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 740" width="1320" height="740" role="img" aria-labelledby="titulo" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 860" width="1440" height="860" role="img" aria-labelledby="titulo" xmlns:c2pa="http://c2pa.org/manifest">
   <title id="titulo">Ambientes</title>
 
   <defs>
     <style>
       .bg { fill: #F1F5F9; }
       .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 28px; font-weight: 700; fill: #1E293B; text-anchor: middle; }
-      .col-solid { fill: #FFFFFF; fill-opacity: 0.72; stroke: #64748B; stroke-width: 1.5; rx: 12; ry: 12; }
-      .col-dashed { fill: #FFFFFF; fill-opacity: 0.48; stroke: #64748B; stroke-width: 1.5; stroke-dasharray: 8 6; rx: 12; ry: 12; }
+      .col-solid { fill: none; stroke: #64748B; stroke-width: 1.75; rx: 12; ry: 12; }
+      .col-dashed { fill: none; stroke: #7F8790; stroke-width: 1.75; stroke-dasharray: 8 6; rx: 12; ry: 12; }
       .col-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #1E293B; text-anchor: start; letter-spacing: 0.5px; }
-      .badge-bg { fill: #F1F5F9; stroke: #64748B; stroke-width: 1.25; stroke-dasharray: 5 3; rx: 8; ry: 8; }
-      .badge-text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #64748B; text-anchor: middle; }
-      .box-tela { fill: #3B79B8; stroke: #2F669E; stroke-width: 1.5; rx: 10; ry: 10; }
-      .box-leitor { fill: #08427B; stroke: #073B6F; stroke-width: 1.5; rx: 10; ry: 10; }
-      .box-slate { fill: #52657A; stroke: #435466; stroke-width: 1.5; rx: 10; ry: 10; }
-      .box-tela-dashed { fill: #3B79B8; fill-opacity: 0.8; stroke: #2F669E; stroke-width: 1.75; stroke-dasharray: 6 4; rx: 10; ry: 10; }
-      .box-leitor-dashed { fill: #08427B; fill-opacity: 0.8; stroke: #073B6F; stroke-width: 1.75; stroke-dasharray: 6 4; rx: 10; ry: 10; }
-      .box-slate-dashed { fill: #52657A; fill-opacity: 0.8; stroke: #435466; stroke-width: 1.75; stroke-dasharray: 6 4; rx: 10; ry: 10; }
-      .box-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15.5px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
-      .box-desc { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #EEF2F6; text-anchor: middle; }
+      .badge-bg { fill: none; stroke: #7F8790; stroke-width: 1.5; stroke-dasharray: 5 3; rx: 8; ry: 8; }
+      .badge-text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #7F8790; text-anchor: middle; }
+      .box-dark { fill: #08427B; rx: 10; ry: 10; }
+      .box-mid { fill: #3B79B8; rx: 10; ry: 10; }
+      .box-slate { fill: #52657A; rx: 10; ry: 10; }
+      .box-dark-dashed { fill: #08427B; stroke: #7F8790; stroke-width: 2; stroke-dasharray: 6 4; rx: 10; ry: 10; }
+      .box-mid-dashed { fill: #3B79B8; stroke: #7F8790; stroke-width: 2; stroke-dasharray: 6 4; rx: 10; ry: 10; }
+      .box-slate-dashed { fill: #52657A; stroke: #7F8790; stroke-width: 2; stroke-dasharray: 6 4; rx: 10; ry: 10; }
+      .box-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .box-desc { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: #FFFFFF; text-anchor: middle; }
       .arrow { stroke: #64748B; stroke-width: 1.75; fill: none; }
-      .arrow-dashed { stroke: #64748B; stroke-width: 1.75; stroke-dasharray: 6 4; fill: none; }
-      .arrow-label { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: #64748B; text-anchor: start; }
-      .banner { fill: #64748B; rx: 8; ry: 8; }
-      .banner-text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14.5px; font-weight: 600; fill: #FFFFFF; text-anchor: middle; }
-      .legend-text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 500; fill: #64748B; }
+      .arrow-dashed { stroke: #7F8790; stroke-width: 1.75; stroke-dasharray: 6 4; fill: none; }
+      .arrow-label { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: #334155; text-anchor: start; }
+      .arrow-label-end { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: #334155; text-anchor: end; }
+      .banner { fill: #08427B; rx: 8; ry: 8; }
+      .banner-text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #FFFFFF; text-anchor: middle; }
+      .legend-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #1E293B; }
+      .legend-text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 500; fill: #334155; }
     </style>
 
     <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
     </marker>
+
+    <marker id="arrowhead-dashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7F8790" />
+    </marker>
   </defs>
 
   
-  <rect class="bg" width="1320" height="740" />
+  <rect class="bg" width="1440" height="860" />
 
   
-  <text class="title" x="660" y="48">Ambientes</text>
+  <text class="title" x="720" y="48">Ambientes</text>
 
   
   <g>
-    <rect class="col-solid" x="40" y="78" width="396" height="538" />
+    <rect class="col-solid" x="40" y="78" width="410" height="642" />
     <text class="col-title" x="64" y="112">LOCAL</text>
 
     
-    <rect class="box-tela" x="88" y="136" width="300" height="74" />
-    <text class="box-title" x="238" y="167">Tela e capa</text>
-    <text class="box-desc" x="238" y="189">mesmo código</text>
+    <rect class="box-dark" x="75" y="136" width="340" height="72" />
+    <text class="box-title" x="245" y="167">Tela e capa</text>
+    <text class="box-desc" x="245" y="188">(mesmo código)</text>
 
-    <line class="arrow" x1="238" y1="210" x2="238" y2="242" marker-end="url(#arrowhead)" />
-
-    
-    <rect class="box-slate" x="88" y="248" width="300" height="82" />
-    <text class="box-title" x="238" y="278">Configuração do ambiente</text>
-    <text class="box-desc" x="238" y="300">leitor não configurado</text>
-    <text class="box-desc" x="238" y="317">(modo exemplo)</text>
-
-    <line class="arrow" x1="238" y1="330" x2="238" y2="364" marker-end="url(#arrowhead)" />
+    <line class="arrow" x1="245" y1="208" x2="245" y2="242" marker-end="url(#arrowhead)" />
 
     
-    <rect class="box-slate" x="88" y="370" width="300" height="96" />
-    <text class="box-title" x="238" y="402">Fonte de dados</text>
-    <text class="box-desc" x="238" y="426">exemplo fictício embutido;</text>
-    <text class="box-desc" x="238" y="445">nenhum leitor</text>
+    <rect class="box-mid" x="75" y="248" width="340" height="82" />
+    <text class="box-title" x="245" y="278">Configuração do ambiente</text>
+    <text class="box-desc" x="245" y="300">leitor não configurado</text>
+    <text class="box-desc" x="245" y="317">(modo exemplo)</text>
+
+    <line class="arrow" x1="245" y1="330" x2="245" y2="366" marker-end="url(#arrowhead)" />
+
+    
+    <rect class="box-slate" x="75" y="372" width="340" height="90" />
+    <text class="box-title" x="245" y="405">Fonte de dados</text>
+    <text class="box-desc" x="245" y="429">exemplo fictício embutido;</text>
+    <text class="box-desc" x="245" y="447">nenhum leitor</text>
+
+    <line class="arrow" x1="245" y1="462" x2="245" y2="514" marker-end="url(#arrowhead)" />
+
+    
+    <rect class="box-slate" x="75" y="520" width="340" height="98" />
+    <text class="box-title" x="245" y="551">Resposta</text>
+    <text class="box-desc" x="245" y="575">abre o serviço de e-mail do usuário,</text>
+    <text class="box-desc" x="245" y="594">na conta padrão do navegador</text>
   </g>
 
   
   <g>
-    <rect class="col-solid" x="462" y="78" width="396" height="538" />
-    <text class="col-title" x="486" y="112">TESTE</text>
+    <rect class="col-solid" x="480" y="78" width="480" height="642" />
+    <text class="col-title" x="504" y="112">TESTE</text>
 
     
-    <rect class="box-tela" x="484" y="136" width="236" height="74" />
-    <text class="box-title" x="602" y="167">Tela e capa</text>
-    <text class="box-desc" x="602" y="189">mesmo código</text>
+    <rect class="box-dark" x="595" y="136" width="250" height="72" />
+    <text class="box-title" x="720" y="167">Tela e capa</text>
+    <text class="box-desc" x="720" y="188">(mesmo código)</text>
 
-    <line class="arrow" x1="602" y1="210" x2="602" y2="242" marker-end="url(#arrowhead)" />
-
-    
-    <rect class="box-slate" x="484" y="248" width="236" height="82" />
-    <text class="box-title" x="602" y="278">Configuração do ambiente</text>
-    <text class="box-desc" x="602" y="302">endereço do leitor de teste</text>
-
-    <line class="arrow" x1="602" y1="330" x2="602" y2="364" marker-end="url(#arrowhead)" />
+    <line class="arrow" x1="720" y1="208" x2="720" y2="242" marker-end="url(#arrowhead)" />
 
     
-    <polyline class="arrow" points="720,173 742,173 742,411 726,411" marker-end="url(#arrowhead)" />
-    <text class="arrow-label" x="752" y="272">pede os e-mails,</text>
-    <text class="arrow-label" x="752" y="289">com tempo</text>
-    <text class="arrow-label" x="752" y="306">máximo de</text>
-    <text class="arrow-label" x="752" y="323">espera</text>
+    <rect class="box-mid" x="595" y="248" width="250" height="82" />
+    <text class="box-title" x="720" y="276">Configuração do ambiente</text>
+    <text class="box-desc" x="720" y="298">endereço do leitor de teste</text>
+    <text class="box-desc" x="720" y="315">e conta que responde</text>
 
     
-    <rect class="box-leitor" x="484" y="370" width="236" height="82" />
-    <text class="box-title" x="602" y="405">Leitor de teste</text>
-    <text class="box-desc" x="602" y="427">(somente leitura)</text>
+    <polyline class="arrow" points="845,172 868,172 868,408 851,408" marker-end="url(#arrowhead)" />
+    <text class="arrow-label" x="875" y="268">pede os e-mails,</text>
+    <text class="arrow-label" x="875" y="284">com tempo</text>
+    <text class="arrow-label" x="875" y="300">máximo de</text>
+    <text class="arrow-label" x="875" y="316">espera</text>
 
     
-    <line class="arrow" x1="602" y1="452" x2="602" y2="494" marker-end="url(#arrowhead)" />
-    <text class="arrow-label" x="612" y="479">lê</text>
+    <rect class="box-dark" x="595" y="372" width="250" height="72" />
+    <text class="box-title" x="720" y="403">Leitor de teste</text>
+    <text class="box-desc" x="720" y="424">(somente leitura)</text>
 
     
-    <rect class="box-slate" x="484" y="500" width="236" height="84" />
-    <text class="box-title" x="602" y="535">Caixa de teste</text>
-    <text class="box-desc" x="602" y="557">e-mails fictícios</text>
+    <line class="arrow" x1="720" y1="444" x2="720" y2="484" marker-end="url(#arrowhead)" />
+    <text class="arrow-label" x="730" y="470">lê</text>
+
+    
+    <rect class="box-slate" x="595" y="490" width="250" height="72" />
+    <text class="box-title" x="720" y="521">Caixa de teste</text>
+    <text class="box-desc" x="720" y="542">e-mails fictícios</text>
+
+    
+    <polyline class="arrow" points="595,172 572,172 572,644 589,644" marker-end="url(#arrowhead)" />
+    <text class="arrow-label-end" x="564" y="404">abre a</text>
+    <text class="arrow-label-end" x="564" y="420">resposta</text>
+    <text class="arrow-label-end" x="564" y="436">preenchida</text>
+
+    
+    <rect class="box-slate" x="595" y="604" width="250" height="80" />
+    <text class="box-title" x="720" y="636">Serviço de e-mail</text>
+    <text class="box-title" x="720" y="655">do usuário</text>
+    <text class="box-desc" x="720" y="674">conta que responde</text>
   </g>
 
   
   <g>
-    <rect class="col-dashed" x="884" y="78" width="396" height="538" />
-    <text class="col-title" x="908" y="112">REAL</text>
+    <rect class="col-dashed" x="990" y="78" width="410" height="642" />
+    <text class="col-title" x="1014" y="112">REAL</text>
 
     
-    <rect class="badge-bg" x="1116" y="92" width="142" height="28" />
-    <text class="badge-text" x="1187" y="111">sem insumo ainda</text>
+    <rect class="badge-bg" x="1234" y="92" width="142" height="28" />
+    <text class="badge-text" x="1305" y="111">sem insumo ainda</text>
 
     
-    <rect class="box-tela-dashed" x="932" y="136" width="300" height="74" />
-    <text class="box-title" x="1082" y="167">Tela e capa</text>
-    <text class="box-desc" x="1082" y="189">mesmo código</text>
+    <rect class="box-dark-dashed" x="1025" y="136" width="340" height="72" />
+    <text class="box-title" x="1195" y="167">Tela e capa</text>
+    <text class="box-desc" x="1195" y="188">(mesmo código)</text>
 
-    <line class="arrow-dashed" x1="1082" y1="210" x2="1082" y2="242" marker-end="url(#arrowhead)" />
-
-    
-    <rect class="box-slate-dashed" x="932" y="248" width="300" height="82" />
-    <text class="box-title" x="1082" y="282">Configuração do ambiente</text>
-    <text class="box-desc" x="1082" y="305">a definir</text>
-
-    <line class="arrow-dashed" x1="1082" y1="330" x2="1082" y2="364" marker-end="url(#arrowhead)" />
+    <line class="arrow-dashed" x1="1195" y1="208" x2="1195" y2="242" marker-end="url(#arrowhead-dashed)" />
 
     
-    <rect class="box-leitor-dashed" x="932" y="370" width="300" height="82" />
-    <text class="box-title" x="1082" y="401">Leitor</text>
-    <text class="box-desc" x="1082" y="423">(a definir pela equipe</text>
-    <text class="box-desc" x="1082" y="440">de tecnologia)</text>
+    <rect class="box-mid-dashed" x="1025" y="248" width="340" height="82" />
+    <text class="box-title" x="1195" y="282">Configuração do ambiente</text>
+    <text class="box-desc" x="1195" y="305">a definir</text>
+
+    <line class="arrow-dashed" x1="1195" y1="330" x2="1195" y2="366" marker-end="url(#arrowhead-dashed)" />
 
     
-    <line class="arrow-dashed" x1="1082" y1="452" x2="1082" y2="494" marker-end="url(#arrowhead)" />
-    <text class="arrow-label" x="1092" y="479">lê</text>
+    <rect class="box-dark-dashed" x="1025" y="372" width="340" height="72" />
+    <text class="box-title" x="1195" y="401">Leitor</text>
+    <text class="box-desc" x="1195" y="422">(a definir pela equipe de tecnologia)</text>
 
     
-    <rect class="box-slate-dashed" x="932" y="500" width="300" height="84" />
-    <text class="box-title" x="1082" y="536">Caixa de solicitações</text>
-    <text class="box-title" x="1082" y="556">dedicada</text>
+    <line class="arrow-dashed" x1="1195" y1="444" x2="1195" y2="484" marker-end="url(#arrowhead-dashed)" />
+    <text class="arrow-label" x="1205" y="470">lê</text>
+
+    
+    <rect class="box-slate-dashed" x="1025" y="490" width="340" height="72" />
+    <text class="box-title" x="1195" y="531">Caixa de solicitações dedicada</text>
+
+    <line class="arrow-dashed" x1="1195" y1="562" x2="1195" y2="598" marker-end="url(#arrowhead-dashed)" />
+
+    
+    <rect class="box-slate-dashed" x="1025" y="604" width="340" height="80" />
+    <text class="box-title" x="1195" y="637">Envio da resposta</text>
+    <text class="box-desc" x="1195" y="659">a definir pela equipe de tecnologia</text>
   </g>
 
   
-  <rect class="banner" x="40" y="636" width="1240" height="44" />
-  <text class="banner-text" x="660" y="663">Mesmo código nos três ambientes. Só a configuração muda. A configuração real fica fora do repositório.</text>
+  <rect class="banner" x="40" y="744" width="1360" height="44" />
+  <text class="banner-text" x="720" y="771">Mesmo código nos três ambientes. Só a configuração muda. A configuração real fica fora do repositório.</text>
 
   
   <g>
-    <line stroke="#64748B" stroke-width="2" x1="40" y1="710" x2="80" y2="710" />
-    <text class="legend-text" x="90" y="715">linha cheia = existe</text>
+    <text class="legend-title" x="40" y="824">Legenda:</text>
 
-    <line stroke="#64748B" stroke-width="2" stroke-dasharray="6 4" x1="255" y1="710" x2="295" y2="710" />
-    <text class="legend-text" x="305" y="715">linha tracejada = sem insumo</text>
+    <line stroke="#64748B" stroke-width="2" x1="115" y1="820" x2="155" y2="820" />
+    <text class="legend-text" x="165" y="824">linha cheia = existe</text>
+
+    <line stroke="#7F8790" stroke-width="2" stroke-dasharray="6 4" x1="330" y1="820" x2="370" y2="820" />
+    <text class="legend-text" x="380" y="824">linha tracejada = sem insumo</text>
   </g>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmMzRlYWM1Ny00NDNmLTQ0ZTQtOTEwNi01YjY3ZjA2MTIwYzMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFAdC2KccyfblYigqixOFhYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmZmUxNjNmOS1jMzVlLTRhMWQtODc1NC0wYjllNzIzOWE5NjNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNowS39ItnyI8Cyvbg4EjJWhQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggEoMzekC1oxTYuUjhvDGQofVaMDyqKfLIXhJtO1/KNMCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAvsNHf62CC0oGVtO95TDRkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEJbPor+jRzU0MHx2ReGfkVIDgX8Ilap9y43C9L/45kzZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSBwZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmYzNGVhYzU3LTQ0M2YtNDRlNC05MTA2LTViNjdmMDYxMjBjMy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI2MjgzOWNmLTFmZTctNGI1NS04N2MxLTY5NTJiMjI1NDRiZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCASgzN6QLWjFNi5SOG8MZCh9VowPKop8sheEm07X8o0wKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggK84YruahImoOmw/S5HqUV8JryrcO78C1yOrS4gLAs6aiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg6LTv9mOcU3C5kpx3D5oIFbvl6s7/dM9kcEg9uqBMpcF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIskTzMU+ovTIMYLG9KJVLz58NiCOY6L6/eelf/+ZhNKfMoQdaagS/zt1gPFSTXRN5PU3Emq7YxI4RTxF+dZdnc=</c2pa:manifest></metadata></svg>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0NWFlZWNkYS01NTBhLTQ3NzctOGUwNS1jZTc4YzdiNzE2MjUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOEv1W75n0FT9dOY0MX9r0cAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyM2NlM2YzMy04Y2UzLTQ2NDUtODUxYS1jZDI4ZjM1NGViYTVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNombXgnGLOiHNVknWviUCESgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggaqEv+Z8qP5VuVQoQfzEXkyL94OzCj8Y6NaRTZ+lVQrekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaC3av5d6bGUn+d5aqUtucYQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYID1ukSYIKuGhPYcsJesH8qoqBgqOwxGAgrmawWEzuRfvZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSazZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ1YWVlY2RhLTU1MGEtNDc3Ny04ZTA1LWNlNzhjN2I3MTYyNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjUzYzgxZGY1LTQ1Y2ItNDU2ZS04NjNiLTdhMDBmOTJmNDQyZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBqoS/5nyo/lW5VChB/MReTIv3g7MKPxjo1pFNn6VVCt6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggq044w2FyamgbcLtIAkSsN5p63BJmzskT/RvrxbcxcfCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggwRDNBuSnBuFiA8Plsae1Nru5F0wmfrr1T23QAhiT3CF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKzsZor2qHJzBRM2hW2xGgKapmg6ruoCIFBHv2Pmtc8igYkbyjPBKYc1uvutthqLsa8tfggogMYxmDC9JiGx91k=</c2pa:manifest></metadata></svg>

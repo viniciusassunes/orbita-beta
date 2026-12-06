@@ -1,176 +1,196 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 760" width="1840" height="760" role="img" aria-labelledby="titulo" xmlns:c2pa="http://c2pa.org/manifest">
-  <title id="titulo">Órbita Beta (MVP) · Componentes</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 970" width="1920" height="970" role="img" aria-labelledby="titulo" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="titulo">Órbita Beta (MVP) · componentes do protótipo</title>
 
   <defs>
     <style>
       .bg { fill: #F1F5F9; }
       .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 28px; font-weight: 700; fill: #1E293B; text-anchor: middle; }
-      .boundary { fill: none; stroke: #7F8790; stroke-width: 2; stroke-dasharray: 8 6; rx: 12; ry: 12; }
-      .boundary-label { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #334155; text-anchor: start; }
-      .box-external { fill: #52657A; rx: 12; ry: 12; }
-      .box-dark { fill: #08427B; rx: 12; ry: 12; }
-      .box-mid { fill: #3B79B8; rx: 12; ry: 12; }
-      .box-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
-      .box-desc { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #FFFFFF; text-anchor: middle; }
+      .block-main { fill: #08427B; rx: 14; ry: 14; }
+      .block-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #FFFFFF; text-anchor: start; }
+      .sub-frame { fill: none; stroke: #7F8790; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 10; ry: 10; }
+      .sub-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #FFFFFF; text-anchor: start; }
+      .part { fill: #3B79B8; rx: 10; ry: 10; }
+      .ext { fill: #52657A; rx: 12; ry: 12; }
+      .part-reply { fill: #52657A; rx: 10; ry: 10; }
+      .box-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .box-sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #FFFFFF; text-anchor: middle; }
+      .box-desc { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: #FFFFFF; text-anchor: middle; }
       .arrow { stroke: #64748B; stroke-width: 1.75; fill: none; }
+      .arrow-white { stroke: #FFFFFF; stroke-width: 1.5; fill: none; }
       .arrow-label { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: #334155; text-anchor: middle; }
-      .arrow-label-left { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: #334155; text-anchor: start; }
-      .arrow-label-right { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: #334155; text-anchor: end; }
+      .arrow-label-start { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: #334155; text-anchor: start; }
+      .arrow-label-end { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: #334155; text-anchor: end; }
+      .arrow-label-white { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: #FFFFFF; text-anchor: middle; }
+      .arrow-label-white-start { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: #FFFFFF; text-anchor: start; }
+      .arrow-label-white-end { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: #FFFFFF; text-anchor: end; }
     </style>
 
     <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
     </marker>
+
+    <marker id="arrowhead-white" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FFFFFF" />
+    </marker>
   </defs>
 
   
-  <rect class="bg" width="1840" height="760" />
+  <rect class="bg" width="1920" height="970" />
 
   
-  <text class="title" x="920" y="54">Órbita Beta (MVP) · Componentes</text>
-
-  
-  <g>
-    <rect class="box-external" x="35" y="190" width="185" height="135" />
-    <text class="box-title" x="127.5" y="242">Caixa Gmail</text>
-    <text class="box-title" x="127.5" y="262">de teste</text>
-    <text class="box-desc" x="127.5" y="292">sistema externo</text>
-  </g>
-
-  
-  <rect class="boundary" x="335" y="102" width="765" height="618" />
-  <text class="boundary-label" x="358" y="132">Leitor (Google Apps Script)</text>
+  <text class="title" x="960" y="52">Órbita Beta (MVP) · componentes do protótipo</text>
 
   
   <g>
-    <rect class="box-mid" x="360" y="190" width="215" height="135" />
-    <text class="box-title" x="467.5" y="230">lerCaixa_</text>
-    <text class="box-desc" x="467.5" y="256">Busca até 20 conversas</text>
-    <text class="box-desc" x="467.5" y="274">com palavra-chave;</text>
-    <text class="box-desc" x="467.5" y="292">1ª mensagem de cada;</text>
-    <text class="box-desc" x="467.5" y="310">ordena por data</text>
+    <rect class="ext" x="30" y="175" width="180" height="145" />
+    <text class="box-title" x="120" y="230">Caixa Gmail</text>
+    <text class="box-title" x="120" y="250">de teste</text>
+    <text class="box-sub" x="120" y="278">(externo)</text>
   </g>
 
   
   <g>
-    <rect class="box-mid" x="635" y="190" width="210" height="135" />
-    <text class="box-title" x="740" y="232">responder_</text>
-    <text class="box-desc" x="740" y="260">Lista vazia → erro E03;</text>
-    <text class="box-desc" x="740" y="279">senão chama lerCaixa_</text>
+    <rect class="block-main" x="320" y="95" width="690" height="645" />
+    <text class="block-title" x="344" y="130">Leitor (Google Apps Script) · Codigo.gs</text>
+
+    
+    <rect class="part" x="344" y="165" width="210" height="165" />
+    <text class="box-title" x="449" y="198">lerCaixa_</text>
+    <text class="box-desc" x="449" y="226">Busca até 20 conversas</text>
+    <text class="box-desc" x="449" y="244">com palavra-chave;</text>
+    <text class="box-desc" x="449" y="262">1ª mensagem de cada;</text>
+    <text class="box-desc" x="449" y="280">ordena por data.</text>
+
+    
+    <rect class="part" x="606" y="165" width="180" height="165" />
+    <text class="box-title" x="696" y="204">responder_</text>
+    <text class="box-desc" x="696" y="234">Lista vazia → erro E03;</text>
+    <text class="box-desc" x="696" y="254">senão chama lerCaixa_.</text>
+
+    
+    <rect class="part" x="836" y="165" width="150" height="165" />
+    <text class="box-title" x="911" y="204">doGet</text>
+    <text class="box-desc" x="911" y="234">Entrada do app</text>
+    <text class="box-desc" x="911" y="252">da web; devolve</text>
+    <text class="box-desc" x="911" y="270">JSON ou JSONP.</text>
+
+    
+    <rect class="part" x="344" y="395" width="210" height="125" />
+    <text class="box-title" x="449" y="434">montarBusca_</text>
+    <text class="box-desc" x="449" y="464">in:inbox com as</text>
+    <text class="box-desc" x="449" y="482">palavras em OR.</text>
+
+    
+    <rect class="part" x="606" y="395" width="210" height="125" />
+    <text class="box-title" x="711" y="428">lerPalavrasChave_</text>
+    <text class="box-desc" x="711" y="456">Lê a propriedade</text>
+    <text class="box-desc" x="711" y="474">PALAVRAS_CHAVE,</text>
+    <text class="box-desc" x="711" y="492">separada por ";".</text>
+
+    
+    <rect class="part" x="344" y="575" width="260" height="130" />
+    <text class="box-title" x="474" y="614">temPalavra_ / normalizar_</text>
+    <text class="box-desc" x="474" y="646">Compara sem maiúsculas</text>
+    <text class="box-desc" x="474" y="664">nem acentos.</text>
+
+    
+    <line class="arrow-white" x1="836" y1="247" x2="792" y2="247" marker-end="url(#arrowhead-white)" />
+    <text class="arrow-label-white" x="812" y="236">chama</text>
+
+    <line class="arrow-white" x1="606" y1="247" x2="560" y2="247" marker-end="url(#arrowhead-white)" />
+    <text class="arrow-label-white" x="581" y="236">chama</text>
+
+    <line class="arrow-white" x1="696" y1="330" x2="696" y2="389" marker-end="url(#arrowhead-white)" />
+    <text class="arrow-label-white-start" x="706" y="365">lê a lista</text>
+
+    <line class="arrow-white" x1="449" y1="330" x2="449" y2="389" marker-end="url(#arrowhead-white)" />
+    <polyline class="arrow-white" points="554,300 578,300 578,569" marker-end="url(#arrowhead-white)" />
   </g>
 
   
   <g>
-    <rect class="box-dark" x="905" y="190" width="170" height="135" />
-    <text class="box-title" x="990" y="234">doGet</text>
-    <text class="box-desc" x="990" y="262">Entrada do app da web;</text>
-    <text class="box-desc" x="990" y="280">devolve JSON ou JSONP</text>
+    <rect class="block-main" x="1150" y="95" width="740" height="645" />
+    <text class="block-title" x="1174" y="130">Telas no navegador</text>
+
+    
+    <rect class="sub-frame" x="1172" y="148" width="380" height="394" />
+    <text class="sub-title" x="1190" y="174">app.js</text>
+
+    
+    <rect class="part" x="1188" y="188" width="348" height="162" />
+    <text class="box-title" x="1362" y="218">Leitura</text>
+    <text class="box-desc" x="1362" y="248">carregarEmails, buscarSolicitacao,</text>
+    <text class="box-desc" x="1362" y="268">mostrarSolicitacao, mostrarVazio,</text>
+    <text class="box-desc" x="1362" y="288">mostrarErro, mostrarAvisoDoLeitor</text>
+
+    
+    <rect class="part-reply" x="1188" y="366" width="348" height="158" />
+    <text class="box-title" x="1362" y="396">Resposta (versão 2)</text>
+    <text class="box-desc" x="1362" y="426">mostrarResposta,</text>
+    <text class="box-desc" x="1362" y="446">montarAssuntoResposta,</text>
+    <text class="box-desc" x="1362" y="466">montarEnderecoResposta,</text>
+    <text class="box-desc" x="1362" y="486">"Marcar como respondida"</text>
+
+    
+    <rect class="part" x="1172" y="592" width="380" height="122" />
+    <text class="box-title" x="1362" y="626">config.js</text>
+    <text class="box-desc" x="1362" y="654">leitorUrl e contaResposta; fora do Git;</text>
+    <text class="box-desc" x="1362" y="674">modelo em config.exemplo.js.</text>
+
+    
+    <line class="arrow-white" x1="1362" y1="542" x2="1362" y2="586" marker-end="url(#arrowhead-white)" />
+    <text class="arrow-label-white-start" x="1372" y="569">lê leitorUrl e contaResposta</text>
+
+    
+    <rect class="part" x="1584" y="148" width="282" height="185" />
+    <text class="box-title" x="1725" y="182">solicitacao.html</text>
+    <text class="box-desc" x="1725" y="210">Logo do topo, seta de voltar,</text>
+    <text class="box-desc" x="1725" y="228">botão "Buscar solicitação",</text>
+    <text class="box-desc" x="1725" y="246">área do e-mail #conteudo e</text>
+    <text class="box-desc" x="1725" y="264">área da resposta #resposta.</text>
+
+    
+    <rect class="part" x="1584" y="410" width="282" height="150" />
+    <text class="box-title" x="1725" y="448">entrada.html</text>
+    <text class="box-desc" x="1725" y="478">Logo e frase lado a lado;</text>
+    <text class="box-desc" x="1725" y="496">atalho Solicitação com</text>
+    <text class="box-desc" x="1725" y="514">ícone de envelope.</text>
+
+    
+    <line class="arrow-white" x1="1680" y1="410" x2="1680" y2="339" marker-end="url(#arrowhead-white)" />
+    <text class="arrow-label-white-end" x="1670" y="378">atalho</text>
+
+    <line class="arrow-white" x1="1765" y1="333" x2="1765" y2="404" marker-end="url(#arrowhead-white)" />
+    <text class="arrow-label-white-start" x="1775" y="368">logo ou seta</text>
+    <text class="arrow-label-white-start" x="1775" y="384">de voltar</text>
+
+    
+    <rect class="part" x="1584" y="612" width="282" height="102" />
+    <text class="box-title" x="1725" y="655">estilo.css</text>
+    <text class="box-desc" x="1725" y="680">estilo único</text>
   </g>
 
   
   <g>
-    <rect class="box-mid" x="360" y="450" width="215" height="145" />
-    <text class="box-title" x="467.5" y="486">temPalavra_ /</text>
-    <text class="box-title" x="467.5" y="506">normalizar_</text>
-    <text class="box-desc" x="467.5" y="534">Compara com as</text>
-    <text class="box-desc" x="467.5" y="552">palavras-chave, sem</text>
-    <text class="box-desc" x="467.5" y="570">maiúsculas nem acentos</text>
-  </g>
-
-  
-  <g>
-    <rect class="box-mid" x="635" y="450" width="210" height="145" />
-    <text class="box-title" x="740" y="494">lerPalavrasChave_</text>
-    <text class="box-desc" x="740" y="524">Lê a propriedade</text>
-    <text class="box-desc" x="740" y="542">PALAVRAS_CHAVE</text>
-    <text class="box-desc" x="740" y="560">(separada por ";")</text>
-  </g>
-
-  
-  <rect class="boundary" x="1225" y="102" width="580" height="618" />
-  <text class="boundary-label" x="1248" y="132">Telas no navegador</text>
-
-  
-  <g>
-    <rect class="box-mid" x="1250" y="190" width="235" height="135" />
-    <text class="box-title" x="1367.5" y="220">app.js</text>
-    <text class="box-desc" x="1367.5" y="246">carregarEmails,</text>
-    <text class="box-desc" x="1367.5" y="264">buscarSolicitacao,</text>
-    <text class="box-desc" x="1367.5" y="282">mostrarSolicitacao,</text>
-    <text class="box-desc" x="1367.5" y="300">mostrarVazio, mostrarErro</text>
-  </g>
-
-  
-  <g>
-    <rect class="box-dark" x="1535" y="190" width="245" height="135" />
-    <text class="box-title" x="1657.5" y="226">solicitacao.html</text>
-    <text class="box-desc" x="1657.5" y="254">Logo do topo, seta de voltar,</text>
-    <text class="box-desc" x="1657.5" y="272">botão "Buscar solicitação",</text>
-    <text class="box-desc" x="1657.5" y="290">área do e-mail</text>
-  </g>
-
-  
-  <g>
-    <rect class="box-mid" x="1250" y="450" width="235" height="145" />
-    <text class="box-title" x="1367.5" y="492">config.js</text>
-    <text class="box-desc" x="1367.5" y="520">Endereço do leitor (leitorUrl),</text>
-    <text class="box-desc" x="1367.5" y="538">fora do Git; modelo em</text>
-    <text class="box-desc" x="1367.5" y="556">config.exemplo.js</text>
-  </g>
-
-  
-  <g>
-    <rect class="box-dark" x="1535" y="450" width="245" height="145" />
-    <text class="box-title" x="1657.5" y="492">entrada.html</text>
-    <text class="box-desc" x="1657.5" y="520">Logo e frase lado a lado;</text>
-    <text class="box-desc" x="1657.5" y="538">atalho Solicitação com</text>
-    <text class="box-desc" x="1657.5" y="556">ícone de envelope</text>
-  </g>
-
-  
-  <g>
-    <rect class="box-mid" x="1250" y="630" width="530" height="64" />
-    <text class="box-title" x="1515" y="658">estilo.css</text>
-    <text class="box-desc" x="1515" y="678">estilo único</text>
+    <rect class="ext" x="1172" y="820" width="430" height="115" />
+    <text class="box-title" x="1387" y="862">Gmail na web</text>
+    <text class="box-sub" x="1387" y="886">(tela de escrever, view=cm)</text>
+    <text class="box-desc" x="1387" y="910">(externo)</text>
   </g>
 
   
   
-  <line class="arrow" x1="360" y1="257.5" x2="226" y2="257.5" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="280" y="245">lê</text>
-  <text class="arrow-label" x="280" y="276">(somente leitura)</text>
+  <line class="arrow" x1="344" y1="247" x2="216" y2="247" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="266" y="235">lê</text>
+  <text class="arrow-label" x="266" y="266">(somente leitura)</text>
 
   
-  <line class="arrow" x1="905" y1="257.5" x2="851" y2="257.5" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="876" y="245">chama</text>
+  <line class="arrow" x1="1188" y1="247" x2="992" y2="247" marker-end="url(#arrowhead)" />
+  <text class="arrow-label" x="1080" y="235">pede e-mails</text>
+  <text class="arrow-label" x="1080" y="266">(JSONP)</text>
 
   
-  <line class="arrow" x1="635" y1="257.5" x2="581" y2="257.5" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="606" y="245">chama</text>
-
-  
-  <line class="arrow" x1="740" y1="325" x2="740" y2="444" marker-end="url(#arrowhead)" />
-  <text class="arrow-label-left" x="752" y="390">lê a lista</text>
-
-  
-  <line class="arrow" x1="467.5" y1="325" x2="467.5" y2="444" marker-end="url(#arrowhead)" />
-  <text class="arrow-label-left" x="480" y="390">filtra</text>
-
-  
-  <line class="arrow" x1="1250" y1="257.5" x2="1081" y2="257.5" marker-end="url(#arrowhead)" />
-  <text class="arrow-label" x="1162" y="245">pede e-mails</text>
-  <text class="arrow-label" x="1162" y="276">(JSONP)</text>
-
-  
-  <line class="arrow" x1="1367.5" y1="325" x2="1367.5" y2="444" marker-end="url(#arrowhead)" />
-  <text class="arrow-label-left" x="1380" y="390">lê endereço</text>
-
-  
-  <line class="arrow" x1="1615" y1="450" x2="1615" y2="331" marker-end="url(#arrowhead)" />
-  <text class="arrow-label-right" x="1603" y="392">atalho</text>
-
-  
-  <line class="arrow" x1="1695" y1="325" x2="1695" y2="444" marker-end="url(#arrowhead)" />
-  <text class="arrow-label-left" x="1707" y="384">logo ou seta</text>
-  <text class="arrow-label-left" x="1707" y="401">de voltar</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1N2QyM2IyYi0xZjFhLTQwZTMtYTU2Ni1hZmUyMDc1OTA2ZGYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJ2hgkURDRNk94DaeNFVbXoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3ZDgwNjZlYS04NmEzLTQ0NmYtYjk2MS1iZDI4ODI5M2ZkMjVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoV0zN5XwVdbr4dgKOB0MsJgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggl76pwaSnqXPDrgV0i/76Qzu47LH0q2RZbmKAG/hgIEqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIQKyU1aj/wGqaejwbyjqUUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICNGzK5J6sVA9898v1+gAURLUcavo4zObf3VrU4TXMamZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR/GZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjU3ZDIzYjJiLTFmMWEtNDBlMy1hNTY2LWFmZTIwNzU5MDZkZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjdmZmYzZDU0LWVhOGYtNDVlYy1hMjk0LWQ1YTUzNjBjYjU0ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCXvqnBpKepc8OuBXSL/vpDO7jssfSrZFluYoAb+GAgSqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggjWYInsxZM354Zq8Drg7cdAPIW9ObHLlXZciWRMn9vaOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggpfYh03FCq0jxZ7WJFsoDGEvtyx/PFnQukeaPu7IPCs90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQE/WzDOdIAAoh60i/e4korDftbOHxeLXDoLaRhFfmS+5zgNlTdiI5+2HC/jbDVqTYXdjUh9jDu3hs5qR+JgkO08=</c2pa:manifest></metadata></svg>
+  <polyline class="arrow" points="1188,466 1110,466 1110,878 1166,878" marker-end="url(#arrowhead)" />
+  <text class="arrow-label-end" x="1098" y="848">abre em nova aba, preenchido</text>
+  <text class="arrow-label-end" x="1098" y="866">(to, su, body, authuser)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozNDMwYzZmMS0zMjg1LTQxZDYtYjI4YS0xMzlhZmY3NWU4MjAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEpEpIYP+yjajEhWgw91OOMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmYzNlMmEwMy05M2FjLTQzNjEtOWExYy0yNjEzY2NmNWNmNjhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNolKF2UW9z8vuFa+PIhjgCwwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg2A4EP7UXbCLyKMpO15XyobgkSPrRsVFBmm+dl01R5pmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNKz02STKYBFKv44LZmFankAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFFhexUqBYa1S0GLdT6YhnB1PPMvLfLdtU034TtCR57+ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSoNZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjM0MzBjNmYxLTMyODUtNDFkNi1iMjhhLTEzOWFmZjc1ZTgyMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjQwNTdlMTliLTA5MjctNGNlMy1iN2E2LTFmMGM0MTExNDljOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDYDgQ/tRdsIvIoyk7XlfKhuCRI+tGxUUGab52XTVHmmaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggn06DS11wpw2N6oT2sEQ7czOcytwtqKN5mylk9R1cD/CiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggd0fUUulwPWVi3Lsy3Vjf7Y1Yx1m0sqmBN6qmMssUkId0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAL+GUa8c3c0epqsgM50zewP9j70UWcbPVh3Rj/E/h4kNUdBr5+ohTb6agL74x19uHK4o+Hxc2MfSLYYYWH5C/0=</c2pa:manifest></metadata></svg>

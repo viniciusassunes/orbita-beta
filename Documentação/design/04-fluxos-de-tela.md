@@ -27,8 +27,8 @@ Na Solicitação, "Responder via e-mail" abre o serviço de e-mail do usuário e
 
 ![Figura 2 — Fluxo de telas](img/fluxo-de-telas.svg)
 
-**Figura 2 — Fluxo de telas.** A Entrada aparece como capa; a única tela do sistema é a Solicitação, com o botão "Buscar solicitação" e quatro estados.
-Fonte: elaboração própria, 05/12/2026.
+**Figura 2 — Fluxo de telas.** A Entrada aparece como capa; a única tela do sistema é a Solicitação, com o botão "Buscar solicitação", os quatro estados da área do e-mail e os estados da seção de resposta.
+Fonte: elaboração própria, 06/12/2026 (versão 2).
 
 ## Estados da seção de resposta (versão 2)
 Só existe no estado "Com e-mail" da Solicitação.
@@ -42,6 +42,5 @@ Só existe no estado "Com e-mail" da Solicitação.
 | Marcada como respondida | Aberta no e-mail + mensagem de sucesso no lugar da informação (fundo de sucesso, sinal ✓). Os botões continuam ativos: dá para responder de novo (RN-09). |
 | Aba bloqueada | Aberta + aviso do E06; o texto continua na caixa. |
 
-A Figura 2 ainda não mostra a seção de resposta: será atualizada no fechamento da versão 2.
 
 Textos exatos de cada estado: `07-conteudo-e-mensagens.md`.

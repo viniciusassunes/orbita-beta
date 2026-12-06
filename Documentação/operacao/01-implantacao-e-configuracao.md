@@ -10,8 +10,9 @@
 3. Preencher a configuração do ambiente (tabela abaixo).
 4. Disponibilizar a capa e a tela aos usuários.
 5. Abrir a Solicitação e conferir o e-mail mais recente (UC-01).
-6. Registrar a versão em `03-notas-de-versao.md`.
-7. Ao encerrar o uso (apresentação ou teste), desativar o leitor (R-01).
+6. No navegador dos usuários, entrar na conta que responde e conferir se "Responder via e-mail" abre a resposta preenchida nessa conta (UC-02, R-11).
+7. Registrar a versão em `03-notas-de-versao.md`.
+8. Ao encerrar o uso (apresentação ou teste), desativar o leitor (R-01).
 
 ## Configuração do ambiente
 | Item | Obrigatório | Regra |

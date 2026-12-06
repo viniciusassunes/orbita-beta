@@ -27,14 +27,17 @@
 | Espinha dorsal | O caminho mínimo do sistema, de ponta a ponta: a solicitação chega, é lida, é respondida e a resposta chega ao solicitante. Comprovada na versão 2 (T-19). |
 | ISO/IEC 40500 | Norma internacional idêntica à WCAG 2.0, com as regras de acessibilidade para conteúdo web. |
 | Leitor | Componente somente leitura que lê a caixa de solicitações, filtra por palavra-chave e entrega o resultado à tela. |
-| Modo exemplo | Funcionamento da tela sem leitor configurado: ela mostra um e-mail fictício (RF-07). |
 | Mais recente | Definição exata em RN-04 (`requisitos/03-regras-de-negocio.md`): maior data e hora da mensagem original. |
 | Marcar como respondida | Botão que mostra, só na tela, que a solicitação foi respondida. Não grava nada (RF-11, RN-09). |
+| Modo exemplo | Funcionamento da tela sem leitor configurado: ela mostra um e-mail fictício (RF-07). |
 | MVP | Versão mínima, feita para provar que a lógica funciona. |
 | Palavra-chave | Termo que precisa estar no assunto ou no corpo para o e-mail passar pelo leitor. |
 | Pendente | Marca do que ainda falta fazer ou provar. |
+| Responder solicitação | Botão, abaixo do cartão da solicitação, que abre a caixa de texto da resposta (RF-09). |
+| Responder via e-mail | Botão que abre o serviço de e-mail do usuário em nova aba, com a resposta já preenchida. Não envia: quem envia é o usuário (RF-10). Antes se chamava "Enviar resposta". |
 | Resposta rústica | Forma de responder da versão 2: o Órbita prepara a resposta e o usuário a envia pelo próprio serviço de e-mail (ADR-17). |
 | Resposta vazia | Definição exata em RN-07: sem nenhum caractere depois de tirar espaços e linhas em branco do começo e do fim. |
+| Retorno visual | Mensagem na tela que confirma uma ação do usuário, sem gravar nada. Toda ação do usuário tem retorno visível [U] 06/12/2026. |
 | RN / RF / RNF | Regra de negócio / requisito funcional / requisito não funcional. |
 | Sem insumo | Marca de um campo ou seção que já existe mas ainda não tem dado para ser preenchido (ADR-13). |
 | Serviço de e-mail do usuário | Programa ou site de e-mail em que o usuário escreve e envia os próprios e-mails (I-04). |

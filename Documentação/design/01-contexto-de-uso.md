@@ -7,7 +7,7 @@
 | Item | Hoje |
 |---|---|
 | Usuário | Equipe que atende as solicitações (ver `02-personas.md`). |
-| Tarefa | Ver a solicitação que chegou por e-mail (UC-01). |
+| Tarefa | Ver a solicitação que chegou por e-mail (UC-01) e respondê-la (UC-02). |
 | Equipamento | Navegador web. Sem insumo: os equipamentos reais dos usuários ainda não foram levantados. |
 | Ambiente | Sem insumo: ainda não foi observado o uso real. |
 | Uso atual | Apresentação e prova de conceito. |

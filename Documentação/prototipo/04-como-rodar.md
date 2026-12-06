@@ -35,9 +35,10 @@ Nunca suba o `config.js` para o GitHub: o repositório é público e o link devo
 1. Abra a capa, `Protótipo/entrada.html`, com duplo clique.
 2. Clique no atalho Solicitação. Deve aparecer o e-mail de teste mais recente com palavra-chave.
 3. Para buscar de novo sem recarregar a página, clique em "Buscar solicitação".
-4. Para voltar à capa, clique no logo ou na seta de voltar.
+4. Para responder: "Responder solicitação" → escreva → "Responder via e-mail". O Gmail abre em nova aba, preenchido; confira a conta (canto de cima) e envie por lá. Depois, "Marcar como respondida".
+5. Para voltar à capa, clique no logo ou na seta de voltar.
 
 ## 4 · Depois da apresentação
 Desative a implantação (ver R-01 em `../arquitetura/09-questoes-em-aberto-e-riscos.md`).
 
-Estado: passo a passo usado no teste de 05/12/2026 com a caixa de teste (RF-04 comprovado).
+Estado: passo a passo usado nos testes de 05/12/2026 (RF-04 comprovado) e de 06/12/2026 (versão 2, ponta a ponta no T-19).

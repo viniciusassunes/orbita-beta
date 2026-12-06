@@ -9,7 +9,7 @@ Por enquanto existe só o papel "Usuário (equipe de atendimento)" (ver `../requ
 ## Persona 1 · Usuário da equipe de atendimento
 | Campo | Conteúdo |
 |---|---|
-| Papel | Usuário (equipe de atendimento): vê a solicitação que chegou por e-mail. |
+| Papel | Usuário (equipe de atendimento): vê a solicitação que chegou por e-mail e a responde. |
 | Objetivo | sem insumo |
 | Rotina e contexto | sem insumo |
 | Equipamento e conexão | sem insumo |

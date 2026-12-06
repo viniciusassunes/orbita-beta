@@ -61,7 +61,7 @@ Numeração: figuras neutras de 1 a 6, na ordem de leitura; figuras do protótip
 | 2 · fluxo de telas | `../design/04-fluxos-de-tela.md` | neutra |
 | 3 · visão lógica (faz o papel do contexto neutro) | `../arquitetura/04-visao-contexto.md` | neutra |
 | 4 · componentes | `../arquitetura/05-visao-componentes.md` | neutra |
-| 5 · fluxo do e-mail | `../arquitetura/06-visao-fluxo.md` | neutra |
+| 5 · fluxo da solicitação | `../arquitetura/06-visao-fluxo.md` | neutra |
 | 6 · ambientes | `../arquitetura/10-visao-ambientes.md` | neutra |
 | P1 a P4 · contexto, componentes, fluxo e ambientes | `02-implementacao-tecnica.md` | protótipo |
 
