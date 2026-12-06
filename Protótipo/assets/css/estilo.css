@@ -73,7 +73,8 @@ a { color: var(--cor-azul); }
 .voltar { display: inline-flex; align-items: center; justify-content: center; width: var(--voltar-tamanho); height: var(--voltar-tamanho); border-radius: 50%; background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-azul); } /* v4: neomorfismo padrão dos cartões e botões (antes: fundo --cor-aviso) */
 .voltar__icone { width: var(--icone-voltar-tamanho); height: var(--icone-voltar-tamanho); }
 
-.logo-topo { position: absolute; top: var(--espaco-7); left: var(--espaco-7); color: var(--cor-texto); }
+.logo-topo { color: var(--cor-texto); } /* v4: o logo entra na barra, alinhado à coluna do conteúdo (antes: solto no canto da página) */
+.barra__acoes { display: flex; align-items: center; gap: var(--espaco-6); }
 .logo-topo__imagem { display: block; width: var(--logo-topo-largura); height: auto; }
 
 .botao { padding: var(--espaco-7) var(--espaco-6); border: 0; border-radius: var(--raio); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-azul); font: 300 var(--botao-fonte-tamanho)/1 var(--fonte-marca); cursor: pointer; display: inline-flex; align-items: center; gap: var(--espaco-3); }
