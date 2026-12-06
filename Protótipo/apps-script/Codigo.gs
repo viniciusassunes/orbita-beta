@@ -18,6 +18,7 @@ var LIMITE_RESPOSTAS = 50;   // quantidade máxima de conversas de resposta da e
 var JUSTIFICATIVA_MAX = 500; // tamanho máximo da justificativa de encerramento, em caracteres (v4)
 var MARCA_ENCERRAMENTO = 'Demanda encerrada.';     // primeira linha exata do e-mail de encerramento (v4)
 var ROTULO_CODIGO = 'Código da demanda:';          // linha da resposta da equipe que leva o código (v4)
+var PREFIXO_NOVA_DEMANDA = 'Nova demanda:';        // início do assunto aberto pelo link "Abrir nova demanda" (v4, RN-18)
 
 // Palavras-chave: ficam na configuração, fora do código (ADR-10, RNF-15).
 // Onde: editor do Apps Script → Configurações do projeto → Propriedades do script.
@@ -113,13 +114,19 @@ function montarBusca_(palavras) {
       if (t && termos.indexOf(t) < 0) termos.push(t);
     });
   });
-  return 'in:inbox (' + termos.map(function (t) { return '"' + t + '"'; }).join(' OR ') + ')' +
+  // RN-18: assunto "Nova demanda:" também entra (com e sem acento, como as outras buscas por assunto).
+  return 'in:inbox (' + termos.map(function (t) { return '"' + t + '"'; }).join(' OR ') + ' OR subject:"nova demanda")' +
     ' -subject:"confirmação de entrega" -subject:"confirmacao de entrega"';   // confirmações ficam fora (RN-10)
 }
 
 // RN-10: o assunto começa com "Confirmação de entrega:" (sem diferenciar maiúsculas e acentos).
 function ehConfirmacao_(assunto) {
   return normalizar_(assunto).trim().indexOf(normalizar_(PREFIXO_CONFIRMACAO)) === 0;
+}
+
+// RN-18: o assunto começa com "Nova demanda:" (link do e-mail de encerramento) = solicitação, mesmo sem palavra-chave.
+function ehNovaDemanda_(assunto) {
+  return normalizar_(assunto).trim().indexOf(normalizar_(PREFIXO_NOVA_DEMANDA)) === 0;
 }
 
 // O Gmail às vezes devolve remetente/destinatário com < > " escritos como &lt; &gt; &quot; (ex.: nome entre aspas).
@@ -258,7 +265,9 @@ function enviarEncerramento_(id, por, justificativa, quando) {
   var corpo = MARCA_ENCERRAMENTO + '\n\n' + motivo + '\n\n' +
     'Esta demanda está encerrada. Respostas novas nesta conversa não serão consideradas.\n\n' +
     'Precisa de algo novo? Abrir nova demanda:\n' +
-    'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(caixa) + '\n\n' +
+    'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(caixa) +
+    '&su=' + encodeURIComponent(PREFIXO_NOVA_DEMANDA + ' ') +
+    '&body=' + encodeURIComponent('Olá, equipe.\n\nDescreva aqui o que você precisa:\n') + '\n\n' +
     ROTULO_CODIGO + ' ' + id;
   m.reply(corpo, { cc: caixa });
   return true;
@@ -289,7 +298,7 @@ function lerCaixa_(palavras) {
     var corpo = (m.getPlainBody() || '').substring(0, CORPO_MAX);
     if (ehConfirmacao_(assunto)) return null;   // confirmação nunca é solicitação (RN-10)
     if (enderecoDe_(m.getFrom()) === caixa) return null;   // conversa aberta pela própria caixa nunca é solicitação (RN-17)
-    if (!temPalavra_(assunto + '\n' + corpo, palavras)) return null; // sem palavra-chave: não sai do Google
+    if (!ehNovaDemanda_(assunto) && !temPalavra_(assunto + '\n' + corpo, palavras)) return null; // sem palavra-chave nem marca: não sai do Google
     var de = /^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/.exec(desescapar_(m.getFrom()));
     var enc = lerEncerramento_(t, caixa);
     return {
