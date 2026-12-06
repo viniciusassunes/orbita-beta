@@ -6,6 +6,8 @@ Protótipo/assets/js/config.js
 
 # Fonte comercial: fica só local
 Protótipo/assets/fonts/*.ttf
+# Exceção: Outfit tem licença livre (OFL), pode ir para o Git
+!Protótipo/assets/fonts/outfit.ttf
 
 # Material antigo
 Documentação/ARQUIVO-TEMPORARIO.md
