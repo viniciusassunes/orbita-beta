@@ -166,17 +166,30 @@ function montarEnderecoResposta(m, texto) {
   return montarEnderecoGmail(partes);
 }
 
-// Linha de conferência da resposta: De (conta que responde, se configurada), Para e Assunto, com De e Para em destaque [U].
+// Conferência da resposta: De (conta que responde, se configurada), Para e Assunto, um por linha, em fonte grande [U].
+// Rótulo discreto à esquerda; De e Para em azul (destaque por cor, não só por peso).
 function montarConferencia(m) {
   const conta = ((window.ORBITA_CONFIG || {}).contaResposta || '').trim();
   const campos = [['De', conta], ['Para', m.de_email], ['Assunto', montarAssuntoResposta(m.assunto)]].filter(([, valor]) => valor);
-  const linha = criarElemento('p', { class: 'resposta__conferencia' });
-  campos.forEach(([rotulo, valor], i) => {
-    if (i) linha.append(' · ');
-    if (rotulo === 'Assunto') linha.append(rotulo + ': ' + valor);   // assunto fica discreto
-    else linha.append(criarElemento('span', { class: 'resposta__campo-destaque' }, rotulo + ': ' + valor));
+  const lista = criarElemento('dl', { class: 'resposta__conferencia' });
+  campos.forEach(([rotulo, valor]) => {
+    lista.append(criarElemento('dt', { class: 'resposta__conferencia-rotulo' }, rotulo),
+      criarElemento('dd', { class: 'resposta__conferencia-valor' + (rotulo === 'Assunto' ? '' : ' resposta__conferencia-valor--destaque') }, valor));
   });
-  return linha;
+  return lista;
+}
+
+// Ícones dos botões dos formulários (v4), no mesmo traço fino dos outros: enviar (envelope), marcar (check), cancelar (x).
+const ICONE_ENVIAR = '<svg class="botao__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>';
+const ICONE_MARCAR = '<svg class="botao__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
+const ICONE_CANCELAR = '<svg class="botao__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>';
+
+// Botão com ícone fixo + texto (o texto entra como texto, nunca como HTML).
+function criarBotao(classe, tipo, icone, texto) {
+  const botao = criarElemento('button', { class: classe, type: tipo });
+  botao.innerHTML = icone;
+  botao.append(criarElemento('span', { class: 'botao__texto' }, texto));
+  return botao;
 }
 
 function mostrarResposta(m) {
@@ -184,14 +197,14 @@ function mostrarResposta(m) {
   abrir.innerHTML = ICONE_RESPONDER;   // só o ícone fixo; o texto entra como texto
   abrir.append(criarElemento('span', { class: 'botao__texto' }, 'Responder solicitação'));
 
-  const campo = criarElemento('textarea', { class: 'resposta__campo', id: 'resposta-texto', rows: '8', 'aria-describedby': 'resposta-ajuda resposta-situacao' });
+  const campo = criarElemento('textarea', { class: 'resposta__campo', id: 'resposta-texto', rows: '4', 'aria-describedby': 'resposta-ajuda resposta-situacao' });
   const situacao = criarElemento('p', { class: 'resposta__situacao', id: 'resposta-situacao', role: 'status' });
   const informacao = criarElemento('p', { class: 'resposta__informacao', role: 'status' });   // próximo passo (e-mail aberto), em destaque, abaixo dos botões
   const sucesso = criarElemento('p', { class: 'resposta__sucesso', role: 'status' });   // sucesso de verdade: marcada como respondida (RF-11)
-  const enviar = criarElemento('button', { class: 'botao', type: 'submit' }, 'Responder via e-mail');
-  const marcar = criarElemento('button', { class: 'botao', type: 'button' }, 'Marcar como respondida');
+  const enviar = criarBotao('botao', 'submit', ICONE_ENVIAR, 'Responder via e-mail');
+  const marcar = criarBotao('botao', 'button', ICONE_MARCAR, 'Marcar como respondida');
   marcar.hidden = true;   // só aparece depois de abrir o e-mail
-  const cancelar = criarElemento('button', { class: 'botao botao--secundario', type: 'button' }, 'Cancelar');
+  const cancelar = criarBotao('botao botao--secundario', 'button', ICONE_CANCELAR, 'Cancelar');
   const formulario = criarElemento('form', { class: 'resposta__formulario', novalidate: '' },
     criarElemento('label', { class: 'resposta__rotulo', for: 'resposta-texto' }, 'Resposta'),
     // Texto para o usuário [U] 06/12/2026; Para e Assunto ficam numa linha pequena, só para conferência.
@@ -275,8 +288,9 @@ function mostrarEncerrar(m) {
   abrir.append(criarElemento('span', { class: 'botao__texto' }, 'Encerrar demanda'));
   const campo = criarElemento('textarea', { class: 'resposta__campo', id: 'encerrar-texto', rows: '4', maxlength: '500', 'aria-describedby': 'encerrar-ajuda encerrar-situacao' });
   const situacao = criarElemento('p', { class: 'resposta__situacao', id: 'encerrar-situacao', role: 'status' });
-  const confirmar = criarElemento('button', { class: 'botao', type: 'submit' }, 'Confirmar encerramento');
-  const cancelar = criarElemento('button', { class: 'botao botao--secundario', type: 'button' }, 'Cancelar');
+  const confirmar = criarBotao('botao', 'submit', ICONE_ENCERRAR, 'Confirmar encerramento');
+  const textoConfirmar = confirmar.querySelector('.botao__texto');
+  const cancelar = criarBotao('botao botao--secundario', 'button', ICONE_CANCELAR, 'Cancelar');
   const formulario = criarElemento('form', { class: 'resposta__formulario', novalidate: '' },
     criarElemento('label', { class: 'resposta__rotulo', for: 'encerrar-texto' }, 'Justificativa do encerramento'),
     criarElemento('p', { class: 'resposta__ajuda', id: 'encerrar-ajuda' },
@@ -305,7 +319,7 @@ function mostrarEncerrar(m) {
     }
     confirmar.disabled = true;
     cancelar.disabled = true;
-    confirmar.textContent = 'Encerrando…';
+    textoConfirmar.textContent = 'Encerrando…';
     carregarEmails({ acao: 'encerrar', id: m.id, justificativa }).then((r) => {
       if (r.erro) throw new Error(r.mensagem);
       buscarSolicitacao(r.exemplo ? 'Modo de exemplo: demanda encerrada só nesta tela. Nenhum e-mail foi enviado.'
@@ -315,7 +329,7 @@ function mostrarEncerrar(m) {
       avisar('Não foi possível encerrar agora. ' + erro.message);
       confirmar.disabled = false;
       cancelar.disabled = false;
-      confirmar.textContent = 'Confirmar encerramento';
+      textoConfirmar.textContent = 'Confirmar encerramento';
     });
   });
 

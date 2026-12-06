@@ -51,7 +51,8 @@
   --icone-responder-ajuste: -2px; /* sobe o ícone de responder para alinhar ao texto */
   --botao-fonte-tamanho: 20px; /* texto dos botões (ajuste visual da v3: era 24px) */
   --logo-topo-largura: 120px;
-  --campo-altura-minima: 180px; /* caixa de texto da resposta */
+  --campo-altura-minima: 112px; /* caixa de texto da resposta (v4: era 180px) */
+  --conferencia-fonte-tamanho: 19px; /* De, Para e Assunto da resposta (v4) */
 
   --raio: 20px;
   --raio-pequeno: 12px;
@@ -124,9 +125,12 @@ a { color: var(--cor-azul); }
 .resposta__formulario { display: flex; flex-direction: column; gap: var(--espaco-4); }
 .resposta__formulario[hidden] { display: none; }
 .resposta__rotulo { font-size: var(--fonte-tamanho-1); letter-spacing: .08em; text-transform: uppercase; color: var(--cor-texto-2); font-weight: 700; }
-.resposta__ajuda { margin: 0; font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); overflow-wrap: anywhere; }
-.resposta__conferencia { margin: 0; font-size: var(--fonte-tamanho-1); color: var(--cor-texto-2); overflow-wrap: anywhere; } /* v4: De, Para e Assunto, só para conferência */
-.resposta__campo-destaque { color: var(--cor-azul); font-weight: 700; } /* De e Para: destaque por cor e peso juntos */
+.resposta__ajuda { margin: 0; font-size: var(--fonte-tamanho-3); color: var(--cor-texto-2); overflow-wrap: anywhere; }
+/* v4: conferência De / Para / Assunto, um por linha, fonte grande; rótulo discreto, De e Para em azul */
+.resposta__conferencia { display: grid; grid-template-columns: auto 1fr; gap: var(--espaco-2) var(--espaco-5); margin: 0; font-size: var(--conferencia-fonte-tamanho); line-height: 1.3; }
+.resposta__conferencia-rotulo { color: var(--cor-texto-2); font-weight: 400; }
+.resposta__conferencia-valor { margin: 0; color: var(--cor-texto); font-weight: 400; overflow-wrap: anywhere; }
+.resposta__conferencia-valor--destaque { color: var(--cor-azul); font-weight: 600; }
 .resposta__campo { width: 100%; min-height: var(--campo-altura-minima); padding: var(--espaco-5); border: 0; border-radius: var(--raio); background: var(--cor-fundo); box-shadow: var(--sombra-pressionada); color: var(--cor-texto); font: var(--fonte-tamanho-3)/1.5 var(--fonte-base); resize: vertical; }
 .resposta__campo[aria-invalid="true"] { outline: 2px solid var(--cor-azul); }
 .resposta__situacao { margin: 0; font-size: var(--fonte-tamanho-2); }
