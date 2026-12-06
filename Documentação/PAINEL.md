@@ -3,7 +3,7 @@
 Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado em Desktop/PROTÓTIPO-NOVO; não ler nem gravar sem ordem do dono do projeto).
 
 ## 📍 Onde estamos (06/12/2026)
-- Sistema mínimo, para provar que a lógica funciona (MVP): **1 tela** (Solicitação, que mostra o e-mail recebido), aberta a partir de uma capa (Entrada), e um **leitor** em Google Apps Script que lê a caixa de entrada e só devolve e-mails com palavra-chave. Só lê e mostra. A tela tem o botão **"Buscar solicitação"**, que lê a caixa de novo sem recarregar (RF-08).
+- Sistema mínimo, para provar que a lógica funciona (MVP): **1 tela** (Solicitação, que mostra o e-mail recebido), aberta a partir de uma capa (Entrada), e um **leitor** em Google Apps Script que lê a caixa de entrada e só devolve e-mails com palavra-chave. Até a v3, só lia e mostrava; na v4, também envia o e-mail de encerramento e verifica a caixa sozinho. A tela tem o botão **"Buscar solicitação"**, que lê a caixa de novo sem recarregar (RF-08).
 - **Versão 2 (fechada):** resposta rústica (tratativa). Abaixo do cartão, "Responder solicitação" abre uma caixa de texto; "Responder via e-mail" abre o Gmail da caixa de teste já preenchido, e a pessoa envia por lá; "Marcar como respondida" dá o retorno visual, sem gravar (RF-09 a RF-11, RN-07 a RN-09, ADR-17). O leitor não mudou. **Espinha dorsal comprovada de ponta a ponta (T-19):** chega, é lida, é respondida e a resposta chega ao solicitante.
 - **Versão 3 (fechada):** confirmação de entrega. A resposta leva no fim "Sua demanda foi entregue?" com os links Sim e Não; o solicitante clica e envia a confirmação pronta; o leitor (ainda somente leitura) separa as confirmações e liga cada uma à solicitação pelo código e pelo remetente; a tela mostra a faixa de entrega acima do cartão (RF-12 a RF-14, RN-10 a RN-12, ADR-18). Leitor v3 publicado em 06/12/2026 (descrição "v3 · confirmação de entrega (Sim/Não)"), corrigido nos testes (R-17). Ajuste visual pelo mockup do dono do projeto aplicado. **A informação circula nos dois sentidos:** a resposta vai e a confirmação de quem pediu volta para a tela.
 - **Versão 4 (em construção):** encerramento da demanda. O primeiro Sim (link ou escrito) encerra; a equipe encerra qualquer demanda com justificativa; o leitor envia o e-mail de encerramento e verifica a caixa sozinho. T-25 a T-28 passaram. Ficha: `operacao/versoes/v4.md`.
@@ -27,7 +27,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - O leitor passa a **enviar** e a **rodar sozinho** (sem depender de alguém abrir a tela).
 - O solicitante responde Sim ou Não **na mesma conversa** da resposta.
 - O **primeiro Sim encerra** a demanda.
-- Ao encerrar, sai um e-mail de encerramento automático, **sem a opção Não** e com "Abrir nova demanda".
+- Ao encerrar, sai um e-mail de encerramento automático, **sem a opção Não** e com o link "Abrir nova solicitação" (assunto "Solicitação ABC", RN-18).
 - Na tela, botão **"Encerrar demanda"** com justificativa obrigatória; vale como o último evento (mesma regra da entrega: vale o mais recente) e fica registrado: a justificativa e que a demanda foi encerrada.
 - Na tela, a faixa "encerrada" é azul-escuro (cor do logo), com texto e ícone claros; cada situação tem um ícone de forma própria [U] 06/12/2026 22:23 (substitui "mesmo verde da entregue").
 - A equipe pode encerrar **qualquer** demanda, inclusive a contestada. Encerrou, está encerrado: sem exceção [U] 06/12/2026.
@@ -41,7 +41,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 
 ## 📋 Backlog (aprovado, ainda não aplicado)
 1. **Envio e confirmação direto pelo Órbita:** meta final; versão posterior à 3 (ADR-17). Inclui a resposta com botões Sim e Não no lugar dos links longos (R-14) [U] 06/12/2026.
-2. **"Resposta enviada" na faixa:** quando o leitor enxergar a resposta da caixa dentro da conversa, a faixa "aguardando" pode dizer "Resposta enviada. Aguardando a confirmação do solicitante." [IA], anotado 06/12/2026.
+2. ✅ **"Resposta enviada" na faixa:** feito na v4 (faixa "recebida" antes da resposta; "aguardando" diz "Resposta enviada em …").
 3. **Registro:** etapa própria; vai servir à resposta e a outras partes do sistema (R-13) [U].
 4. **Listar as solicitações:** depois do registro.
 5. **Catálogo de erros:** já documentado em `requisitos/10-catalogo-de-erros.md`; E03 e E05 no código, E06 como proteção; faltam E01, E02 e E04 (versão a definir).

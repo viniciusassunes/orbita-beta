@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" width="1440" height="820" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="title">Órbita · Versão 4 · Encerramento da demanda</title>
+  <desc id="desc">Fluxo completo de uma demanda no Órbita: abertura por e-mail ou link de retorno, identificação, resposta da equipe, confirmação do solicitante ou encerramento pela equipe, envio do e-mail de encerramento, faixa na tela e reinício do ciclo.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B" />
+    </marker>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { font-size: 24px; font-weight: 700; fill: #1E293B; }
+      .subtitle { font-size: 13.5px; font-weight: 400; fill: #334155; }
+      .stage { font-size: 12px; font-weight: 700; fill: #334155; letter-spacing: 0.06em; text-transform: uppercase; }
+      .box-title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+      .box-body { font-size: 12.5px; font-weight: 400; fill: #FFFFFF; }
+      .edge-label { font-size: 12px; font-weight: 600; fill: #334155; }
+      .footer { font-size: 12.5px; font-weight: 500; fill: #334155; }
+      .group-label { font-size: 11.5px; font-weight: 700; fill: #52657A; letter-spacing: 0.04em; text-transform: uppercase; }
+    </style>
+  </defs>
+
+  
+  <rect width="1440" height="820" fill="#F1F5F9" />
+
+  
+  <text x="48" y="50" class="font title">Órbita · Versão 4 · Encerramento da demanda</text>
+  <text x="48" y="74" class="font subtitle">Da abertura ao encerramento e ao novo pedido — leitura da esquerda para a direita</text>
+
+  
+  <text x="48" y="108" class="font stage">Abertura</text>
+  <text x="318" y="108" class="font stage">Atendimento</text>
+  <text x="598" y="108" class="font stage">Confirmação e decisão</text>
+  <text x="918" y="108" class="font stage">Encerramento</text>
+  <text x="1218" y="108" class="font stage">Novo ciclo</text>
+
+  
+  <rect x="584" y="118" width="278" height="394" rx="12" fill="none" stroke="#52657A" stroke-width="1.25" stroke-dasharray="5 4" />
+  <text x="598" y="136" class="font group-label">Via confirmação do solicitante</text>
+
+  
+  
+  <rect x="48" y="148" width="220" height="106" rx="10" fill="#7F8790" />
+  <text x="64" y="176" class="font box-title">1. Solicitante envia pedido</text>
+  <text x="64" y="198" class="font box-body">Envia um e-mail para a</text>
+  <text x="64" y="216" class="font box-body">caixa de atendimento com</text>
+  <text x="64" y="234" class="font box-body">a solicitação.</text>
+
+  
+  <rect x="48" y="294" width="220" height="122" rx="10" fill="#3B79B8" />
+  <text x="64" y="322" class="font box-title">2. Pedido pelo link</text>
+  <text x="64" y="344" class="font box-body">Aberto pelo link "Abrir</text>
+  <text x="64" y="362" class="font box-body">nova solicitação". Entra</text>
+  <text x="64" y="380" class="font box-body">pelo assunto "Solicitação</text>
+  <text x="64" y="398" class="font box-body">ABC", sem palavra-chave.</text>
+
+  
+  
+  <rect x="318" y="148" width="220" height="114" rx="10" fill="#7F8790" />
+  <text x="334" y="176" class="font box-title">3. Órbita identifica</text>
+  <text x="334" y="198" class="font box-body">Reconhece o pedido pela</text>
+  <text x="334" y="216" class="font box-body">palavra-chave e mostra a</text>
+  <text x="334" y="234" class="font box-body">última solicitação na tela.</text>
+
+  
+  <rect x="318" y="302" width="220" height="114" rx="10" fill="#7F8790" />
+  <text x="334" y="330" class="font box-title">4. Equipe responde</text>
+  <text x="334" y="352" class="font box-body">Responde pela tela; a</text>
+  <text x="334" y="370" class="font box-body">mensagem leva a pergunta:</text>
+  <text x="334" y="388" class="font box-body">"Sua demanda foi entregue?"</text>
+
+  
+  
+  <rect x="598" y="148" width="250" height="106" rx="10" fill="#3B79B8" />
+  <text x="614" y="174" class="font box-title">5. Solicitante confirma</text>
+  <text x="614" y="196" class="font box-body">Responde "Sim" ou "Não" ao</text>
+  <text x="614" y="214" class="font box-body">e-mail da equipe, ou clica</text>
+  <text x="614" y="232" class="font box-body">no link Sim / Não.</text>
+
+  
+  <rect x="598" y="276" width="250" height="102" rx="10" fill="#3B79B8" />
+  <text x="614" y="302" class="font box-title">6. Verificação automática</text>
+  <text x="614" y="324" class="font box-body">Verifica a caixa sozinho,</text>
+  <text x="614" y="342" class="font box-body">em intervalo configurável,</text>
+  <text x="614" y="360" class="font box-body">sem ninguém abrir a tela.</text>
+
+  
+  <rect x="598" y="400" width="250" height="98" rx="10" fill="#08427B" />
+  <text x="614" y="426" class="font box-title">7. Regra do primeiro "Sim"</text>
+  <text x="614" y="448" class="font box-body">O primeiro "Sim" encerra a</text>
+  <text x="614" y="466" class="font box-body">demanda; tudo o que chegar</text>
+  <text x="614" y="484" class="font box-body">depois é ignorado.</text>
+
+  
+  <rect x="598" y="546" width="250" height="110" rx="10" fill="#08427B" />
+  <text x="614" y="574" class="font box-title">8. Encerramento pela equipe</text>
+  <text x="614" y="596" class="font box-body">Caminho alternativo: encerra</text>
+  <text x="614" y="614" class="font box-body">qualquer demanda pela tela,</text>
+  <text x="614" y="632" class="font box-body">com justificativa obrigatória.</text>
+
+  
+  
+  <rect x="918" y="302" width="250" height="164" rx="10" fill="#08427B" />
+  <text x="934" y="330" class="font box-title">9. E-mail de encerramento</text>
+  <text x="934" y="354" class="font box-body">Vai ao solicitante, com</text>
+  <text x="934" y="372" class="font box-body">cópia para a caixa de</text>
+  <text x="934" y="390" class="font box-body">atendimento. É o registro do</text>
+  <text x="934" y="408" class="font box-body">encerramento e traz a</text>
+  <text x="934" y="426" class="font box-body">justificativa quando a</text>
+  <text x="934" y="444" class="font box-body">equipe encerrou.</text>
+
+  
+  <rect x="918" y="512" width="250" height="88" rx="10" fill="#3B79B8" />
+  <text x="934" y="540" class="font box-title">10. Faixa na tela</text>
+  <text x="934" y="564" class="font box-body">A tela exibe a faixa:</text>
+  <text x="934" y="582" class="font box-body">"Demanda encerrada."</text>
+
+  
+  
+  <rect x="1218" y="302" width="174" height="164" rx="10" fill="#3B79B8" />
+  <text x="1234" y="330" class="font box-title">11. Novo pedido</text>
+  <text x="1234" y="354" class="font box-body">O e-mail traz o link</text>
+  <text x="1234" y="372" class="font box-body">"Abrir nova</text>
+  <text x="1234" y="390" class="font box-body">solicitação", que</text>
+  <text x="1234" y="408" class="font box-body">leva de volta ao</text>
+  <text x="1234" y="426" class="font box-body">início do ciclo.</text>
+
+  
+  
+  <path d="M 268 195 L 312 195" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <path d="M 268 355 L 293 355 L 293 226 L 312 226" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <path d="M 428 262 L 428 296" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <path d="M 538 340 L 564 340 L 564 201 L 592 201" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <path d="M 428 416 L 428 601 L 592 601" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="438" y="592" class="font edge-label">Caminho alternativo</text>
+
+  
+  <path d="M 723 254 L 723 270" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <path d="M 723 378 L 723 394" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <path d="M 848 449 L 884 449 L 884 364 L 912 364" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <path d="M 848 601 L 884 601 L 884 416 L 912 416" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <path d="M 1043 466 L 1043 506" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <path d="M 1168 384 L 1212 384" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <path d="M 1305 466 L 1305 718 L 158 718 L 158 422" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#arrow)" />
+  <rect x="570" y="704" width="320" height="26" rx="13" fill="#F1F5F9" />
+  <text x="730" y="722" text-anchor="middle" class="font edge-label">Ciclo recomeça pelo link "Abrir nova solicitação"</text>
+
+  
+  <text x="48" y="786" class="font footer">Novo nesta versão em azul · já existia em cinza</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjNjIwOTM4Yi0yMjg2LTRlMmUtYTgzMi1mMjFlMWUzN2MwMTAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFGAp7E+ot3lDd3GwE8Qx7gAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmYTA3MmRkYi1jMzI4LTRkZjQtYWE1NC0zNmRmMWIwYzBmNDRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNox8Ok1io87IfqDJf0q/ZuFAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggj/ryK7cnhflLQB0G+zg4f2cLrkgZjuCfGEPI3YzPqjWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCm4nFf6k/8qn9EfXnaFmYQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILhedQm1I2q/VGrxmTF1VdxjfROET0k9hE/hQ6ZmbXpvZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSK1Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmM2MjA5MzhiLTIyODYtNGUyZS1hODMyLWYyMWUxZTM3YzAxMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjk0MjRmZGE5LWE4ZGMtNDU1OC05ZDA1LTQwMzI3NTU5OWYwMXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCP+vIrtyeF+UtAHQb7ODh/ZwuuSBmO4J8YQ8jdjM+qNaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggvjvd90WiIAcwh2uWxFzuRfbA5yAvUk6pkK0GaCAPHzCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg98XkONQdGXxMXWPjPCYWgFXbUXl3oh3ltalgjJ2P1IV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGGG89O30a8Xe9MRmIAR8c9pIn3LXQ6rVL9f40PgBb0AXl+hUwV0fRMEi5NEj16f0OV8fhdoexlQOO6BkZOfcrc=</c2pa:manifest></metadata></svg>

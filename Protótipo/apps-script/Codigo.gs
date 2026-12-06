@@ -266,7 +266,7 @@ function formatarDataEmail_(d) {
   return Utilities.formatDate(d, Session.getScriptTimeZone(), "dd/MM/yyyy 'às' HH:mm");
 }
 
-// v4 (RF-15, RF-17): envia o e-mail de encerramento em resposta à solicitação, para o solicitante, com cópia
+// v4 (RF-17): envia o e-mail de encerramento em resposta à solicitação, para o solicitante, com cópia
 // para a caixa. Sem a opção Não; com "Abrir nova demanda". Não envia se a demanda já estiver encerrada.
 function enviarEncerramento_(id, por, justificativa, quando) {
   var caixa = enderecoCaixa_();
