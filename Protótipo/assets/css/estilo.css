@@ -141,7 +141,7 @@ a { color: var(--cor-azul); }
 .entrega { display: flex; align-items: center; gap: var(--espaco-5); margin: 0 0 var(--espaco-7); padding: var(--espaco-6) var(--espaco-7); border-radius: var(--raio-pequeno); background: var(--cor-aviso); }
 .entrega__icone { width: var(--icone-entrega-tamanho); height: var(--icone-entrega-tamanho); flex: 0 0 auto; color: var(--cor-azul); }
 .entrega__principal { margin: 0; font-size: var(--fonte-tamanho-4); font-weight: 700; }
-.entrega__detalhe { margin: var(--espaco-1) 0 0; font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); }
+.entrega__detalhe { margin: 0; /* v4: sem espaço acima [U] */ font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); }
 .entrega--sim { background: var(--cor-verde); color: var(--cor-verde-texto); }
 .entrega--sim .entrega__icone { color: var(--cor-verde-texto); }
 /* encerrada (versão 4): mesmo verde da entrega validada; para o sistema, as duas são sucesso */
