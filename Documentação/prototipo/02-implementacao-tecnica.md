@@ -67,11 +67,17 @@ Logo (SVG) e frase lado a lado, e um atalho para a Solicitação com ícone de e
 - `solicitacao.html`: logo do topo e seta de voltar (links para a capa), botão "Buscar solicitação" e a área do e-mail (`#conteudo`, `aria-live`).
 - `carregarEmails`: chama o leitor por JSONP com limite de 20 s. Sem endereço configurado, usa um exemplo fictício.
 - `mostrarSolicitacao`: monta o cartão do e-mail mais recente. O texto do e-mail entra sempre como texto, nunca como HTML.
-- `mostrarVazio` / `mostrarErro`: mensagem quando não há e-mail ou quando o leitor falha. Se a resposta traz `erro` (E03), a tela mostra só a mensagem do leitor.
-- `buscarSolicitacao`: faz a primeira carga e responde ao botão "Buscar solicitação". Desativa o botão, chama `carregarEmails` e redesenha a área do e-mail (`aria-live`), sem recarregar a página (RF-08).
+- `mostrarVazio` / `mostrarErro`: mensagem quando não há e-mail ou quando o leitor falha.
+- `mostrarAvisoDoLeitor`: se a resposta traz `erro`, mostra o aviso do código em `AVISOS_DO_LEITOR` (E03: linha principal `aviso__principal` + linha pequena `aviso__detalhe`). Código sem texto na tabela → mostra a `mensagem` do leitor. Assim o texto do E03 mudou sem nova versão do leitor; a `mensagem` antiga do `Codigo.gs` fica só como reserva.
+- `buscarSolicitacao`: faz a primeira carga e responde ao botão "Buscar solicitação". Desativa o botão, chama `carregarEmails` e redesenha a área do e-mail (`aria-live`), sem recarregar a página (RF-08). Também esvazia `#resposta` (fecha a resposta e descarta o texto).
+- Versão 2 · resposta rústica (área `#resposta`, fora do `aria-live` do e-mail, para o leitor de tela não reler o formulário):
+  - `mostrarResposta(m)`: só é chamada quando há e-mail. Monta a seção com o botão largo "Responder solicitação" e um `<form>` escondido (`hidden`) com `<label>`, aviso de para e assunto, `<textarea>`, situação (`role="status"`) e os botões "Responder via e-mail" (`submit`) e "Cancelar". Abrir esconde o botão e põe o foco no `<textarea>`; "Cancelar" limpa, fecha e devolve o foco.
+  - Envio (`submit`): `trim()` no texto; vazio → aviso E05, `aria-invalid="true"` e foco (RN-07). Senão, `window.open(endereço, '_blank')`; `null` → aviso E06; senão `aba.opener = null` informação "aberta numa nova aba" em `resposta__informacao` (abaixo dos botões, fundo `--cor-aviso`, borda `--cor-azul`, ↗) e o botão "Marcar como respondida" aparece (`hidden = false`). Esse botão (RF-11) troca a informação pela mensagem de sucesso em `resposta__sucesso` (fundo `--cor-verde`, texto `--cor-verde-texto`, ✓); não grava nada nem desativa nada (RN-09). "Cancelar" esconde o botão de novo. Erros ficam em `resposta__situacao`, junto da caixa. O texto fica na caixa.
+  - `montarAssuntoResposta`: "Re: " + assunto, sem repetir se já começar com "re:" (sem diferenciar maiúsculas); vazio → "Re:" (RN-08).
+  - `montarEnderecoResposta`: monta `https://mail.google.com/mail/?view=cm&fs=1&to=…&su=…&body=…` com `encodeURIComponent` em cada valor e, se `contaResposta` estiver preenchido, `&authuser=…`.
 
 ## Configuração
-- `assets/js/config.js` (lado da tela): só guarda `ORBITA_CONFIG.leitorUrl`, o endereço do leitor. Vazio = dados de exemplo. Fica fora do Git; o modelo versionado é `config.exemplo.js`.
+- `assets/js/config.js` (lado da tela): só guarda `ORBITA_CONFIG.leitorUrl`, o endereço do leitor (vazio = dados de exemplo), e `ORBITA_CONFIG.contaResposta`, o endereço da conta Gmail que responde (vazio = conta padrão do navegador; versão 2). Fica fora do Git; o modelo versionado é `config.exemplo.js`.
 - Propriedades do script (lado do leitor): `PALAVRAS_CHAVE`. Ficam no projeto do Apps Script, fora do código e do Git (`01-correspondencia.md`).
 
 ## Convenção de código (ADR-06)
@@ -94,15 +100,16 @@ Variáveis no `:root` de `assets/css/estilo.css`:
 | Frase da capa | `--frase-tamanho`, `--entrelinha-frase`, `--frase-deslocamento` |
 | Espaços | `--espaco-1` a `-11` |
 | Ícones | `--icone-tamanho`, `--icone-voltar-tamanho`, `--icone-botao-tamanho` |
+| Caixa de texto | `--campo-altura-minima` (versão 2) |
 | Logo do topo | `--logo-topo-largura` |
 | Forma | `--raio`, `--raio-pequeno`, `--sombra-elevada`, `--sombra-pressionada` |
 
 Classes BEM:
 | Tipo | Classes |
 |---|---|
-| Elementos simples | `logo-topo` / `logo-topo__imagem`, `voltar` / `voltar__icone`, `marca`, `logo` / `logo__imagem`, `frase`, `vazio`, `aviso` |
-| Componentes | `botao` (`botao__icone`, `botao__texto`; estados `:active` e `:disabled`), `barra`, `atalho` (`atalho__cabecalho`, `atalho__icone`, `atalho__titulo`, `atalho__texto`), `cartao` |
-| Bloco da tela | `solicitacao` (`__rotulo`, `__titulo`, `__remetente`, `__avatar`, `__meta`, `__corpo`) |
+| Elementos simples | `logo-topo` / `logo-topo__imagem`, `voltar` / `voltar__icone`, `marca`, `logo` / `logo__imagem`, `frase`, `vazio`, `aviso` (`aviso__principal`, `aviso__detalhe`) |
+| Componentes | `botao` (`botao__icone`, `botao__texto`; estados `:active` e `:disabled`; variações `botao--largo` e `botao--secundario`, versão 2), `barra`, `atalho` (`atalho__cabecalho`, `atalho__icone`, `atalho__titulo`, `atalho__texto`), `cartao` |
+| Bloco da tela | `solicitacao` (`__rotulo`, `__titulo`, `__remetente`, `__avatar`, `__meta`, `__corpo`); `resposta` (`__formulario`, `__rotulo`, `__ajuda`, `__campo`, `__situacao`, `__acoes`, `__informacao`, `__sucesso`), versão 2 |
 | Layout | `pagina`, `pagina--capa` |
 | Capa e tela | `entrada.html` (capa), `solicitacao.html` (tela) |
 
@@ -119,11 +126,13 @@ Arquivo único, com as seções base, componentes e telas. Variáveis e classes:
 5. O leitor (`doGet`) lê a lista de palavras-chave da propriedade do script. Vazia → devolve o erro E03 e vai para o passo 8. Senão, busca até 20 conversas em `in:inbox` que tenham alguma palavra-chave (`montarBusca_`).
 6. Para cada conversa, pega a primeira mensagem. Se o assunto e o corpo não tiverem palavra-chave, ela é descartada e não sai do Google.
 7. O leitor ordena os itens por `data` (mais nova primeiro) e devolve `callback({ gerado_em, itens })`.
-8. Há itens? Sim → a tela mostra o primeiro (o mais recente): assunto, remetente, data, destinatário e corpo. Não → "Nenhuma solicitação encontrada." Sem resposta em 20 s ou com erro → aviso de erro. Erro avisado pelo leitor (E03) → só a mensagem do leitor, sem prefixo.
+8. Há itens? Sim → a tela mostra o primeiro (o mais recente): assunto, remetente, data, destinatário e corpo. Não → "Nenhuma solicitação encontrada." Sem resposta em 20 s ou com erro → aviso de erro. Erro avisado pelo leitor (E03) → aviso do catálogo em duas linhas, sem prefixo (`mostrarAvisoDoLeitor`).
 9. O usuário clica em "Buscar solicitação": `buscarSolicitacao` desativa o botão ("Buscando…"), repete os passos 4 a 8 sem recarregar a página e troca o conteúdo inteiro da área do e-mail (RF-08).
 10. O logo e a seta de voltar levam de volta a `entrada.html` (RF-05).
+11. Versão 2: com e-mail na tela, `mostrarResposta` põe a seção em `#resposta`. "Responder via e-mail" confere a RN-07 e abre o Gmail em nova aba com `montarEnderecoResposta` (conta de `contaResposta`). O usuário confere e envia pelo Gmail. O leitor (`Codigo.gs`) não muda.
 
 ## Pendências técnicas do protótipo
 - `Codigo.gs` ainda usa `var` (ver "Convenção de código").
 - `LIMITE`, `CORPO_MAX` e os 20 s do `app.js` estão no código, não na configuração (RNF-15).
+- As figuras P1 a P3 ainda não mostram a resposta (versão 2); atualizar no fechamento.
 - Os erros E01, E02 e E04 ainda não estão no código; o E03 está e foi comprovado (T-06) (`../requisitos/10-catalogo-de-erros.md`).

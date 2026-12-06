@@ -4,6 +4,38 @@
 > **Quem lê:** todas as frentes.
 > **Referência:** ISO/IEC 20000-1 (só nomes de seção) · gestão de mudanças e liberação
 
+## Versão 2 · 06/12/2026 (fechada; commit: ver histórico do GitHub, "Versão 2 fechada")
+**Entrega (só a tela; o leitor não muda)**
+- Resposta rústica (tratativa), abaixo do cartão: botão "Responder solicitação", caixa de texto, "Responder via e-mail" e "Cancelar" (RF-09).
+- "Responder via e-mail" abre o serviço de e-mail do usuário em nova aba, já preenchido: para, "Re:" + assunto e o texto (RF-10, RN-08). O usuário confere e envia.
+- Resposta vazia não sai (RN-07, E05); aba bloqueada avisa (E06).
+- Nova configuração: conta que responde.
+- Botão "Enviar resposta" renomeado para "Responder via e-mail": ele não envia, só abre o e-mail [U].
+- Informação "A resposta foi aberta numa nova aba…" em destaque, abaixo dos botões (estilo informativo, ↗) [U].
+- Botão "Marcar como respondida", com a mensagem de sucesso "Solicitação marcada como respondida." (verde, ✓). Só visual: não grava e não impede responder de novo (RF-11, RN-09) [IA>U].
+- Texto do aviso E03 trocado por linguagem de usuário, com a informação técnica numa linha pequena [IA>U]. O leitor não muda: o texto vem da tela.
+
+**Provado**
+- T-11 (abrir e cancelar a resposta) passou em 06/12/2026.
+- T-12 (resposta vazia não sai, E05) passou em 06/12/2026.
+- T-13 (resposta de verdade, na conta da caixa de teste) passou em 06/12/2026. Confirmou o R-10: a resposta chega separada da conversa.
+- T-14 (sem a conta que responde) rodado em 06/12/2026: confirmou o R-11. A conta configurada só vale com login nela no navegador; sem isso, abre a conta padrão sem avisar.
+- T-15 (acentos, símbolos e linhas) passou em 06/12/2026.
+- T-16 (resposta longa) medido em 06/12/2026: até ~3.750 caracteres com acentos abre inteiro; a partir de ~4.375, o serviço de e-mail recusa (R-12).
+- T-17 (nova aba bloqueada) rodado em 06/12/2026: o navegador abriu a aba mesmo com pop-ups bloqueados; o aviso E06 não apareceu e fica como proteção.
+- T-18 (regressão) passou em 06/12/2026: leitor real, tela vazia e E03 sem o botão "Responder solicitação". Propriedade de palavras-chave ausente também dá E03.
+- **T-19 (ponta a ponta) passou em 06/12/2026: a solicitação chegou, foi lida, foi respondida pela tela e a resposta chegou ao solicitante. Espinha dorsal comprovada.**
+- Ficaram a executar, sem bloquear o fechamento [U]: T-20 (texto novo do E03), T-21 (marcar como respondida) e o passo 2 do T-18 (buscar com a resposta aberta). Detalhes: `../prototipo/03-testes-realizados.md`.
+
+**Problemas conhecidos**
+- R-10: a resposta sai como e-mail novo, fora da conversa (confirmado no T-13).
+- R-11: sem a conta configurada, abre a conta padrão do navegador.
+- R-12: resposta longa (acima de ~3.750 caracteres com acentos no protótipo) não abre no serviço de e-mail. Aceito na versão 2 [U].
+- R-13: o Órbita não registra que a solicitação foi respondida ("Marcar como respondida" é só visual).
+- As figuras 2, 3, 4, 5 e P1 a P3 ainda não mostram a resposta.
+
+Ambiente: teste.
+
 ## Versão 1 · 05/12/2026 (commit 62ecc0b)
 **Entrega (leitor e um texto da tela)**
 - Busca na caixa só com as palavras-chave; o limite de quantidade vale depois desse filtro (RF-01, fecha R-06).

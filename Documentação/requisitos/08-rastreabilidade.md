@@ -14,5 +14,8 @@
 | — | RF-06 | Tela Solicitação · avisos de vazio e de erro (`10`) | `07` · RF-06 |
 | — | RF-07 | Tela Solicitação · modo exemplo; configuração do ambiente | `07` · RF-07 |
 | RN-04 | RF-08 | Tela Solicitação · botão "Buscar solicitação" | `07` · RF-08 |
+| RN-08 | RF-09 | Tela Solicitação · seção de resposta (botão "Responder solicitação", caixa de texto, "Cancelar") | `07` · RF-09 |
+| RN-09 | RF-11 | Tela Solicitação · botão "Marcar como respondida" e mensagem de sucesso | `07` · RF-11 |
+| RN-03, RN-07, RN-08 | RF-10 | Tela Solicitação · "Responder via e-mail"; serviço de e-mail do usuário (`11`, I-04); configuração do ambiente (conta que responde) | `07` · RF-10, RN-07, RN-08, E06 |
 
 Componentes: ver `../arquitetura/05-visao-componentes.md`. Funções e arquivos do protótipo: ver `../prototipo/02-implementacao-tecnica.md`.

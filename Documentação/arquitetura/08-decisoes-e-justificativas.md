@@ -90,3 +90,11 @@ Data: 05/12/2026.
 Data: 05/12/2026.
 - **Decisão:** nesta fase, só se testa o funcionamento, no computador. Celular, comportamento e visual ficam fora do protótipo beta.
 - **Consequência:** saem o R-05, o teste T-05 e o RNF-07 (telas pequenas). Os números não são reaproveitados.
+
+## ADR-17 · Tratativa rústica: o Órbita prepara, o usuário envia [U]
+Data: 05/12/2026.
+- **Contexto:** o próximo passo do sistema de demandas é responder a solicitação. O ideal é o Órbita enviar direto da caixa de solicitações; isso exige permissão de envio no leitor. O dono do projeto quer mostrar os dois caminhos.
+- **Decisão:** em duas etapas. **Versão 2 (rústica):** abaixo da solicitação, um botão abre uma caixa de texto; "Responder via e-mail" abre o serviço de e-mail do usuário com a resposta preenchida (RN-08), e o usuário confere e envia. O leitor não muda e continua somente leitura (RN-03). **Versão 3:** envio direto pelo Órbita, a partir da caixa de solicitações.
+- **Esclarecimento [U]:** isso não é a ideia descartada de "o sistema tratar o e-mail e devolver em outro e-mail" sozinho. Aqui uma pessoa avalia e responde; é a etapa de tratativa. As permissões do protótipo são do dono do projeto; se o sistema for institucionalizado, a equipe de tecnologia define o envio e a segurança (ADR-02).
+- **Consequência:** novos RF-09, RF-10, RN-07, RN-08, E05, E06, I-04 e a configuração da conta que responde. Riscos R-10 a R-13. Listar e registrar as solicitações ficam para uma etapa própria.
+- **Atualização [U] 06/12/2026:** a meta final continua o Órbita enviar e confirmar direto. Mas, na linha rústica, onde a única ferramenta é o e-mail, a **versão 3** passa a ser a **confirmação do remetente por e-mail** ("Sua demanda foi entregue? sim/não"). O envio direto pelo Órbita vai para uma versão posterior. Também entrou na versão 2 o "Marcar como respondida", só visual (RF-11, RN-09). A versão 2 fechou com a espinha dorsal comprovada de ponta a ponta (T-19).

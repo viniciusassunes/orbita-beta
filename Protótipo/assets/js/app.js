@@ -1,5 +1,6 @@
-/* ÓRBITA · tela de Solicitação (o e-mail recebido).
+/* ÓRBITA · tela de Solicitação (o e-mail recebido) e resposta rústica (versão 2).
    Lê o e-mail mais recente pelo leitor (Apps Script) ou, sem endereço em config.js, usa um exemplo fictício.
+   A resposta não é enviada pelo Órbita: abre a tela de escrever do Gmail já preenchida, e a pessoa envia por lá.
    Nada é gravado. Todo texto de e-mail entra na página como TEXTO, nunca como HTML. */
 'use strict';
 
@@ -40,6 +41,7 @@ const formatarData = (iso) => new Date(iso).toLocaleString('pt-BR', { dateStyle:
 const pegarIniciais = (nome) => (nome || '?').split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
 
 const raiz = document.getElementById('conteudo');
+const areaResposta = document.getElementById('resposta');
 const botaoBuscar = document.getElementById('buscar');
 const textoBuscar = botaoBuscar.querySelector('.botao__texto');
 
@@ -60,6 +62,123 @@ function mostrarSolicitacao(m) {
     criarElemento('div', { class: 'solicitacao__corpo' }, m.corpo)));
 }
 
+/* ---------- Resposta rústica (versão 2: RF-09, RF-10, RN-07, RN-08) ---------- */
+
+const ICONE_RESPONDER = '<svg class="botao__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5"></path><path d="M4 12h10a6 6 0 0 1 6 6v1"></path></svg>';
+
+// RN-08: assunto da resposta = "Re: " + assunto original; não repete o "Re:" se já houver. Sem assunto = "Re:".
+function montarAssuntoResposta(assunto) {
+  const original = (assunto || '').trim();
+  return /^re:/i.test(original) ? original : ('Re: ' + original).trim();
+}
+
+// Endereço da tela de escrever do Gmail (view=cm), com cada valor codificado.
+// contaResposta (config.js) escolhe a conta do Gmail que abre; vazio = conta padrão do navegador.
+function montarEnderecoResposta(m, texto) {
+  const conta = ((window.ORBITA_CONFIG || {}).contaResposta || '').trim();
+  const partes = [
+    ['view', 'cm'], ['fs', '1'],
+    ['to', m.de_email], ['su', montarAssuntoResposta(m.assunto)], ['body', texto]
+  ];
+  if (conta) partes.push(['authuser', conta]);
+  return 'https://mail.google.com/mail/?' + partes.map(([nome, valor]) => nome + '=' + encodeURIComponent(valor)).join('&');
+}
+
+function mostrarResposta(m) {
+  const abrir = criarElemento('button', { class: 'botao botao--largo', type: 'button' });
+  abrir.innerHTML = ICONE_RESPONDER;   // só o ícone fixo; o texto entra como texto
+  abrir.append(criarElemento('span', { class: 'botao__texto' }, 'Responder solicitação'));
+
+  const campo = criarElemento('textarea', { class: 'resposta__campo', id: 'resposta-texto', rows: '8', 'aria-describedby': 'resposta-ajuda resposta-situacao' });
+  const situacao = criarElemento('p', { class: 'resposta__situacao', id: 'resposta-situacao', role: 'status' });
+  const informacao = criarElemento('p', { class: 'resposta__informacao', role: 'status' });   // próximo passo (e-mail aberto), em destaque, abaixo dos botões
+  const sucesso = criarElemento('p', { class: 'resposta__sucesso', role: 'status' });   // sucesso de verdade: marcada como respondida (RF-11)
+  const enviar = criarElemento('button', { class: 'botao', type: 'submit' }, 'Responder via e-mail');
+  const marcar = criarElemento('button', { class: 'botao', type: 'button' }, 'Marcar como respondida');
+  marcar.hidden = true;   // só aparece depois de abrir o e-mail
+  const cancelar = criarElemento('button', { class: 'botao botao--secundario', type: 'button' }, 'Cancelar');
+  const formulario = criarElemento('form', { class: 'resposta__formulario', novalidate: '' },
+    criarElemento('label', { class: 'resposta__rotulo', for: 'resposta-texto' }, 'Resposta'),
+    criarElemento('p', { class: 'resposta__ajuda', id: 'resposta-ajuda' },
+      'Para: ' + m.de_email + ' · Assunto: ' + montarAssuntoResposta(m.assunto) +
+      '. Ao clicar em "Responder via e-mail", o seu e-mail abre numa nova aba com a resposta pronta. Confira e envie por lá.'),
+    campo, situacao,
+    criarElemento('div', { class: 'resposta__acoes' }, enviar, marcar, cancelar), informacao, sucesso);
+  formulario.hidden = true;
+
+  // Erro (E05, E06): junto da caixa de texto. Informação (e-mail aberto) e sucesso: abaixo dos botões.
+  const avisar = (texto, ehErro) => {
+    situacao.textContent = ehErro ? texto : '';
+    situacao.classList.toggle('aviso', ehErro);
+    informacao.textContent = ehErro ? '' : texto;
+    sucesso.textContent = '';
+    if (ehErro) campo.setAttribute('aria-invalid', 'true'); else campo.removeAttribute('aria-invalid');
+  };
+
+  abrir.addEventListener('click', () => {
+    abrir.hidden = true;
+    formulario.hidden = false;
+    campo.focus();
+  });
+
+  // RF-11: só um retorno visual. Não grava nada e não impede responder de novo.
+  marcar.addEventListener('click', () => {
+    informacao.textContent = '';
+    sucesso.textContent = 'Solicitação marcada como respondida.';
+  });
+
+  cancelar.addEventListener('click', () => {   // fecha a caixa e limpa o texto
+    campo.value = '';
+    avisar('', false);
+    marcar.hidden = true;
+    formulario.hidden = true;
+    abrir.hidden = false;
+    abrir.focus();
+  });
+
+  campo.addEventListener('input', () => { if (situacao.textContent || informacao.textContent || sucesso.textContent) avisar('', false); });
+
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const texto = campo.value.trim();
+    if (!texto) {   // RN-07: resposta vazia não sai (E05)
+      avisar('Escreva a resposta antes de enviar.', true);
+      campo.focus();
+      return;
+    }
+    const aba = window.open(montarEnderecoResposta(m, texto), '_blank');
+    if (!aba) {   // E06: o navegador bloqueou a nova aba
+      avisar('Não foi possível abrir o e-mail. Permita novas abas neste navegador e tente de novo.', true);
+      return;
+    }
+    aba.opener = null;   // a aba do e-mail não controla o Órbita
+    avisar('A resposta foi aberta numa nova aba do e-mail. Confira e envie por lá.', false);
+    marcar.hidden = false;
+  });
+
+  areaResposta.append(criarElemento('section', { class: 'resposta', 'aria-label': 'Responder solicitação' }, abrir, formulario));
+}
+
+// Avisos da tela para os erros devolvidos pelo leitor: linha principal para o usuário + linha pequena técnica.
+// Código sem texto aqui = mostra a mensagem do leitor (o leitor não precisa de nova versão para o texto mudar).
+const AVISOS_DO_LEITOR = {
+  E03: {
+    principal: 'Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação.',
+    detalhe: 'A busca ainda não tem palavras-chave. Peça ao responsável pelo sistema para cadastrar pelo menos uma.'
+  }
+};
+
+function mostrarAvisoDoLeitor(dados) {
+  const aviso = AVISOS_DO_LEITOR[dados.erro];
+  if (!aviso) {
+    raiz.append(criarElemento('p', { class: 'aviso' }, dados.mensagem));
+    return;
+  }
+  raiz.append(criarElemento('div', { class: 'aviso' },
+    criarElemento('p', { class: 'aviso__principal' }, aviso.principal),
+    criarElemento('p', { class: 'aviso__detalhe' }, aviso.detalhe)));
+}
+
 function mostrarErro(erro) {
   raiz.append(criarElemento('p', { class: 'aviso' }, 'Não foi possível ler os e-mails agora. ' + erro.message));
 }
@@ -71,14 +190,21 @@ function buscarSolicitacao() {
   raiz.setAttribute('aria-busy', 'true');
   carregarEmails().then((dados) => {
     raiz.replaceChildren();
-    if (dados.erro) {   // erro avisado pelo leitor (ex.: E03): mostra só a mensagem dele, sem prefixo
-      raiz.append(criarElemento('p', { class: 'aviso' }, dados.mensagem));
+    areaResposta.replaceChildren();   // nova busca fecha a resposta e descarta o texto (RF-09)
+    if (dados.erro) {   // erro avisado pelo leitor (ex.: E03): aviso do catálogo, sem prefixo
+      mostrarAvisoDoLeitor(dados);
       return;
     }
     const maisRecente = dados.itens[0];
-    if (maisRecente) mostrarSolicitacao(maisRecente); else mostrarVazio();
+    if (maisRecente) {
+      mostrarSolicitacao(maisRecente);
+      mostrarResposta(maisRecente);   // sem e-mail na tela, a seção de resposta não aparece (RF-09)
+    } else {
+      mostrarVazio();
+    }
   }).catch((erro) => {
     raiz.replaceChildren();
+    areaResposta.replaceChildren();
     mostrarErro(erro);
   }).finally(() => {
     raiz.removeAttribute('aria-busy');

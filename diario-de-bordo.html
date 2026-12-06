@@ -501,7 +501,7 @@ const VERSOES = [
       { nome: "Aviso de vazio", papel: "Diz “Nenhuma solicitação encontrada.”" }
     ],
     depois: [
-      "Próxima: versão 2, com os avisos E01, E02 e E04 na tela.",
+      "Próxima: versão 2, resposta rústica à solicitação (escopo trocado em 05/12/2026, 23:55; avisos E01, E02 e E04 ficaram para depois).",
       "Decidir se a busca por palavra inteira é aceita ou se o servidor real precisa achar parte de palavra (R-08, I-01.3)."
     ],
     depoisNota: "Passo a passo de cada teste: Documentação/prototipo/03-testes-realizados.md.",
@@ -534,8 +534,103 @@ const VERSOES = [
       { quando: "05/12/2026 · 23:40", texto: "Documentação oficial do Órbita: descreve funcionamento, nunca ferramenta; exigências do servidor de e-mail registradas (I-01.1 a I-01.8)." }
     ]
   },
-  { id: "v2", nome: "Versão 2", estado: "planejar" },
-  { id: "v3", nome: "Versão 3", estado: "planejar" },
+  {
+    id: "v2",
+    nome: "Versão 2",
+    estado: "fechada",
+    data: "06/12/2026",
+    apelido: "Primeira resposta",
+    frase: "Abaixo da solicitação, a pessoa escreve a resposta e o Órbita abre o e-mail dela já preenchido; ela confere e envia.",
+    historia: [
+      { icone: "✍️", termo: "Bloco de recados", texto: "Embaixo da carta, aparece um botão. Ao clicar, abre um bloco para escrever a resposta. A carta original não muda.", real: "Botão “Responder solicitação” e caixa de texto (RF-09)." },
+      { icone: "✉️", termo: "Envelope já endereçado", texto: "O Órbita prepara o envelope com o endereço de quem mandou, o assunto com “Re:” e o recado dentro. Quem leva ao correio é a pessoa.", real: "“Responder via e-mail” abre o serviço de e-mail preenchido; o usuário envia (RF-10, RN-08)." },
+      { icone: "🚫", termo: "Envelope vazio não sai", texto: "Sem recado escrito, o envelope não é preparado e a tela avisa.", real: "Resposta vazia não sai (RN-07, E05)." },
+      { icone: "🔑", termo: "Qual chave da casa", texto: "Quem tem várias contas de e-mail diz qual delas responde, num bilhete fora do código.", real: "Configuração “conta que responde” (I-04, R-11)." },
+      { icone: "📌", termo: "Recado na porta da geladeira", texto: "Depois de enviar, a pessoa marca a carta como respondida e a tela confirma. Não fica guardado: é só um aviso na hora.", real: "Botão “Marcar como respondida” e mensagem de sucesso (RF-11, RN-09)." },
+      { icone: "👀", termo: "Carteirinho continua só olhando", texto: "O leitor não aprendeu a enviar. Isso fica para depois.", real: "Leitor sem mudança, somente leitura (RN-03, ADR-17)." }
+    ],
+    decisoes: [
+      { id: "ADR-17", texto: "Tratativa rústica: o Órbita prepara, a pessoa envia. Versão 3 = remetente confirma o recebimento por e-mail; envio direto pelo sistema vem depois.", origem: "U" },
+      { id: "RN-09", texto: "“Marcar como respondida” só mostra a confirmação na tela: não guarda nada e não impede responder de novo.", origem: "IA>U" },
+      { id: "Botão", texto: "O botão de envio diz o que faz: “Responder via e-mail”.", origem: "U" },
+      { id: "Avisos", texto: "Todo aviso diz ao usuário o que aconteceu, em linguagem simples; o detalhe técnico vai numa linha pequena embaixo.", origem: "U" },
+      { id: "E03", texto: "Novo texto: “Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação.”", origem: "IA>U" },
+      { id: "Retorno", texto: "Toda ação do usuário tem retorno na tela.", origem: "U" },
+      { id: "Escopo", texto: "Responder não é o “sistema devolver sozinho”: uma pessoa avalia e responde.", origem: "U" },
+      { id: "RN-07", texto: "Resposta vazia não sai.", origem: "U" },
+      { id: "RN-08", texto: "Para = remetente; assunto = “Re:” + assunto original; corpo = texto digitado.", origem: "U" },
+      { id: "Fora", texto: "Registrar e listar as solicitações viram etapas próprias, depois; avisos E01, E02 e E04 também ficam para depois.", origem: "U" }
+    ],
+    decisoesNota: "Contexto e consequência: Documentação/arquitetura/08-decisoes-e-justificativas.md (ADR-17).",
+    pecas: [
+      { nome: "Botão Responder", papel: "Abre a resposta abaixo do cartão." },
+      { nome: "Caixa de texto", papel: "Onde a pessoa escreve a resposta." },
+      { nome: "Responder via e-mail", papel: "Abre o e-mail da pessoa já preenchido, em nova aba." },
+      { nome: "Faixa de informação (↗)", papel: "Avisa que o e-mail abriu numa nova aba e que é preciso enviar por lá." },
+      { nome: "Marcar como respondida", papel: "Aparece depois que o e-mail abre; mostra a confirmação verde (✓)." },
+      { nome: "Cancelar", papel: "Fecha a caixa e apaga o texto." },
+      { nome: "Conta que responde", papel: "Escolhe a conta de e-mail que abre." }
+    ],
+    provas: [
+      { id: "T-11", oque: "O botão abre a caixa de texto abaixo do cartão; Cancelar fecha e apaga.", req: "RF-09" },
+      { id: "T-12", oque: "O e-mail abriu em nova aba com para, assunto “Re:” e texto preenchidos.", req: "RF-10, RN-08" },
+      { id: "T-13", oque: "Resposta vazia não abriu o e-mail e a tela avisou.", req: "RN-07, E05" },
+      { id: "T-14", oque: "Sem a conta escolhida logada, o e-mail abriu na conta logada, sem perguntar.", req: "R-11" },
+      { id: "T-15", oque: "Acentos, símbolos e quebras de linha chegaram iguais no e-mail.", req: "RN-08" },
+      { id: "T-16", oque: "Texto muito longo: o e-mail recusa abrir (erro), não corta.", req: "R-12" },
+      { id: "T-17", oque: "Com janelas novas bloqueadas, o clique abriu a aba mesmo assim.", req: "E06" },
+      { id: "T-18", oque: "Trocar de solicitação ou buscar de novo limpa a resposta.", req: "RF-09" },
+      { id: "T-19", oque: "Ponta a ponta: o pedido chegou, apareceu na tela, foi respondido e a resposta chegou a quem pediu.", req: "Espinha dorsal" }
+    ],
+    provasNota: "Detalhes de cada teste: Documentação/prototipo/03-testes-realizados.md.",
+    descobertas: [
+      "O e-mail abre já preenchido por um link (para, assunto e texto).",
+      "A conta escolhida só vale se estiver logada no mesmo navegador; senão abre a logada, em silêncio.",
+      "A resposta sai como e-mail novo, fora da conversa do pedido.",
+      "O rascunho é salvo sozinho enquanto a aba está aberta.",
+      "Acentos, símbolos e quebras de linha passam intactos.",
+      "O link tem limite: perto de 3.750 caracteres de texto ainda abre; perto de 4.400 dá erro.",
+      "O navegador abre a aba no clique mesmo com janelas novas bloqueadas.",
+      "Ao enviar, a aba do e-mail fecha sozinha e volta para o Órbita."
+    ],
+    descobertasNota: "Detalhes do protótipo: Documentação/prototipo/03-testes-realizados.md (observações da versão 2).",
+    depois: [
+      "Versão 3: quem pediu confirma por e-mail se a demanda foi entregue (sim/não).",
+      "Testes pendentes: T-20 (novo aviso do E03), T-21 (Marcar como respondida) e T-18 passo 2.",
+      "Atualizar as figuras com a resposta.",
+      "Depois: envio e confirmação direto pelo Órbita; registrar e listar as solicitações; avisos E01, E02 e E04."
+    ],
+    depoisNota: "Passo a passo de cada teste: Documentação/prototipo/03-testes-realizados.md.",
+    riscos: [
+      { id: "R-10", texto: "A resposta sai como e-mail novo e pode chegar fora da conversa do pedido." },
+      { id: "R-11", texto: "Sem a conta configurada, o e-mail abre na conta padrão do navegador." },
+      { id: "R-12", texto: "Resposta muito longa pode chegar cortada." },
+      { id: "R-13", texto: "O Órbita não registra que a solicitação foi respondida." }
+    ],
+    riscosNota: "Estado e mitigação de cada risco: Documentação/arquitetura/09-questoes-em-aberto-e-riscos.md.",
+    onde: {
+      commits: [],
+      docs: [
+        { caminho: "Documentação/PAINEL.md", texto: "Estado de hoje e próxima ação." },
+        { caminho: "Documentação/requisitos/04-requisitos-funcionais.md", texto: "RF-09, RF-10 e RF-11." },
+        { caminho: "Documentação/requisitos/03-regras-de-negocio.md", texto: "RN-07, RN-08 e RN-09." },
+        { caminho: "Documentação/usuario/01-manual-do-usuario.md", texto: "Como responder." },
+        { caminho: "Documentação/prototipo/03-testes-realizados.md", texto: "Testes da versão 2 (T-11 a T-19)." }
+      ]
+    },
+    tempo: [
+      { quando: "05/12/2026 · 23:55", texto: "Escopo aprovado: versão 2 rústica." },
+      { quando: "06/12/2026 · 00:20", texto: "Código da tela e documentação aplicados." },
+      { quando: "06/12/2026 · 00:48", texto: "T-11 a T-15 passaram." },
+      { quando: "06/12/2026 · 01:05", texto: "T-16: limite do link medido e só registrado." },
+      { quando: "06/12/2026 · 01:17", texto: "T-17 e T-18 passaram." },
+      { quando: "06/12/2026 · 01:25", texto: "Novo texto do E03, em linguagem de usuário." },
+      { quando: "06/12/2026 · 02:40", texto: "T-19 ponta a ponta passou: a resposta chegou a quem pediu." },
+      { quando: "06/12/2026 · 02:56", texto: "“Marcar como respondida” e faixas de informação e sucesso aplicadas." },
+      { quando: "06/12/2026 · 02:57", texto: "Versão 3 redefinida: confirmação de recebimento pelo remetente. Versão 2 fechada." }
+    ]
+  },
+  { id: "v3", nome: "Versão 3", estado: "planejar", frase: "Confirmação do remetente: quem pediu responde por e-mail se a demanda foi entregue (sim/não)." },
   { id: "v4", nome: "Versão 4", estado: "planejar" },
   { id: "v5", nome: "Versão 5", estado: "planejar" },
   { id: "v6", nome: "Versão 6", estado: "planejar" },

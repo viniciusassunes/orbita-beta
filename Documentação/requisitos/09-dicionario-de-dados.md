@@ -27,4 +27,14 @@ Fonte: elaboração própria, 05/12/2026.
 | `gerado_em` | data e hora (ISO 8601) | Momento da leitura. |
 | `itens` | lista de e-mails identificados | Ordenada por `data`, da maior para a menor: o mais recente primeiro (RN-04). Não vem quando há `erro`. |
 | `erro` | texto (código do catálogo) | Só quando o leitor recusa a leitura. Hoje: `E03`, lista de palavras-chave vazia (RN-06). |
-| `mensagem` | texto | Vem junto com `erro`: o texto que a tela mostra, sem prefixo (`10-catalogo-de-erros.md`). |
+| `mensagem` | texto | Vem junto com `erro`: texto de reserva. A tela mostra o aviso do catálogo para o código (`10-catalogo-de-erros.md`); só usa `mensagem` se não conhecer o código. |
+
+## Resposta preparada (versão 2)
+Montada na tela a partir da solicitação mostrada. **Não é gravada**: existe só enquanto a caixa de texto está aberta e na tela de escrever do serviço de e-mail.
+
+| Campo | Origem | Regra |
+|---|---|---|
+| Para | `de_email` da solicitação | RN-08 |
+| Assunto | `assunto` da solicitação | "Re: " + assunto, sem repetir o "Re:"; sem assunto, "Re:" (RN-08) |
+| Corpo | texto digitado pelo usuário | sem espaços e linhas em branco no começo e no fim; vazio não sai (RN-07) |
+| Conta que responde | configuração do ambiente | escolhe a conta do serviço de e-mail; vazia = a conta padrão do usuário (I-04) |

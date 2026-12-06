@@ -48,6 +48,7 @@
   --icone-botao-tamanho: 24px;
   --botao-fonte-tamanho: 24px; /* texto do botão com altura próxima à do título do cartão */
   --logo-topo-largura: 120px;
+  --campo-altura-minima: 180px; /* caixa de texto da resposta */
 
   --raio: 20px;
   --raio-pequeno: 12px;
@@ -76,10 +77,15 @@ a { color: var(--cor-azul); }
 .botao__icone { width: var(--icone-botao-tamanho); height: var(--icone-botao-tamanho); flex: 0 0 auto; }
 .botao:active { box-shadow: var(--sombra-pressionada); }
 .botao:disabled { color: var(--cor-texto-2); box-shadow: var(--sombra-pressionada); cursor: progress; }
+.botao--largo { width: 100%; justify-content: center; }
+.botao--secundario { color: var(--cor-texto-2); }
+.botao[hidden] { display: none; }
 
 .cartao { background: var(--cor-fundo); border-radius: var(--raio); box-shadow: var(--sombra-elevada); padding: var(--espaco-7); }
 
 .aviso { padding: var(--espaco-4) var(--espaco-5); border-radius: var(--raio-pequeno); background: var(--cor-aviso); font-size: var(--fonte-tamanho-2); }
+.aviso__principal { margin: 0; }
+.aviso__detalhe { margin: var(--espaco-1) 0 0; font-size: var(--fonte-tamanho-1); color: var(--cor-texto-2); }
 .vazio { text-align: center; color: var(--cor-texto-2); }
 
 /* ========== telas ========== */
@@ -104,3 +110,21 @@ a { color: var(--cor-azul); }
 .solicitacao__meta { font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); }
 .solicitacao__corpo { white-space: pre-wrap; margin: var(--espaco-6) 0 0; overflow-wrap: anywhere; }
 
+/* resposta (versão 2: abaixo do cartão da solicitação) */
+.resposta { margin-top: var(--espaco-7); }
+.resposta__formulario { display: flex; flex-direction: column; gap: var(--espaco-4); }
+.resposta__formulario[hidden] { display: none; }
+.resposta__rotulo { font-size: var(--fonte-tamanho-1); letter-spacing: .08em; text-transform: uppercase; color: var(--cor-texto-2); font-weight: 700; }
+.resposta__ajuda { margin: 0; font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); overflow-wrap: anywhere; }
+.resposta__campo { width: 100%; min-height: var(--campo-altura-minima); padding: var(--espaco-5); border: 0; border-radius: var(--raio); background: var(--cor-fundo); box-shadow: var(--sombra-pressionada); color: var(--cor-texto); font: var(--fonte-tamanho-3)/1.5 var(--fonte-base); resize: vertical; }
+.resposta__campo[aria-invalid="true"] { outline: 2px solid var(--cor-azul); }
+.resposta__situacao { margin: 0; font-size: var(--fonte-tamanho-2); }
+.resposta__situacao:empty { display: none; }
+.resposta__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-5); }
+.resposta__acoes .botao { white-space: nowrap; } /* texto do botão nunca quebra; os botões descem de linha se faltar espaço */
+.resposta__informacao, .resposta__sucesso { margin: 0; padding: var(--espaco-5) var(--espaco-6); border-radius: var(--raio-pequeno); font-size: var(--fonte-tamanho-4); font-weight: 700; }
+.resposta__informacao { background: var(--cor-aviso); color: var(--cor-texto); border-left: var(--espaco-2) solid var(--cor-azul); }
+.resposta__informacao::before { content: "↗ "; color: var(--cor-azul); }
+.resposta__sucesso { background: var(--cor-verde); color: var(--cor-verde-texto); }
+.resposta__sucesso::before { content: "✓ "; }
+.resposta__informacao:empty, .resposta__sucesso:empty { display: none; }

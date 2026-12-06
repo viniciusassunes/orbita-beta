@@ -23,6 +23,25 @@ Desde a versão 1, o leitor pede à caixa só as conversas com palavra-chave e d
 A caixa devolve as conversas pela última atividade (inclui respostas), e a quantidade máxima por busca corta essa lista antes da ordenação da RN-04. Só acontece se houver mais conversas com palavra-chave do que o limite: uma conversa com mensagem original mais nova pode ficar de fora, atrás de conversas mais antigas que receberam resposta.
 - **Mitigação:** pendente. Proposta [IA]: aceitar no protótipo (caixa de teste com poucos e-mails); no ambiente real, a definir junto com os limites da caixa institucional.
 
+### R-10 · A resposta pode sair fora da conversa da solicitação
+A abertura preenchida do serviço de e-mail cria um e-mail **novo**, com "Re:" no assunto, e não uma resposta dentro da mesma conversa. O solicitante pode recebê-la separada do pedido original.
+- **Confirmado (06/12/2026):** no protótipo, a resposta chegou ao solicitante separada da conversa do pedido (`../prototipo/03-testes-realizados.md`, T-13).
+- **Mitigação:** aceito na versão 2 (rústica). Solução de fato: envio direto pelo Órbita, dentro da conversa (versão posterior à 3, ADR-17).
+
+### R-11 · A resposta pode sair da conta errada
+O serviço de e-mail abre na conta padrão do navegador, que pode não ser a caixa de solicitações.
+- **Confirmado (06/12/2026, T-14):** sem a configuração, abre a conta padrão do navegador. Com a configuração, só abre a conta certa se ela tiver login no navegador em uso; sem login, o serviço de e-mail abre outra conta **sem avisar**. Nos dois casos, a escrita é salva como rascunho na conta que abriu.
+- **Mitigação:** configuração do ambiente "conta que responde" (I-04), comprovada no T-13. Login na conta que responde, no navegador usado, é pré-condição da resposta rústica (manual do usuário). O usuário confere o remetente antes de enviar. Solução de fato: envio direto pela caixa de solicitações (versão posterior à 3, ADR-17).
+
+### R-12 · Resposta longa não abre no serviço de e-mail
+O texto vai preenchido no endereço de abertura do serviço de e-mail, que tem tamanho máximo.
+- **Confirmado (06/12/2026, T-16):** no protótipo, até ~3.750 caracteres com acentos abre inteiro; a partir de ~4.375, o serviço de e-mail recusa e não abre nada (não corta). O limite é do endereço, não do texto.
+- **Mitigação:** aceito na versão 2, sem regra nem aviso na tela [U] 06/12/2026. Some com o envio direto (versão posterior à 3, ADR-17).
+
+### R-13 · O Órbita não sabe que a solicitação foi respondida
+Nada é gravado: depois de responder, a mesma solicitação continua na tela. Fora do escopo da versão 2. "Marcar como respondida" (RF-11) dá retorno visual, mas não grava (RN-09).
+- **Mitigação:** registrar e listar as solicitações, numa etapa própria (o registro também vai servir a outras partes do sistema) [U] 06/12/2026.
+
 ## Fechados
 
 ### R-06 · E-mail com palavra-chave fora da leitura

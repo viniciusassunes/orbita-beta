@@ -14,3 +14,15 @@ As etapas vêm do UC-01 (`../requisitos/06-casos-de-uso.md`). Ações e sentimen
 | 3. Lê | Lê o e-mail mais recente. | cartão do e-mail | sem insumo | sem insumo |
 | 4. Atualiza | Clica em "Buscar solicitação". | botão Buscar solicitação | sem insumo | sem insumo |
 | 5. Sai | Volta pela seta ou pelo logo. | logo e seta de voltar | sem insumo | sem insumo |
+
+## Jornada 2 · Responder a solicitação (versão 2)
+As etapas vêm do UC-02. Ações e sentimentos: sem insumo, pelo mesmo motivo da jornada 1.
+
+| Etapa | Ação do usuário | Ponto de contato | Pensamento e sentimento | Oportunidade |
+|---|---|---|---|---|
+| 1. Avalia | Lê a solicitação e decide responder. | cartão do e-mail | sem insumo | sem insumo |
+| 2. Abre | Clica em "Responder solicitação". | botão Responder solicitação | sem insumo | sem insumo |
+| 3. Escreve | Escreve a resposta. | caixa de texto | sem insumo | sem insumo |
+| 4. Leva | Clica em "Responder via e-mail". | botão Responder via e-mail | sem insumo | sem insumo |
+| 5. Confere e envia | Confere e envia no serviço de e-mail. | serviço de e-mail do usuário (fora do Órbita) | sem insumo | sem insumo |
+| 6. Marca | Clica em "Marcar como respondida". | botão Marcar como respondida e mensagem de sucesso | sem insumo | sem insumo |

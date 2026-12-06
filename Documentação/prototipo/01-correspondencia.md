@@ -14,7 +14,9 @@ A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`, `../
 | Leitor somente leitura | Google Apps Script (`Protótipo/apps-script/Codigo.gs`), com o serviço GmailApp. | a definir |
 | Canal de entrega (leitor → interface) | Link de app da web (termina em `/exec`), resposta JSON ou JSONP. | a definir |
 | Interface | Capa e tela em HTML, CSS e JavaScript puros, abertas por duplo clique, sem servidor. | a definir |
-| Configuração do ambiente | `Protótipo/assets/js/config.js` (`leitorUrl`), fora do Git; modelo em `config.exemplo.js`. | a definir |
+| Configuração do ambiente | `Protótipo/assets/js/config.js` (`leitorUrl` e `contaResposta`), fora do Git; modelo em `config.exemplo.js`. | a definir |
+| Serviço de e-mail do usuário (I-04) | Gmail na web: tela de escrever aberta por endereço (`https://mail.google.com/mail/?view=cm&fs=1&to=…&su=…&body=…`), com cada valor codificado (`encodeURIComponent`). Versão 2. | a definir (envio direto numa versão posterior à 3) |
+| Conta que responde | `contaResposta` no `config.js`: endereço da caixa de teste, enviado como `authuser=` no endereço do Gmail. Vazio = conta padrão do navegador. | configuração do ambiente |
 | Lista de palavras-chave | Propriedade do script `PALAVRAS_CHAVE` no projeto do Apps Script (Configurações do projeto → Propriedades do script), valores separados por `;`. Fica no leitor, fora do código e fora da URL. [IA>U] 05/12/2026 | configuração do ambiente |
 | Fonte da marca | Monument Extended Light (`assets/fonts/monument-extended-light.ttf`), fonte comercial, fora do Git. | a definir |
 | Repositório de código | GitHub, `viniciusassunes/orbita-beta` (público), ramo `main`. | a definir |
@@ -29,6 +31,7 @@ A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`, `../
 | Critério de ordem (versão 1) | `getDate()` da primeira mensagem da conversa, decrescente, feito no leitor (RN-04). | a definir |
 | Tamanho máximo do corpo | 6000 caracteres (`CORPO_MAX`). | a definir |
 | Tempo máximo de espera pelo leitor | 20 s (`app.js`); aviso: "O leitor não respondeu em 20 segundos." | a definir |
+| Tamanho máximo da resposta | sem limite na tela [U]. Limite do endereço do Gmail medido no T-16: entre ~7.200 e ~8.400 caracteres codificados (~3.750 caracteres de texto com acentos abre; ~4.375 dá erro 400) (R-12). | a definir |
 
 ## Por que a lista fica no leitor, e não no `config.js`
 Se a tela mandasse as palavras-chave na chamada, elas iriam em claro na URL e quem tivesse o link poderia pedir qualquer palavra (até uma letra só) e receber a caixa inteira, quebrando a RN-05. Nas Propriedades do script, só quem edita o leitor muda a lista.

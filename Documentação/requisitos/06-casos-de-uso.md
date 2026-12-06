@@ -21,4 +21,22 @@
   - 4c. O usuário volta à capa pelo logo ou pela seta de voltar (RF-05).
 - **Pós-condição:** a caixa continua igual (RN-03).
 
+## UC-02 · Responder a solicitação
+- **Ator:** usuário (equipe de atendimento).
+- **Pré-condição:** a tela Solicitação mostra uma solicitação (UC-01).
+- **Fluxo principal:**
+  1. O usuário lê a solicitação e avalia o pedido.
+  2. O usuário clica em "Responder solicitação" (RF-09).
+  3. O sistema abre a caixa de texto, com o foco nela, e mostra para quem e com que assunto a resposta vai sair (RN-08).
+  4. O usuário escreve a resposta e clica em "Responder via e-mail".
+  5. O sistema abre, em nova aba, a tela de escrever do serviço de e-mail, já preenchida (RF-10, RN-08), e avisa na tela.
+  6. O usuário confere e envia pelo serviço de e-mail.
+  7. De volta à tela, o usuário clica em "Marcar como respondida" e vê a mensagem de sucesso (RF-11, RN-09).
+- **Fluxos alternativos:**
+  - 4a. A resposta está vazia: o sistema não abre nada e avisa (RN-07, E05).
+  - 4b. O usuário clica em "Cancelar": a caixa fecha e o texto é apagado (RF-09).
+  - 5a. O navegador bloqueia a nova aba: o sistema avisa (E06) e mantém o texto.
+  - 5b. O usuário clica em "Buscar solicitação": a seção fecha e o texto é descartado (RF-09).
+- **Pós-condição:** a solicitação original e a caixa continuam iguais (RN-03). O Órbita não registra que houve resposta: a marcação do passo 7 é só visual (RN-09).
+
 O caminho passo a passo está em `../arquitetura/06-visao-fluxo.md`.

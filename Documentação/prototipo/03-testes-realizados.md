@@ -87,5 +87,154 @@ Antes de todos: o `Codigo.gs` da versão 1 publicado em Gerenciar implantações
   6. Resposta enviada pela própria caixa de teste não faz a conversa subir (T-07).
   7. Conversa apagada vai para a Lixeira e deixa de entrar na busca da caixa de entrada na hora, sem atraso perceptível (T-04, complemento 23:32).
   8. Termo que não existe na caixa: a busca devolve zero conversas, sem erro; o leitor responde com lista vazia e a tela mostra o aviso de vazio (complemento 23:30).
+- Comportamento do Gmail na versão 2 (resposta; exigências neutras em `../requisitos/11-interfaces-externas.md`, I-04.1 a I-04.5):
+  1. O endereço `view=cm` abre a tela de escrever com Para, Assunto e corpo preenchidos (T-13).
+  2. `authuser=` com o endereço da caixa de teste abre a escrita nessa conta (T-13).
+  3. A resposta enviada pela tela de escrever é um e-mail novo: chega ao solicitante separada da conversa do pedido, mesmo com "Re:" e o mesmo assunto (T-13).
+  4. Sem `authuser=`, a escrita abre na conta padrão do perfil do navegador (`/mail/u/0`) (T-14).
+  5. `authuser=` só vale se a conta pedida tiver login no perfil do navegador em uso; se não tiver, o Gmail ignora sem avisar e abre na conta com login, sem pedir login (T-14).
+  6. A tela de escrever salva um rascunho sozinha assim que abre preenchida; descartar a aba sem enviar deixa o rascunho na conta (T-14).
+  7. Acentos, cedilha, travessão, aspas, `&`, `%`, `#`, `+`, `=`, `/`, `?` e quebras de linha chegam íntegros no assunto e no corpo, com cada valor codificado no endereço (T-15).
+  8. O endereço de escrever aceita até ~7.200 caracteres (codificado); acima de ~8.400 devolve "Bad Request Error 400" e não abre nada (T-16).
+  9. Chrome: com pop-ups bloqueados, a aba do Gmail aberta pelo clique em "Enviar resposta" abre mesmo assim (T-17). Comportamento do navegador, não do Gmail.
+  10. Ao enviar pela tela de escrever aberta por endereço, o Gmail fecha a aba sozinho e o navegador volta para a aba anterior (T-19).
 - O remetente e o destinatário da caixa de teste apareceram com nome e endereço reais das contas (R-04).
 - T-02 e T-04 registram o texto que existia na versão 0 ("Nenhum e-mail recebido."). Na versão 1 o texto passou a ser "Nenhuma solicitação encontrada." [U] 05/12/2026.
+
+## Testes da versão 2 (em execução)
+Nos testes abaixo, "Enviar resposta" é o nome que o botão tinha quando eles rodaram; desde 06/12/2026 ele se chama "Responder via e-mail" [U].
+Antes de todos:
+- O leitor (`Codigo.gs`) **não muda** na versão 2: nada a publicar no Apps Script.
+- No `config.js`, `contaResposta` = endereço da caixa de teste (passo 2.4 de `04-como-rodar.md`).
+- No navegador, a caixa de teste e a conta que envia os pedidos (o "solicitante de teste") com login feito.
+- `PALAVRAS_CHAVE` = `reunião;alinhamento`. Tudo no computador (ADR-16).
+- Em cada teste, registrar também **como o Gmail se comportou** (vai para "Observações do teste").
+
+### T-11 · Abrir e cancelar a resposta · RF-09
+- **Passos:**
+  1. Abrir a Solicitação com um e-mail na tela.
+  2. Clicar em "Responder solicitação".
+  3. Escrever "Teste de cancelar".
+  4. Clicar em "Cancelar".
+  5. Clicar de novo em "Responder solicitação".
+- **Resultado esperado:** no passo 2, o botão some e abre a caixa com o cursor dentro, mais o aviso "Para: … · Assunto: Re: …". No passo 4, a caixa fecha. No passo 5, a caixa abre vazia.
+- **Resultado (06/12/2026): passou.**
+
+### T-12 · Resposta vazia · RN-07, E05
+- **Passos:**
+  1. Abrir a resposta.
+  2. Clicar em "Enviar resposta" sem escrever nada.
+  3. Digitar só espaços e Enter, e clicar de novo.
+- **Resultado esperado:** nos dois cliques, aparece "Escreva a resposta antes de enviar.", nenhuma aba nova abre e o cursor volta para a caixa.
+- **Resultado (06/12/2026): passou.** O envio foi bloqueado e o Gmail não abriu.
+
+### T-13 · Resposta de verdade · RF-10, RN-08, R-10, R-11
+- **E-mail de teste:** E · assunto "Reunião E" · corpo "Olá, equipe. Pedido de teste E." · enviado pelo solicitante de teste.
+- **Passos:**
+  1. Enviar o e-mail E.
+  2. Na Solicitação, clicar em "Buscar solicitação": deve aparecer "Reunião E".
+  3. Abrir a resposta, escrever "Recebido. Resposta de teste E." e clicar em "Enviar resposta".
+  4. Na nova aba, conferir: conta (canto de cima) = caixa de teste; Para = solicitante de teste; Assunto = "Re: Reunião E"; corpo = o texto.
+  5. Enviar pelo Gmail.
+  6. Na conta do solicitante de teste, abrir a caixa de entrada.
+  7. Voltar à Solicitação e clicar em "Buscar solicitação".
+- **Resultado esperado:** passo 4 confere tudo. Passo 6: a resposta chegou. Passo 7: a tela continua com "Reunião E" (R-13).
+- **Registrar:** a resposta entrou na mesma conversa do pedido, no solicitante e na caixa de teste, ou chegou separada (R-10)? A conversa "Reunião E" subiu na caixa de teste?
+- **Resultado (06/12/2026): passou.** O Gmail abriu na caixa de teste, com Para = solicitante de teste, Assunto = "Re: Reunião E" e o corpo digitado. A resposta chegou ao solicitante como e-mail **separado**, fora da conversa do pedido (sem contador de conversa): R-10 confirmado. Depois de "Buscar solicitação", a tela continuou com "Reunião E" (R-13).
+
+### T-14 · Sem a conta que responde · R-11
+- **Passos:**
+  1. No `config.js`, deixar `contaResposta: ''` e salvar.
+  2. Recarregar a Solicitação, abrir a resposta, escrever "Teste de conta" e clicar em "Enviar resposta".
+  3. Ver qual conta abriu. **Não enviar**: fechar a aba e descartar o rascunho.
+  4. Voltar `contaResposta` para a caixa de teste e salvar.
+- **Resultado esperado:** só registrar qual conta abriu (a padrão do navegador).
+- **Resultado (06/12/2026): R-11 confirmado.** Nada foi enviado.
+  1. `contaResposta` vazio: o Gmail abriu na conta padrão do perfil do navegador (`/mail/u/0`, a conta pessoal), com Para, Assunto "Re: Reunião E" e corpo preenchidos, e salvou um rascunho sozinho.
+  2. `contaResposta` preenchido e a caixa de teste com login no mesmo perfil do navegador: abriu na caixa de teste.
+  3. `contaResposta` preenchido, mas a caixa de teste **sem** login no perfil em uso: o Gmail ignorou a conta pedida sem avisar e abriu na conta com login (a pessoal), sem pedir login nem perfil.
+
+### T-15 · Acentos, símbolos e linhas · RF-10, RN-08, I-04.2
+- **Passos:**
+  1. No `config.js`, deixar `leitorUrl: ''` (modo exemplo) e salvar. Recarregar a Solicitação.
+  2. Abrir a resposta e escrever, em três linhas: "Olá! Reunião às 14h & café?" / "100% ok #1 + \"aspas\"" / "Última linha.".
+  3. Clicar em "Enviar resposta".
+  4. Na nova aba, conferir Para (`solicitante@example.com`), Assunto ("Re: Pedido de reunião de alinhamento — material de divulgação") e o corpo. **Não enviar**: descartar o rascunho.
+  5. Devolver o `leitorUrl` e salvar.
+- **Resultado esperado:** acentos, símbolos, aspas, travessão e as três linhas iguais ao digitado.
+- **Resultado (06/12/2026): passou.** Modo exemplo, perfil com login na caixa de teste. Texto usado, em duas linhas: `Olá! Ação às 10h — custo R$ 50,00 & 20% off? #1 "aspas" 'simples' + = / ? çãõêü` / `Linha 2: fim.`. No Gmail: Para = `solicitante@example.com`; Assunto = "Re: Pedido de reunião de alinhamento — material de divulgação", com acentos e travessão íntegros; corpo igual ao digitado, com a quebra de linha. Não foi enviado.
+
+### T-16 · Resposta longa · R-12, I-04.4
+- **Passos:**
+  1. No modo exemplo (como no T-15), abrir a resposta e colar um texto de cerca de 5.000 caracteres (ex.: o mesmo parágrafo repetido, com um número no fim de cada um).
+  2. Clicar em "Enviar resposta".
+  3. Na nova aba, ver se o texto chegou inteiro (o último número aparece?). **Não enviar**.
+- **Resultado esperado:** só registrar até onde o texto chegou. Se cortar, repetir com 2.000 caracteres e anotar.
+- **Resultado (06/12/2026): medido.** Modo exemplo, perfil com login na caixa de teste, texto com acentos terminando em "FIM DO TESTE". Não foi enviado.
+
+  | Texto | Endereço codificado | Resultado no Gmail |
+  |---|---|---|
+  | 2.500 caracteres | — | abriu, corpo inteiro |
+  | 3.750 caracteres | ~7.237 caracteres | abriu, corpo inteiro |
+  | 4.375 caracteres | ~8.412 caracteres | "Bad Request Error 400" |
+  | ~5.000 caracteres | — | "Bad Request Error 400" |
+
+  O limite é do **endereço**, não do texto: entre ~7.200 e ~8.400 caracteres (compatível com 8 KB). Cada letra acentuada ocupa ~6 caracteres no endereço. O Gmail não corta: acima do limite, não abre. O Google não publica esse limite; um relato público citava ~4.096 e não bateu com o medido. [U] 06/12/2026: limite aceito; sem regra nem aviso no código agora.
+
+### T-17 · Nova aba bloqueada · E06
+- **Passos:**
+  1. Nas configurações do navegador, bloquear janelas pop-up em todos os sites.
+  2. Abrir a resposta, escrever "Teste de bloqueio" e clicar em "Enviar resposta".
+  3. Desbloquear as janelas pop-up.
+- **Resultado esperado:** aparece "Não foi possível abrir o e-mail. Permita novas abas neste navegador e tente de novo." e o texto continua na caixa. Se o navegador abrir a aba mesmo assim, só registrar.
+- **Resultado (06/12/2026): registrado; o E06 não disparou.** Modo exemplo, Chrome no perfil da caixa de teste, "Não permitir pop-ups" marcado. Ao clicar em "Enviar resposta", o Gmail abriu normalmente. O Chrome libera a aba aberta por clique do usuário mesmo com pop-ups bloqueados. O E06 fica como proteção para navegadores ou configurações que bloqueiem essa aba.
+
+### T-18 · Regressão da versão 2 · RF-01 a RF-04, RF-08, RF-09, RN-06
+- **Passos:**
+  1. Repetir o T-01, o T-03, o T-04 e o T-06 (tabela do começo).
+  2. No T-03: com a resposta aberta e um texto escrito, clicar em "Buscar solicitação".
+  3. No T-04 e no T-06: conferir a seção de resposta.
+- **Resultado esperado:** os mesmos resultados da versão 1. No passo 2, a resposta fecha e o texto some. No passo 3, quando a tela mostra "Nenhuma solicitação encontrada." ou o aviso do E03, o botão "Responder solicitação" não aparece.
+- **Resultado (06/12/2026): passou.** Leitor real, `leitorUrl` de volta.
+  1. `PALAVRAS_CHAVE` = `reunião;alinhamento`: a tela mostrou "Reunião E" (T-01 e T-03).
+  2. `PALAVRAS_CHAVE` = `palavrainexistente`: "Nenhuma solicitação encontrada.", sem o botão "Responder solicitação" (caso de tela vazia do T-04).
+  3. `PALAVRAS_CHAVE` = `;`: aviso do E03, sem o botão "Responder solicitação" (T-06).
+  - Ocorrência: numa troca de valor, o valor foi escrito no campo Propriedade (o nome), e a propriedade `PALAVRAS_CHAVE` deixou de existir. A tela mostrou o E03: confirma que **propriedade ausente = lista vazia = E03** (RN-06). O valor foi refeito em seguida.
+  - Passo 2 do plano (buscar com a resposta aberta e um texto escrito): não informado nesta rodada.
+
+### T-20 · Novo aviso do E03 · E03, RN-06
+- **Objetivo:** provar o texto novo do E03 na tela (aprovado em 06/12/2026).
+- **Passos:**
+  1. No Apps Script, em Propriedades do script, trocar **só o campo Valor** de `PALAVRAS_CHAVE` para `;` e salvar.
+  2. Na Solicitação, clicar em "Buscar solicitação".
+  3. Voltar **só o campo Valor** para `reunião;alinhamento` e salvar.
+- **Resultado esperado:** aviso em duas linhas: principal "Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação." e, embaixo, menor e mais clara, "A busca ainda não tem palavras-chave. Peça ao responsável pelo sistema para cadastrar pelo menos uma.". Sem o botão "Responder solicitação".
+
+### T-19 · Ponta a ponta: a espinha dorsal · RF-01 a RF-04, RF-10, RN-08
+- **Objetivo:** provar o caminho inteiro, de verdade: a solicitação chega, é lida, é respondida e a resposta chega ao solicitante (entrada → processamento → saída). [U] 06/12/2026: é a prova principal do alpha e o último teste da versão 2.
+- **Papéis:** conta pessoal = solicitante; caixa de teste = caixa de solicitações e conta de quem atende.
+- **Antes:** `leitorUrl` com o link do leitor (sair do modo exemplo); `contaResposta` = caixa de teste; o navegador em que a tela abre com login na caixa de teste (T-14); `PALAVRAS_CHAVE` = `reunião;alinhamento`.
+- **E-mail de teste:** F · assunto "Reunião F · ponta a ponta" · corpo "Olá, equipe. Pedido de teste F, ponta a ponta." · enviado pela conta pessoal para a caixa de teste.
+- **Passos:**
+  1. Na conta pessoal, enviar o e-mail F para a caixa de teste.
+  2. Abrir a capa (`entrada.html`) e clicar no atalho Solicitação.
+  3. Clicar em "Buscar solicitação" até aparecer "Reunião F · ponta a ponta", com a conta pessoal como remetente.
+  4. Clicar em "Responder solicitação" e escrever "Recebido. Resposta de teste F, ponta a ponta."
+  5. Clicar em "Enviar resposta".
+  6. Na nova aba, conferir: conta = caixa de teste; Para = conta pessoal; Assunto = "Re: Reunião F · ponta a ponta"; corpo = o texto.
+  7. Enviar pelo Gmail.
+  8. Na conta pessoal, abrir a caixa de entrada.
+- **Resultado esperado:** a conta pessoal recebe a resposta, **de** caixa de teste, com Assunto "Re: Reunião F · ponta a ponta" e o corpo igual ao digitado.
+- **Resultado parcial (06/12/2026):** passos 1 a 7 passaram: o e-mail F chegou à caixa de teste, a tela mostrou, o Gmail abriu preenchido na caixa de teste e a resposta foi enviada. Ao enviar, a aba do Gmail fechou sozinha e voltou para a tela do Órbita. A confirmação na tela passou despercebida (letra pequena, acima dos botões): ganhou destaque abaixo dos botões [U]. Passo 8: ver resultado abaixo.
+- **Registrar:** a resposta chegou na mesma conversa do pedido F ou separada (R-10)? Quanto tempo levou para chegar? Depois de "Buscar solicitação", a tela continua com "Reunião F · ponta a ponta" (R-13)?
+- **Resultado (06/12/2026): passou. Espinha dorsal comprovada de ponta a ponta.** A resposta "Re: Reunião F · ponta a ponta" chegou à conta pessoal. Conversa, tempo de chegada e R-13: não registrados nesta rodada.
+
+### T-21 · Marcar como respondida · RF-11, RN-09
+- **Objetivo:** provar o retorno visual de "Marcar como respondida" e que ele não impede responder de novo.
+- **Passos:**
+  1. No modo exemplo, abrir a resposta, escrever "Teste de marcar" e clicar em "Responder via e-mail". **Não enviar**: descartar o rascunho no Gmail.
+  2. Na tela, conferir a faixa azul com ↗ e o botão "Marcar como respondida".
+  3. Clicar em "Marcar como respondida".
+  4. Clicar de novo em "Responder via e-mail" (descartar o rascunho de novo).
+  5. Clicar em "Buscar solicitação".
+- **Resultado esperado:** passo 3: faixa verde com ✓ "Solicitação marcada como respondida.". Passo 4: abre o Gmail de novo e volta a faixa azul. Passo 5: a seção fecha e a marcação some (nada foi gravado).

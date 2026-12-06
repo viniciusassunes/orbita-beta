@@ -13,8 +13,10 @@
 | Buscar solicitação | Botão da tela Solicitação que lê a caixa de novo sem recarregar a página (RF-08). |
 | Caixa de solicitações | Caixa de entrada de e-mail que recebe as solicitações. Na produção, é uma caixa dedicada (ADR-02). |
 | Caixa de teste | Caixa de e-mail pessoal usada só para testes, nunca a de trabalho (ADR-03). |
+| Caixa de texto da resposta | Campo de várias linhas, abaixo da solicitação, onde o usuário escreve a resposta (RF-09). |
 | Canal de entrega | Caminho por onde a tela pede e recebe os e-mails do leitor (I-02). |
-| Configuração do ambiente | Valores que mudam de um ambiente para outro (endereço do leitor, palavras-chave, limites), fora do código (ADR-10). |
+| Configuração do ambiente | Valores que mudam de um ambiente para outro (endereço do leitor, palavras-chave, limites, conta que responde), fora do código (ADR-10). |
+| Conta que responde | Conta do serviço de e-mail em que a resposta abre (RF-10). Vazia = conta padrão do usuário no navegador. |
 | Critério de pronto | Lista de 7 itens que uma peça precisa cumprir para contar como pronta (ADR-11). |
 | Documentação de teste | A pasta `prototipo/`: como o protótipo foi feito e testado, com as ferramentas (ADR-14). |
 | Documentação neutra | Documentação oficial do Órbita: as pastas `requisitos/`, `design/`, `arquitetura/`, `operacao/` e `usuario/`. Descreve o funcionamento, vale para qualquer lugar e não cita ferramenta. Tem a marca Órbita; neutra não quer dizer sem marca (ADR-14). |
@@ -22,17 +24,23 @@
 | Equidade | Meta de design: resultado equivalente para pessoas com diferentes capacidades, contextos e recursos, e não só acesso (ADR-12). |
 | Equipe de atendimento | Papel de quem recebe e atende as solicitações. É o usuário da tela. |
 | Erro (E01…) | Situação de falha catalogada em `requisitos/10-catalogo-de-erros.md`. |
+| Espinha dorsal | O caminho mínimo do sistema, de ponta a ponta: a solicitação chega, é lida, é respondida e a resposta chega ao solicitante. Comprovada na versão 2 (T-19). |
 | ISO/IEC 40500 | Norma internacional idêntica à WCAG 2.0, com as regras de acessibilidade para conteúdo web. |
 | Leitor | Componente somente leitura que lê a caixa de solicitações, filtra por palavra-chave e entrega o resultado à tela. |
 | Modo exemplo | Funcionamento da tela sem leitor configurado: ela mostra um e-mail fictício (RF-07). |
 | Mais recente | Definição exata em RN-04 (`requisitos/03-regras-de-negocio.md`): maior data e hora da mensagem original. |
+| Marcar como respondida | Botão que mostra, só na tela, que a solicitação foi respondida. Não grava nada (RF-11, RN-09). |
 | MVP | Versão mínima, feita para provar que a lógica funciona. |
 | Palavra-chave | Termo que precisa estar no assunto ou no corpo para o e-mail passar pelo leitor. |
 | Pendente | Marca do que ainda falta fazer ou provar. |
+| Resposta rústica | Forma de responder da versão 2: o Órbita prepara a resposta e o usuário a envia pelo próprio serviço de e-mail (ADR-17). |
+| Resposta vazia | Definição exata em RN-07: sem nenhum caractere depois de tirar espaços e linhas em branco do começo e do fim. |
 | RN / RF / RNF | Regra de negócio / requisito funcional / requisito não funcional. |
 | Sem insumo | Marca de um campo ou seção que já existe mas ainda não tem dado para ser preenchido (ADR-13). |
+| Serviço de e-mail do usuário | Programa ou site de e-mail em que o usuário escreve e envia os próprios e-mails (I-04). |
 | Solicitação | Pedido enviado por e-mail à equipe que atende as solicitações. Também é o nome da única tela do sistema, que o mostra. |
 | Teste de leitura | Teste do RF-08: apagar o e-mail na caixa e buscar de novo; ele precisa sumir da tela. |
+| Tratativa | Etapa em que uma pessoa avalia a solicitação e a responde. Na versão 2, de forma rústica; na versão 3, o remetente confirma o recebimento por e-mail; depois, com envio direto (ADR-17). |
 | UC | Caso de uso. |
 
 ## Termos do protótipo

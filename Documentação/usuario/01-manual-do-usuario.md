@@ -5,7 +5,7 @@
 > **Referência:** ISO/IEC/IEEE 26514 (só nomes de seção) · informação para o usuário
 
 ## Para que serve o Órbita
-Mostrar a última solicitação que chegou por e-mail, sem você precisar abrir a caixa de e-mail.
+Mostrar a última solicitação que chegou por e-mail, sem você precisar abrir a caixa de e-mail, e ajudar você a respondê-la.
 
 ## Ver a solicitação
 1. Abra a capa do Órbita.
@@ -15,6 +15,20 @@ Mostrar a última solicitação que chegou por e-mail, sem você precisar abrir 
 ## Ver se chegou algo novo
 Clique em **Buscar solicitação**. Enquanto busca, o botão mostra "Buscando…". A tela não recarrega.
 
+## Responder a solicitação
+**Antes:** no navegador em que você usa o Órbita, entre (faça login) na conta de e-mail que responde as solicitações. Se ela não estiver aberta, o seu e-mail abre em outra conta, sem avisar.
+
+1. Abaixo da solicitação, clique em **Responder solicitação**.
+2. Escreva a resposta na caixa **Resposta**.
+3. Clique em **Responder via e-mail**. O seu e-mail abre numa nova aba, com o destinatário, o assunto ("Re: …") e o texto já preenchidos.
+4. Na nova aba, confira **de qual conta** a resposta vai sair, o destinatário e o texto.
+5. Envie por lá.
+6. Volte ao Órbita e clique em **Marcar como respondida**. Aparece "Solicitação marcada como respondida." Isso é só um aviso na tela: o Órbita ainda não guarda o que foi respondido, e dá para responder de novo.
+
+Desistiu na nova aba? Descarte o rascunho lá: o seu e-mail pode guardar a resposta como rascunho assim que abre.
+
+Desistiu antes? Clique em **Cancelar**: a caixa fecha e o texto é apagado. Clicar em **Buscar solicitação** também fecha a caixa e apaga o texto.
+
 ## Voltar para a capa
 Clique no logo, no canto de cima, ou na seta de voltar.
 
@@ -23,10 +37,15 @@ Clique no logo, no canto de cima, ou na seta de voltar.
 |---|---|---|
 | "Nenhuma solicitação encontrada." | Nenhum e-mail com palavra-chave na caixa. | Esperar e buscar de novo. |
 | "Não foi possível ler os e-mails agora." | O sistema não conseguiu falar com o leitor. | Buscar de novo. Se continuar, avisar o suporte. |
-| "Nenhuma palavra-chave cadastrada. Cadastre ao menos uma palavra-chave para buscar as solicitações." | O sistema está sem palavras-chave e não busca nada. | Avisar o suporte: quem configura o sistema cadastra as palavras-chave. |
+| "Escreva a resposta antes de enviar." | A caixa de resposta está vazia. | Escrever a resposta e clicar de novo. |
+| "A resposta foi aberta numa nova aba do e-mail. Confira e envie por lá." | O seu e-mail abriu com a resposta pronta. | Ir para a nova aba, conferir e enviar. |
+| "Não foi possível abrir o e-mail. Permita novas abas neste navegador e tente de novo." | O navegador bloqueou a nova aba. | Permitir novas abas (janelas pop-up) e clicar de novo. |
+| "Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação." (com uma linha pequena embaixo) | O sistema ainda não sabe como reconhecer as solicitações e não busca nada. | Avisar o suporte: quem configura o sistema cadastra as palavras-chave. |
 
 ## Bom saber
-- O Órbita só **lê**. Ele não apaga, não responde e não marca nada como lido.
+- O Órbita só **lê** a caixa. Ele não apaga e não marca nada como lido.
+- O Órbita **não envia** a resposta: ele prepara, e **você** envia pelo seu e-mail.
+- Depois de responder, a mesma solicitação continua na tela: o Órbita ainda não registra o que já foi respondido.
 - Ele mostra só **a mais recente**.
 - Funciona só com teclado: Tab para andar, Enter para clicar.
 

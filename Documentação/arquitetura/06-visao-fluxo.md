@@ -22,4 +22,15 @@ Fonte: elaboração própria, 05/12/2026.
 9. O usuário clica em "Buscar solicitação": o botão fica desativado ("Buscando…"), os passos 4 a 8 se repetem sem recarregar a página e a área do e-mail é trocada inteira (RF-08).
 10. O logo e a seta de voltar levam de volta à capa (RF-05).
 
+## Resposta (versão 2)
+11. Com uma solicitação na tela, aparece abaixo do cartão o botão "Responder solicitação" (RF-09).
+12. O usuário clica: o botão some e abre a caixa de texto, com o foco nela e o aviso de para e assunto (RN-08).
+13. O usuário escreve e clica em "Responder via e-mail". Resposta vazia (RN-07) → aviso E05 e volta ao passo 13.
+14. A tela monta a resposta pela RN-08 e abre, em nova aba, a escrita do serviço de e-mail do usuário, na conta que responde (RF-10, I-04). Aba bloqueada → aviso E06, o texto fica.
+15. A tela avisa que a resposta foi aberta e mostra "Marcar como respondida"; o texto continua na caixa. O usuário confere e envia no serviço de e-mail.
+15a. O usuário clica em "Marcar como respondida": a tela mostra a mensagem de sucesso. Nada é gravado e dá para responder de novo (RF-11, RN-09).
+16. "Cancelar" fecha a caixa e apaga o texto. "Buscar solicitação" fecha a seção e descarta o texto.
+
+A Figura 5 cobre os passos 1 a 10; os passos 11 a 16 entram nela no fechamento da versão 2.
+
 Caminho técnico no protótipo: `../prototipo/02-implementacao-tecnica.md`. Estado de prova: `../requisitos/07-verificacao-e-evidencias.md`.

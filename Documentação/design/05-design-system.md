@@ -13,7 +13,7 @@ Aqui ficam o design: valores, uso, componentes e estados. Como isso vira código
 | Texto | #081F5C | Texto principal, azul-escuro. |
 | Texto secundário | #3A4A78 | Rótulos, metadados e textos de apoio. |
 | Destaque | #334EAC | Ícones e elementos de destaque. |
-| Sucesso (fundo) | #DCEFE3 | Fundo de selo ou mensagem de sucesso. |
+| Sucesso (fundo) | #DCEFE3 | Fundo de selo ou mensagem de sucesso (confirmação da resposta). |
 | Sucesso (texto) | #14532D | Texto sobre o fundo de sucesso. |
 | Aviso | #E4EAF7 | Fundo das mensagens de aviso e erro. |
 | Sombra escura | #C8CFDD | Lado escuro do relevo. |
@@ -38,7 +38,7 @@ Aqui ficam o design: valores, uso, componentes e estados. Como isso vira código
 |---|---|---|
 | Ícone padrão | 28 px | Envelope do atalho. Ícones em traço fino. |
 | Ícone de voltar | 32 px | Seta fina de voltar. |
-| Ícone do botão | 24 px | Lupa do botão "Buscar solicitação". |
+| Ícone do botão | 24 px | Lupa do botão "Buscar solicitação" e seta de responder do botão "Responder solicitação". |
 | Logo do topo | 120 px de largura | Logo no canto superior esquerdo da Solicitação. |
 
 ## Forma
@@ -47,7 +47,8 @@ Aqui ficam o design: valores, uso, componentes e estados. Como isso vira código
 | Raio | 20 px | Cartões e botão. |
 | Raio pequeno | 12 px | Elementos menores. |
 | Sombra elevada | relevo de 8 px com desfoque de 20 px, escura embaixo à direita e clara em cima à esquerda | Cartões em relevo. |
-| Sombra pressionada | relevo interno de 4 px com desfoque de 10 px | Clique do atalho e do botão. |
+| Sombra pressionada | relevo interno de 4 px com desfoque de 10 px | Clique do atalho e do botão; fundo da caixa de texto. |
+| Altura mínima da caixa de texto | 180 px | Caixa de texto da resposta (o usuário pode aumentar na vertical). |
 
 ## Componentes
 | Tipo | Componente | Descrição e estados |
@@ -58,12 +59,18 @@ Aqui ficam o design: valores, uso, componentes e estados. Como isso vira código
 | | Logo | Logo grande da capa. |
 | | Frase | Frase da capa, na fonte da marca. |
 | | Vazio | Mensagem quando não há solicitação. |
-| | Aviso | Mensagem de erro ou de aviso. |
+| | Aviso | Mensagem de erro ou de aviso. Pode ter duas linhas: a principal, para o usuário, e uma linha pequena, em texto secundário e no menor tamanho, com a informação técnica (E03). |
 | Componentes | Botão | Ícone de lupa e texto. Estados: normal, pressionado e desativado ("Buscando…"). |
+| | Botão largo | Variação do botão com a largura do cartão e conteúdo centralizado. Usado em "Responder solicitação". |
+| | Botão secundário | Variação do botão com texto na cor de texto secundário. Usado em "Cancelar". |
+| | Informação | Próximo passo em destaque: fundo de aviso, texto principal, borda esquerda de 6 px na cor de destaque, tamanho 4, negrito, sinal ↗ antes. Usada depois de "Responder via e-mail". |
+| | Sucesso | Ação concluída: fundo de sucesso, texto de sucesso, tamanho 4, negrito, sinal ✓ antes. Usada em "Marcar como respondida". Informação e sucesso nunca usam o mesmo estilo. |
+| | Caixa de texto | Campo de várias linhas em relevo interno, com rótulo visível. Estados: normal, com foco e inválido (E05). |
 | | Barra | Voltar e "Buscar solicitação" na mesma linha. |
 | | Atalho | Cartão da capa com cabeçalho, ícone, título e texto. Estado pressionado no clique. |
 | | Cartão | Superfície em relevo. |
 | Bloco da tela | Solicitação | Rótulo, título (assunto), remetente com avatar, metadados (data e destinatário) e corpo. |
+| | Resposta | Abaixo do cartão: botão largo "Responder solicitação"; aberto, rótulo, aviso de para e assunto, caixa de texto, situação, os botões "Responder via e-mail", "Marcar como respondida" (depois de abrir o e-mail) e "Cancelar" (o texto dos botões não quebra; se faltar espaço, o botão desce de linha), informação e sucesso (versão 2). |
 | Layout | Página | Página comum e variação de capa. |
 | Capa e tela | Entrada (capa), Solicitação (tela) | |
 

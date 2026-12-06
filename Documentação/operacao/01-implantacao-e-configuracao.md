@@ -21,8 +21,9 @@
 | Quantidade máxima por busca | sim | Limite de leitura (RF-01). |
 | Tamanho máximo do corpo | sim | Limite de leitura (RF-01). |
 | Tempo máximo de espera | sim | Depois dele, erro E01 (RNF-04). |
+| Conta que responde | não | Conta do serviço de e-mail usada para responder (RF-10, I-04). Vazia = conta padrão do usuário no navegador (R-11). |
 
-Hoje, no protótipo, o endereço do leitor e a lista de palavras-chave são configuração; os limites ainda estão no código (`../arquitetura/10-visao-ambientes.md`).
+Hoje, no protótipo, o endereço do leitor, a lista de palavras-chave e a conta que responde são configuração; os limites ainda estão no código (`../arquitetura/10-visao-ambientes.md`).
 
 ## No ambiente real
 Sem insumo: ainda não há ambiente real. Quem implanta, onde e com que aprovação será definido pela equipe de tecnologia (ADR-02).

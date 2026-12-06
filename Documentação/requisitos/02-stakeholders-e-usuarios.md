@@ -6,8 +6,8 @@
 
 | Papel | Relação com o sistema |
 |---|---|
-| Usuário (equipe de atendimento) | Visualiza o e-mail identificado. É o único usuário da tela. |
-| Solicitante | Envia o e-mail. Não usa o sistema. No teste, é fictício (example.com). |
+| Usuário (equipe de atendimento) | Visualiza o e-mail identificado e responde a solicitação. É o único usuário da tela. |
+| Solicitante | Envia o e-mail e recebe a resposta por e-mail. Não usa o sistema. No teste, é fictício (example.com). |
 | Dono do projeto | Decide o escopo e aprova as decisões. |
 | Design e desenvolvimento | Constroem e mantêm o sistema. |
 | Qualidade | Verifica cada requisito (`07-verificacao-e-evidencias.md`). Sem insumo: ainda não há pessoa dedicada; hoje o dono do projeto testa. |

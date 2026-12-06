@@ -12,6 +12,7 @@ Segurança está fora do MVP (RNF-06). Na produção, será institucional e defi
 | Nome e endereço do remetente | sim | tela Solicitação (R-04) |
 | Endereço do destinatário | sim | tela Solicitação |
 | Assunto e corpo | pode conter | tela Solicitação |
+| Texto da resposta (versão 2) | pode conter | caixa de texto da tela e endereço de abertura do serviço de e-mail; pode ficar no histórico do navegador |
 
 ## O que já protege
 | Medida | Onde |
@@ -33,3 +34,4 @@ Sem insumo: segurança fora do MVP e ainda não há equipe de tecnologia envolvi
 | Retenção | O sistema guarda algo? Hoje, nada é gravado. |
 | Proteção de dados | Que regras da legislação de proteção de dados aplicável valem para nome, endereço e corpo? (R-04) |
 | Registro de acesso | É preciso registrar quem viu o quê? |
+| Envio da resposta | Que conta envia, com que permissão, e quem pode responder em nome da caixa de solicitações? (I-04, ADR-17; envio direto numa versão posterior à 3) |

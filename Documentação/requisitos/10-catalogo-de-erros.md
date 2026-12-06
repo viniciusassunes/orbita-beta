@@ -10,7 +10,11 @@ Origem: backlog aprovado [IA>U] 05/12/2026. Primeiro só na documentação; no c
 |---|---|---|---|---|
 | E01 | O leitor não responde no tempo máximo de espera (RNF-04). | Para de esperar e avisa. | "Sem conexão agora. Tente de novo." | "Não foi possível ler os e-mails agora." + motivo |
 | E02 | O leitor não está configurado no ambiente. | Mostra o exemplo fictício (RF-07) com um aviso de "modo exemplo". | sem insumo: texto do aviso ainda não definido. | mostra o exemplo, sem aviso |
-| E03 | A lista de palavras-chave está vazia (RN-06). | O leitor recusa a leitura e devolve erro. | "Nenhuma palavra-chave cadastrada. Cadastre ao menos uma palavra-chave para buscar as solicitações." [U] 05/12/2026 | no código e comprovado em 05/12/2026 (T-06) |
+| E03 | A lista de palavras-chave está vazia (RN-06). | O leitor recusa a leitura e devolve erro. | Principal: "Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação." Linha pequena (informação técnica): "A busca ainda não tem palavras-chave. Peça ao responsável pelo sistema para cadastrar pelo menos uma." [IA>U] 06/12/2026 (substitui o texto de 05/12/2026) | texto novo no código (versão 2), a testar (T-20); o recusar com lista vazia segue comprovado (T-06) |
 | E04 | A resposta do leitor não pode ser lida. | Avisa o erro. | "Erro ao ler os e-mails." | "Não foi possível ler os e-mails agora." + motivo |
+| E05 | O usuário clica em "Responder via e-mail" com a resposta vazia (RN-07). | Não abre o serviço de e-mail, avisa e põe o foco na caixa de texto. | "Escreva a resposta antes de enviar." [IA>U] 06/12/2026 | no código e comprovado em 06/12/2026 (T-12) |
+| E06 | O navegador bloqueia a nova aba do serviço de e-mail (RF-10). | Avisa e mantém o texto na caixa. | "Não foi possível abrir o e-mail. Permita novas abas neste navegador e tente de novo." [IA] | no código (versão 2); no T-17 não disparou, porque o navegador do teste abre a aba por clique mesmo com bloqueio |
 
-Estado: E01, E02 e E04 estão **pendentes** no código; E03 está no código (ver PAINEL, backlog). Textos da tela: `../design/07-conteudo-e-mensagens.md`.
+Estado: E01, E02 e E04 estão **pendentes** no código; E03 está no código (ver PAINEL, backlog); E05 e E06 entraram no código na versão 2; E05 comprovado (T-12); E06 testado (T-17), sem disparar no navegador do teste. Textos da tela: `../design/07-conteudo-e-mensagens.md`.
+
+Regra dos avisos [U] 06/12/2026: o aviso diz ao usuário, em linguagem de usuário, o que aconteceu. O detalhe técnico, quando houver, vai numa linha pequena embaixo.

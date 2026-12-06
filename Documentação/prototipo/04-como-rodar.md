@@ -27,6 +27,7 @@ Ao mudar só as palavras-chave: edite a propriedade e salve. Vale na próxima bu
 2. Arquivo:
 `Protótipo/assets/js/config.js`
 3. Cole o endereço em `leitorUrl`. Se ficar vazio, a tela mostra o exemplo fictício.
+4. Versão 2: em `contaResposta`, escreva o endereço da conta Gmail de **teste** (a que responde). Se ficar vazio, o Gmail abre na conta padrão do navegador. **Atenção:** a caixa de teste precisa estar com login no mesmo perfil do navegador em que a tela abre; se não estiver, o Gmail ignora a `contaResposta` sem avisar e abre a conta com login (T-14).
 
 Nunca suba o `config.js` para o GitHub: o repositório é público e o link devolve os e-mails (R-01).
 
