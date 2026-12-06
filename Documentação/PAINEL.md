@@ -6,6 +6,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - Sistema mínimo, para provar que a lógica funciona (MVP): **1 tela** (Solicitação, que mostra o e-mail recebido), aberta a partir de uma capa (Entrada), e um **leitor** em Google Apps Script que lê a caixa de entrada e só devolve e-mails com palavra-chave. Só lê e mostra. A tela tem o botão **"Buscar solicitação"**, que lê a caixa de novo sem recarregar (RF-08).
 - **Versão 2 (fechada):** resposta rústica (tratativa). Abaixo do cartão, "Responder solicitação" abre uma caixa de texto; "Responder via e-mail" abre o Gmail da caixa de teste já preenchido, e a pessoa envia por lá; "Marcar como respondida" dá o retorno visual, sem gravar (RF-09 a RF-11, RN-07 a RN-09, ADR-17). O leitor não mudou. **Espinha dorsal comprovada de ponta a ponta (T-19):** chega, é lida, é respondida e a resposta chega ao solicitante.
 - **Versão 3 (fechada):** confirmação de entrega. A resposta leva no fim "Sua demanda foi entregue?" com os links Sim e Não; o solicitante clica e envia a confirmação pronta; o leitor (ainda somente leitura) separa as confirmações e liga cada uma à solicitação pelo código e pelo remetente; a tela mostra a faixa de entrega acima do cartão (RF-12 a RF-14, RN-10 a RN-12, ADR-18). Leitor v3 publicado em 06/12/2026 (descrição "v3 · confirmação de entrega (Sim/Não)"), corrigido nos testes (R-17). Ajuste visual pelo mockup do dono do projeto aplicado. **A informação circula nos dois sentidos:** a resposta vai e a confirmação de quem pediu volta para a tela.
+- **Versão 4 (em construção):** encerramento da demanda. O primeiro Sim (link ou escrito) encerra; a equipe encerra qualquer demanda com justificativa; o leitor envia o e-mail de encerramento e verifica a caixa sozinho. T-25 a T-28 passaram. Ficha: `operacao/versoes/v4.md`.
 - **Diário de bordo:** `diario-de-bordo.html`, na raiz, conta a história versão por versão; o estado oficial continua aqui.
 - Repositório: `viniciusassunes/orbita-beta` no GitHub (público). O que fica fora do Git: ver `prototipo/04-como-rodar.md`, passo 0.
 - Mapa da documentação: ver `arquitetura/01-identificacao-e-visao-geral.md`. Pastas e arquivos do protótipo: `prototipo/02-implementacao-tecnica.md`.
@@ -17,8 +18,8 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - ✅ **Versão 1 fechada** (05/12/2026, commit 62ecc0b): busca só com palavra-chave (fecha R-06), ordem cronológica pela RN-04 (fecha R-07), `temPalavra_`, aviso de vazio "Nenhuma solicitação encontrada.". T-07, T-08, T-09 e T-10 em `prototipo/03-testes-realizados.md`.
 - ✅ **Versão 2 fechada** (06/12/2026, commit 017880a): resposta rústica, T-11 a T-19 em `prototipo/03-testes-realizados.md` (10 descobertas do Gmail).
 - ✅ **Versão 3 fechada** (06/12/2026; em construção: commit a5bae68; fechamento: commit cc42eda): confirmação de entrega, T-22 a T-24 em `prototipo/03-testes-realizados.md`. O leitor foi corrigido no T-22 (busca com e sem acento, remetente decodificado: R-17).
-1. **Começar por aqui:** planejar a versão 4 (decisões já tomadas abaixo). Documentação da v4 pela regra enxuta (ADR-19): PAINEL + ficha `operacao/versoes/v4.md` (modelo em `operacao/04-modelo-ficha-de-versao.md`) + no mínimo 1 diagrama só da v4, tipo livre, mas contando a história inteira: entrada, processamento e saída (novo em azul, contexto em cinza).
-2. Ajuste visual anotado: com a janela estreita, o botão de voltar fica em cima do logo.
+1. **Começar por aqui:** testar o leitor v4 "mensagens" (e-mail de encerramento em HTML, recado no fim do link de nova solicitação) e as mensagens novas da tela. Depois, gravar os 2 diagramas da v4 (`operacao/versoes/img/v4-fluxo.svg` e `v4-estados.svg`) e fechar a v4.
+2. Acionador de teste em 1 min: voltar para 5 min ou apagar ao fim de cada sessão (cota diária da conta comum).
 3. Risco do ambiente de teste: a conta pessoal (solicitante) está com o armazenamento quase cheio; se encher, os envios param.
 4. Pendências da v2 que não bloquearam o fechamento: T-20 (texto novo do E03), T-21 (marcar como respondida), passo 2 do T-18. Revisão da v2 com as figuras 1 a 6 e P1 a P4 atualizadas: 06/12/2026, commit 4c4498b.
 
@@ -28,12 +29,15 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - O **primeiro Sim encerra** a demanda.
 - Ao encerrar, sai um e-mail de encerramento automático, **sem a opção Não** e com "Abrir nova demanda".
 - Na tela, botão **"Encerrar demanda"** com justificativa obrigatória; vale como o último evento (mesma regra da entrega: vale o mais recente) e fica registrado: a justificativa e que a demanda foi encerrada.
-- Na tela, a faixa "encerrada" usa o mesmo verde da "entregue": para o sistema, as duas são sucesso. É mecânica de tela, por enquanto, não regra conceitual [U] 06/12/2026.
+- Na tela, a faixa "encerrada" é azul-escuro (cor do logo), com texto e ícone claros; cada situação tem um ícone de forma própria [U] 06/12/2026 22:23 (substitui "mesmo verde da entregue").
 - A equipe pode encerrar **qualquer** demanda, inclusive a contestada. Encerrou, está encerrado: sem exceção [U] 06/12/2026.
 - Decisão [U] 06/12/2026 20:15: o solicitante confirma pelos **dois jeitos**: os links da v3 (e-mail separado, ligado pelo código) ou escrevendo Sim ou Não em resposta ao e-mail da equipe. O primeiro Sim, de qualquer um dos dois, encerra.
 - Decisão [U] 06/12/2026 20:17: quando a equipe encerra, o solicitante recebe o e-mail de encerramento **com a justificativa** (cópia para a caixa).
 - Decisão [U] 06/12/2026 20:39: os campos calculados pelo leitor (v3: `entrega`, `entrega_em`; v4: `estado`, `encerrada_em`, `encerrada_por`, `justificativa`, `primeiro_sim_em`) são **elementos internos e temporários**: existem só para validar a funcionalidade, não aparecem ao usuário como campos (a tela mostra só a faixa) e não são gravados em lugar nenhum. Campo ou situação novos só depois de debater com o dono do projeto.
 - Decisão [U] 06/12/2026 19:53: o leitor deixa de ser **somente leitura** na v4 (ganha permissão de enviar e checa a caixa sozinho). Substitui a regra de 05/12 (RN-03 muda na v4).
+
+## 📐 Fechamento de ciclo [U] 06/12/2026 22:41
+- A documentação completa (os documentos ISO, as demais figuras, o Diário e o design/05) só será feita se a equipe quiser dar continuidade ao projeto. Até lá, cada versão tem só PAINEL + ficha + diagramas da versão (mínimo 1, sem limite).
 
 ## 📋 Backlog (aprovado, ainda não aplicado)
 1. **Envio e confirmação direto pelo Órbita:** meta final; versão posterior à 3 (ADR-17). Inclui a resposta com botões Sim e Não no lugar dos links longos (R-14) [U] 06/12/2026.
@@ -43,7 +47,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 5. **Catálogo de erros:** já documentado em `requisitos/10-catalogo-de-erros.md`; E03 e E05 no código, E06 como proteção; faltam E01, E02 e E04 (versão a definir).
 
 ## 🔒 Decisões do dono do projeto (vigentes)
-- Ver `arquitetura/08-decisoes-e-justificativas.md`. Documentação a partir da v4: ADR-19 (enxuta: PAINEL + ficha da versão + no mínimo 1 diagrama da versão; o resto só no fechamento de ciclo).
+- Ver `arquitetura/08-decisoes-e-justificativas.md`. Documentação a partir da v4: ADR-19 (enxuta: PAINEL + ficha da versão + no mínimo 1 diagrama da versão; o resto só no fechamento de ciclo, que só acontece se a equipe der continuidade).
 
 ## ⚠️ Riscos
 - Ver `arquitetura/09-questoes-em-aberto-e-riscos.md`.
