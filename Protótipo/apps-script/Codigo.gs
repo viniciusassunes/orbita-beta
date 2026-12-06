@@ -1,15 +1,23 @@
 /**
- * ÓRBITA BETA — leitor de e-mail (SOMENTE LEITURA) · versão 3
+ * ÓRBITA BETA — leitor de e-mail · versão 4
  * Busca na caixa de entrada só as conversas com alguma palavra-chave, confirma a palavra-chave
  * na primeira mensagem de cada conversa e devolve JSON, do e-mail mais recente para o mais antigo.
  * Versão 3: e-mail cujo assunto começa com "Confirmação de entrega:" nunca é solicitação (RN-10);
  * ele é lido à parte e ligado à solicitação pelo código (RN-11), virando o campo "entrega".
- * Não apaga, não move, não marca como lido e não envia nada.
+ * Versão 4: o leitor deixa de ser somente leitura. Ele também lê o Sim/Não escrito em resposta ao e-mail
+ * da equipe; o primeiro Sim encerra a demanda; a equipe pode encerrar pela tela, com justificativa.
+ * Encerrar = enviar o e-mail de encerramento na conversa da solicitação, para o solicitante e com cópia
+ * para a caixa. Esse e-mail é o registro: o leitor o reconhece pela primeira linha "Demanda encerrada.".
+ * Roda sozinho pela função processarEncerramentos (acionador de tempo). Não apaga, não move e não marca como lido.
  */
 var LIMITE = 20;       // quantidade máxima de conversas por busca (RF-01)
 var CORPO_MAX = 6000;  // tamanho máximo do corpo, em caracteres (RF-01)
 var LIMITE_CONFIRMACOES = 50;  // quantidade máxima de conversas de confirmação lidas por busca (RF-13)
 var PREFIXO_CONFIRMACAO = 'Confirmação de entrega:';  // início exato do assunto da confirmação (RN-10)
+var LIMITE_RESPOSTAS = 50;   // quantidade máxima de conversas de resposta da equipe lidas por busca (v4)
+var JUSTIFICATIVA_MAX = 500; // tamanho máximo da justificativa de encerramento, em caracteres (v4)
+var MARCA_ENCERRAMENTO = 'Demanda encerrada.';     // primeira linha exata do e-mail de encerramento (v4)
+var ROTULO_CODIGO = 'Código da demanda:';          // linha da resposta da equipe que leva o código (v4)
 
 // Palavras-chave: ficam na configuração, fora do código (ADR-10, RNF-15).
 // Onde: editor do Apps Script → Configurações do projeto → Propriedades do script.
@@ -22,8 +30,10 @@ function lerPalavrasChave_() {
 }
 
 // Entrada da página web (GET). Devolve JSON, ou JSONP se vier ?callback=nome
+// v4: ?acao=encerrar&id=<código>&justificativa=<texto> encerra pela equipe (devolve o resultado em JSON).
 function doGet(e) {
-  var texto = JSON.stringify(responder_());
+  var p = (e && e.parameter) || {};
+  var texto = JSON.stringify(p.acao === 'encerrar' ? encerrarPelaEquipe_(p.id, p.justificativa) : responder_());
   var cb = e && e.parameter && e.parameter.callback;
   if (cb && /^[A-Za-z_$][A-Za-z0-9_$.]*$/.test(cb)) {
     return ContentService.createTextOutput(cb + '(' + texto + ');')
@@ -45,6 +55,31 @@ function testarConfirmacoes() {
     Logger.log(JSON.stringify({ assunto: c.assunto, de_bruto: c.de_bruto, de_email: c.de_email,
       resposta: c.resposta, codigo: c.codigo, data: c.data }));
   });
+}
+
+// v4: rode no editor para ver as respostas escritas (Sim/Não) lidas nas conversas de resposta da equipe.
+function testarRespostasEscritas() {
+  var lista = lerRespostasEscritas_();
+  Logger.log('Respostas escritas lidas: ' + lista.length);
+  lista.forEach(function (c) { Logger.log(JSON.stringify(c)); });
+}
+
+// v4: função do acionador de tempo. Para cada solicitação com Sim e ainda aberta, envia o encerramento (RN-14).
+// Também pode ser rodada à mão no editor; o Registro de execução mostra o que foi encerrado.
+function processarEncerramentos() {
+  var palavras = lerPalavrasChave_();
+  if (!palavras.length) return;
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) return;   // outra execução já está trabalhando
+  try {
+    lerCaixa_(palavras).itens.forEach(function (item) {
+      if (item.estado === 'encerrada' || !item.primeiro_sim_em) return;
+      enviarEncerramento_(item.id, 'solicitante', '', new Date(item.primeiro_sim_em));
+      Logger.log('Encerrada pelo Sim do solicitante: ' + item.assunto);
+    });
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 // Sem palavra-chave configurada, nada é lido (RN-06, E03).
@@ -112,32 +147,132 @@ function lerConfirmacoes_() {
       if (!ehConfirmacao_(assunto)) return;
       var r = /^confirmacao de entrega:\s*(sim|nao)\b.*?\bref\.?\s*([0-9a-z]+)/.exec(normalizar_(assunto).trim());
       if (!r) return;   // assunto alterado: não liga a nenhuma solicitação
-      lista.push({ resposta: r[1], codigo: r[2], de_email: enderecoDe_(m.getFrom()), data: m.getDate(),
+      lista.push({ origem: 'link', resposta: r[1], codigo: r[2], de_email: enderecoDe_(m.getFrom()), data: m.getDate(),
         de_bruto: m.getFrom(), assunto: assunto });   // de_bruto e assunto: só para testarConfirmacoes()
     });
   });
   return lista;
 }
 
-// RN-11: vale a confirmação mais recente com o mesmo código e o mesmo remetente da solicitação.
-function ligarConfirmacao_(item, confirmacoes) {
-  var valida = null;
-  confirmacoes.forEach(function (c) {
-    if (c.codigo !== item.id.toLowerCase() || c.de_email !== enderecoDe_(item.de_email)) return;
-    if (!valida || c.data.getTime() > valida.data.getTime()) valida = c;
+// Endereço da caixa: a conta que roda o leitor.
+function enderecoCaixa_() {
+  return (Session.getEffectiveUser().getEmail() || '').toLowerCase();
+}
+
+// Primeira linha com texto. Numa resposta, é o que a pessoa escreveu (a citação vem depois).
+function primeiraLinha_(texto) {
+  var linhas = (texto || '').split(/\r?\n/);
+  for (var i = 0; i < linhas.length; i++) { if (linhas[i].trim()) return linhas[i].trim(); }
+  return '';
+}
+
+// v4 (RN-13): Sim ou Não escrito pelo solicitante em resposta ao e-mail da equipe.
+// A resposta da equipe sai como e-mail separado (R-10), então a resposta do solicitante cai na conversa
+// da resposta da equipe, não na da solicitação. A ligação é pelo código: a resposta da equipe leva a linha
+// "Código da demanda: <código>". Vale a primeira linha escrita: começa com "sim" ou "não" (sem diferenciar
+// maiúsculas e acentos). Ex.: "Sim, obrigado" = sim.
+function lerRespostasEscritas_() {
+  var caixa = enderecoCaixa_();
+  var lista = [];
+  GmailApp.search('in:inbox ("código da demanda" OR "codigo da demanda")', 0, LIMITE_RESPOSTAS).forEach(function (t) {
+    var mensagens = t.getMessages();
+    if (mensagens.length < 2 || enderecoDe_(mensagens[0].getFrom()) !== caixa) return;   // só conversa aberta pela caixa
+    var c = /codigo da demanda:\s*([0-9a-z]+)/.exec(normalizar_(mensagens[0].getPlainBody()));
+    if (!c) return;
+    mensagens.slice(1).forEach(function (m) {
+      var de = enderecoDe_(m.getFrom());
+      if (de === caixa) return;
+      var r = /^(sim|nao)\b/.exec(normalizar_(primeiraLinha_(m.getPlainBody())));
+      if (!r) return;
+      lista.push({ origem: 'escrita', resposta: r[1], codigo: c[1], de_email: de, data: m.getDate() });
+    });
   });
+  return lista;
+}
+
+// RN-11 (v3) + RN-14 (v4): só valem as confirmações com o mesmo código e o mesmo remetente da solicitação.
+// O primeiro Sim encerra: depois dele, nada mais conta, e a entrega fica "sim".
+// Sem Sim: vale a confirmação mais recente (só pode ser Não).
+function ligarConfirmacao_(item, confirmacoes) {
+  var minhas = confirmacoes.filter(function (c) {
+    return c.codigo === item.id.toLowerCase() && c.de_email === enderecoDe_(item.de_email);
+  });
+  var primeiroSim = null, maisRecente = null;
+  minhas.forEach(function (c) {
+    if (c.resposta === 'sim' && (!primeiroSim || c.data.getTime() < primeiroSim.data.getTime())) primeiroSim = c;
+    if (!maisRecente || c.data.getTime() > maisRecente.data.getTime()) maisRecente = c;
+  });
+  var valida = primeiroSim || maisRecente;
   item.entrega = valida ? valida.resposta : null;           // 'sim', 'nao' ou null (sem confirmação)
   item.entrega_em = valida ? valida.data.toISOString() : null;
+  item.primeiro_sim_em = primeiroSim ? primeiroSim.data.toISOString() : null;
+}
+
+// v4 (RN-15): o registro do encerramento é o próprio e-mail de encerramento, na conversa da solicitação,
+// enviado pela caixa e com a primeira linha "Demanda encerrada.". Vale o primeiro: encerrou, está encerrado.
+function lerEncerramento_(thread, caixa) {
+  var mensagens = thread.getMessages();
+  for (var i = 1; i < mensagens.length; i++) {
+    var m = mensagens[i];
+    if (enderecoDe_(m.getFrom()) !== caixa) continue;
+    var corpo = m.getPlainBody() || '';
+    if (primeiraLinha_(corpo) !== MARCA_ENCERRAMENTO) continue;
+    var j = /^Justificativa:\s*(.*)$/m.exec(corpo);
+    return { em: m.getDate().toISOString(), por: j ? 'equipe' : 'solicitante', justificativa: j ? j[1].trim() : '' };
+  }
+  return null;
+}
+
+function formatarDataEmail_(d) {
+  return Utilities.formatDate(d, Session.getScriptTimeZone(), "dd/MM/yyyy 'às' HH:mm");
+}
+
+// v4 (RF-15, RF-17): envia o e-mail de encerramento em resposta à solicitação, para o solicitante, com cópia
+// para a caixa. Sem a opção Não; com "Abrir nova demanda". Não envia se a demanda já estiver encerrada.
+function enviarEncerramento_(id, por, justificativa, quando) {
+  var caixa = enderecoCaixa_();
+  var m = GmailApp.getMessageById(id);
+  if (lerEncerramento_(m.getThread(), caixa)) return false;
+  var motivo = por === 'equipe'
+    ? 'A equipe de atendimento encerrou esta demanda em ' + formatarDataEmail_(quando) + '.\nJustificativa: ' + justificativa
+    : 'O solicitante confirmou a entrega em ' + formatarDataEmail_(quando) + '.';
+  var corpo = MARCA_ENCERRAMENTO + '\n\n' + motivo + '\n\n' +
+    'Esta demanda está encerrada. Respostas novas nesta conversa não serão consideradas.\n\n' +
+    'Precisa de algo novo? Abrir nova demanda:\n' +
+    'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(caixa) + '\n\n' +
+    ROTULO_CODIGO + ' ' + id;
+  m.reply(corpo, { cc: caixa });
+  return true;
+}
+
+// v4 (RF-16, RN-16): a equipe encerra qualquer demanda pela tela, com justificativa obrigatória.
+function encerrarPelaEquipe_(id, justificativa) {
+  var texto = (justificativa || '').replace(/\s+/g, ' ').trim().substring(0, JUSTIFICATIVA_MAX);
+  if (!texto) return { erro: 'E07', mensagem: 'Escreva a justificativa antes de encerrar.' };
+  var m = null;
+  try { m = GmailApp.getMessageById(String(id || '')); } catch (e) { m = null; }
+  if (!m) return { erro: 'E08', mensagem: 'A demanda não foi encontrada na caixa.' };
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) return { erro: 'E09', mensagem: 'A caixa está ocupada. Tente de novo em instantes.' };
+  try {
+    var enviado = enviarEncerramento_(m.getId(), 'equipe', texto, new Date());
+    return { ok: true, ja_estava_encerrada: !enviado };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function lerCaixa_(palavras) {
+  var caixa = enderecoCaixa_();
   var itens = GmailApp.search(montarBusca_(palavras), 0, LIMITE).map(function (t) {
     var m = t.getMessages()[0]; // primeira mensagem da conversa (a original)
     var assunto = m.getSubject() || '';
     var corpo = (m.getPlainBody() || '').substring(0, CORPO_MAX);
     if (ehConfirmacao_(assunto)) return null;   // confirmação nunca é solicitação (RN-10)
+    if (enderecoDe_(m.getFrom()) === caixa) return null;   // conversa aberta pela própria caixa nunca é solicitação (RN-17)
     if (!temPalavra_(assunto + '\n' + corpo, palavras)) return null; // sem palavra-chave: não sai do Google
     var de = /^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/.exec(desescapar_(m.getFrom()));
+    var enc = lerEncerramento_(t, caixa);
     return {
       id: m.getId(),   // código da solicitação: liga a confirmação (RN-11)
       assunto: assunto,
@@ -145,14 +280,18 @@ function lerCaixa_(palavras) {
       de_email: de ? de[2].trim() : enderecoDe_(m.getFrom()),
       para: desescapar_(m.getTo()),
       data: m.getDate().toISOString(),
-      corpo: corpo
+      corpo: corpo,
+      estado: enc ? 'encerrada' : 'aberta',            // v4
+      encerrada_em: enc ? enc.em : null,
+      encerrada_por: enc ? enc.por : null,             // 'solicitante' (primeiro Sim) ou 'equipe'
+      justificativa: enc ? enc.justificativa : null
     };
   }).filter(function (x) { return x !== null; });
 
   // Ordem cronológica (RN-04, fecha R-07): maior data/hora da mensagem original primeiro,
   // sem depender da ordem do Gmail. Empate na mesma data/hora: mantém a ordem da busca.
   itens.sort(function (a, b) { return new Date(b.data).getTime() - new Date(a.data).getTime(); });
-  var confirmacoes = lerConfirmacoes_();
+  var confirmacoes = lerConfirmacoes_().concat(lerRespostasEscritas_());
   itens.forEach(function (item) { ligarConfirmacao_(item, confirmacoes); });
   return { gerado_em: new Date().toISOString(), itens: itens };
 }

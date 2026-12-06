@@ -1,4 +1,5 @@
-/* ÓRBITA · tela de Solicitação (o e-mail recebido), resposta rústica (versão 2) e confirmação de entrega (versão 3).
+/* ÓRBITA · tela de Solicitação (o e-mail recebido), resposta rústica (versão 2), confirmação de entrega (versão 3)
+   e encerramento da demanda (versão 4: faixa "Demanda encerrada." e botão "Encerrar demanda" com justificativa).
    Lê o e-mail mais recente pelo leitor (Apps Script) ou, sem endereço em config.js, usa um exemplo fictício.
    A resposta não é enviada pelo Órbita: abre a tela de escrever do Gmail já preenchida, e a pessoa envia por lá.
    Nada é gravado. Todo texto de e-mail entra na página como TEXTO, nunca como HTML. */
@@ -7,6 +8,7 @@
 const EXEMPLO = {
   itens: [{
     id: 'exemplo', entrega: null, entrega_em: null,
+    estado: 'aberta', encerrada_em: null, encerrada_por: null, justificativa: null,
     assunto: 'Pedido de reunião de alinhamento — material de divulgação',
     de_nome: 'Solicitante Exemplo', de_email: 'solicitante@example.com',
     para: 'Equipe de atendimento <atendimento@example.com>',
@@ -16,9 +18,10 @@ const EXEMPLO = {
 };
 
 // JSONP: o leitor devolve "função(dados)"; funciona também com a página aberta por duplo clique.
-function carregarEmails() {
+// Versão 4: parametros (opcional) vai na chamada; ex.: { acao: 'encerrar', id, justificativa }.
+function carregarEmails(parametros) {
   const url = (window.ORBITA_CONFIG || {}).leitorUrl;
-  if (!url) return Promise.resolve(EXEMPLO);
+  if (!url) return Promise.resolve(parametros ? encerrarExemplo(parametros) : EXEMPLO);
   return new Promise((ok, erro) => {
     const nome = 'orbita_cb_' + Date.now();
     const s = document.createElement('script');
@@ -26,7 +29,8 @@ function carregarEmails() {
     const t = setTimeout(() => { fim(); erro(new Error('O leitor não respondeu em 20 segundos.')); }, 20000);
     window[nome] = (dados) => { fim(); ok(dados); };
     s.onerror = () => { fim(); erro(new Error('Não consegui abrir o endereço do leitor.')); };
-    s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + nome;
+    const extra = Object.entries(parametros || {}).map(([n, v]) => '&' + n + '=' + encodeURIComponent(v)).join('');
+    s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + nome + extra;
     document.head.appendChild(s);
   });
 }
@@ -77,17 +81,24 @@ const ICONES_ENTREGA = {
 const SITUACOES_ENTREGA = {
   sim: { principal: 'Entrega validada pelo solicitante.', detalhe: (data) => 'Validada em ' + data + '.' },
   nao: { principal: 'O solicitante contestou a entrega.', detalhe: (data) => 'Contestada em ' + data + '.' },
-  sem: { principal: 'Aguardando a confirmação do solicitante.', detalhe: () => 'Depois que a resposta é enviada, cabe ao solicitante validar ou contestar a entrega.' }
+  sem: { principal: 'Aguardando a confirmação do solicitante.', detalhe: () => 'Depois que a resposta é enviada, cabe ao solicitante validar ou contestar a entrega.' },
+  // Versão 4 (RF-18): encerrada vale acima de tudo. Mesmo verde da entrega validada: as duas são sucesso.
+  encerrada: { principal: 'Demanda encerrada.', detalhe: (data, m) => m.encerrada_por === 'equipe'
+    ? 'Encerrada pela equipe em ' + data + '. Justificativa: ' + (m.justificativa || '')
+    : 'Encerrada em ' + data + ', depois que o solicitante validou a entrega.' }
 };
 
+const estaEncerrada = (m) => m.estado === 'encerrada';
+
 function montarEntrega(m) {
-  const chave = m.entrega === 'sim' || m.entrega === 'nao' ? m.entrega : 'sem';
+  const chave = estaEncerrada(m) ? 'encerrada' : (m.entrega === 'sim' || m.entrega === 'nao' ? m.entrega : 'sem');
   const situacao = SITUACOES_ENTREGA[chave];
+  const quando = estaEncerrada(m) ? m.encerrada_em : m.entrega_em;
   const faixa = criarElemento('div', { class: 'entrega entrega--' + chave });
-  faixa.innerHTML = ICONES_ENTREGA[chave];   // só o ícone fixo; o texto entra como texto
+  faixa.innerHTML = ICONES_ENTREGA[chave === 'encerrada' ? 'sim' : chave];   // só o ícone fixo; o texto entra como texto
   faixa.append(criarElemento('div', { class: 'entrega__texto' },
     criarElemento('p', { class: 'entrega__principal' }, situacao.principal),
-    criarElemento('p', { class: 'entrega__detalhe' }, situacao.detalhe(m.entrega_em ? formatarData(m.entrega_em) : ''))));
+    criarElemento('p', { class: 'entrega__detalhe' }, situacao.detalhe(quando ? formatarData(quando) : '', m))));
   return faixa;
 }
 
@@ -115,11 +126,14 @@ function montarLinkConfirmacao(m, resposta) {
 }
 
 // RN-12: o texto da resposta ganha, no fim, a pergunta e os dois links. Sem código ou sem endereço da caixa, não ganha.
+// Versão 4 (RN-13): o solicitante também pode responder este e-mail escrevendo Sim ou Não; a linha
+// "Código da demanda" liga essa resposta à solicitação.
 function montarCorpoResposta(m, texto) {
   if (!m.id || !montarEnderecoCaixa(m)) return texto;
-  return texto + '\n\n---\nSua demanda foi entregue?\n' +
+  return texto + '\n\n---\nSua demanda foi entregue? Responda este e-mail com Sim ou Não, ou use um dos links:\n' +
     'Sim: ' + montarLinkConfirmacao(m, 'Sim') + '\n' +
-    'Não: ' + montarLinkConfirmacao(m, 'Não');
+    'Não: ' + montarLinkConfirmacao(m, 'Não') + '\n\n' +
+    'Código da demanda: ' + m.id;
 }
 
 /* ---------- Resposta rústica (versão 2: RF-09, RF-10, RN-07, RN-08) ---------- */
@@ -224,6 +238,68 @@ function mostrarResposta(m) {
   areaResposta.append(criarElemento('section', { class: 'resposta', 'aria-label': 'Responder solicitação' }, abrir, formulario));
 }
 
+/* ---------- Encerrar demanda (versão 4: RF-16, RN-16) ---------- */
+
+// Modo de exemplo (sem leitor): simula o encerramento na própria tela; nada sai.
+function encerrarExemplo(parametros) {
+  const item = EXEMPLO.itens[0];
+  if (!parametros.justificativa.trim()) return { erro: 'E07', mensagem: 'Escreva a justificativa antes de encerrar.' };
+  const ja = estaEncerrada(item);
+  if (!ja) Object.assign(item, { estado: 'encerrada', encerrada_em: new Date().toISOString(), encerrada_por: 'equipe', justificativa: parametros.justificativa.trim() });
+  return { ok: true, ja_estava_encerrada: ja, exemplo: true };
+}
+
+function mostrarEncerrar(m) {
+  const abrir = criarElemento('button', { class: 'botao botao--largo botao--secundario', type: 'button' }, 'Encerrar demanda');
+  const campo = criarElemento('textarea', { class: 'resposta__campo', id: 'encerrar-texto', rows: '4', maxlength: '500', 'aria-describedby': 'encerrar-ajuda encerrar-situacao' });
+  const situacao = criarElemento('p', { class: 'resposta__situacao', id: 'encerrar-situacao', role: 'status' });
+  const confirmar = criarElemento('button', { class: 'botao', type: 'submit' }, 'Confirmar encerramento');
+  const cancelar = criarElemento('button', { class: 'botao botao--secundario', type: 'button' }, 'Cancelar');
+  const formulario = criarElemento('form', { class: 'resposta__formulario', novalidate: '' },
+    criarElemento('label', { class: 'resposta__rotulo', for: 'encerrar-texto' }, 'Justificativa do encerramento'),
+    criarElemento('p', { class: 'resposta__ajuda', id: 'encerrar-ajuda' },
+      'Obrigatória, até 500 caracteres. Encerrar é definitivo: a demanda não muda mais. ' +
+      'O solicitante recebe o e-mail de encerramento com a justificativa, com cópia para a caixa.'),
+    campo, situacao, criarElemento('div', { class: 'resposta__acoes' }, confirmar, cancelar));
+  formulario.hidden = true;
+
+  const avisar = (texto) => {
+    situacao.textContent = texto;
+    situacao.classList.toggle('aviso', !!texto);
+    if (texto) campo.setAttribute('aria-invalid', 'true'); else campo.removeAttribute('aria-invalid');
+  };
+
+  abrir.addEventListener('click', () => { abrir.hidden = true; formulario.hidden = false; campo.focus(); });
+  cancelar.addEventListener('click', () => { campo.value = ''; avisar(''); formulario.hidden = true; abrir.hidden = false; abrir.focus(); });
+  campo.addEventListener('input', () => { if (situacao.textContent) avisar(''); });
+
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const justificativa = campo.value.trim();
+    if (!justificativa) {   // RN-16: sem justificativa, não encerra (E07)
+      avisar('Escreva a justificativa antes de encerrar.');
+      campo.focus();
+      return;
+    }
+    confirmar.disabled = true;
+    cancelar.disabled = true;
+    confirmar.textContent = 'Encerrando…';
+    carregarEmails({ acao: 'encerrar', id: m.id, justificativa }).then((r) => {
+      if (r.erro) throw new Error(r.mensagem);
+      buscarSolicitacao(r.exemplo ? 'Modo de exemplo: demanda encerrada só nesta tela. Nenhum e-mail foi enviado.'
+        : r.ja_estava_encerrada ? 'Esta demanda já estava encerrada. Nada foi enviado de novo.'
+        : 'Demanda encerrada. O e-mail de encerramento foi enviado ao solicitante.');
+    }).catch((erro) => {
+      avisar('Não foi possível encerrar agora. ' + erro.message);
+      confirmar.disabled = false;
+      cancelar.disabled = false;
+      confirmar.textContent = 'Confirmar encerramento';
+    });
+  });
+
+  areaResposta.append(criarElemento('section', { class: 'resposta', 'aria-label': 'Encerrar demanda' }, abrir, formulario));
+}
+
 // Avisos da tela para os erros devolvidos pelo leitor: linha principal para o usuário + linha pequena técnica.
 // Código sem texto aqui = mostra a mensagem do leitor (o leitor não precisa de nova versão para o texto mudar).
 const AVISOS_DO_LEITOR = {
@@ -249,7 +325,8 @@ function mostrarErro(erro) {
 }
 
 // Busca de novo no leitor sem recarregar a página (RF-08). Também faz a primeira carga.
-function buscarSolicitacao() {
+// Versão 4: avisoFinal (opcional) = mensagem de sucesso mostrada depois da nova busca (ex.: encerramento).
+function buscarSolicitacao(avisoFinal) {
   botaoBuscar.disabled = true;
   textoBuscar.textContent = 'Buscando…';
   raiz.setAttribute('aria-busy', 'true');
@@ -263,7 +340,12 @@ function buscarSolicitacao() {
     const maisRecente = dados.itens[0];
     if (maisRecente) {
       mostrarSolicitacao(maisRecente);
-      mostrarResposta(maisRecente);   // sem e-mail na tela, a seção de resposta não aparece (RF-09)
+      if (!estaEncerrada(maisRecente)) {   // encerrada não muda mais: sem responder e sem encerrar (RN-16)
+        mostrarResposta(maisRecente);   // sem e-mail na tela, a seção de resposta não aparece (RF-09)
+        mostrarEncerrar(maisRecente);
+      }
+      if (typeof avisoFinal === 'string') areaResposta.append(criarElemento('section', { class: 'resposta' },
+        criarElemento('p', { class: 'resposta__sucesso', role: 'status' }, avisoFinal)));
     } else {
       mostrarVazio();
     }
@@ -278,5 +360,5 @@ function buscarSolicitacao() {
   });
 }
 
-botaoBuscar.addEventListener('click', buscarSolicitacao);
+botaoBuscar.addEventListener('click', () => buscarSolicitacao());
 buscarSolicitacao();
