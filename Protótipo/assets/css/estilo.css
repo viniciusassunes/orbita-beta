@@ -127,7 +127,7 @@ a { color: var(--cor-azul); }
 .resposta__rotulo { font-size: var(--fonte-tamanho-1); letter-spacing: .08em; text-transform: uppercase; color: var(--cor-texto-2); font-weight: 700; }
 .resposta__ajuda { margin: 0; font-size: var(--fonte-tamanho-3); color: var(--cor-texto-2); overflow-wrap: anywhere; }
 /* v4: conferência De / Para / Assunto, um por linha, fonte grande; rótulo discreto, De e Para em azul */
-.resposta__conferencia { display: grid; grid-template-columns: auto 1fr; gap: var(--espaco-2) var(--espaco-5); margin: 0; font-size: var(--conferencia-fonte-tamanho); line-height: 1.3; }
+.resposta__conferencia { display: grid; grid-template-columns: auto 1fr; gap: var(--espaco-2) var(--espaco-5); margin: 0 0 var(--espaco-5); font-size: var(--conferencia-fonte-tamanho); line-height: 1.3; }
 .resposta__conferencia-rotulo { color: var(--cor-texto-2); font-weight: 400; }
 .resposta__conferencia-valor { margin: 0; color: var(--cor-texto); font-weight: 400; overflow-wrap: anywhere; }
 .resposta__conferencia-valor--destaque { color: var(--cor-azul); font-weight: 600; }
