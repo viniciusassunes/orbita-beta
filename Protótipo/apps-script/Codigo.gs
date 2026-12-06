@@ -1,11 +1,15 @@
 /**
- * ÓRBITA BETA — leitor de e-mail (SOMENTE LEITURA) · versão 1
+ * ÓRBITA BETA — leitor de e-mail (SOMENTE LEITURA) · versão 3
  * Busca na caixa de entrada só as conversas com alguma palavra-chave, confirma a palavra-chave
  * na primeira mensagem de cada conversa e devolve JSON, do e-mail mais recente para o mais antigo.
+ * Versão 3: e-mail cujo assunto começa com "Confirmação de entrega:" nunca é solicitação (RN-10);
+ * ele é lido à parte e ligado à solicitação pelo código (RN-11), virando o campo "entrega".
  * Não apaga, não move, não marca como lido e não envia nada.
  */
 var LIMITE = 20;       // quantidade máxima de conversas por busca (RF-01)
 var CORPO_MAX = 6000;  // tamanho máximo do corpo, em caracteres (RF-01)
+var LIMITE_CONFIRMACOES = 50;  // quantidade máxima de conversas de confirmação lidas por busca (RF-13)
+var PREFIXO_CONFIRMACAO = 'Confirmação de entrega:';  // início exato do assunto da confirmação (RN-10)
 
 // Palavras-chave: ficam na configuração, fora do código (ADR-10, RNF-15).
 // Onde: editor do Apps Script → Configurações do projeto → Propriedades do script.
@@ -64,7 +68,47 @@ function montarBusca_(palavras) {
       if (t && termos.indexOf(t) < 0) termos.push(t);
     });
   });
-  return 'in:inbox (' + termos.map(function (t) { return '"' + t + '"'; }).join(' OR ') + ')';
+  return 'in:inbox (' + termos.map(function (t) { return '"' + t + '"'; }).join(' OR ') + ')' +
+    ' -subject:"confirmacao de entrega"';   // confirmações ficam fora da busca de solicitações (RN-10)
+}
+
+// RN-10: o assunto começa com "Confirmação de entrega:" (sem diferenciar maiúsculas e acentos).
+function ehConfirmacao_(assunto) {
+  return normalizar_(assunto).trim().indexOf(normalizar_(PREFIXO_CONFIRMACAO)) === 0;
+}
+
+// Endereço de e-mail puro, em minúsculas. Ex.: "Nome <pessoa@example.com>" → pessoa@example.com
+function enderecoDe_(texto) {
+  var m = /<([^>]+)>/.exec(texto || '');
+  return (m ? m[1] : (texto || '')).trim().toLowerCase();
+}
+
+// Lê as confirmações (RF-13). Assunto válido (RN-11):
+//   Confirmação de entrega: Sim · Ref. <código> · <assunto original>   (ou Não no lugar de Sim)
+// Uma conversa pode juntar várias confirmações de mesmo assunto: lê todas as mensagens.
+function lerConfirmacoes_() {
+  var lista = [];
+  GmailApp.search('in:inbox subject:"confirmacao de entrega"', 0, LIMITE_CONFIRMACOES).forEach(function (t) {
+    t.getMessages().forEach(function (m) {
+      var assunto = m.getSubject() || '';
+      if (!ehConfirmacao_(assunto)) return;
+      var r = /^confirmacao de entrega:\s*(sim|nao)\b.*?\bref\.?\s*([0-9a-z]+)/.exec(normalizar_(assunto).trim());
+      if (!r) return;   // assunto alterado: não liga a nenhuma solicitação
+      lista.push({ resposta: r[1], codigo: r[2], de_email: enderecoDe_(m.getFrom()), data: m.getDate() });
+    });
+  });
+  return lista;
+}
+
+// RN-11: vale a confirmação mais recente com o mesmo código e o mesmo remetente da solicitação.
+function ligarConfirmacao_(item, confirmacoes) {
+  var valida = null;
+  confirmacoes.forEach(function (c) {
+    if (c.codigo !== item.id.toLowerCase() || c.de_email !== item.de_email.toLowerCase()) return;
+    if (!valida || c.data.getTime() > valida.data.getTime()) valida = c;
+  });
+  item.entrega = valida ? valida.resposta : null;           // 'sim', 'nao' ou null (sem confirmação)
+  item.entrega_em = valida ? valida.data.toISOString() : null;
 }
 
 function lerCaixa_(palavras) {
@@ -72,9 +116,11 @@ function lerCaixa_(palavras) {
     var m = t.getMessages()[0]; // primeira mensagem da conversa (a original)
     var assunto = m.getSubject() || '';
     var corpo = (m.getPlainBody() || '').substring(0, CORPO_MAX);
+    if (ehConfirmacao_(assunto)) return null;   // confirmação nunca é solicitação (RN-10)
     if (!temPalavra_(assunto + '\n' + corpo, palavras)) return null; // sem palavra-chave: não sai do Google
     var de = /^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/.exec(m.getFrom() || '');
     return {
+      id: m.getId(),   // código da solicitação: liga a confirmação (RN-11)
       assunto: assunto,
       de_nome: de ? de[1].trim() : '',
       de_email: de ? de[2].trim() : (m.getFrom() || '').trim(),
@@ -87,5 +133,7 @@ function lerCaixa_(palavras) {
   // Ordem cronológica (RN-04, fecha R-07): maior data/hora da mensagem original primeiro,
   // sem depender da ordem do Gmail. Empate na mesma data/hora: mantém a ordem da busca.
   itens.sort(function (a, b) { return new Date(b.data).getTime() - new Date(a.data).getTime(); });
+  var confirmacoes = lerConfirmacoes_();
+  itens.forEach(function (item) { ligarConfirmacao_(item, confirmacoes); });
   return { gerado_em: new Date().toISOString(), itens: itens };
 }

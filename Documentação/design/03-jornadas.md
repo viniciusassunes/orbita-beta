@@ -4,7 +4,7 @@
 > **Quem lê:** design e desenvolvimento.
 > **Referência:** ISO 9241-210 (só nomes de seção)
 
-As etapas vêm dos casos de uso (`../requisitos/06-casos-de-uso.md`): UC-01 na jornada 1 e UC-02 na jornada 2. Ações e sentimentos estão sem insumo: dependem das personas (`02-personas.md`) e de pesquisa com usuários (ADR-13).
+As etapas vêm dos casos de uso (`../requisitos/06-casos-de-uso.md`): UC-01 na jornada 1, UC-02 na jornada 2 e UC-03 na jornada 3. Ações e sentimentos estão sem insumo: dependem das personas (`02-personas.md`) e de pesquisa com usuários (ADR-13).
 
 ## Jornada 1 · Ver a solicitação
 | Etapa | Ação do usuário | Ponto de contato | Pensamento e sentimento | Oportunidade |
@@ -26,3 +26,12 @@ Ações e sentimentos: sem insumo, pelo mesmo motivo da jornada 1.
 | 4. Leva | Clica em "Responder via e-mail". | botão Responder via e-mail | sem insumo | sem insumo |
 | 5. Confere e envia | Confere e envia no serviço de e-mail. | serviço de e-mail do usuário (fora do Órbita) | sem insumo | sem insumo |
 | 6. Marca | Clica em "Marcar como respondida". | botão Marcar como respondida e mensagem de sucesso | sem insumo | sem insumo |
+
+## Jornada 3 · Confirmar a entrega (versão 3)
+Dois atores: o solicitante confirma; o usuário vê o resultado. Ações e sentimentos: sem insumo, pelo mesmo motivo da jornada 1.
+
+| Etapa | Ação | Ponto de contato | Pensamento e sentimento | Oportunidade |
+|---|---|---|---|---|
+| 1. Recebe | O solicitante lê a resposta e a pergunta "Sua demanda foi entregue?". | e-mail recebido (fora do Órbita) | sem insumo | links longos (R-14) |
+| 2. Responde | O solicitante clica em Sim ou Não e envia a confirmação pronta. | serviço de e-mail do solicitante (fora do Órbita) | sem insumo | sem insumo |
+| 3. Acompanha | O usuário clica em "Buscar solicitação" e vê a faixa de entrega. | faixa de entrega | sem insumo | sem insumo |

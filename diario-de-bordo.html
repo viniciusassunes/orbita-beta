@@ -609,7 +609,8 @@ const VERSOES = [
     riscosNota: "Estado e mitigação de cada risco: Documentação/arquitetura/09-questoes-em-aberto-e-riscos.md.",
     onde: {
       commits: [
-        { id: "017880a", texto: "Versão 2 fechada." }
+        { id: "017880a", texto: "Versão 2 fechada." },
+        { id: "4c4498b", texto: "Revisão da versão 2 e figuras novas com a resposta." }
       ],
       docs: [
         { caminho: "Documentação/PAINEL.md", texto: "Estado de hoje e próxima ação." },
@@ -630,10 +631,82 @@ const VERSOES = [
       { quando: "06/12/2026 · 02:56", texto: "“Marcar como respondida” e faixas de informação e sucesso aplicadas." },
       { quando: "06/12/2026 · 02:57", texto: "Versão 3 redefinida: confirmação de recebimento pelo remetente. Versão 2 fechada." },
       { quando: "06/12/2026 · 03:02", texto: "Versão 2 no GitHub (commit 017880a)." },
-      { quando: "06/12/2026 · 06:20", texto: "Revisão da versão 2: documentação corrigida e as 10 figuras atualizadas com a resposta." }
+      { quando: "06/12/2026 · 06:20", texto: "Revisão da versão 2: documentação corrigida e as 10 figuras atualizadas com a resposta (commit 4c4498b)." }
     ]
   },
-  { id: "v3", nome: "Versão 3", estado: "planejar", frase: "Confirmação do remetente: quem pediu responde por e-mail se a demanda foi entregue (sim/não)." },
+  {
+    id: "v3",
+    nome: "Versão 3",
+    estado: "aberta",
+    data: "06/12/2026",
+    apelido: "A informação volta",
+    frase: "A resposta pergunta “Sua demanda foi entregue?”; quem pediu clica em Sim ou Não, e o Órbita mostra a resposta dele numa faixa acima da solicitação.",
+    historia: [
+      { icone: "❓", termo: "Pergunta no fim da carta", texto: "A carta de resposta termina com uma pergunta e duas opções para quem pediu: Sim ou Não.", real: "Pergunta de entrega com os links Sim e Não no fim da resposta (RF-12, RN-12)." },
+      { icone: "📮", termo: "Cartão-resposta já preenchido", texto: "Cada opção abre um cartão já endereçado de volta, com um número que diz a qual pedido ele responde. É só enviar.", real: "Confirmação pronta: “Confirmação de entrega: Sim · Ref. [código] · [assunto]” (RN-12)." },
+      { icone: "🗂️", termo: "Cartão-resposta não é carta nova", texto: "O carteirinho reconhece o cartão-resposta e não o confunde com um pedido novo.", real: "Assunto “Confirmação de entrega:” nunca vira solicitação (RN-10)." },
+      { icone: "🔗", termo: "Cada cartão no seu pedido", texto: "O carteirinho junta o cartão ao pedido certo pelo número e por quem enviou. Se chegar mais de um, vale o último.", real: "Ligação pelo código e pelo remetente; vale a mais recente (RN-11, RF-13)." },
+      { icone: "🏷️", termo: "Etiqueta em cima da carta", texto: "Em cima da solicitação aparece uma etiqueta: aguardando, entrega validada ou entrega contestada.", real: "Faixa de entrega com ícone (RF-14)." }
+    ],
+    decisoes: [
+      { id: "ADR-18", texto: "A confirmação é lida da caixa, sem gravar nada; liga pelo código e pelo remetente.", origem: "IA>U" },
+      { id: "Textos", texto: "“Entrega validada pelo solicitante.”, “O solicitante contestou a entrega.” e “Aguardando a confirmação do solicitante.”", origem: "U" },
+      { id: "Lugar", texto: "A faixa fica fora do cartão, acima dele: o cartão mostra só o e-mail que chegou.", origem: "U" },
+      { id: "Visual", texto: "Voltar em botão redondo, faixa sem borda com ícone, botões com texto menor (20 px).", origem: "U" },
+      { id: "Links", texto: "Links longos aceitos por agora: “a intenção agora é ser funcional”. Encurtador externo descartado.", origem: "U" },
+      { id: "Implantar", texto: "Toda nova versão do leitor leva uma descrição.", origem: "U" }
+    ],
+    decisoesNota: "Contexto e consequência: Documentação/arquitetura/08-decisoes-e-justificativas.md (ADR-18).",
+    pecas: [
+      { nome: "Pergunta de entrega", papel: "Vai no fim da resposta, com os links Sim e Não." },
+      { nome: "Confirmação pronta", papel: "E-mail que o link abre na conta de quem pediu." },
+      { nome: "Leitor de confirmações", papel: "Separa as confirmações e liga cada uma ao seu pedido." },
+      { nome: "Faixa de entrega", papel: "Mostra aguardando, validada ou contestada, com ícone e data." }
+    ],
+    provas: [
+      { id: "T-22 · 1 a 3", oque: "Leitor novo publicado; a tela real mostrou a faixa “aguardando”.", req: "RF-14" },
+      { id: "T-22 · 4 a 5", oque: "A resposta saiu com a pergunta e os links, e chegou a quem pediu com os links clicáveis.", req: "RF-12, RN-12" },
+      { id: "T-22 · 6", oque: "Quem pediu clicou em Sim: a confirmação abriu pronta e chegou à caixa.", req: "RN-12" }
+    ],
+    provasNota: "Detalhes de cada teste: Documentação/prototipo/03-testes-realizados.md.",
+    descobertas: [
+      "Um endereço escrito no texto chega como link clicável.",
+      "O ponto final colado no link fica fora dele.",
+      "O e-mail aberto por link só aceita texto puro: não dá para esconder o endereço atrás da palavra “Sim”.",
+      "Um link de e-mail dentro de outro link de e-mail funciona, com acentos e “·” intactos."
+    ],
+    descobertasNota: "Detalhes do protótipo: Documentação/prototipo/03-testes-realizados.md (observações da versão 3).",
+    depois: [
+      "Fechar a versão 3: T-22 passo 7 (faixa verde e confirmação fora da lista), T-23 (Não) e T-24 (casos de recusa).",
+      "Figuras 2, 4, 5 e P2, P3 com a faixa e a confirmação.",
+      "Depois: resposta com botões Sim e Não, enviada pelo Órbita; “Resposta enviada” quando o leitor enxergar a resposta da caixa."
+    ],
+    depoisNota: "Passo a passo de cada teste: Documentação/prototipo/03-testes-realizados.md.",
+    riscos: [
+      { id: "R-14", texto: "Os links Sim e Não aparecem longos e crus." },
+      { id: "R-15", texto: "Assunto mudado ou confirmação de outra conta não liga a nada, sem aviso." },
+      { id: "R-16", texto: "O link abre a escrita de um serviço de e-mail específico." }
+    ],
+    riscosNota: "Estado e mitigação de cada risco: Documentação/arquitetura/09-questoes-em-aberto-e-riscos.md.",
+    onde: {
+      commits: [],
+      docs: [
+        { caminho: "Documentação/PAINEL.md", texto: "Estado de hoje e próxima ação." },
+        { caminho: "Documentação/requisitos/03-regras-de-negocio.md", texto: "RN-10, RN-11 e RN-12." },
+        { caminho: "Documentação/requisitos/04-requisitos-funcionais.md", texto: "RF-12, RF-13 e RF-14." },
+        { caminho: "Documentação/design/07-conteudo-e-mensagens.md", texto: "Textos da faixa de entrega." },
+        { caminho: "Documentação/prototipo/03-testes-realizados.md", texto: "Testes da versão 3 (T-22 a T-24)." }
+      ]
+    },
+    tempo: [
+      { quando: "06/12/2026 · 06:27", texto: "Escopo aprovado: links Sim e Não, o leitor reconhece a confirmação e a tela mostra a entrega." },
+      { quando: "06/12/2026 · 06:35", texto: "Código escrito e conferido com dados simulados." },
+      { quando: "06/12/2026 · 06:40", texto: "Leitor novo publicado; a faixa “aguardando” apareceu na tela real." },
+      { quando: "06/12/2026 · 07:31", texto: "Textos, lugar da faixa e ajuste visual pelo mockup do dono do projeto." },
+      { quando: "06/12/2026 · 07:40", texto: "T-22 passos 4 a 6: a confirmação Sim foi e voltou pelo e-mail." },
+      { quando: "06/12/2026 · 07:45", texto: "Documentação da versão 3 atualizada. Faltam T-22 passo 7, T-23 e T-24." }
+    ]
+  },
   { id: "v4", nome: "Versão 4", estado: "planejar" },
   { id: "v5", nome: "Versão 5", estado: "planejar" },
   { id: "v6", nome: "Versão 6", estado: "planejar" },

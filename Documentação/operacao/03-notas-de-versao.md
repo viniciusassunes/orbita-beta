@@ -4,6 +4,21 @@
 > **Quem lê:** todas as frentes.
 > **Referência:** ISO/IEC 20000-1 (só nomes de seção) · gestão de mudanças e liberação
 
+## Versão 3 · em andamento (06/12/2026)
+**Entrega**
+- A resposta preparada leva, no fim, a pergunta "Sua demanda foi entregue?" com os links Sim e Não, que abrem a confirmação pronta para a caixa de solicitações (RF-12, RN-12).
+- O leitor separa as confirmações das solicitações e liga cada uma à sua solicitação pelo código e pelo remetente; vale a mais recente (RF-13, RN-10, RN-11). Continua somente leitura. **Exige publicar nova versão do leitor.**
+- Faixa de entrega acima do cartão: "Aguardando a confirmação do solicitante.", "Entrega validada pelo solicitante." ou "O solicitante contestou a entrega.", com ícone e data (RF-14).
+- Ajuste visual [U]: voltar em botão redondo, faixa sem borda, botões com texto de 20 px, seta de responder 2 px acima.
+- Nova configuração do ambiente: quantidade máxima de conversas de confirmação por busca.
+
+**Provado**
+- T-22 passos 1 a 6 passaram em 06/12/2026: leitor novo publicado; faixa "aguardando" na tela real; resposta com a pergunta e os links; resposta recebida pelo solicitante com links clicáveis; confirmação Sim enviada pelo solicitante e recebida na caixa.
+
+**Pendente para fechar**
+- T-22 passo 7 (buscar e ver "Entrega validada pelo solicitante."; a confirmação não pode virar solicitação), T-23 (Não), T-24 (casos de recusa).
+- Figuras 2, 4, 5 e P2, P3 desatualizadas (faixa e confirmação).
+
 ## Versão 2 · 06/12/2026 (commit 017880a)
 **Entrega (só a tela; o leitor não muda)**
 - Resposta rústica (tratativa), abaixo do cartão: botão "Responder solicitação", caixa de texto, "Responder via e-mail" e "Cancelar" (RF-09).

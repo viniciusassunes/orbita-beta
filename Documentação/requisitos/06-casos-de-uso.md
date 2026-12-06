@@ -39,4 +39,20 @@
   - 5b. O usuário clica em "Buscar solicitação": a seção fecha e o texto é descartado (RF-09).
 - **Pós-condição:** a solicitação original e a caixa continuam iguais (RN-03). O Órbita não registra que houve resposta: a marcação do passo 7 é só visual (RN-09).
 
+## UC-03 · Confirmar a entrega (versão 3)
+- **Ator:** solicitante (quem enviou a solicitação); o usuário (equipe de atendimento) vê o resultado.
+- **Pré-condição:** o solicitante recebeu a resposta preparada com a pergunta "Sua demanda foi entregue?" (UC-02, RF-12).
+- **Fluxo principal:**
+  1. O solicitante clica em "Sim" ou "Não" no fim da resposta.
+  2. O serviço de e-mail do solicitante abre a confirmação já pronta, para a caixa de solicitações (RN-12).
+  3. O solicitante envia sem mudar o assunto.
+  4. O usuário clica em "Buscar solicitação" (RF-08).
+  5. O sistema lê a confirmação, liga à solicitação (RF-13, RN-11) e mostra na faixa "Entrega validada pelo solicitante." ou "O solicitante contestou a entrega." (RF-14).
+- **Fluxos alternativos:**
+  - 1a. O solicitante não responde: a faixa continua "Aguardando a confirmação do solicitante.".
+  - 3a. O solicitante muda o assunto: a confirmação não liga a nada e a faixa continua "aguardando" (RN-11).
+  - 3b. Outra pessoa envia a confirmação: não vale (RN-11).
+  - 3c. O solicitante envia Sim e depois Não (ou o contrário): vale a mais recente (RN-11).
+- **Pós-condição:** a caixa continua igual (RN-03). A confirmação não aparece como solicitação (RN-10).
+
 O caminho passo a passo está em `../arquitetura/06-visao-fluxo.md`.

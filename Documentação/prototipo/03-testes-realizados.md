@@ -98,6 +98,14 @@ Antes de todos: o `Codigo.gs` da versão 1 publicado em Gerenciar implantações
   8. O endereço de escrever aceita até ~7.200 caracteres (codificado); acima de ~8.400 devolve "Bad Request Error 400" e não abre nada (T-16).
   9. Chrome: com pop-ups bloqueados, a aba do Gmail aberta pelo clique em "Enviar resposta" abre mesmo assim (T-17). Comportamento do navegador, não do Gmail.
   10. Ao enviar pela tela de escrever aberta por endereço, o Gmail fecha a aba sozinho e o navegador volta para a aba anterior (T-19).
+- Comportamento do Gmail na versão 3 (confirmação de entrega; exigências neutras em `../requisitos/11-interfaces-externas.md`, I-01.9, I-01.10, I-04.6, I-04.7):
+  1. Um endereço `https://…` escrito no corpo da tela de escrever chega ao destinatário como link clicável (T-22 passo 5).
+  2. O ponto final colado no fim do endereço fica fora do link: o corpo da confirmação chega sem o "." da última frase (T-22 passos 4 e 6).
+  3. A tela de escrever só aceita texto puro: não dá para esconder o endereço atrás da palavra "Sim" (R-14).
+  4. O endereço `view=cm` dentro de outro endereço `view=cm` (codificado duas vezes) funciona: o link do solicitante abre a confirmação com Para, Assunto ("·" e acentos íntegros) e corpo certos (T-22 passo 6).
+  5. Na conta do solicitante, o link abre a conta da janela em que o e-mail foi aberto (uma janela por conta) (T-22 passo 6).
+  6. Ao enviar a confirmação, a aba fecha sozinha, como na resposta (T-22 passo 6).
+  7. O código da mensagem (`getId()`) tem 16 caracteres hexadecimais (`1a2493067081b7f3`).
 - O remetente e o destinatário da caixa de teste apareceram com nome e endereço reais das contas (R-04).
 - T-02 e T-04 registram o texto que existia na versão 0 ("Nenhum e-mail recebido."). Na versão 1 o texto passou a ser "Nenhuma solicitação encontrada." [U] 05/12/2026.
 
@@ -238,3 +246,29 @@ Antes de todos:
   4. Clicar de novo em "Responder via e-mail" (descartar o rascunho de novo).
   5. Clicar em "Buscar solicitação".
 - **Resultado esperado:** passo 3: faixa verde com ✓ "Solicitação marcada como respondida.". Passo 4: abre o Gmail de novo e volta a faixa azul. Passo 5: a seção fecha e a marcação some (nada foi gravado).
+
+## Testes da versão 3 (em andamento, 06/12/2026)
+Antes de todos:
+- O `Codigo.gs` da versão 3 publicado em Gerenciar implantações → ✏ → Nova versão, com Descrição "v3 · confirmação de entrega (Sim/Não)" (mesmo link).
+- `contaResposta` = caixa de teste; `PALAVRAS_CHAVE` = `reunião;alinhamento`.
+- Solicitante de teste: outra conta Gmail pessoal, numa janela própria do navegador.
+- Antes, o código foi rodado fora do Google com o Gmail simulado (confirmação excluída, mais recente vale, outro remetente ignorado) e a tela foi conferida nos três estados. Isso não conta como prova: só o teste abaixo.
+
+### T-22 · Confirmação Sim, ponta a ponta · RF-12, RF-13, RF-14, RN-10, RN-11, RN-12
+- **Passos e resultados:**
+  1. Colar o `Codigo.gs` novo no editor e salvar. **Passou** (sem erro).
+  2. Publicar nova versão. **Passou**.
+  3. Na Solicitação, "Buscar solicitação". **Passou**: "Reunião F · ponta a ponta" com a faixa "aguardando". O primeiro texto e lugar (dentro do cartão, com reticências) foram trocados pelos atuais [U]; depois, ajuste visual pelo mockup do dono do projeto (voltar redondo, faixa sem borda, ícone, botões de 20 px).
+  4. Responder pela tela com "Teste v3: demanda entregue." e "Responder via e-mail". **Passou**: corpo com "---", "Sua demanda foi entregue?", "Sim: https://…" e "Não: https://…".
+  5. Enviar. **Passou**: chegou à conta pessoal com os links clicáveis (longos, R-14).
+  6. Na conta pessoal, clicar em "Sim" e enviar. **Passou**: Para = caixa de teste; Assunto "Confirmação de entrega: Sim · Ref. 1a2493067081b7f3 · Reunião F · ponta a ponta"; corpo "Sim, a minha demanda foi entregue." + "Envie este e-mail sem mudar o assunto" (sem ponto). Enviado da conta pessoal; a aba fechou; chegou à caixa de teste.
+  7. Na Solicitação, "Buscar solicitação". **Pendente**.
+- **Resultado esperado do passo 7:** continua "Reunião F · ponta a ponta" (a confirmação não vira solicitação, RN-10) e a faixa fica verde: "Entrega validada pelo solicitante." / "Validada em [data e hora do envio]."
+
+### T-23 · Confirmação Não · RF-14, RN-11 (a executar)
+- **Passos:** na mesma resposta, clicar em "Não", enviar e buscar.
+- **Resultado esperado:** "O solicitante contestou a entrega." (vale a mais recente, RN-11).
+
+### T-24 · Casos de recusa · RN-11, R-15 (a executar)
+- **Passos:** (a) confirmação com o assunto alterado; (b) confirmação pronta enviada da caixa de teste ou de outra conta.
+- **Resultado esperado:** nenhuma das duas muda a faixa, e nenhuma aparece como solicitação.

@@ -25,7 +25,7 @@ Aqui ficam o design: valores, uso, componentes e estados. Como isso vira código
 | Fonte base | fonte do sistema operacional, sem serifa | Todo o texto corrido. |
 | Fonte da marca | fonte da marca, peso leve (a do protótipo está em `../prototipo/01-correspondencia.md`) | Frase da Entrada e botão "Buscar solicitação". |
 | Tamanhos 1 a 6 | 12, 14, 16, 17, 26 e 34 px | De rótulo a título. |
-| Botão | 24 px | Texto do botão, com altura próxima à do título do cartão. |
+| Botão | 20 px | Texto dos botões. Era 24 px; reduzido no ajuste visual da versão 3 [U] 06/12/2026. |
 | Frase da capa | 30,2 px, entrelinha 1,05, deslocamento 0,077 em | Grid da capa: o topo da 1ª linha e a base da 2ª alinham com o topo e a base das letras do logo. |
 
 ## Espaçamentos
@@ -37,8 +37,10 @@ Aqui ficam o design: valores, uso, componentes e estados. Como isso vira código
 | Token | Valor | Uso |
 |---|---|---|
 | Ícone padrão | 28 px | Envelope do atalho. Ícones em traço fino. |
-| Ícone de voltar | 32 px | Seta fina de voltar. |
-| Ícone do botão | 24 px | Lupa do botão "Buscar solicitação" e seta de responder do botão "Responder solicitação". |
+| Ícone de voltar | 28 px | Seta fina de voltar, dentro de um círculo de 56 px (versão 3). |
+| Ícone do botão | 20 px | Lupa do botão "Buscar solicitação" e seta de responder do botão "Responder solicitação" (era 24 px; versão 3). A seta de responder sobe 2 px para alinhar ao texto [U] 06/12/2026. |
+| Ícone da faixa de entrega | 32 px | Pessoa + sinal: relógio (aguardando), ✓ (validada), ✕ (contestada). Traço fino, na cor de destaque (na validada, na cor de texto de sucesso). Desenho base enviado pelo dono do projeto [U]; ✓ e ✕ no mesmo traço [IA>U]. |
+| Logo | cor de texto (#081F5C) | Logo da capa e do topo, na mesma cor dos títulos. Parece mais claro por ter traço fino. |
 | Logo do topo | 120 px de largura | Logo no canto superior esquerdo da Solicitação. |
 
 ## Forma
@@ -54,7 +56,7 @@ Aqui ficam o design: valores, uso, componentes e estados. Como isso vira código
 | Tipo | Componente | Descrição e estados |
 |---|---|---|
 | Elementos simples | Logo do topo | Logo pequeno no topo da Solicitação; leva à capa. |
-| | Voltar | Seta fina; leva à capa. |
+| | Voltar | Seta fina dentro de um círculo de 56 px com fundo de aviso; leva à capa (versão 3). |
 | | Marca | Logo e frase lado a lado na capa. |
 | | Logo | Logo grande da capa. |
 | | Frase | Frase da capa, na fonte da marca. |
@@ -66,7 +68,8 @@ Aqui ficam o design: valores, uso, componentes e estados. Como isso vira código
 | | Informação | Próximo passo em destaque: fundo de aviso, texto principal, borda esquerda de 6 px na cor de destaque, tamanho 4, negrito, sinal ↗ antes. Usada depois de "Responder via e-mail". |
 | | Sucesso | Ação concluída: fundo de sucesso, texto de sucesso, tamanho 4, negrito, sinal ✓ antes. Usada em "Marcar como respondida". Informação e sucesso nunca usam o mesmo estilo. |
 | | Caixa de texto | Campo de várias linhas em relevo interno, com rótulo visível. Estados: normal, com foco e inválido (E05). |
-| | Barra | Voltar e "Buscar solicitação" na mesma linha. |
+| | Barra | Voltar (alinhado à borda esquerda do conteúdo) e "Buscar solicitação" (alinhado à borda direita) na mesma linha. |
+| | Faixa de entrega | Fundo de aviso (ou de sucesso, na validada), raio pequeno, sem borda; ícone à esquerda e, ao lado, a frase principal (tamanho 4, negrito) e a linha pequena (tamanho 2, texto secundário). Estados: aguardando, validada, contestada (versão 3). |
 | | Atalho | Cartão da capa com cabeçalho, ícone, título e texto. Estado pressionado no clique. |
 | | Cartão | Superfície em relevo. |
 | Bloco da tela | Solicitação | Rótulo, título (assunto), remetente com avatar, metadados (data e destinatário) e corpo. |

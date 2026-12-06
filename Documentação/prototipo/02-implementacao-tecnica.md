@@ -58,7 +58,12 @@ Documentação/
 - `lerPalavrasChave_`: lê a propriedade do script `PALAVRAS_CHAVE` (valores separados por `;`) e descarta itens vazios.
 - `responder_`: lista vazia ou ausente → recusa a leitura e devolve o erro E03 (RN-06); senão, chama `lerCaixa_`.
 - `temPalavra_` / `normalizar_`: confirmação final da RN-01: comparam assunto e corpo com a lista sem diferenciar maiúsculas e acentos. Nome trocado de `tem_palavra_` na versão 1 (ADR-06).
-- Saída: `{ gerado_em, itens: [{ assunto, de_nome, de_email, para, data, corpo }] }` ou, com erro, `{ gerado_em, erro: 'E03', mensagem }`.
+- Versão 3 · confirmação de entrega:
+  - `PREFIXO_CONFIRMACAO` = `'Confirmação de entrega:'`; `ehConfirmacao_(assunto)`: o assunto normalizado começa com o prefixo normalizado (RN-10). `montarBusca_` ganhou ` -subject:"confirmacao de entrega"`, e `lerCaixa_` descarta confirmações que escapem da busca.
+  - `lerConfirmacoes_`: busca `in:inbox subject:"confirmacao de entrega"` (até `LIMITE_CONFIRMACOES` = 50 conversas), lê **todas** as mensagens (o Gmail junta confirmações de mesmo assunto numa conversa) e extrai, do assunto normalizado, `sim|nao` e o código com `/^confirmacao de entrega:\s*(sim|nao)\b.*?\bref\.?\s*([0-9a-z]+)/`. Assunto fora do formato é ignorado.
+  - `enderecoDe_`: tira o endereço puro, em minúsculas, de "Nome <endereço>".
+  - `ligarConfirmacao_(item, confirmacoes)`: vale a confirmação de maior data com o mesmo código (`id`) e o mesmo remetente (`de_email`) (RN-11). Grava em `item.entrega` (`'sim'`, `'nao'` ou `null`) e `item.entrega_em`.
+- Saída: `{ gerado_em, itens: [{ id, assunto, de_nome, de_email, para, data, corpo, entrega, entrega_em }] }` ou, com erro, `{ gerado_em, erro: 'E03', mensagem }`. `id` = `getId()` da primeira mensagem (versão 3).
 
 ## Capa Entrada · `entrada.html`
 Logo (SVG) e frase lado a lado, e um atalho para a Solicitação com ícone de envelope. Não tem script.
@@ -75,6 +80,13 @@ Logo (SVG) e frase lado a lado, e um atalho para a Solicitação com ícone de e
   - Envio (`submit`): `trim()` no texto; vazio → aviso E05, `aria-invalid="true"` e foco (RN-07). Senão, `window.open(endereço, '_blank')`; `null` → aviso E06; senão `aba.opener = null` e mostra a informação "aberta numa nova aba" em `resposta__informacao` (abaixo dos botões, fundo `--cor-aviso`, borda `--cor-azul`, ↗) e o botão "Marcar como respondida" aparece (`hidden = false`). Esse botão (RF-11) troca a informação pela mensagem de sucesso em `resposta__sucesso` (fundo `--cor-verde`, texto `--cor-verde-texto`, ✓); não grava nada nem desativa nada (RN-09). "Cancelar" esconde o botão de novo. Erros ficam em `resposta__situacao`, junto da caixa. O texto fica na caixa.
   - `montarAssuntoResposta`: "Re: " + assunto, sem repetir se já começar com "re:" (sem diferenciar maiúsculas); vazio → "Re:" (RN-08).
   - `montarEnderecoResposta`: monta `https://mail.google.com/mail/?view=cm&fs=1&to=…&su=…&body=…` com `encodeURIComponent` em cada valor e, se `contaResposta` estiver preenchido, `&authuser=…`.
+
+- Versão 3 · confirmação de entrega:
+  - `montarEntrega(m)`: faixa `.entrega` com modificador `--sem`, `--sim` ou `--nao`, inserida **antes** do cartão em `#conteudo`. O ícone vem de `ICONES_ENTREGA` (SVG fixo via `innerHTML`, `fill="currentColor"`); os textos vêm de `SITUACOES_ENTREGA` e entram como texto (`entrega__principal`, `entrega__detalhe`).
+  - `montarEnderecoGmail(partes)`: monta o endereço `view=cm` com `encodeURIComponent`; usado pela resposta e pelos links.
+  - `montarEnderecoCaixa(m)`: `contaResposta` ou, se vazio, o primeiro endereço do campo `para`.
+  - `montarAssuntoConfirmacao(m, 'Sim'|'Não')`, `montarLinkConfirmacao(m, resposta)` e `montarCorpoResposta(m, texto)`: aplicam a RN-12. Sem `id` ou sem endereço da caixa, o corpo sai sem a pergunta.
+  - O ícone de responder ganhou `botao__icone--responder` (sobe 2 px).
 
 ## Configuração
 - `assets/js/config.js` (lado da tela): só guarda `ORBITA_CONFIG.leitorUrl`, o endereço do leitor (vazio = dados de exemplo), e `ORBITA_CONFIG.contaResposta`, o endereço da conta Gmail que responde (vazio = conta padrão do navegador; versão 2). Fica fora do Git; o modelo versionado é `config.exemplo.js`.
@@ -99,7 +111,8 @@ Variáveis no `:root` de `assets/css/estilo.css`:
 | Tamanhos | `--fonte-tamanho-1` a `-6` |
 | Frase da capa | `--frase-tamanho`, `--entrelinha-frase`, `--frase-deslocamento` |
 | Espaços | `--espaco-1` a `-11` |
-| Ícones | `--icone-tamanho`, `--icone-voltar-tamanho`, `--icone-botao-tamanho` |
+| Ícones | `--icone-tamanho`, `--icone-voltar-tamanho` (28 px), `--icone-botao-tamanho` (20 px), `--icone-responder-ajuste` (−2 px), `--icone-entrega-tamanho` (32 px) (versão 3) |
+| Voltar | `--voltar-tamanho` (círculo de 56 px, versão 3) |
 | Caixa de texto | `--campo-altura-minima` (versão 2) |
 | Logo do topo | `--logo-topo-largura` |
 | Forma | `--raio`, `--raio-pequeno`, `--sombra-elevada`, `--sombra-pressionada` |
@@ -107,9 +120,9 @@ Variáveis no `:root` de `assets/css/estilo.css`:
 Classes BEM:
 | Tipo | Classes |
 |---|---|
-| Elementos simples | `logo-topo` / `logo-topo__imagem`, `voltar` / `voltar__icone`, `marca`, `logo` / `logo__imagem`, `frase`, `vazio`, `aviso` (`aviso__principal`, `aviso__detalhe`) |
-| Componentes | `botao` (`botao__icone`, `botao__texto`; estados `:active` e `:disabled`; variações `botao--largo` e `botao--secundario`, versão 2), `barra`, `atalho` (`atalho__cabecalho`, `atalho__icone`, `atalho__titulo`, `atalho__texto`), `cartao` |
-| Bloco da tela | `solicitacao` (`__rotulo`, `__titulo`, `__remetente`, `__avatar`, `__meta`, `__corpo`); `resposta` (`__formulario`, `__rotulo`, `__ajuda`, `__campo`, `__situacao`, `__acoes`, `__informacao`, `__sucesso`), versão 2 |
+| Elementos simples | `logo-topo` / `logo-topo__imagem`, `voltar` / `voltar__icone` (círculo, versão 3), `marca`, `logo` / `logo__imagem`, `frase`, `vazio`, `aviso` (`aviso__principal`, `aviso__detalhe`) |
+| Componentes | `botao` (`botao__icone`, `botao__icone--responder`, `botao__texto`; estados `:active` e `:disabled`; variações `botao--largo` e `botao--secundario`, versão 2), `barra`, `atalho` (`atalho__cabecalho`, `atalho__icone`, `atalho__titulo`, `atalho__texto`), `cartao` |
+| Bloco da tela | `solicitacao` (`__rotulo`, `__titulo`, `__remetente`, `__avatar`, `__meta`, `__corpo`); `resposta` (`__formulario`, `__rotulo`, `__ajuda`, `__campo`, `__situacao`, `__acoes`, `__informacao`, `__sucesso`), versão 2; `entrega` (`__icone`, `__texto`, `__principal`, `__detalhe`; `--sem`, `--sim`, `--nao`), versão 3 |
 | Layout | `pagina`, `pagina--capa` |
 | Capa e tela | `entrada.html` (capa), `solicitacao.html` (tela) |
 
@@ -131,6 +144,8 @@ Arquivo único, com as seções base, componentes e telas. Variáveis e classes:
 10. O logo e a seta de voltar levam de volta a `entrada.html` (RF-05).
 11. Versão 2: com e-mail na tela, `mostrarResposta` põe a seção em `#resposta`. "Responder via e-mail" confere a RN-07 e abre o Gmail em nova aba com `montarEnderecoResposta` (conta de `contaResposta`). O usuário confere e envia pelo Gmail; ao enviar, o Gmail fecha a aba sozinho e volta para a tela.
 12. Versão 2: "Marcar como respondida" troca a informação pela mensagem de sucesso, só na tela (RF-11, RN-09). O leitor (`Codigo.gs`) não muda.
+
+13. Versão 3: a resposta leva no fim a pergunta e os links Sim/Não (`montarCorpoResposta`). O solicitante clica, o Gmail dele abre a confirmação (`view=cm`) e ele envia à caixa de teste. Na busca seguinte, `lerConfirmacoes_` e `ligarConfirmacao_` preenchem `entrega` e `montarEntrega` mostra a faixa.
 
 ## Pendências técnicas do protótipo
 - `Codigo.gs` ainda usa `var` (ver "Convenção de código").

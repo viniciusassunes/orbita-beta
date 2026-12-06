@@ -44,9 +44,12 @@
   /* formas e sombras */
   /* ícones */
   --icone-tamanho: 28px;
-  --icone-voltar-tamanho: 32px;
-  --icone-botao-tamanho: 24px;
-  --botao-fonte-tamanho: 24px; /* texto do botão com altura próxima à do título do cartão */
+  --icone-voltar-tamanho: 28px;
+  --voltar-tamanho: 56px; /* círculo do botão de voltar */
+  --icone-entrega-tamanho: 32px;
+  --icone-botao-tamanho: 20px;
+  --icone-responder-ajuste: -2px; /* sobe o ícone de responder para alinhar ao texto */
+  --botao-fonte-tamanho: 20px; /* texto dos botões (ajuste visual da v3: era 24px) */
   --logo-topo-largura: 120px;
   --campo-altura-minima: 180px; /* caixa de texto da resposta */
 
@@ -67,7 +70,7 @@ a { color: var(--cor-azul); }
 .pagina--capa { max-width: 1040px; }
 
 .barra { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); margin-bottom: var(--espaco-6); }
-.voltar { display: inline-flex; color: var(--cor-azul); }
+.voltar { display: inline-flex; align-items: center; justify-content: center; width: var(--voltar-tamanho); height: var(--voltar-tamanho); border-radius: 50%; background: var(--cor-aviso); color: var(--cor-azul); }
 .voltar__icone { width: var(--icone-voltar-tamanho); height: var(--icone-voltar-tamanho); }
 
 .logo-topo { position: absolute; top: var(--espaco-7); left: var(--espaco-7); color: var(--cor-texto); }
@@ -75,6 +78,7 @@ a { color: var(--cor-azul); }
 
 .botao { padding: var(--espaco-7) var(--espaco-6); border: 0; border-radius: var(--raio); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-azul); font: 300 var(--botao-fonte-tamanho)/1 var(--fonte-marca); cursor: pointer; display: inline-flex; align-items: center; gap: var(--espaco-3); }
 .botao__icone { width: var(--icone-botao-tamanho); height: var(--icone-botao-tamanho); flex: 0 0 auto; }
+.botao__icone--responder { position: relative; top: var(--icone-responder-ajuste); }
 .botao:active { box-shadow: var(--sombra-pressionada); }
 .botao:disabled { color: var(--cor-texto-2); box-shadow: var(--sombra-pressionada); cursor: progress; }
 .botao--largo { width: 100%; justify-content: center; }
@@ -128,3 +132,11 @@ a { color: var(--cor-azul); }
 .resposta__sucesso { background: var(--cor-verde); color: var(--cor-verde-texto); }
 .resposta__sucesso::before { content: "✓ "; }
 .resposta__informacao:empty, .resposta__sucesso:empty { display: none; }
+
+/* entrega (versão 3: confirmação do solicitante, faixa acima do cartão) */
+.entrega { display: flex; align-items: center; gap: var(--espaco-5); margin: 0 0 var(--espaco-7); padding: var(--espaco-6) var(--espaco-7); border-radius: var(--raio-pequeno); background: var(--cor-aviso); }
+.entrega__icone { width: var(--icone-entrega-tamanho); height: var(--icone-entrega-tamanho); flex: 0 0 auto; color: var(--cor-azul); }
+.entrega__principal { margin: 0; font-size: var(--fonte-tamanho-4); font-weight: 700; }
+.entrega__detalhe { margin: var(--espaco-1) 0 0; font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); }
+.entrega--sim { background: var(--cor-verde); color: var(--cor-verde-texto); }
+.entrega--sim .entrega__icone { color: var(--cor-verde-texto); }

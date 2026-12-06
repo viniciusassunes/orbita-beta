@@ -1,4 +1,4 @@
-/* ÓRBITA · tela de Solicitação (o e-mail recebido) e resposta rústica (versão 2).
+/* ÓRBITA · tela de Solicitação (o e-mail recebido), resposta rústica (versão 2) e confirmação de entrega (versão 3).
    Lê o e-mail mais recente pelo leitor (Apps Script) ou, sem endereço em config.js, usa um exemplo fictício.
    A resposta não é enviada pelo Órbita: abre a tela de escrever do Gmail já preenchida, e a pessoa envia por lá.
    Nada é gravado. Todo texto de e-mail entra na página como TEXTO, nunca como HTML. */
@@ -6,6 +6,7 @@
 
 const EXEMPLO = {
   itens: [{
+    id: 'exemplo', entrega: null, entrega_em: null,
     assunto: 'Pedido de reunião de alinhamento — material de divulgação',
     de_nome: 'Solicitante Exemplo', de_email: 'solicitante@example.com',
     para: 'Equipe de atendimento <atendimento@example.com>',
@@ -50,7 +51,7 @@ function mostrarVazio() {
 }
 
 function mostrarSolicitacao(m) {
-  raiz.append(criarElemento('article', { class: 'cartao solicitacao' },
+  raiz.append(montarEntrega(m), criarElemento('article', { class: 'cartao solicitacao' },
     criarElemento('p', { class: 'solicitacao__rotulo' }, 'Solicitação'),
     criarElemento('h1', { class: 'solicitacao__titulo' }, m.assunto || '(sem assunto)'),
     criarElemento('div', { class: 'solicitacao__remetente' },
@@ -62,9 +63,68 @@ function mostrarSolicitacao(m) {
     criarElemento('div', { class: 'solicitacao__corpo' }, m.corpo)));
 }
 
+/* ---------- Confirmação de entrega (versão 3: RF-12 a RF-14, RN-10 a RN-12) ---------- */
+
+// Ícones da faixa de entrega: pessoa + sinal (relógio = aguardando, check = validada, x = contestada).
+// Desenho base: ícone "pessoa com relógio" enviado pelo dono do projeto; check e x seguem o mesmo traço.
+const ICONES_ENTREGA = {
+  sem: '<svg class="entrega__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="m9 10c-2.757 0-5-2.243-5-5s2.243-5 5-5 5 2.243 5 5-2.243 5-5 5zm0-9c-2.206 0-4 1.794-4 4s1.794 4 4 4 4-1.794 4-4-1.794-4-4-4z"></path><path d="m9.08 21h-8.58c-.276 0-.5-.224-.5-.5v-4c0-2.481 2.019-4.5 4.5-4.5h5.76c.276 0 .5.224.5.5s-.224.5-.5.5h-5.76c-1.93 0-3.5 1.57-3.5 3.5v3.5h8.08c.276 0 .5.224.5.5s-.224.5-.5.5z"></path><path d="m17.5 24c-3.584 0-6.5-2.916-6.5-6.5s2.916-6.5 6.5-6.5 6.5 2.916 6.5 6.5-2.916 6.5-6.5 6.5zm0-12c-3.032 0-5.5 2.468-5.5 5.5s2.468 5.5 5.5 5.5 5.5-2.468 5.5-5.5-2.468-5.5-5.5-5.5z"></path><path d="m19.5 20c-.128 0-.256-.049-.354-.146l-2-2c-.093-.094-.146-.221-.146-.354v-3c0-.276.224-.5.5-.5s.5.224.5.5v2.793l1.854 1.854c.195.195.195.512 0 .707-.098.097-.226.146-.354.146z"></path></svg>',
+  sim: '<svg class="entrega__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="m9 10c-2.757 0-5-2.243-5-5s2.243-5 5-5 5 2.243 5 5-2.243 5-5 5zm0-9c-2.206 0-4 1.794-4 4s1.794 4 4 4 4-1.794 4-4-1.794-4-4-4z"></path><path d="m9.08 21h-8.58c-.276 0-.5-.224-.5-.5v-4c0-2.481 2.019-4.5 4.5-4.5h5.76c.276 0 .5.224.5.5s-.224.5-.5.5h-5.76c-1.93 0-3.5 1.57-3.5 3.5v3.5h8.08c.276 0 .5.224.5.5s-.224.5-.5.5z"></path><path d="m17.5 24c-3.584 0-6.5-2.916-6.5-6.5s2.916-6.5 6.5-6.5 6.5 2.916 6.5 6.5-2.916 6.5-6.5 6.5zm0-12c-3.032 0-5.5 2.468-5.5 5.5s2.468 5.5 5.5 5.5 5.5-2.468 5.5-5.5-2.468-5.5-5.5-5.5z"></path><path d="M14.8 17.7l1.8 1.8 3.6-3.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+  nao: '<svg class="entrega__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="m9 10c-2.757 0-5-2.243-5-5s2.243-5 5-5 5 2.243 5 5-2.243 5-5 5zm0-9c-2.206 0-4 1.794-4 4s1.794 4 4 4 4-1.794 4-4-1.794-4-4-4z"></path><path d="m9.08 21h-8.58c-.276 0-.5-.224-.5-.5v-4c0-2.481 2.019-4.5 4.5-4.5h5.76c.276 0 .5.224.5.5s-.224.5-.5.5h-5.76c-1.93 0-3.5 1.57-3.5 3.5v3.5h8.08c.276 0 .5.224.5.5s-.224.5-.5.5z"></path><path d="m17.5 24c-3.584 0-6.5-2.916-6.5-6.5s2.916-6.5 6.5-6.5 6.5 2.916 6.5 6.5-2.916 6.5-6.5 6.5zm0-12c-3.032 0-5.5 2.468-5.5 5.5s2.468 5.5 5.5 5.5 5.5-2.468 5.5-5.5-2.468-5.5-5.5-5.5z"></path><path d="M15.5 15.5l4 4M19.5 15.5l-4 4" fill="none" stroke="currentColor" stroke-linecap="round"></path></svg>'
+};
+
+// RF-14: situação da entrega, dita pelo solicitante, numa faixa acima do cartão. Ícone + linha principal + linha pequena.
+const SITUACOES_ENTREGA = {
+  sim: { principal: 'Entrega validada pelo solicitante.', detalhe: (data) => 'Validada em ' + data + '.' },
+  nao: { principal: 'O solicitante contestou a entrega.', detalhe: (data) => 'Contestada em ' + data + '.' },
+  sem: { principal: 'Aguardando a confirmação do solicitante.', detalhe: () => 'Depois que a resposta é enviada, cabe ao solicitante validar ou contestar a entrega.' }
+};
+
+function montarEntrega(m) {
+  const chave = m.entrega === 'sim' || m.entrega === 'nao' ? m.entrega : 'sem';
+  const situacao = SITUACOES_ENTREGA[chave];
+  const faixa = criarElemento('div', { class: 'entrega entrega--' + chave });
+  faixa.innerHTML = ICONES_ENTREGA[chave];   // só o ícone fixo; o texto entra como texto
+  faixa.append(criarElemento('div', { class: 'entrega__texto' },
+    criarElemento('p', { class: 'entrega__principal' }, situacao.principal),
+    criarElemento('p', { class: 'entrega__detalhe' }, situacao.detalhe(m.entrega_em ? formatarData(m.entrega_em) : ''))));
+  return faixa;
+}
+
+// Endereço que recebe a confirmação: contaResposta (config.js); vazio = primeiro endereço do campo "Para" da solicitação.
+function montarEnderecoCaixa(m) {
+  const conta = ((window.ORBITA_CONFIG || {}).contaResposta || '').trim();
+  if (conta) return conta;
+  const achado = /[^\s<>,;"]+@[^\s<>,;"]+/.exec(m.para || '');
+  return achado ? achado[0] : '';
+}
+
+// RN-12: assunto exato da confirmação. Ex.: "Confirmação de entrega: Sim · Ref. 18c2f3a4b5d6e7f8 · Pedido de reunião"
+function montarAssuntoConfirmacao(m, resposta) {
+  return ('Confirmação de entrega: ' + resposta + ' · Ref. ' + m.id + ' · ' + (m.assunto || '')).trim();
+}
+
+// Link que abre, no e-mail do solicitante, uma mensagem já pronta para a caixa (RF-12).
+function montarLinkConfirmacao(m, resposta) {
+  const corpo = (resposta === 'Sim' ? 'Sim, a minha demanda foi entregue.' : 'Não, a minha demanda não foi entregue.') +
+    '\n\nEnvie este e-mail sem mudar o assunto.';
+  return montarEnderecoGmail([
+    ['view', 'cm'], ['fs', '1'],
+    ['to', montarEnderecoCaixa(m)], ['su', montarAssuntoConfirmacao(m, resposta)], ['body', corpo]
+  ]);
+}
+
+// RN-12: o texto da resposta ganha, no fim, a pergunta e os dois links. Sem código ou sem endereço da caixa, não ganha.
+function montarCorpoResposta(m, texto) {
+  if (!m.id || !montarEnderecoCaixa(m)) return texto;
+  return texto + '\n\n---\nSua demanda foi entregue?\n' +
+    'Sim: ' + montarLinkConfirmacao(m, 'Sim') + '\n' +
+    'Não: ' + montarLinkConfirmacao(m, 'Não');
+}
+
 /* ---------- Resposta rústica (versão 2: RF-09, RF-10, RN-07, RN-08) ---------- */
 
-const ICONE_RESPONDER = '<svg class="botao__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5"></path><path d="M4 12h10a6 6 0 0 1 6 6v1"></path></svg>';
+const ICONE_RESPONDER = '<svg class="botao__icone botao__icone--responder" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5"></path><path d="M4 12h10a6 6 0 0 1 6 6v1"></path></svg>';
 
 // RN-08: assunto da resposta = "Re: " + assunto original; não repete o "Re:" se já houver. Sem assunto = "Re:".
 function montarAssuntoResposta(assunto) {
@@ -73,15 +133,19 @@ function montarAssuntoResposta(assunto) {
 }
 
 // Endereço da tela de escrever do Gmail (view=cm), com cada valor codificado.
+const montarEnderecoGmail = (partes) =>
+  'https://mail.google.com/mail/?' + partes.map(([nome, valor]) => nome + '=' + encodeURIComponent(valor)).join('&');
+
 // contaResposta (config.js) escolhe a conta do Gmail que abre; vazio = conta padrão do navegador.
+// Versão 3: o corpo leva a pergunta de entrega com os links Sim e Não (RN-12).
 function montarEnderecoResposta(m, texto) {
   const conta = ((window.ORBITA_CONFIG || {}).contaResposta || '').trim();
   const partes = [
     ['view', 'cm'], ['fs', '1'],
-    ['to', m.de_email], ['su', montarAssuntoResposta(m.assunto)], ['body', texto]
+    ['to', m.de_email], ['su', montarAssuntoResposta(m.assunto)], ['body', montarCorpoResposta(m, texto)]
   ];
   if (conta) partes.push(['authuser', conta]);
-  return 'https://mail.google.com/mail/?' + partes.map(([nome, valor]) => nome + '=' + encodeURIComponent(valor)).join('&');
+  return montarEnderecoGmail(partes);
 }
 
 function mostrarResposta(m) {
@@ -101,7 +165,8 @@ function mostrarResposta(m) {
     criarElemento('label', { class: 'resposta__rotulo', for: 'resposta-texto' }, 'Resposta'),
     criarElemento('p', { class: 'resposta__ajuda', id: 'resposta-ajuda' },
       'Para: ' + m.de_email + ' · Assunto: ' + montarAssuntoResposta(m.assunto) +
-      '. Ao clicar em "Responder via e-mail", o seu e-mail abre numa nova aba com a resposta pronta. Confira e envie por lá.'),
+      '. Ao clicar em "Responder via e-mail", o seu e-mail abre numa nova aba com a resposta pronta. Confira e envie por lá.' +
+      ' No fim do e-mail vai a pergunta "Sua demanda foi entregue?", com os links Sim e Não para o solicitante responder.'),
     campo, situacao,
     criarElemento('div', { class: 'resposta__acoes' }, enviar, marcar, cancelar), informacao, sucesso);
   formulario.hidden = true;

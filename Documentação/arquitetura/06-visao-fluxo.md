@@ -31,4 +31,10 @@ Fonte: elaboração própria, 06/12/2026 (versão 2).
 16. O usuário clica em "Marcar como respondida": a tela mostra a mensagem de sucesso. Nada é gravado e dá para responder de novo (RF-11, RN-09).
 17. "Cancelar" fecha a caixa e apaga o texto. "Buscar solicitação" fecha a seção e descarta o texto.
 
+## Confirmação de entrega (versão 3)
+18. No passo 14, a resposta já sai com a pergunta "Sua demanda foi entregue?" e os links Sim e Não no fim (RF-12, RN-12).
+19. O solicitante clica em Sim ou Não: o serviço de e-mail dele abre a confirmação pronta para a caixa de solicitações, e ele envia.
+20. Na próxima busca (passo 9), o leitor exclui as confirmações da busca de solicitações (RN-10), lê as confirmações à parte e liga cada uma à sua solicitação pelo código e pelo remetente (RN-11, RF-13).
+21. A tela mostra, acima do cartão, a faixa de entrega: aguardando, validada ou contestada (RF-14).
+
 Caminho técnico no protótipo: `../prototipo/02-implementacao-tecnica.md`. Estado de prova: `../requisitos/07-verificacao-e-evidencias.md`.

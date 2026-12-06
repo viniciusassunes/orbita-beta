@@ -9,7 +9,7 @@
 |---|---|
 | Direção | Leitor → caixa. |
 | Operação | Somente leitura (RN-03). |
-| O que é lido | A primeira mensagem de cada conversa da caixa de entrada, com os campos de `09-dicionario-de-dados.md`. |
+| O que é lido | A primeira mensagem de cada conversa da caixa de entrada, com os campos de `09-dicionario-de-dados.md`. Versão 3: também as confirmações de entrega (todas as mensagens das conversas de confirmação), lidas à parte (RF-13). |
 | Limites | Quantidade máxima por busca e tamanho máximo do corpo, na configuração do ambiente (RF-01). |
 | Forma de acesso e autenticação | a definir. Sem insumo: a caixa institucional e o jeito de acessá-la serão definidos pela equipe de tecnologia (ADR-02). |
 | Limites da caixa institucional (volume, frequência de leitura) | a definir. Sem insumo: ainda não há caixa institucional. |
@@ -27,6 +27,8 @@ Funcionamento exigido de qualquer servidor de e-mail que hospede a caixa de soli
 | I-01.6 | Termo que não existe na caixa devolve lista vazia, sem erro. | exigência | RF-06 |
 | I-01.7 | Aceitar um limite de quantidade de conversas por leitura. Se o servidor cortar pela última atividade da conversa, uma conversa com mensagem original mais nova pode ficar de fora. | exigência (limite); a definir (critério de corte) | RF-01, R-09 |
 | I-01.8 | Ler sem alterar nada na caixa: não marcar como lida, não mover, não apagar. | exigência | RN-03 |
+| I-01.9 | Dar a cada mensagem um código único e estável, que não muda entre leituras. | exigência (versão 3) | RN-11 |
+| I-01.10 | Permitir excluir da busca as mensagens com um termo no assunto, e buscar só por termo no assunto. | exigência (versão 3) | RN-10, RF-13 |
 
 ## I-02 · Canal de entrega (leitor → tela)
 | Item | Definição |
@@ -60,5 +62,7 @@ Vem da versão 2. O comportamento do serviço usado no protótipo está em `../p
 | I-04.3 | Permitir escolher a conta que abre, quando o usuário tem mais de uma, e avisar quando a conta pedida não estiver disponível. | exigência (no protótipo: escolha atendida só com login na conta; sem login, abre outra conta sem avisar, T-14) | RF-10, R-11 |
 | I-04.4 | Tamanho máximo do corpo que chega preenchido. | a definir. No protótipo, medido no T-16: o limite é do endereço de abertura (entre ~7.200 e ~8.400 caracteres codificados); acima dele, não abre | R-12 |
 | I-04.5 | A resposta entrar na mesma conversa da solicitação. | a definir: no protótipo, a abertura preenchida cria um e-mail novo, fora da conversa (T-13); ver R-10 | R-10 |
+| I-04.6 | Transformar em link clicável um endereço escrito no corpo, para o solicitante conseguir clicar em Sim ou Não. | exigência (versão 3; atendida no protótipo, T-22) | RF-12 |
+| I-04.7 | Esconder o endereço do link atrás de uma palavra (ex.: botão "Sim"). | a definir: a abertura preenchida só aceita texto puro; os links aparecem longos (R-14). Resolver quando o Órbita enviar a resposta | RF-12, R-14 |
 
 Como cada interface foi feita no protótipo: `../prototipo/01-correspondencia.md`.

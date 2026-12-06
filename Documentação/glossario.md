@@ -15,12 +15,17 @@
 | Caixa de teste | Caixa de e-mail pessoal usada só para testes, nunca a de trabalho (ADR-03). |
 | Caixa de texto da resposta | Campo de várias linhas, abaixo da solicitação, onde o usuário escreve a resposta (RF-09). |
 | Canal de entrega | Caminho por onde a tela pede e recebe os e-mails do leitor (I-02). |
+| Código da solicitação | Código único da mensagem original, dado pela caixa. Vai no assunto da confirmação e liga a confirmação à solicitação (RN-11). |
+| Confirmação de entrega | E-mail do solicitante cujo assunto começa com "Confirmação de entrega:", com Sim ou Não. Nunca é solicitação (RN-10, RN-12). |
 | Configuração do ambiente | Valores que mudam de um ambiente para outro (endereço do leitor, palavras-chave, limites, conta que responde), fora do código (ADR-10). |
 | Conta que responde | Conta do serviço de e-mail em que a resposta abre (RF-10). Vazia = conta padrão do usuário no navegador. |
 | Critério de pronto | Lista de 7 itens que uma peça precisa cumprir para contar como pronta (ADR-11). |
 | Documentação de teste | A pasta `prototipo/`: como o protótipo foi feito e testado, com as ferramentas (ADR-14). |
 | Documentação neutra | Documentação oficial do Órbita: as pastas `requisitos/`, `design/`, `arquitetura/`, `operacao/` e `usuario/`. Descreve o funcionamento, vale para qualquer lugar e não cita ferramenta. Tem a marca Órbita; neutra não quer dizer sem marca (ADR-14). |
+| Entrega contestada | Situação em que o solicitante respondeu Não (RF-14). |
+| Entrega validada | Situação em que o solicitante respondeu Sim (RF-14). |
 | Entrada | Capa do sistema, com o atalho para a Solicitação. Não é tela do sistema (ADR-08). |
+| Faixa de entrega | Faixa acima do cartão que mostra a situação da entrega: aguardando, validada ou contestada (RF-14). |
 | Equidade | Meta de design: resultado equivalente para pessoas com diferentes capacidades, contextos e recursos, e não só acesso (ADR-12). |
 | Equipe de atendimento | Papel de quem recebe e atende as solicitações. É o usuário da tela. |
 | Erro (E01…) | Situação de falha catalogada em `requisitos/10-catalogo-de-erros.md`. |
@@ -32,6 +37,7 @@
 | Modo exemplo | Funcionamento da tela sem leitor configurado: ela mostra um e-mail fictício (RF-07). |
 | MVP | Versão mínima, feita para provar que a lógica funciona. |
 | Palavra-chave | Termo que precisa estar no assunto ou no corpo para o e-mail passar pelo leitor. |
+| Pergunta de entrega | "Sua demanda foi entregue?", com os links Sim e Não, no fim da resposta (RF-12). |
 | Pendente | Marca do que ainda falta fazer ou provar. |
 | Responder solicitação | Botão, abaixo do cartão da solicitação, que abre a caixa de texto da resposta (RF-09). |
 | Responder via e-mail | Botão que abre o serviço de e-mail do usuário em nova aba, com a resposta já preenchida. Não envia: quem envia é o usuário (RF-10). Antes se chamava "Enviar resposta". |
@@ -43,7 +49,7 @@
 | Serviço de e-mail do usuário | Programa ou site de e-mail em que o usuário escreve e envia os próprios e-mails (I-04). |
 | Solicitação | Pedido enviado por e-mail à equipe que atende as solicitações. Também é o nome da única tela do sistema, que o mostra. |
 | Teste de leitura | Teste do RF-08: apagar o e-mail na caixa e buscar de novo; ele precisa sumir da tela. |
-| Tratativa | Etapa em que uma pessoa avalia a solicitação e a responde. Na versão 2, de forma rústica; na versão 3, o remetente confirma o recebimento por e-mail; depois, com envio direto (ADR-17). |
+| Tratativa | Etapa em que uma pessoa avalia a solicitação e a responde. Na versão 2, de forma rústica; na versão 3, o solicitante confirma a entrega por e-mail (ADR-18); depois, com envio direto (ADR-17). |
 | UC | Caso de uso. |
 
 ## Termos do protótipo

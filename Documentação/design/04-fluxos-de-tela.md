@@ -10,7 +10,7 @@ O sistema tem uma tela só, a Solicitação. A Entrada é capa (ADR-08).
 | Peça | Tipo | Conteúdo |
 |---|---|---|
 | Entrada | capa | Logo e frase "A cada movimento, caminhos se encontram." lado a lado, e o atalho Solicitação (ícone de envelope e o texto "Solicitação recebida via e-mail."). |
-| Solicitação | tela | Logo da Órbita no canto superior esquerdo e seta de voltar (os dois levam à capa), botão "Buscar solicitação" com lupa, o cartão do e-mail e, abaixo dele, a seção de resposta (versão 2). |
+| Solicitação | tela | Logo da Órbita no canto superior esquerdo, sozinho. Na coluna de conteúdo: a barra com o botão redondo de voltar (à esquerda; logo e voltar levam à capa) e o botão "Buscar solicitação" com lupa (à direita); a faixa de entrega (versão 3); o cartão do e-mail; e, abaixo dele, a seção de resposta (versão 2). |
 
 ## Navegação
 Entrada → (atalho Solicitação) → Solicitação → (logo ou seta de voltar) → Entrada.
@@ -42,5 +42,13 @@ Só existe no estado "Com e-mail" da Solicitação.
 | Marcada como respondida | Aberta no e-mail + mensagem de sucesso no lugar da informação (fundo de sucesso, sinal ✓). Os botões continuam ativos: dá para responder de novo (RN-09). |
 | Aba bloqueada | Aberta + aviso do E06; o texto continua na caixa. |
 
+## Estados da faixa de entrega (versão 3)
+Só existe no estado "Com e-mail" da Solicitação. Fica fora do cartão, acima dele, com a largura do cartão [U] 06/12/2026: o cartão mostra só o e-mail que chegou; a faixa mostra o resultado da resposta.
+
+| Estado | O que aparece |
+|---|---|
+| Aguardando | Fundo de aviso, ícone pessoa + relógio na cor de destaque, frase principal e linha pequena. |
+| Validada | Fundo de sucesso, ícone pessoa + ✓, frase principal e linha pequena com data e hora. |
+| Contestada | Fundo de aviso, ícone pessoa + ✕ na cor de destaque, frase principal e linha pequena com data e hora. |
 
 Textos exatos de cada estado: `07-conteudo-e-mensagens.md`.

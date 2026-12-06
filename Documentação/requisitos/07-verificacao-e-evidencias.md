@@ -41,6 +41,11 @@ Como cada teste foi feito no protótipo, com as ferramentas: `../prototipo/03-te
 | E03 · texto novo (duas linhas) | lista de palavras-chave vazia, com o texto aprovado em 06/12/2026 | T-20 | pendente (versão 2) |
 | Ponta a ponta (UC-01 + UC-02) | um solicitante envia, a tela mostra, a equipe responde e a resposta chega ao solicitante | T-19 | **comprovado (06/12/2026, versão 2): espinha dorsal de ponta a ponta** |
 | RF-11, RN-09 | marcar como respondida depois de abrir o e-mail; responder de novo | T-21 | pendente (versão 2) |
+| RF-12, RN-12 | responder pela tela e conferir a pergunta e os links no e-mail recebido; clicar em Sim e conferir a confirmação pronta | T-22 passos 4 a 6 | comprovado (06/12/2026, versão 3) |
+| RF-13, RN-10, RN-11 | buscar depois da confirmação: a solicitação continua na tela e liga à confirmação | T-22 passo 7 | pendente (versão 3) |
+| RF-14 · aguardando | buscar sem confirmação | T-22 passo 3 | comprovado (06/12/2026, versão 3) |
+| RF-14 · validada e contestada | buscar depois do Sim; depois do Não | T-22 passo 7; T-23 | pendente (versão 3) |
+| RN-11 · casos de recusa | assunto alterado; outro remetente; Sim e depois Não | T-24 | pendente (versão 3) |
 | E06 | enviar com novas abas bloqueadas no navegador | T-17 | não disparou (06/12/2026): o navegador do teste abre a aba por clique mesmo com pop-ups bloqueados; o E06 fica como proteção |
 | RNF-02, RNF-04, RNF-06, RNF-08, RNF-15 | inspeção | — | pendente |
 | RNF-09 | RNF-10 a RNF-14 atendidos | — | pendente |

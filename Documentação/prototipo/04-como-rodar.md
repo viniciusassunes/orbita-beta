@@ -19,7 +19,7 @@ O código está no repositório `viniciusassunes/orbita-beta` no GitHub (públic
 6. Clique em Implantar → Nova implantação → tipo **App da web**, com "Executar como: eu" e "Quem pode acessar: qualquer pessoa".
 7. Copie o endereço que termina em `/exec`.
 
-Ao mudar o código: Implantar → Gerenciar implantações → editar → **Nova versão**. O endereço continua o mesmo.
+Ao mudar o código: Implantar → Gerenciar implantações → editar → **Nova versão**, e preencha sempre o campo **Descrição** com a versão e o que mudou (ex.: "v3 · confirmação de entrega (Sim/Não)") [U] 06/12/2026. O endereço continua o mesmo.
 Ao mudar só as palavras-chave: edite a propriedade e salve. Vale na próxima busca, sem nova versão.
 
 ## 2 · Apontar a tela para o leitor
@@ -36,9 +36,10 @@ Nunca suba o `config.js` para o GitHub: o repositório é público e o link devo
 2. Clique no atalho Solicitação. Deve aparecer o e-mail de teste mais recente com palavra-chave.
 3. Para buscar de novo sem recarregar a página, clique em "Buscar solicitação".
 4. Para responder: "Responder solicitação" → escreva → "Responder via e-mail". O Gmail abre em nova aba, preenchido; confira a conta (canto de cima) e envie por lá. Depois, "Marcar como respondida".
-5. Para voltar à capa, clique no logo ou na seta de voltar.
+5. Versão 3: na conta do solicitante, abra a resposta e clique em "Sim" ou "Não"; o Gmail abre a confirmação pronta; envie sem mudar o assunto. Na tela, "Buscar solicitação" mostra a faixa de entrega.
+6. Para voltar à capa, clique no logo ou na seta de voltar.
 
 ## 4 · Depois da apresentação
 Desative a implantação (ver R-01 em `../arquitetura/09-questoes-em-aberto-e-riscos.md`).
 
-Estado: passo a passo usado nos testes de 05/12/2026 (RF-04 comprovado) e de 06/12/2026 (versão 2, ponta a ponta no T-19).
+Estado: passo a passo usado nos testes de 05/12/2026 (RF-04 comprovado) e de 06/12/2026 (versão 2, ponta a ponta no T-19; versão 3, T-22).

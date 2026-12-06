@@ -52,4 +52,17 @@ Regra dos avisos [U] 06/12/2026: todo aviso diz ao usuário o que aconteceu, em 
 | Aba bloqueada (E06) | "Não foi possível abrir o e-mail. Permita novas abas neste navegador e tente de novo." [IA] |
 | Seção · nome acessível | "Responder solicitação" |
 
+## Entrega (versão 3)
+| Lugar | Texto |
+|---|---|
+| Faixa · aguardando | Principal: "Aguardando a confirmação do solicitante." Linha pequena: "Depois que a resposta é enviada, cabe ao solicitante validar ou contestar a entrega." [IA>U] 06/12/2026 |
+| Faixa · validada | Principal: "Entrega validada pelo solicitante." Linha pequena: "Validada em [data e hora]." [U] 06/12/2026 |
+| Faixa · contestada | Principal: "O solicitante contestou a entrega." Linha pequena: "Contestada em [data e hora]." [U] 06/12/2026 |
+| Aviso de para e assunto · acréscimo | " No fim do e-mail vai a pergunta "Sua demanda foi entregue?", com os links Sim e Não para o solicitante responder." [IA] |
+| Fim da resposta (vai no e-mail) | "---", "Sua demanda foi entregue?", "Sim: [link]", "Não: [link]" (RN-12) |
+| Confirmação · corpo Sim | "Sim, a minha demanda foi entregue." + "Envie este e-mail sem mudar o assunto" (RN-12) |
+| Confirmação · corpo Não | "Não, a minha demanda não foi entregue." + "Envie este e-mail sem mudar o assunto" (RN-12) |
+
+Por que "aguardando" não diz "resposta enviada": o Órbita ainda não sabe se a resposta saiu (nada é gravado; R-13). Quando o leitor enxergar a resposta da caixa na conversa, a frase pode virar "Resposta enviada. Aguardando a confirmação do solicitante." (backlog).
+
 Mensagens planejadas para cada erro: `../requisitos/10-catalogo-de-erros.md`.

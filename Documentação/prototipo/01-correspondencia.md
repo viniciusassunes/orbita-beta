@@ -17,6 +17,9 @@ A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`, `../
 | Configuração do ambiente | `Protótipo/assets/js/config.js` (`leitorUrl` e `contaResposta`), fora do Git; modelo em `config.exemplo.js`. | a definir |
 | Serviço de e-mail do usuário (I-04) | Gmail na web: tela de escrever aberta por endereço (`https://mail.google.com/mail/?view=cm&fs=1&to=…&su=…&body=…`), com cada valor codificado (`encodeURIComponent`). Versão 2. | a definir (envio direto numa versão posterior à 3) |
 | Conta que responde | `contaResposta` no `config.js`: endereço da caixa de teste, enviado como `authuser=` no endereço do Gmail. Vazio = conta padrão do navegador. | configuração do ambiente |
+| Pergunta de entrega e confirmação (versão 3) | Links Sim e Não no fim do corpo da resposta: cada um é outro endereço `view=cm` do Gmail, para a caixa de teste, com o assunto e o corpo da RN-12 codificados. A resposta inteira é codificada de novo dentro do endereço da resposta. | a definir (resposta com botões, enviada pelo Órbita) |
+| Código da solicitação (versão 3) | `getId()` da primeira mensagem da conversa no Gmail (16 caracteres hexadecimais, ex.: `1a2493067081b7f3`). | a definir |
+| Endereço da caixa para a confirmação | `contaResposta` do `config.js`; vazio = primeiro endereço do campo `para` da solicitação. | configuração do ambiente |
 | Lista de palavras-chave | Propriedade do script `PALAVRAS_CHAVE` no projeto do Apps Script (Configurações do projeto → Propriedades do script), valores separados por `;`. Fica no leitor, fora do código e fora da URL. [IA>U] 05/12/2026 | configuração do ambiente |
 | Fonte da marca | Monument Extended Light (`assets/fonts/monument-extended-light.ttf`), fonte comercial, fora do Git. | a definir |
 | Repositório de código | GitHub, `viniciusassunes/orbita-beta` (público), ramo `main`. | a definir |
@@ -31,7 +34,9 @@ A documentação neutra (`../requisitos/`, `../design/`, `../arquitetura/`, `../
 | Critério de ordem (versão 1) | `getDate()` da primeira mensagem da conversa, decrescente, feito no leitor (RN-04). | a definir |
 | Tamanho máximo do corpo | 6000 caracteres (`CORPO_MAX`). | a definir |
 | Tempo máximo de espera pelo leitor | 20 s (`app.js`); aviso: "O leitor não respondeu em 20 segundos." | a definir |
-| Tamanho máximo da resposta | sem limite na tela [U]. Limite do endereço do Gmail medido no T-16: entre ~7.200 e ~8.400 caracteres codificados (~3.750 caracteres de texto com acentos abre; ~4.375 dá erro 400) (R-12). | a definir |
+| Busca de solicitações (versão 3) | a busca da versão 1 + ` -subject:"confirmacao de entrega"`; e `ehConfirmacao_` descarta no código o que escapar (RN-10). | a definir |
+| Busca de confirmações (versão 3) | `in:inbox subject:"confirmacao de entrega"`, até 50 conversas (`LIMITE_CONFIRMACOES`), todas as mensagens de cada conversa. | a definir |
+| Tamanho máximo da resposta | sem limite na tela [U]. Limite do endereço do Gmail medido no T-16: entre ~7.200 e ~8.400 caracteres codificados (~3.750 caracteres de texto com acentos abre; ~4.375 dá erro 400) (R-12). Na versão 3, a pergunta de entrega ocupa cerca de 1.000 caracteres a mais (resposta com assunto curto, T-22): o texto possível diminui (R-14). | a definir |
 
 ## Por que a lista fica no leitor, e não no `config.js`
 Se a tela mandasse as palavras-chave na chamada, elas iriam em claro na URL e quem tivesse o link poderia pedir qualquer palavra (até uma letra só) e receber a caixa inteira, quebrando a RN-05. Nas Propriedades do script, só quem edita o leitor muda a lista.
@@ -42,6 +47,8 @@ Se a tela mandasse as palavras-chave na chamada, elas iriam em claro na URL e qu
 | Local | Mac do dono do projeto; capa e tela abertas por duplo clique, com `leitorUrl` vazio. |
 | Teste | Gmail pessoal de teste + leitor publicado como app da web, com a propriedade `PALAVRAS_CHAVE`; `leitorUrl` com o link do leitor de teste. |
 | Real | não existe. |
+
+Solicitante de teste: outra conta Gmail pessoal, aberta numa janela própria do navegador (uma janela por conta) [U] 06/12/2026.
 
 ## Restrições do protótipo
 Saíram dos requisitos neutros (ADR-14). Valem só aqui.

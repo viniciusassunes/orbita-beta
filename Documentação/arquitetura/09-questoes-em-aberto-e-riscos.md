@@ -42,6 +42,19 @@ O texto vai preenchido no endereço de abertura do serviço de e-mail, que tem t
 Nada é gravado: depois de responder, a mesma solicitação continua na tela. Fora do escopo da versão 2. "Marcar como respondida" (RF-11) dá retorno visual, mas não grava (RN-09).
 - **Mitigação:** registrar e listar as solicitações, numa etapa própria (o registro também vai servir a outras partes do sistema) [U] 06/12/2026.
 
+### R-14 · Links de confirmação longos e crus
+A abertura preenchida do serviço de e-mail só aceita texto puro: os links Sim e Não aparecem inteiros, longos, no e-mail do solicitante. Também ocupam parte do tamanho máximo do endereço de abertura (R-12), o que reduz o texto possível da resposta.
+- **Confirmado (06/12/2026, T-22):** funciona, mas é feio. O ponto final depois do link fica fora dele.
+- **Mitigação:** aceito na versão 3 [U] 06/12/2026. Solução de fato: resposta enviada pelo Órbita, com botões (versão posterior, ADR-17, ADR-18).
+
+### R-15 · Assunto alterado ou confirmação de outra conta
+Se o solicitante mudar o assunto da confirmação, ou enviar de outra conta, a confirmação não liga a nada (RN-11) e a faixa continua "aguardando", sem aviso.
+- **Mitigação:** o corpo da confirmação pede "Envie este e-mail sem mudar o assunto". Teste dos casos de recusa: T-24 (pendente).
+
+### R-16 · A confirmação depende do serviço de e-mail do solicitante
+O link abre a escrita de e-mail de um serviço específico. Solicitante que usa outro serviço pode não conseguir abrir a confirmação pronta.
+- **Mitigação:** pendente. No protótipo, o solicitante usa o mesmo serviço da caixa (`../prototipo/01-correspondencia.md`). No ambiente real: a definir; resolve-se com a resposta enviada pelo Órbita (ADR-18).
+
 ## Fechados
 
 ### R-06 · E-mail com palavra-chave fora da leitura

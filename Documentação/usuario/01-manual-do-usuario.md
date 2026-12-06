@@ -29,8 +29,18 @@ Desistiu na nova aba? Descarte o rascunho lá: o seu e-mail pode guardar a respo
 
 Desistiu antes? Clique em **Cancelar**: a caixa fecha e o texto é apagado. Clicar em **Buscar solicitação** também fecha a caixa e apaga o texto.
 
+## Saber se a demanda foi entregue
+A resposta que você envia leva, no fim, a pergunta "Sua demanda foi entregue?" com dois links, **Sim** e **Não**. O solicitante clica em um deles e envia o e-mail que abre.
+
+Para ver a resposta dele, clique em **Buscar solicitação**. A faixa acima do cartão mostra:
+| Faixa | O que quer dizer |
+|---|---|
+| "Aguardando a confirmação do solicitante." | O solicitante ainda não respondeu à pergunta. |
+| "Entrega validada pelo solicitante." | Ele clicou em Sim. A data aparece embaixo. |
+| "O solicitante contestou a entrega." | Ele clicou em Não. A data aparece embaixo. |
+
 ## Voltar para a capa
-Clique no logo, no canto de cima, ou na seta de voltar.
+Clique no logo, no canto de cima, ou no botão redondo com a seta de voltar.
 
 ## Mensagens que podem aparecer
 | Mensagem | O que quer dizer | O que fazer |

@@ -5,6 +5,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 ## 📍 Onde estamos (06/12/2026)
 - Sistema mínimo, para provar que a lógica funciona (MVP): **1 tela** (Solicitação, que mostra o e-mail recebido), aberta a partir de uma capa (Entrada), e um **leitor** em Google Apps Script que lê a caixa de entrada e só devolve e-mails com palavra-chave. Só lê e mostra. A tela tem o botão **"Buscar solicitação"**, que lê a caixa de novo sem recarregar (RF-08).
 - **Versão 2 (fechada):** resposta rústica (tratativa). Abaixo do cartão, "Responder solicitação" abre uma caixa de texto; "Responder via e-mail" abre o Gmail da caixa de teste já preenchido, e a pessoa envia por lá; "Marcar como respondida" dá o retorno visual, sem gravar (RF-09 a RF-11, RN-07 a RN-09, ADR-17). O leitor não mudou. **Espinha dorsal comprovada de ponta a ponta (T-19):** chega, é lida, é respondida e a resposta chega ao solicitante.
+- **Versão 3 (em construção):** confirmação de entrega. A resposta leva no fim "Sua demanda foi entregue?" com os links Sim e Não; o solicitante clica e envia a confirmação pronta; o leitor (ainda somente leitura) separa as confirmações e liga cada uma à solicitação pelo código e pelo remetente; a tela mostra a faixa de entrega acima do cartão (RF-12 a RF-14, RN-10 a RN-12, ADR-18). Leitor v3 publicado em 06/12/2026 (descrição "v3 · confirmação de entrega (Sim/Não)"). Ajuste visual pelo mockup do dono do projeto aplicado.
 - **Diário de bordo:** `diario-de-bordo.html`, na raiz, conta a história versão por versão; o estado oficial continua aqui.
 - Repositório: `viniciusassunes/orbita-beta` no GitHub (público). O que fica fora do Git: ver `prototipo/04-como-rodar.md`, passo 0.
 - Mapa da documentação: ver `arquitetura/01-identificacao-e-visao-geral.md`. Pastas e arquivos do protótipo: `prototipo/02-implementacao-tecnica.md`.
@@ -15,12 +16,14 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - ✅ **Versão 0 fechada** (05/12/2026, commit 4e84214). Provas em `prototipo/03-testes-realizados.md`.
 - ✅ **Versão 1 fechada** (05/12/2026, commit 62ecc0b): busca só com palavra-chave (fecha R-06), ordem cronológica pela RN-04 (fecha R-07), `temPalavra_`, aviso de vazio "Nenhuma solicitação encontrada.". T-07, T-08, T-09 e T-10 em `prototipo/03-testes-realizados.md`.
 - ✅ **Versão 2 fechada** (06/12/2026, commit 017880a): resposta rústica, T-11 a T-19 em `prototipo/03-testes-realizados.md` (10 descobertas do Gmail).
-1. Planejar a **versão 3**: o remetente confirma o recebimento por e-mail ("Sua demanda foi entregue? sim/não") [U] 06/12/2026.
-2. Pendências da v2 que não bloquearam o fechamento: T-20 (texto novo do E03), T-21 (marcar como respondida), passo 2 do T-18. Figuras 1 a 6 e P1 a P4 atualizadas com a resposta em 06/12/2026 (revisão da v2).
+- 🔧 **Versão 3 em construção** (06/12/2026): T-22 passos 1 a 6 passaram (a confirmação Sim foi e voltou pelo e-mail). Código e documentação no Mac; ainda não no GitHub.
+1. **Começar por aqui:** T-22 passo 7. Na Solicitação, clicar em "Buscar solicitação". Esperado: continua "Reunião F · ponta a ponta" (a confirmação não vira solicitação) e a faixa fica verde, "Entrega validada pelo solicitante.". Depois, T-23 (Não) e T-24 (casos de recusa). Passos em `prototipo/03-testes-realizados.md`.
+2. Fechar a versão 3: prompts do Gemini para as figuras 2, 4, 5 e P2, P3 (faixa e confirmação), Diário "fechada" e GitHub.
+3. Pendências da v2 que não bloquearam o fechamento: T-20 (texto novo do E03), T-21 (marcar como respondida), passo 2 do T-18. Revisão da v2 com as figuras 1 a 6 e P1 a P4 atualizadas: 06/12/2026, commit 4c4498b.
 
 ## 📋 Backlog (aprovado, ainda não aplicado)
-1. **Versão 3:** confirmação do remetente por e-mail (sim/não), ainda na linha rústica (ADR-17, atualização de 06/12/2026).
-2. **Envio e confirmação direto pelo Órbita:** meta final; versão posterior à 3 (ADR-17).
+1. **Envio e confirmação direto pelo Órbita:** meta final; versão posterior à 3 (ADR-17). Inclui a resposta com botões Sim e Não no lugar dos links longos (R-14) [U] 06/12/2026.
+2. **"Resposta enviada" na faixa:** quando o leitor enxergar a resposta da caixa dentro da conversa, a faixa "aguardando" pode dizer "Resposta enviada. Aguardando a confirmação do solicitante." [IA], anotado 06/12/2026.
 3. **Registro:** etapa própria; vai servir à resposta e a outras partes do sistema (R-13) [U].
 4. **Listar as solicitações:** depois do registro.
 5. **Catálogo de erros:** já documentado em `requisitos/10-catalogo-de-erros.md`; E03 e E05 no código, E06 como proteção; faltam E01, E02 e E04 (versão a definir).
