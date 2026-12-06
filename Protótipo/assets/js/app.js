@@ -81,6 +81,8 @@ const ICONES_ENTREGA = {
 const SITUACOES_ENTREGA = {
   sim: { principal: 'Entrega validada pelo solicitante.', detalhe: (data) => 'Validada em ' + data + '.' },
   nao: { principal: 'O solicitante contestou a entrega.', detalhe: (data) => 'Contestada em ' + data + '.' },
+  // Antes de a equipe responder [U] 06/12/2026: só a chegada, com data e hora da solicitação.
+  recebida: { principal: 'Última solicitação recebida.', detalhe: (data, m) => 'Recebida em ' + formatarData(m.data) + '.' },
   sem: { principal: 'Aguardando a confirmação do solicitante.', detalhe: () => 'Depois que a resposta é enviada, cabe ao solicitante validar ou contestar a entrega.' },
   // Versão 4 (RF-18): encerrada vale acima de tudo. Mesmo verde da entrega validada: as duas são sucesso.
   encerrada: { principal: 'Demanda encerrada.', detalhe: (data, m) => m.encerrada_por === 'equipe'
@@ -91,11 +93,13 @@ const SITUACOES_ENTREGA = {
 const estaEncerrada = (m) => m.estado === 'encerrada';
 
 function montarEntrega(m) {
-  const chave = estaEncerrada(m) ? 'encerrada' : (m.entrega === 'sim' || m.entrega === 'nao' ? m.entrega : 'sem');
+  const chave = estaEncerrada(m) ? 'encerrada'
+    : (m.entrega === 'sim' || m.entrega === 'nao') ? m.entrega
+    : m.resposta_enviada_em ? 'sem' : 'recebida';
   const situacao = SITUACOES_ENTREGA[chave];
   const quando = estaEncerrada(m) ? m.encerrada_em : m.entrega_em;
   const faixa = criarElemento('div', { class: 'entrega entrega--' + chave });
-  faixa.innerHTML = ICONES_ENTREGA[chave === 'encerrada' ? 'sim' : chave];   // só o ícone fixo; o texto entra como texto
+  faixa.innerHTML = ICONES_ENTREGA[chave === 'encerrada' ? 'sim' : chave === 'recebida' ? 'sem' : chave];   // só o ícone fixo; o texto entra como texto
   faixa.append(criarElemento('div', { class: 'entrega__texto' },
     criarElemento('p', { class: 'entrega__principal' }, situacao.principal),
     criarElemento('p', { class: 'entrega__detalhe' }, situacao.detalhe(quando ? formatarData(quando) : '', m))));

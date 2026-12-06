@@ -190,6 +190,25 @@ function lerRespostasEscritas_() {
   return lista;
 }
 
+// v4: a equipe já respondeu? A resposta da equipe leva "Código da demanda: <código>" (RN-13) e fica nos Enviados.
+// O e-mail de encerramento também leva essa linha, mas começa com "Demanda encerrada." e não conta como resposta.
+// Devolve { código: data da primeira resposta }.
+function lerRespostasEnviadas_() {
+  var caixa = enderecoCaixa_();
+  var mapa = {};
+  GmailApp.search('in:sent ("código da demanda" OR "codigo da demanda")', 0, LIMITE_RESPOSTAS).forEach(function (t) {
+    t.getMessages().forEach(function (m) {
+      if (enderecoDe_(m.getFrom()) !== caixa) return;
+      var corpo = m.getPlainBody() || '';
+      if (primeiraLinha_(corpo) === MARCA_ENCERRAMENTO) return;
+      var c = /codigo da demanda:\s*([0-9a-z]+)/.exec(normalizar_(corpo));
+      if (!c) return;
+      if (!mapa[c[1]] || m.getDate().getTime() < mapa[c[1]].getTime()) mapa[c[1]] = m.getDate();
+    });
+  });
+  return mapa;
+}
+
 // RN-11 (v3) + RN-14 (v4): só valem as confirmações com o mesmo código e o mesmo remetente da solicitação.
 // O primeiro Sim encerra: depois dele, nada mais conta, e a entrega fica "sim".
 // Sem Sim: vale a confirmação mais recente (só pode ser Não).
@@ -292,6 +311,11 @@ function lerCaixa_(palavras) {
   // sem depender da ordem do Gmail. Empate na mesma data/hora: mantém a ordem da busca.
   itens.sort(function (a, b) { return new Date(b.data).getTime() - new Date(a.data).getTime(); });
   var confirmacoes = lerConfirmacoes_().concat(lerRespostasEscritas_());
-  itens.forEach(function (item) { ligarConfirmacao_(item, confirmacoes); });
+  var enviadas = lerRespostasEnviadas_();
+  itens.forEach(function (item) {
+    ligarConfirmacao_(item, confirmacoes);
+    var r = enviadas[item.id.toLowerCase()];
+    item.resposta_enviada_em = r ? r.toISOString() : null;   // interno e temporário: só decide a faixa
+  });
   return { gerado_em: new Date().toISOString(), itens: itens };
 }
