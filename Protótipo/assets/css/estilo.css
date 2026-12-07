@@ -115,7 +115,7 @@ a { color: var(--cor-azul); }
 .solicitacao__avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--cor-verde); color: var(--cor-verde-texto); display: grid; place-items: center; font-weight: 700; font-size: var(--fonte-tamanho-2); }
 .solicitacao__meta { font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); }
 /* vínculos com outros ambientes (versão 5): etiqueta em neomorfismo, uma por ambiente */
-.solicitacao__vinculos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-top: var(--espaco-3); }
+.solicitacao__vinculos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-bottom: var(--espaco-3); } /* v5 [U]: no topo do cartão */
 .vinculo { display: inline-flex; align-items: center; padding: var(--espaco-1) var(--espaco-3); border-radius: var(--raio-pequeno); background: var(--cor-fundo); box-shadow: var(--sombra-pressionada); font-size: var(--fonte-tamanho-2); font-weight: 600; color: var(--cor-azul); }
 .vinculo--pendente { font-weight: 400; color: var(--cor-texto-2); }
 .solicitacao__corpo { white-space: pre-wrap; margin: var(--espaco-4) 0 0; overflow-wrap: anywhere; }

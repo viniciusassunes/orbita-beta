@@ -56,6 +56,7 @@ function mostrarVazio() {
 
 function mostrarSolicitacao(m) {
   raiz.append(montarEntrega(m), criarElemento('article', { class: 'cartao solicitacao' },
+    montarVinculos(m),   // v5 [U]: número da CAU no topo do cartão, antes do rótulo
     criarElemento('p', { class: 'solicitacao__rotulo' }, 'Solicitação'),
     criarElemento('h1', { class: 'solicitacao__titulo' }, m.assunto || '(sem assunto)'),
     criarElemento('div', { class: 'solicitacao__remetente' },
@@ -64,7 +65,6 @@ function mostrarSolicitacao(m) {
         criarElemento('strong', {}, m.de_nome || m.de_email),
         criarElemento('div', { class: 'solicitacao__meta' }, m.de_email + ' · ' + formatarData(m.data)))),
     criarElemento('div', { class: 'solicitacao__meta' }, 'Para: ' + m.para),
-    montarVinculos(m),
     criarElemento('div', { class: 'solicitacao__corpo' }, m.corpo)));
 }
 
