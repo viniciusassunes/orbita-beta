@@ -46,7 +46,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - A CAU chega depois do pedido: a tecnologia faz a triagem e manda à caixa do departamento um e-mail com o mesmo texto do pedido e o número da CAU. A demanda entra sem número; o sistema captura o número quando a CAU chega.
 - Ordem da regra [U]: 1) o e-mail tem a palavra CAU; 2) traz o número; 3) o texto é comparado com as solicitações para achar a correspondente.
 - Identificação automática, sem botão [U]. A tela mostra o número da solicitação exibida; os casos com várias solicitações se provam pela função de diagnóstico do leitor.
-- Formato suposto para o teste [U] 23:36: a chave `CAU-<número>` no assunto (CAU, traço e o número, sem espaço). O formato real fica a definir no ambiente real.
+- Formato suposto para o teste [U] 23:36: a chave `CAU<número>` no assunto (CAU colado ao número, sem traço nem espaço; ex.: CAU12345) [U] 00:45, substitui CAU-12345. O formato real fica a definir no ambiente real.
 - CAU sem número [U] 23:41 (substitui a decisão de 23:40, "sem aviso"): a demanda é atendida normalmente e a tela mostra "CAU: registro não identificado". O sistema avisa o solicitante por e-mail, com cópia para a caixa, para ele abrir uma nova CAU com o mesmo conteúdo: quem aciona o outro departamento é o solicitante, que controla as solicitações. O aviso é o registro de que veio CAU sem número e não é enviado duas vezes. Fica fora da v5: construir depois, junto com o critério de origem da CAU (é ele que permite reconhecer uma CAU sem número).
 - Objetivo da v5 [U]: provar que o sistema capta uma CAU com número e a liga à solicitação. Nada além.
 

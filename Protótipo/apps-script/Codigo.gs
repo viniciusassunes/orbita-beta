@@ -10,7 +10,7 @@
  * para a caixa. Esse e-mail é o registro: o leitor o reconhece pela primeira linha "Demanda encerrada.".
  * Roda sozinho pela função processarEncerramentos (acionador de tempo). Não apaga, não move e não marca como lido.
  * Versão 5: liga a solicitação ao número da CAU (sistema de atendimento da tecnologia). A CAU chega depois, como
- * e-mail com a chave "CAU-<número>" no assunto e o mesmo texto do pedido. Ela nunca é solicitação (RN-19); o leitor a liga
+ * e-mail com a chave "CAU<número>" no assunto e o mesmo texto do pedido. Ela nunca é solicitação (RN-19); o leitor a liga
  * à solicitação cujo texto está contido no texto da CAU (RN-20). Só leitura: nada muda na caixa.
  */
 var LIMITE = 20;       // quantidade máxima de conversas por busca (RF-01)
@@ -81,6 +81,14 @@ function testarRespostasEscritas() {
 function testarCaus() {
   var palavras = lerPalavrasChave_();
   if (!palavras.length) { Logger.log('Sem palavra-chave (E03).'); return; }
+  Logger.log('Leitor v5 · chave CAU12345 (diagnóstico das 10 conversas mais recentes da caixa de entrada):');
+  var caixa = enderecoCaixa_();
+  GmailApp.search('in:inbox', 0, 10).forEach(function (t) {
+    t.getMessages().forEach(function (m) {
+      Logger.log(JSON.stringify({ assunto: m.getSubject(), de: enderecoDe_(m.getFrom()), da_caixa: enderecoDe_(m.getFrom()) === caixa,
+        cau: numeroCau_(m.getSubject() || '') }));
+    });
+  });
   var r = lerCaixa_(palavras);
   Logger.log('CAUs lidas: ' + r.caus.length);
   r.caus.forEach(function (c) {
@@ -156,11 +164,12 @@ function ehConfirmacao_(assunto) {
   return normalizar_(assunto).trim().indexOf(normalizar_(PREFIXO_CONFIRMACAO)) === 0;
 }
 
-// v5 (RN-19): e-mail de CAU = assunto com a chave "CAU-<número>": CAU, traço e o número (só dígitos), sem espaço.
-// Ex.: "CAU-12345 · Pedido de reunião". Formato SUPOSTO para o teste [U]; o formato real e o critério real
+// v5 (RN-19): e-mail de CAU = assunto com a chave "CAU<número>": CAU colado ao número (só dígitos), sem traço nem espaço,
+// como palavra inteira (antes e depois, nada de letra ou número). Ex.: "CAU12345 · Pedido de reunião". Formato SUPOSTO para o teste [U]; o formato real e o critério real
 // (e-mail vindo da caixa do sistema que cria a CAU) ficam a definir. Devolve o número, ou null. Sem diferenciar maiúsculas.
 function numeroCau_(assunto) {
-  var r = /(?:^|[^a-z0-9])cau-(\d+)(?![0-9])/.exec(normalizar_(assunto));
+  // Também aceita "CAU-12345" e "CAU 12345" (traço ou espaço entre CAU e o número) [U]: o formato real fica a definir.
+  var r = /(?:^|[^a-z0-9])cau[ \-\u2010-\u2015]?(\d+)(?![0-9])/.exec(normalizar_(assunto));
   return r ? r[1] : null;
 }
 
@@ -173,7 +182,7 @@ function textoComparavel_(t) {
 // Um número aparece uma vez só: vale o primeiro e-mail com aquele número.
 function lerCaus_(caixa) {
   var lista = [], vistos = {};
-  // T-30: a busca do Gmail no leitor NÃO acha "CAU-12345" com subject:cau (o traço junta "cau-12345" num termo só).
+  // T-30: a busca do Gmail no leitor NÃO achou "CAU-12345" com subject:cau (a chave vira um termo só).
   // Por isso a busca não filtra: lê as conversas mais recentes da caixa de entrada e quem decide é numeroCau_.
   GmailApp.search('in:inbox', 0, LIMITE_CAU).forEach(function (t) {
     t.getMessages().forEach(function (m) {
