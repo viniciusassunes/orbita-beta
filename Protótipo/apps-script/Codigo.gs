@@ -81,7 +81,7 @@ function testarRespostasEscritas() {
 function testarCaus() {
   var palavras = lerPalavrasChave_();
   if (!palavras.length) { Logger.log('Sem palavra-chave (E03).'); return; }
-  Logger.log('Leitor v5 · chave CAU12345 (diagnóstico das 10 conversas mais recentes da caixa de entrada):');
+  Logger.log('Leitor v5 · T-31 sem assinatura (diagnóstico das 10 conversas mais recentes da caixa de entrada):');
   var caixa = enderecoCaixa_();
   GmailApp.search('in:inbox', 0, 10).forEach(function (t) {
     t.getMessages().forEach(function (m) {
@@ -92,12 +92,14 @@ function testarCaus() {
   var r = lerCaixa_(palavras);
   Logger.log('CAUs lidas: ' + r.caus.length);
   r.caus.forEach(function (c) {
+    Logger.log('Texto da CAU ' + c.numero + ': ' + c.texto.substring(0, 200));
     Logger.log(JSON.stringify({ cau: c.numero, recebida_em: c.data, assunto: c.assunto,
       ligada_a: c.ligada ? c.ligada.assunto + ' (' + c.ligada.id + ', ' + c.ligada.data + ')' : 'nenhuma solicitação' }));
   });
   Logger.log('Solicitações: ' + r.itens.length);
   r.itens.forEach(function (i) {
-    Logger.log(JSON.stringify({ assunto: i.assunto, data: i.data, cau: i.cau || 'registro não identificado' }));
+    Logger.log(JSON.stringify({ assunto: i.assunto, data: i.data, cau: i.cau || 'registro não identificado',
+      texto_comparado: textoComparavel_(semAssinatura_(i.corpo)).substring(0, 200) }));
   });
 }
 
@@ -173,6 +175,12 @@ function numeroCau_(assunto) {
   return r ? r[1] : null;
 }
 
+// v5 (RN-20, T-31): o pedido é comparado SEM a assinatura. A assinatura começa na linha "-- " (padrão do e-mail);
+// a CAU pode vir sem ela (T-31: a CAU 22222 não ligou porque o pedido tinha assinatura e a CAU não).
+function semAssinatura_(t) {
+  return (t || '').split(/\r?\n-- ?\r?\n/)[0];
+}
+
 // v5 (RN-20): texto comparável = sem acentos, em minúsculas, só letras e números, separados por um espaço.
 function textoComparavel_(t) {
   return normalizar_(t).replace(/[^a-z0-9]+/g, ' ').trim();
@@ -211,7 +219,7 @@ function ligarCaus_(itens, caus) {
       var item = porData[i];
       if (item.cau) continue;
       if (new Date(item.data).getTime() >= c.data.getTime()) continue;
-      var texto = textoComparavel_(item.corpo);
+      var texto = textoComparavel_(semAssinatura_(item.corpo));
       if (!texto || c.texto.indexOf(texto) < 0) continue;
       item.cau = c.numero;                      // interno e temporário: só a tela mostra
       item.cau_em = c.data.toISOString();
@@ -227,9 +235,15 @@ function ehNovaDemanda_(assunto) {
 }
 
 // O Gmail às vezes devolve remetente/destinatário com < > " escritos como &lt; &gt; &quot; (ex.: nome entre aspas).
+// T-31: às vezes vem escapado duas vezes (&amp;lt;): desfaz até não mudar mais (no máximo 3 vezes).
 function desescapar_(t) {
-  return (t || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  var r = t || '';
+  for (var i = 0; i < 3; i++) {
+    var antes = r;
+    r = r.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    if (r === antes) break;
+  }
+  return r;
 }
 
 // Endereço de e-mail puro, em minúsculas. Ex.: "Nome <pessoa@example.com>" → pessoa@example.com
