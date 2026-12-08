@@ -10,7 +10,7 @@
  * para a caixa. Esse e-mail é o registro: o leitor o reconhece pela primeira linha "Demanda encerrada.".
  * Roda sozinho pela função processarEncerramentos (acionador de tempo). Não apaga, não move e não marca como lido.
  * Versão 5: liga a solicitação ao número da CAU (sistema de atendimento da tecnologia). A CAU chega depois, como
- * e-mail com a chave "CAU<número>" no assunto e o mesmo texto do pedido. Ela nunca é solicitação (RN-19); o leitor a liga
+ * e-mail com a chave "CAU<número>" no assunto e o mesmo texto do pedido. Ela não abre demanda nova: complementa a solicitação (RN-19); o leitor a liga
  * à solicitação cujo texto está contido no texto da CAU (RN-20). Só leitura: nada muda na caixa.
  */
 var LIMITE = 20;       // quantidade máxima de conversas por busca (RF-01)
@@ -422,7 +422,7 @@ function lerCaixa_(palavras) {
     var assunto = m.getSubject() || '';
     var corpo = (m.getPlainBody() || '').substring(0, CORPO_MAX);
     if (ehConfirmacao_(assunto)) return null;   // confirmação nunca é solicitação (RN-10)
-    if (numeroCau_(assunto)) return null;       // e-mail de CAU nunca é solicitação (RN-19, v5)
+    if (numeroCau_(assunto)) return null;       // e-mail de CAU não abre demanda nova: complementa a solicitação (RN-19, v5)
     if (enderecoDe_(m.getFrom()) === caixa) return null;   // conversa aberta pela própria caixa nunca é solicitação (RN-17)
     if (!ehNovaDemanda_(assunto) && !temPalavra_(assunto + '\n' + corpo, palavras)) return null; // sem palavra-chave nem marca: não sai do Google
     var de = /^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/.exec(desescapar_(m.getFrom()));
