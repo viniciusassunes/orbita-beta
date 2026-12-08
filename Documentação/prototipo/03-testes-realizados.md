@@ -112,7 +112,7 @@ Antes de todos: o `Codigo.gs` da versão 1 publicado em Gerenciar implantações
 - O remetente e o destinatário da caixa de teste apareceram com nome e endereço reais das contas (R-04).
 - T-02 e T-04 registram o texto que existia na versão 0 ("Nenhum e-mail recebido."). Na versão 1 o texto passou a ser "Nenhuma solicitação encontrada." [U] 05/12/2026.
 
-## Testes da versão 2 (executados em 06/12/2026; T-20, T-21 e o passo 2 do T-18 a executar)
+## Testes da versão 2 (executados em 06/12/2026; T-20 em 08/12/2026; T-21 e o passo 2 do T-18 a executar)
 Nos testes abaixo, "Enviar resposta" é o nome que o botão tinha quando eles rodaram; desde 06/12/2026 ele se chama "Responder via e-mail" [U].
 Antes de todos:
 - O leitor (`Codigo.gs`) **não muda** na versão 2: nada a publicar no Apps Script.
@@ -239,6 +239,9 @@ Antes de todos:
   2. Na Solicitação, clicar em "Buscar solicitação".
   3. Voltar **só o campo Valor** para `reunião;alinhamento` e salvar.
 - **Resultado esperado:** aviso em duas linhas: principal "Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação." e, embaixo, menor e mais clara, "A busca ainda não tem palavras-chave. Peça ao responsável pelo sistema para cadastrar pelo menos uma.". Sem o botão "Responder solicitação".
+- **Resultado (08/12/2026): passou.** Leitor real. Com `PALAVRAS_CHAVE` = `;`, a tela mostrou as duas linhas com o texto exato do resultado esperado. Valor devolvido para `reunião;alinhamento`.
+  - Ocorrência (de preenchimento, não do sistema): na volta, o valor foi escrito no campo Propriedade (o nome), como no T-18. Corrigido em seguida. Nos passos a passo, dizer sempre: campo Propriedade = nome, campo Valor = valor.
+  - Ocorrência (ambiente de teste): logo depois, a tela mostrou "Não foi possível ler os e-mails agora. Não consegui abrir o endereço do leitor.". Causa: o Gmail da conta de teste atingiu o limite diário de chamadas ("Serviço chamado muitas vezes no mesmo dia: gmail"); o leitor falha e devolve página de erro em vez de dado. O acionador de tempo do encerramento (a cada 1 min nos testes da v4 e v5) consumiu a cota. O acionador foi removido em 08/12/2026 [U]: o encerramento passa a ser rodado à mão no editor. No ambiente real, a cota é outra (a definir).
 
 ### T-21 · Marcar como respondida · RF-11, RN-09
 - **Objetivo:** provar o retorno visual de "Marcar como respondida" e que ele não impede responder de novo.
