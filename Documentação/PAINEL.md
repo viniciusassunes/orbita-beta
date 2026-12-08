@@ -20,7 +20,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - ✅ **Versão 2 fechada** (06/12/2026, commit 017880a): resposta rústica, T-11 a T-19 em `prototipo/03-testes-realizados.md` (10 descobertas do Gmail).
 - ✅ **Versão 3 fechada** (06/12/2026; em construção: commit a5bae68; fechamento: commit cc42eda): confirmação de entrega, T-22 a T-24 em `prototipo/03-testes-realizados.md`. O leitor foi corrigido no T-22 (busca com e sem acento, remetente decodificado: R-17).
 - ✅ **Versão 4 fechada** (06/12/2026; commits 97bb731, fd4f74c, 6f1ff3f, c724f2e, 30f7145, 4d39dc3, c254598, 56b486a; fechamento: este commit): encerramento da demanda, T-25 a T-29 na ficha `operacao/versoes/v4.md`, diagramas `v4-fluxo` e `v4-estados`.
-- ✅ **Versão 5 fechada** (07/12/2026; fechamento: commit registrado no git): número da CAU ligado à demanda, captado sozinho e mostrado no topo do cartão. T-30, T-31 e T-31b na ficha `operacao/versoes/v5.md`, diagrama `v5-fluxo`. Telas sem cache desde 08/12/2026 (dispensa Cmd+Shift+R).
+- ✅ **Versão 5 fechada** (07/12/2026; fechamento: commit registrado no git): número da CAU ligado à demanda, captado sozinho e mostrado no topo do cartão. T-30, T-31 e T-31b na ficha `operacao/versoes/v5.md`, diagrama `v5-fluxo`. Telas sem cache desde 08/12/2026 (dispensa Cmd+Shift+R). Avisos E01, E02 e E04 na tela em 08/12/2026 (complemento da v5, testado no simulado).
 1. **Começar por aqui:** planejar a versão 6 (3º ambiente, de gestão de projetos). Documentação enxuta (ADR-19): PAINEL + ficha `operacao/versoes/v6.md` + diagramas da versão (mínimo 1).
 2. Operação: o acionador de teste está em 5 min desde 08/12/2026 [U]; 1 min só durante teste (em 1 min, a conta comum estoura a cota e gera avisos de falha).
 3. Risco do ambiente de teste: a conta pessoal (solicitante) está com o armazenamento quase cheio; se encher, os envios param.
@@ -61,7 +61,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 2. ✅ **"Resposta enviada" na faixa:** feito na v4 (faixa "recebida" antes da resposta; "aguardando" diz "Resposta enviada em …").
 3. **Registro:** etapa própria; vai servir à resposta e a outras partes do sistema (R-13) [U].
 4. **Listar as solicitações:** depois do registro.
-5. **Catálogo de erros:** já documentado em `requisitos/10-catalogo-de-erros.md`; E03 e E05 no código, E06 como proteção; faltam E01, E02 e E04 (versão a definir).
+5. ✅ **Catálogo de erros:** já documentado em `requisitos/10-catalogo-de-erros.md`; E03 e E05 no código, E06 como proteção; E01, E02 e E04 na tela desde 08/12/2026 (complemento na ficha `operacao/versoes/v5.md`).
 
 ## 🔒 Decisões do dono do projeto (vigentes)
 - Ver `arquitetura/08-decisoes-e-justificativas.md`. Documentação a partir da v4: ADR-19 (enxuta: PAINEL + ficha da versão + no mínimo 1 diagrama da versão; o resto só no fechamento de ciclo, que só acontece se a equipe der continuidade).

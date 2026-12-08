@@ -2,6 +2,7 @@
    e encerramento da demanda (versão 4: faixa "Demanda encerrada." e botão "Encerrar demanda" com justificativa).
    Lê o e-mail mais recente pelo leitor (Apps Script) ou, sem endereço em config.js, usa um exemplo fictício.
    A resposta não é enviada pelo Órbita: abre a tela de escrever do Gmail já preenchida, e a pessoa envia por lá.
+   Avisos E01, E02 e E04 (tela, 08/12/2026) seguem o padrão do E03: frase principal + linha de detalhe.
    Nada é gravado. Todo texto de e-mail entra na página como TEXTO, nunca como HTML. */
 'use strict';
 
@@ -17,6 +18,9 @@ const EXEMPLO = {
   }]
 };
 
+// E01: tempo máximo de espera pelo leitor (limite configurável; no protótipo, 20 s).
+const LIMITE_LEITOR_MS = 20000;
+
 // JSONP: o leitor devolve "função(dados)"; funciona também com a página aberta por duplo clique.
 // Versão 4: parametros (opcional) vai na chamada; ex.: { acao: 'encerrar', id, justificativa }.
 function carregarEmails(parametros) {
@@ -26,7 +30,7 @@ function carregarEmails(parametros) {
     const nome = 'orbita_cb_' + Date.now();
     const s = document.createElement('script');
     const fim = () => { clearTimeout(t); delete window[nome]; s.remove(); };
-    const t = setTimeout(() => { fim(); erro(new Error('O leitor não respondeu em 20 segundos.')); }, 20000);
+    const t = setTimeout(() => { fim(); erro(Object.assign(new Error('O leitor não respondeu em 20 segundos.'), { codigo: 'E01' })); }, LIMITE_LEITOR_MS);
     window[nome] = (dados) => { fim(); ok(dados); };
     s.onerror = () => { fim(); erro(new Error('Não consegui abrir o endereço do leitor.')); };
     const extra = Object.entries(parametros || {}).map(([n, v]) => '&' + n + '=' + encodeURIComponent(v)).join('');
@@ -335,12 +339,14 @@ function mostrarEncerrar(m) {
     cancelar.disabled = true;
     textoConfirmar.textContent = 'Encerrando…';
     carregarEmails({ acao: 'encerrar', id: m.id, justificativa }).then((r) => {
+      if (!respostaValida(r) && !(r && r.ok)) throw erroE04();
       if (r.erro) throw new Error(r.mensagem);
       buscarSolicitacao(r.exemplo ? 'Modo de exemplo: demanda encerrada só nesta tela. Nenhum e-mail foi enviado.'
         : r.ja_estava_encerrada ? 'Esta demanda já estava encerrada. Nada foi enviado de novo.'
         : 'Demanda encerrada. O solicitante vai receber um e-mail com a justificativa.');
     }).catch((erro) => {
-      avisar('Não foi possível encerrar agora. ' + erro.message);
+      const aviso = AVISOS_DO_LEITOR[erro.codigo];   // E01, E04: mesmo texto da busca
+      avisar('Não foi possível encerrar agora. ' + (aviso ? aviso.principal + ' ' + aviso.detalhe : erro.message));
       confirmar.disabled = false;
       cancelar.disabled = false;
       textoConfirmar.textContent = 'Confirmar encerramento';
@@ -350,9 +356,13 @@ function mostrarEncerrar(m) {
   areaResposta.append(criarElemento('section', { class: 'resposta', 'aria-label': 'Encerrar demanda' }, abrir, formulario));
 }
 
-// Avisos da tela para os erros devolvidos pelo leitor: linha principal para o usuário + linha pequena técnica.
-// Código sem texto aqui = mostra a mensagem do leitor (o leitor não precisa de nova versão para o texto mudar).
+// Avisos da tela (catálogo de erros): linha principal para o usuário + linha pequena com o detalhe.
+// E01, E02 e E04 nascem na tela [U] 08/12/2026; E03 vem do leitor.
+// Código do leitor sem texto aqui = mostra a mensagem do leitor (o leitor não precisa de nova versão para o texto mudar).
 const AVISOS_DO_LEITOR = {
+  E01: { principal: 'A busca não obteve resposta.', detalhe: 'O leitor não respondeu em 20 segundos.' },
+  E02: { principal: 'A busca não está configurada.', detalhe: 'Link do leitor não informado. A tela exibe uma solicitação de exemplo.' },
+  E04: { principal: 'A busca retornou um dado inválido.', detalhe: 'A resposta do leitor não pôde ser lida.' },
   E03: {
     principal: 'Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação.',
     detalhe: 'A busca ainda não tem palavras-chave. Peça ao responsável pelo sistema para cadastrar pelo menos uma.'
@@ -371,8 +381,18 @@ function mostrarAvisoDoLeitor(dados) {
 }
 
 function mostrarErro(erro) {
+  if (erro.codigo) { mostrarAvisoDoLeitor({ erro: erro.codigo }); return; }   // E01, E04
   raiz.append(criarElemento('p', { class: 'aviso' }, 'Não foi possível ler os e-mails agora. ' + erro.message));
 }
+
+// E04: a resposta do leitor precisa ser um objeto com "erro" (texto) ou "itens" (lista de objetos).
+function respostaValida(dados) {
+  if (!dados || typeof dados !== 'object' || Array.isArray(dados)) return false;
+  if (typeof dados.erro === 'string') return true;
+  return Array.isArray(dados.itens) && dados.itens.every((item) => item && typeof item === 'object' && !Array.isArray(item));
+}
+const erroE04 = () => Object.assign(new Error('A resposta do leitor não pôde ser lida.'), { codigo: 'E04' });
+const leitorConfigurado = () => Boolean((window.ORBITA_CONFIG || {}).leitorUrl);
 
 // Busca de novo no leitor sem recarregar a página (RF-08). Também faz a primeira carga.
 // Versão 4: avisoFinal (opcional) = mensagem de sucesso mostrada depois da nova busca (ex.: encerramento).
@@ -381,8 +401,10 @@ function buscarSolicitacao(avisoFinal) {
   textoBuscar.textContent = 'Buscando…';
   raiz.setAttribute('aria-busy', 'true');
   carregarEmails().then((dados) => {
+    if (!respostaValida(dados)) throw erroE04();
     raiz.replaceChildren();
     areaResposta.replaceChildren();   // nova busca fecha a resposta e descarta o texto (RF-09)
+    if (!leitorConfigurado()) mostrarAvisoDoLeitor({ erro: 'E02' });   // E02: avisa e segue com o exemplo
     if (dados.erro) {   // erro avisado pelo leitor (ex.: E03): aviso do catálogo, sem prefixo
       mostrarAvisoDoLeitor(dados);
       return;

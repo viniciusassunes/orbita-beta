@@ -92,6 +92,7 @@ a { color: var(--cor-azul); }
 .aviso { padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio-pequeno); background: var(--cor-aviso); font-size: var(--fonte-tamanho-2); }
 .aviso__principal { margin: 0; }
 .aviso__detalhe { margin: var(--espaco-1) 0 0; font-size: var(--fonte-tamanho-1); color: var(--cor-texto-2); }
+.aviso + .entrega { margin-top: var(--espaco-secao); } /* E02: aviso acima da solicitação de exemplo, com respiro */
 .vazio { text-align: center; color: var(--cor-texto-2); }
 
 /* ========== telas ========== */
