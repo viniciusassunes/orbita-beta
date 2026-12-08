@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <title>ÓRBITA</title>
-  <link rel="stylesheet" href="assets/css/estilo.css">
+  <!-- Sem cache [U] 08/12: cada abertura carrega a versão atual de estilo e scripts (dispensa Cmd+Shift+R). -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <script>window.ORBITA_V = Date.now(); document.write('<link rel="stylesheet" href="assets/css/estilo.css?v=' + window.ORBITA_V + '">');</script>
+  <noscript><link rel="stylesheet" href="assets/css/estilo.css"></noscript>
 </head>
 <body>
   <main class="pagina pagina--capa">
