@@ -1,5 +1,5 @@
 /**
- * ÓRBITA BETA — leitor de e-mail · versão 5
+ * ÓRBITA BETA — leitor de e-mail · versão 6
  * Busca na caixa de entrada só as conversas com alguma palavra-chave, confirma a palavra-chave
  * na primeira mensagem de cada conversa e devolve JSON, do e-mail mais recente para o mais antigo.
  * Versão 3: e-mail cujo assunto começa com "Confirmação de entrega:" nunca é solicitação (RN-10);
@@ -12,6 +12,8 @@
  * Versão 5: liga a solicitação ao número da CAU (sistema de atendimento da tecnologia). A CAU chega depois, como
  * e-mail com a chave "CAU<número>" no assunto e o mesmo texto do pedido. Ela não abre demanda nova: complementa a solicitação (RN-19); o leitor a liga
  * à solicitação cujo texto está contido no texto da CAU (RN-20). Só leitura: nada muda na caixa.
+ * Versão 6: a mesma solicitação aceita várias CAUs de números diferentes e complementares (RN-21). O campo interno
+ * "cau" passa a ser uma lista de números, em ordem de chegada.
  */
 var LIMITE = 20;       // quantidade máxima de conversas por busca (RF-01)
 var CORPO_MAX = 6000;  // tamanho máximo do corpo, em caracteres (RF-01)
@@ -76,12 +78,12 @@ function testarRespostasEscritas() {
   lista.forEach(function (c) { Logger.log(JSON.stringify(c)); });
 }
 
-// v5: rode no editor para ver cada CAU lida, o número e a qual solicitação ficou ligada (RF-19, RN-20).
+// v5/v6: rode no editor para ver cada CAU lida, o número e a qual solicitação ficou ligada (RF-19, RN-20).
 // A tela mostra só a solicitação mais recente; os casos com mais de uma solicitação se provam aqui.
 function testarCaus() {
   var palavras = lerPalavrasChave_();
   if (!palavras.length) { Logger.log('Sem palavra-chave (E03).'); return; }
-  Logger.log('Leitor v5 · T-31 sem assinatura (diagnóstico das 10 conversas mais recentes da caixa de entrada):');
+  Logger.log('Leitor v6 · várias CAUs (diagnóstico das 10 conversas mais recentes da caixa de entrada):');
   var caixa = enderecoCaixa_();
   GmailApp.search('in:inbox', 0, 10).forEach(function (t) {
     t.getMessages().forEach(function (m) {
@@ -94,11 +96,11 @@ function testarCaus() {
   r.caus.forEach(function (c) {
     Logger.log('Texto da CAU ' + c.numero + ': ' + c.texto.substring(0, 200));
     Logger.log(JSON.stringify({ cau: c.numero, recebida_em: c.data, assunto: c.assunto,
-      ligada_a: c.ligada ? c.ligada.assunto + ' (' + c.ligada.id + ', ' + c.ligada.data + ')' : 'nenhuma solicitação' }));
+      ligada_a: c.ligada ? c.ligada.assunto + ' (' + c.ligada.id + ', ' + c.ligada.data + ')' + (c.ligada.complementar ? ' · complementar' : '') : 'nenhuma solicitação' }));
   });
   Logger.log('Solicitações: ' + r.itens.length);
   r.itens.forEach(function (i) {
-    Logger.log(JSON.stringify({ assunto: i.assunto, data: i.data, cau: i.cau || 'registro não identificado',
+    Logger.log(JSON.stringify({ assunto: i.assunto, data: i.data, cau: i.cau.length ? i.cau.join(', ') : 'registro não identificado',
       texto_comparado: textoComparavel_(semAssinatura_(i.corpo)).substring(0, 200) }));
   });
 }
@@ -209,23 +211,24 @@ function lerCaus_(caixa) {
   });
 }
 
-// v5 (RN-20): cada CAU, da mais antiga para a mais nova, liga-se a UMA solicitação:
-// a mais antiga que ainda não tem número, é anterior à CAU e tem o texto contido no texto da CAU.
-// Solicitação sem texto (corpo vazio) nunca é ligada. CAU sem solicitação correspondente fica sem ligação.
+// v5 (RN-20) + v6 (RN-21): cada CAU, da mais antiga para a mais nova, liga-se a UMA solicitação correspondente:
+// texto do pedido contido no texto da CAU e pedido anterior à CAU. Solicitação sem texto (corpo vazio) nunca é ligada.
+// Escolha (RN-21, opção A [U] 08/12): a correspondente mais antiga ainda sem número; se todas já têm número,
+// a CAU soma-se à correspondente mais antiga (CAU complementar). CAU sem correspondente fica sem ligação.
 function ligarCaus_(itens, caus) {
   var porData = itens.slice().sort(function (a, b) { return new Date(a.data).getTime() - new Date(b.data).getTime(); });
   caus.forEach(function (c) {
-    for (var i = 0; i < porData.length; i++) {
-      var item = porData[i];
-      if (item.cau) continue;
-      if (new Date(item.data).getTime() >= c.data.getTime()) continue;
+    var correspondentes = porData.filter(function (item) {
+      if (new Date(item.data).getTime() >= c.data.getTime()) return false;
       var texto = textoComparavel_(semAssinatura_(item.corpo));
-      if (!texto || c.texto.indexOf(texto) < 0) continue;
-      item.cau = c.numero;                      // interno e temporário: só a tela mostra
-      item.cau_em = c.data.toISOString();
-      c.ligada = { id: item.id, assunto: item.assunto, data: item.data };
-      return;
-    }
+      return Boolean(texto) && c.texto.indexOf(texto) >= 0;
+    });
+    if (!correspondentes.length) return;
+    var semNumero = correspondentes.filter(function (item) { return !item.cau.length; });
+    var item = semNumero.length ? semNumero[0] : correspondentes[0];
+    if (!item.cau.length) item.cau_em = c.data.toISOString();   // chegada da 1ª CAU
+    item.cau.push(c.numero);                  // interno e temporário: só a tela mostra (ordem de chegada)
+    c.ligada = { id: item.id, assunto: item.assunto, data: item.data, complementar: item.cau.length > 1 };
   });
 }
 
@@ -439,7 +442,7 @@ function lerCaixa_(palavras) {
       encerrada_em: enc ? enc.em : null,
       encerrada_por: enc ? enc.por : null,             // 'solicitante' (primeiro Sim) ou 'equipe'
       justificativa: enc ? enc.justificativa : null,
-      cau: null,                                       // v5: número da CAU (null = ainda sem número)
+      cau: [],                                         // v5/v6: números da CAU, em ordem de chegada (vazia = sem número)
       cau_em: null
     };
   }).filter(function (x) { return x !== null; });

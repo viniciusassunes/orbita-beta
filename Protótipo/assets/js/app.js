@@ -8,7 +8,7 @@
 
 const EXEMPLO = {
   itens: [{
-    id: 'exemplo', entrega: null, entrega_em: null, cau: '12345', cau_em: '2026-10-28T10:02:00-03:00',
+    id: 'exemplo', entrega: null, entrega_em: null, cau: ['12345'], cau_em: '2026-10-28T10:02:00-03:00',
     estado: 'aberta', encerrada_em: null, encerrada_por: null, justificativa: null,
     assunto: 'Pedido de reunião de alinhamento — material de divulgação',
     de_nome: 'Solicitante Exemplo', de_email: 'solicitante@example.com',
@@ -72,14 +72,21 @@ function mostrarSolicitacao(m) {
     criarElemento('div', { class: 'solicitacao__corpo' }, m.corpo)));
 }
 
-/* ---------- Vínculos com outros ambientes (versão 5: RF-20) ---------- */
+/* ---------- Vínculos com outros ambientes (versão 5: RF-20; versão 6: RF-21) ---------- */
 // Uma etiqueta por ambiente ligado à demanda. v5: CAU. Próximo ambiente entra como mais uma etiqueta.
-// O número vem do leitor (campo interno e temporário "cau"); a tela só mostra o texto.
+// Os números vêm do leitor (campo interno e temporário "cau", lista em ordem de chegada); a tela só mostra o texto.
+// v6: várias CAUs na mesma etiqueta, separadas por vírgula ("CAU: 12345, 67890").
+function numerosCau(m) {
+  if (Array.isArray(m.cau)) return m.cau;
+  return m.cau ? [m.cau] : [];   // leitor v5 ainda implantado: um número só
+}
+
 function montarVinculos(m) {
-  const temCau = Boolean(m.cau);
+  const numeros = numerosCau(m);
+  const temCau = numeros.length > 0;
   return criarElemento('div', { class: 'solicitacao__vinculos' },
     criarElemento('span', { class: 'vinculo' + (temCau ? '' : ' vinculo--pendente') },
-      temCau ? 'CAU: ' + m.cau : 'CAU: registro não identificado'));
+      temCau ? 'CAU: ' + numeros.join(', ') : 'CAU: registro não identificado'));
 }
 
 /* ---------- Confirmação de entrega (versão 3: RF-12 a RF-14, RN-10 a RN-12) ---------- */
