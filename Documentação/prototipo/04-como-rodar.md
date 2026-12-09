@@ -30,6 +30,11 @@ Ao mudar só as palavras-chave: edite a propriedade e salve. Vale na próxima bu
 - Testes no modo exemplo (`leitorUrl` vazio) não usam o leitor nem a cota (ex.: T-21, passo 2 do T-18).
 - Contas: solicitante e caixa de teste em janelas separadas do navegador, cada uma com a sua conta.
 
+### Como cada passo de teste é escrito [U] 09/12/2026
+- Cada teste abre com o **motivo**, em uma frase.
+- Cada passo tem dois campos: **Ação** (o que a pessoa faz, num lugar só) e **Esperado** (o que a tela deve mostrar, com o texto exato).
+- Texto a copiar (assunto, corpo, valor) fica num bloco à parte, um por texto.
+
 ## 2 · Apontar a tela para o leitor
 1. Se `config.js` não existir, copie `Protótipo/assets/js/config.exemplo.js` com o nome `config.js`, na mesma pasta.
 2. Arquivo:

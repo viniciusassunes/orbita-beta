@@ -212,6 +212,7 @@ Antes de todos:
   3. `PALAVRAS_CHAVE` = `;`: aviso do E03, sem o botão "Responder solicitação" (T-06).
   - Ocorrência: numa troca de valor, o valor foi escrito no campo Propriedade (o nome), e a propriedade `PALAVRAS_CHAVE` deixou de existir. A tela mostrou o E03: confirma que **propriedade ausente = lista vazia = E03** (RN-06). O valor foi refeito em seguida.
   - Passo 2 do plano (buscar com a resposta aberta e um texto escrito): não informado nesta rodada.
+  - 09/12/2026: o passo 2 passou a ser feito dentro do T-21 (passo 4). Na retomada, com o leitor v6, uma busca mostrou o E01 ("A busca não obteve resposta.") uma vez; a busca seguinte funcionou.
 
 ### T-19 · Ponta a ponta: a espinha dorsal · RF-01 a RF-04, RF-10, RN-08
 - **Objetivo:** provar o caminho inteiro, de verdade: a solicitação chega, é lida, é respondida e a resposta chega ao solicitante (entrada → processamento → saída). [U] 06/12/2026: é a prova principal do alpha e o último teste da versão 2.
@@ -243,15 +244,19 @@ Antes de todos:
   - Ocorrência (de preenchimento, não do sistema): na volta, o valor foi escrito no campo Propriedade (o nome), como no T-18. Corrigido em seguida. Nos passos a passo, dizer sempre: campo Propriedade = nome, campo Valor = valor.
   - Ocorrência (ambiente de teste): logo depois, a tela mostrou "Não foi possível ler os e-mails agora. Não consegui abrir o endereço do leitor.". Causa: o Gmail da conta de teste atingiu o limite diário de chamadas ("Serviço chamado muitas vezes no mesmo dia: gmail"); o leitor falha e devolve página de erro em vez de dado. O acionador de tempo do encerramento (a cada 1 min nos testes da v4 e v5) consumiu a cota. O acionador foi removido em 08/12/2026 [U]: o encerramento passa a ser rodado à mão no editor. No ambiente real, a cota é outra (a definir).
 
-### T-21 · Marcar como respondida · RF-11, RN-09
-- **Objetivo:** provar o retorno visual de "Marcar como respondida" e que ele não impede responder de novo.
-- **Passos:**
-  1. No modo exemplo, abrir a resposta, escrever "Teste de marcar" e clicar em "Responder via e-mail". **Não enviar**: descartar o rascunho no Gmail.
-  2. Na tela, conferir a faixa azul com ↗ e o botão "Marcar como respondida".
-  3. Clicar em "Marcar como respondida".
-  4. Clicar de novo em "Responder via e-mail" (descartar o rascunho de novo).
-  5. Clicar em "Buscar solicitação".
-- **Resultado esperado:** passo 3: faixa verde com ✓ "Solicitação marcada como respondida.". Passo 4: abre o Gmail de novo e volta a faixa azul. Passo 5: a seção fecha e a marcação some (nada foi gravado).
+### T-21 · Marcar como respondida · RF-11, RN-09 (inclui o passo 2 do T-18)
+- **Motivo:** provar que "Marcar como respondida" dá só um retorno na tela, sem gravar nada e sem impedir responder de novo.
+- **Antes:** leitor real, solicitação "Reunião L · regressão" aberta (não encerrada). Não recarregar a tela durante o teste.
+
+| Passo | Ação | Esperado |
+|---|---|---|
+| 1 | "Responder solicitação" → escrever "Teste de marcar" → "Responder via e-mail". Na aba do Gmail, descartar o rascunho e fechar a aba. | A seção continua aberta com "Sua resposta abriu numa nova aba do e-mail. Confira e clique em Enviar por lá." e o botão "Marcar como respondida". |
+| 2 | Clicar em "Marcar como respondida". | "Solicitação marcada como respondida." no lugar do aviso anterior. |
+| 3 | Clicar de novo em "Responder via e-mail"; descartar e fechar a aba. | O Gmail abre de novo; volta "Sua resposta abriu numa nova aba do e-mail…". |
+| 4 | Com o texto ainda escrito, clicar uma vez em "Buscar solicitação" (passo 2 do T-18). | A seção fecha, o texto e a marcação somem e volta o botão "Responder solicitação" (nada foi gravado). |
+
+- **Resultado:** pendente.
+- Ocorrência (09/12/2026, 1ª tentativa do passo 1): ao voltar à tela, a seção estava fechada, sem o aviso e sem o botão. A tela tinha sido recarregada ou buscada de novo depois de abrir o Gmail: qualquer recarga fecha a seção e perde o texto (nada é guardado, como previsto na v2).
 
 ## Testes da versão 3 (executados em 06/12/2026)
 Antes de todos:
