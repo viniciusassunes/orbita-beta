@@ -113,3 +113,9 @@ Data: 06/12/2026.
 - **Alternativas descartadas:** manter a atualização completa a cada versão (lenta, com retrabalho); não documentar até o fim do ciclo (perde o que foi provado).
 - **Consequência:** atualiza o ADR-15 (documentação completa continua sendo a meta, mas por ciclo). As fichas ficam em `../operacao/versoes/` e os diagramas de versão em `../operacao/versoes/img/`. IDs (RF, RN, R, T) continuam únicos e são criados na ficha; no fechamento do ciclo, passam aos catálogos.
 
+## ADR-20 · Texto autoexplicativo e funcional [U]
+Data: 09/12/2026.
+- **Contexto:** textos de tela, de e-mail e de teste que não diziam o próprio destino geraram dúvida nos testes (ex.: texto colado sem dizer o que provava).
+- **Decisão:** todo texto do sistema diz sozinho o que é, o que faz e o que se espera; texto sem destino é proibido. Texto de teste segue `TESTE <ID> · <o que faz> · Espera: <o que deve acontecer>`. Regra de conteúdo em `../design/07-conteudo-e-mensagens.md`.
+- **Alternativas descartadas:** textos livres por tela (cada um escrito de um jeito).
+- **Consequência:** os textos atuais da tela passam por revisão; cada troca depende de aceite do dono do projeto. Os passos de teste ganham Ação e Esperado (`../prototipo/04-como-rodar.md`).

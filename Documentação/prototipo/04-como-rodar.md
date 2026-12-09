@@ -34,6 +34,7 @@ Ao mudar só as palavras-chave: edite a propriedade e salve. Vale na próxima bu
 - Cada teste abre com o **motivo**, em uma frase.
 - Cada passo tem dois campos: **Ação** (o que a pessoa faz, num lugar só) e **Esperado** (o que a tela deve mostrar, com o texto exato).
 - Texto a copiar (assunto, corpo, valor) fica num bloco à parte, um por texto.
+- Texto colado durante o teste se explica sozinho (ADR-20): `TESTE <ID> · <o que faz> · Espera: <o que deve acontecer>`. Assunto de pedido de teste mantém a palavra-chave no começo (ex.: "Reunião M · TESTE T-33 · …").
 
 ## 2 · Apontar a tela para o leitor
 1. Se `config.js` não existir, copie `Protótipo/assets/js/config.exemplo.js` com o nome `config.js`, na mesma pasta.

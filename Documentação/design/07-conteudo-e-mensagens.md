@@ -9,6 +9,13 @@ Sem insumo: não há guia de marca nem pesquisa com usuários (ADR-13). Por enqu
 
 Regra dos avisos [U] 06/12/2026: todo aviso diz ao usuário o que aconteceu, em linguagem de usuário (sem termos internos como "palavra-chave" ou "busca"). O detalhe técnico, quando houver, vai numa linha pequena embaixo, para quem dá suporte.
 
+## Princípio raiz: texto autoexplicativo [U] 09/12/2026 (ADR-20)
+- Todo texto do sistema (mensagem, título, rótulo, botão, aviso, assunto de e-mail e texto de teste) diz sozinho o que é, o que faz e o que se espera dele.
+- Texto sem destino é proibido: se não informa estado, ação ou resultado, sai.
+- Linguagem de sistema: estado dito como fato, frase curta com ponto, sem "eu" e sem "aguarde".
+- Texto de teste (o que se cola num campo durante um teste): `TESTE <ID> · <o que faz> · Espera: <o que deve acontecer>`. Ex.: "TESTE T-21 · abre o e-mail sem enviar · Espera: botão Marcar como respondida na tela".
+- Textos atuais da tela que ainda não cumprem o princípio: em revisão, mudam só com aceite do dono do projeto.
+
 ## Capa (Entrada)
 | Lugar | Texto |
 |---|---|

@@ -250,7 +250,7 @@ Antes de todos:
 
 | Passo | Ação | Esperado |
 |---|---|---|
-| 1 | "Responder solicitação" → escrever "Teste de marcar" → "Responder via e-mail". Na aba do Gmail, descartar o rascunho e fechar a aba. | A seção continua aberta com "Sua resposta abriu numa nova aba do e-mail. Confira e clique em Enviar por lá." e o botão "Marcar como respondida". |
+| 1 | "Responder solicitação" → escrever "TESTE T-21 · abre o e-mail sem enviar · Espera: botão Marcar como respondida na tela" → "Responder via e-mail". Na aba do Gmail, descartar o rascunho e fechar a aba. | A seção continua aberta com "Sua resposta abriu numa nova aba do e-mail. Confira e clique em Enviar por lá." e o botão "Marcar como respondida". |
 | 2 | Clicar em "Marcar como respondida". | "Solicitação marcada como respondida." no lugar do aviso anterior. |
 | 3 | Clicar de novo em "Responder via e-mail"; descartar e fechar a aba. | O Gmail abre de novo; volta "Sua resposta abriu numa nova aba do e-mail…". |
 | 4 | Com o texto ainda escrito, clicar uma vez em "Buscar solicitação" (passo 2 do T-18). | A seção fecha, o texto e a marcação somem e volta o botão "Responder solicitação" (nada foi gravado). |
