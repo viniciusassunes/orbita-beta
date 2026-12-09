@@ -34,7 +34,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - O solicitante responde Sim ou Não **na mesma conversa** da resposta.
 - O **primeiro Sim encerra** a demanda.
 - Ao encerrar, sai um e-mail de encerramento automático, **sem a opção Não** e com o link "Abrir nova solicitação" (assunto "Solicitação ABC", RN-18).
-- Na tela, botão **"Encerrar demanda"** com justificativa obrigatória; vale como o último evento (mesma regra da entrega: vale o mais recente) e fica registrado: a justificativa e que a demanda foi encerrada.
+- Na tela, botão **"Encerrar solicitação"** com justificativa obrigatória; vale como o último evento (mesma regra da entrega: vale o mais recente) e fica registrado: a justificativa e que a demanda foi encerrada.
 - Na tela, a faixa "encerrada" é azul-escuro (cor do logo), com texto e ícone claros; cada situação tem um ícone de forma própria [U] 06/12/2026 22:23 (substitui "mesmo verde da entregue").
 - A equipe pode encerrar **qualquer** demanda, inclusive a contestada. Encerrou, está encerrado: sem exceção [U] 06/12/2026.
 - Decisão [U] 06/12/2026 20:15: o solicitante confirma pelos **dois jeitos**: os links da v3 (e-mail separado, ligado pelo código) ou escrevendo Sim ou Não em resposta ao e-mail da equipe. O primeiro Sim, de qualquer um dos dois, encerra.

@@ -16,6 +16,12 @@
   --cor-aviso: #E4EAF7;
   --cor-sombra-escura: #C8CFDD;
   --cor-sombra-clara: #FAFBFE;
+  /* painel da resposta (v6 [U] 09/12): faixa azul-clara na seção inteira; sombras no tom do painel para manter o neomorfismo */
+  --cor-painel: var(--cor-aviso);
+  --cor-painel-sombra-escura: #C4CDE3;
+  --cor-painel-sombra-clara: #F6F8FD;
+  --cor-painel-aviso: #F6F8FD; /* avisos dentro do painel: mais claros que o fundo do painel */
+  --cor-destaque-texto: #FFFFFF; /* texto do botão em destaque (fundo azul) */
 
   /* fontes */
   --fonte-base: 'Outfit', -apple-system, "Segoe UI", system-ui, sans-serif; /* v5 [U]: Outfit no texto corrido; botões seguem na fonte da marca */
@@ -85,6 +91,7 @@ a { color: var(--cor-azul); }
 .botao:disabled { color: var(--cor-texto-2); box-shadow: var(--sombra-pressionada); cursor: progress; }
 .botao--largo { width: 100%; justify-content: center; }
 .botao--secundario { color: var(--cor-texto-2); }
+.botao--destaque { background: var(--cor-azul); color: var(--cor-destaque-texto); } /* v6 [U] 09/12: Marcar como respondida; mantém a sombra (relevo) do neomorfismo */
 .botao[hidden] { display: none; }
 
 .cartao { background: var(--cor-fundo); border-radius: var(--raio); box-shadow: var(--sombra-elevada); padding: var(--espaco-5); }
@@ -128,6 +135,17 @@ a { color: var(--cor-azul); }
 .acoes > .resposta { flex: 1 1 0; min-width: 300px; margin-top: 0; }
 .acoes > .resposta:has(.resposta__formulario:not([hidden])), .acoes > .resposta--aviso { flex-basis: 100%; }
 .resposta__formulario { display: flex; flex-direction: column; gap: var(--espaco-3); padding-top: var(--espaco-2); }
+/* v6 [U] 09/12: faixa de fundo de borda a borda da janela atrás da seção inteira da resposta; o conteúdo continua na coluna.
+   A faixa é uma sombra sem desfoque que se estende para os lados (não muda o layout nem cria rolagem lateral); o recorte só limita em cima e embaixo.
+   Dentro dela, a superfície e as sombras passam ao tom da faixa: botões e caixa de texto mantêm o relevo. */
+.resposta__formulario {
+  padding: var(--espaco-5); background: var(--cor-painel); /* mesmo respiro interno do cartão: o conteúdo fica alinhado ao texto do cartão */
+  box-shadow: 0 0 0 100vmax var(--cor-painel); clip-path: inset(0 -100vmax);
+  --cor-fundo: var(--cor-painel);
+  --sombra-elevada: 8px 8px 20px var(--cor-painel-sombra-escura), -8px -8px 20px var(--cor-painel-sombra-clara);
+  --sombra-pressionada: inset 4px 4px 10px var(--cor-painel-sombra-escura), inset -4px -4px 10px var(--cor-painel-sombra-clara);
+}
+.resposta__formulario .aviso, .resposta__formulario .resposta__informacao { background: var(--cor-painel-aviso); } /* não somem no fundo do painel */
 .resposta__formulario[hidden] { display: none; }
 .resposta__rotulo { font-size: var(--fonte-tamanho-1); letter-spacing: .08em; text-transform: uppercase; color: var(--cor-texto-2); font-weight: 700; }
 .resposta__ajuda { margin: 0; font-size: var(--fonte-tamanho-3); color: var(--cor-texto-2); overflow-wrap: anywhere; }

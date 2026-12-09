@@ -1,5 +1,5 @@
 /* ÓRBITA · tela de Solicitação (o e-mail recebido), resposta rústica (versão 2), confirmação de entrega (versão 3)
-   e encerramento da demanda (versão 4: faixa "Demanda encerrada." e botão "Encerrar demanda" com justificativa).
+   e encerramento da demanda (versão 4: faixa "Demanda encerrada." e botão "Encerrar solicitação" com justificativa).
    Lê o e-mail mais recente pelo leitor (Apps Script) ou, sem endereço em config.js, usa um exemplo fictício.
    A resposta não é enviada pelo Órbita: abre a tela de escrever do Gmail já preenchida, e a pessoa envia por lá.
    Avisos E01, E02 e E04 (tela, 08/12/2026) seguem o padrão do E03: frase principal + linha de detalhe.
@@ -227,7 +227,7 @@ function mostrarResposta(m) {
   const informacao = criarElemento('p', { class: 'resposta__informacao', role: 'status' });   // próximo passo (e-mail aberto), em destaque, abaixo dos botões
   const sucesso = criarElemento('p', { class: 'resposta__sucesso', role: 'status' });   // sucesso de verdade: marcada como respondida (RF-11)
   const enviar = criarBotao('botao', 'submit', ICONE_ENVIAR, 'Responder via e-mail');
-  const marcar = criarBotao('botao', 'button', ICONE_MARCAR, 'Marcar como respondida');
+  const marcar = criarBotao('botao botao--destaque', 'button', ICONE_MARCAR, 'Marcar como respondida');
   marcar.hidden = true;   // só aparece depois de abrir o e-mail
   const cancelar = criarBotao('botao botao--secundario', 'button', ICONE_CANCELAR, 'Cancelar');
   const formulario = criarElemento('form', { class: 'resposta__formulario', novalidate: '' },
@@ -293,7 +293,7 @@ function mostrarResposta(m) {
   areaResposta.append(criarElemento('section', { class: 'resposta', 'aria-label': 'Responder solicitação' }, abrir, formulario));
 }
 
-/* ---------- Encerrar demanda (versão 4: RF-16, RN-16) ---------- */
+/* ---------- Encerrar solicitação (versão 4: RF-16, RN-16) ---------- */
 
 // Modo de exemplo (sem leitor): simula o encerramento na própria tela; nada sai.
 function encerrarExemplo(parametros) {
@@ -310,7 +310,7 @@ const ICONE_ENCERRAR = '<svg class="botao__icone" aria-hidden="true" focusable="
 function mostrarEncerrar(m) {
   const abrir = criarElemento('button', { class: 'botao botao--largo botao--secundario', type: 'button' });
   abrir.innerHTML = ICONE_ENCERRAR;   // só o ícone fixo; o texto entra como texto
-  abrir.append(criarElemento('span', { class: 'botao__texto' }, 'Encerrar demanda'));
+  abrir.append(criarElemento('span', { class: 'botao__texto' }, 'Encerrar solicitação'));
   const campo = criarElemento('textarea', { class: 'resposta__campo', id: 'encerrar-texto', rows: '4', maxlength: '500', 'aria-describedby': 'encerrar-ajuda encerrar-situacao' });
   const situacao = criarElemento('p', { class: 'resposta__situacao', id: 'encerrar-situacao', role: 'status' });
   const confirmar = criarBotao('botao', 'submit', ICONE_ENCERRAR, 'Confirmar encerramento');
@@ -360,7 +360,7 @@ function mostrarEncerrar(m) {
     });
   });
 
-  areaResposta.append(criarElemento('section', { class: 'resposta', 'aria-label': 'Encerrar demanda' }, abrir, formulario));
+  areaResposta.append(criarElemento('section', { class: 'resposta', 'aria-label': 'Encerrar solicitação' }, abrir, formulario));
 }
 
 // Avisos da tela (catálogo de erros): linha principal para o usuário + linha pequena com o detalhe.
