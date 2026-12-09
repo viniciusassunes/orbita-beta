@@ -22,6 +22,14 @@ O código está no repositório `viniciusassunes/orbita-beta` no GitHub (públic
 Ao mudar o código: Implantar → Gerenciar implantações → editar → **Nova versão**, e preencha sempre o campo **Descrição** com a versão e o que mudou (ex.: "v3 · confirmação de entrega (Sim/Não)") [U] 06/12/2026. O endereço continua o mesmo.
 Ao mudar só as palavras-chave: edite a propriedade e salve. Vale na próxima busca, sem nova versão.
 
+### Antes de testar (v4 em diante)
+- Propriedades do script: `PALAVRAS_CHAVE` (ex.: `reunião;alinhamento`) e `DEPARTAMENTO` (opcional; sem ela, vale "ABC", usado no assunto "Solicitação ABC", RN-18). Ao trocar um valor, mexer **só no campo Valor**: escrever no campo Propriedade apaga a propriedade (ocorrido no T-18 e no T-20).
+- Encerramento: o acionador de tempo foi removido em 08/12/2026 por causa da cota diária do Gmail. Para encerrar as demandas com Sim, rodar `processarEncerramentos` à mão no editor.
+- CAU: `testarCaus` no editor lista cada CAU lida, o número e a qual solicitação ficou ligada (ou "complementar").
+- Cota: cada busca e cada rodada do encerramento gastam chamadas ao Gmail. Se a tela mostrar "Não foi possível ler os e-mails agora…" e o registro de execução disser "Serviço chamado muitas vezes no mesmo dia: gmail", esperar o limite zerar (até ~24 h).
+- Testes no modo exemplo (`leitorUrl` vazio) não usam o leitor nem a cota (ex.: T-21, passo 2 do T-18).
+- Contas: solicitante e caixa de teste em janelas separadas do navegador, cada uma com a sua conta.
+
 ## 2 · Apontar a tela para o leitor
 1. Se `config.js` não existir, copie `Protótipo/assets/js/config.exemplo.js` com o nome `config.js`, na mesma pasta.
 2. Arquivo:

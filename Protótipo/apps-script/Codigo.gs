@@ -11,7 +11,7 @@
  * Roda sozinho pela função processarEncerramentos (acionador de tempo). Não apaga, não move e não marca como lido.
  * Versão 5: liga a solicitação ao número da CAU (sistema de atendimento da tecnologia). A CAU chega depois, como
  * e-mail com a chave "CAU<número>" no assunto e o mesmo texto do pedido. Ela não abre demanda nova: complementa a solicitação (RN-19); o leitor a liga
- * à solicitação cujo texto está contido no texto da CAU (RN-20). Só leitura: nada muda na caixa.
+ * à solicitação cujo texto está contido no texto da CAU (RN-20). Ler a CAU não muda nada na caixa.
  * Versão 6: a mesma solicitação aceita várias CAUs de números diferentes e complementares (RN-21). O campo interno
  * "cau" passa a ser uma lista de números, em ordem de chegada.
  */

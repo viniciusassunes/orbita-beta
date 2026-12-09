@@ -38,9 +38,9 @@ Como cada teste foi feito no protótipo, com as ferramentas: `../prototipo/03-te
 | RN-07 | enviar resposta vazia ou só com espaços | T-12 | comprovado (06/12/2026, versão 2) |
 | RN-08 | conferir para, assunto e corpo na tela de escrever do serviço de e-mail | T-13, T-15 | comprovado (06/12/2026, versão 2) |
 | R-11 · conta que responde | abrir a resposta com e sem a conta configurada, com e sem login nela | T-13, T-14 | confirmado (06/12/2026): a conta configurada só vale com login nela no navegador |
-| E03 · texto novo (duas linhas) | lista de palavras-chave vazia, com o texto aprovado em 06/12/2026 | T-20 | pendente (versão 2) |
+| E03 · texto novo (duas linhas) | lista de palavras-chave vazia, com o texto aprovado em 06/12/2026 | T-20 | comprovado (08/12/2026) |
 | Ponta a ponta (UC-01 + UC-02) | um solicitante envia, a tela mostra, a equipe responde e a resposta chega ao solicitante | T-19 | **comprovado (06/12/2026, versão 2): espinha dorsal de ponta a ponta** |
-| RF-11, RN-09 | marcar como respondida depois de abrir o e-mail; responder de novo | T-21 | pendente (versão 2) |
+| RF-11, RN-09 | marcar como respondida depois de abrir o e-mail; responder de novo | T-21 | pendente (versão 2; roda no modo exemplo, sem depender da cota) |
 | RF-12, RN-12 | responder pela tela e conferir a pergunta e os links no e-mail recebido; clicar em Sim e conferir a confirmação pronta | T-22 passos 4 a 6 | comprovado (06/12/2026, versão 3) |
 | RF-13, RN-10, RN-11 | buscar depois da confirmação: a solicitação continua na tela e liga à confirmação | T-22 passo 7 | comprovado (06/12/2026, versão 3) |
 | RF-14 · aguardando | buscar sem confirmação | T-22 passo 3 | comprovado (06/12/2026, versão 3) |
