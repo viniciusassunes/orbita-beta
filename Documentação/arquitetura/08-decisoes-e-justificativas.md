@@ -116,6 +116,6 @@ Data: 06/12/2026.
 ## ADR-20 · Texto autoexplicativo e funcional [U]
 Data: 09/12/2026.
 - **Contexto:** textos de tela, de e-mail e de teste que não diziam o próprio destino geraram dúvida nos testes (ex.: texto colado sem dizer o que provava).
-- **Decisão:** todo texto do sistema diz sozinho o que é, o que faz e o que se espera; texto sem destino é proibido. Texto de teste segue `TESTE <ID> · <o que faz> · Espera: <o que deve acontecer>`. Regra de conteúdo em `../design/07-conteudo-e-mensagens.md`.
+- **Decisão:** mensagens (avisos e estados da tela, e-mails do sistema, cartões de passo) e textos de teste dizem sozinhos o que é, o que faz e o que se espera; texto sem destino é proibido. Rótulos, botões e títulos seguem a regra só quando houver risco de erro ou dúvida; o que já é claro fica curto [U] 09/12/2026. Texto de teste segue `TESTE <ID> · <o que faz> · Espera: <o que deve acontecer>`. Regra de conteúdo em `../design/07-conteudo-e-mensagens.md`.
 - **Alternativas descartadas:** textos livres por tela (cada um escrito de um jeito).
-- **Consequência:** os textos atuais da tela passam por revisão; cada troca depende de aceite do dono do projeto. Os passos de teste ganham Ação e Esperado (`../prototipo/04-como-rodar.md`).
+- **Consequência:** os textos atuais que não cumprem viram lista de sugestões; cada troca depende de aceite do dono do projeto e nunca bloqueia teste nem versão. Os passos de teste ganham Ação e Esperado (`../prototipo/04-como-rodar.md`).
