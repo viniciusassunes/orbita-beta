@@ -32,7 +32,7 @@ function carregarEmails(parametros) {
     const fim = () => { clearTimeout(t); delete window[nome]; s.remove(); };
     const t = setTimeout(() => { fim(); erro(Object.assign(new Error('O leitor não respondeu em 20 segundos.'), { codigo: 'E01' })); }, LIMITE_LEITOR_MS);
     window[nome] = (dados) => { fim(); ok(dados); };
-    s.onerror = () => { fim(); erro(new Error('Não consegui abrir o endereço do leitor.')); };
+    s.onerror = () => { fim(); erro(Object.assign(new Error('A busca falhou: o leitor não pôde ser acessado.'), { detalhe: 'Causa comum: limite diário do serviço de e-mail. Tente de novo mais tarde.' })); };
     const extra = Object.entries(parametros || {}).map(([n, v]) => '&' + n + '=' + encodeURIComponent(v)).join('');
     s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + nome + extra;
     document.head.appendChild(s);
@@ -55,7 +55,9 @@ const botaoBuscar = document.getElementById('buscar');
 const textoBuscar = botaoBuscar.querySelector('.botao__texto');
 
 function mostrarVazio() {
-  raiz.append(criarElemento('p', { class: 'vazio' }, 'Nenhuma solicitação encontrada.'));
+  raiz.append(criarElemento('div', { class: 'vazio' },
+    criarElemento('p', { class: 'aviso__principal' }, 'Nenhuma solicitação encontrada.'),
+    criarElemento('p', { class: 'aviso__detalhe' }, 'Nenhum e-mail da caixa tem palavra-chave cadastrada.')));
 }
 
 function mostrarSolicitacao(m) {
@@ -86,7 +88,7 @@ function montarVinculos(m) {
   const temCau = numeros.length > 0;
   return criarElemento('div', { class: 'solicitacao__vinculos' },
     criarElemento('span', { class: 'vinculo' + (temCau ? '' : ' vinculo--pendente') },
-      temCau ? 'CAU: ' + numeros.join(', ') : 'CAU: registro não identificado'));
+      temCau ? 'CAU: ' + numeros.join(', ') : 'CAU: número não recebido'));
 }
 
 /* ---------- Confirmação de entrega (versão 3: RF-12 a RF-14, RN-10 a RN-12) ---------- */
@@ -105,9 +107,9 @@ const ICONES_ENTREGA = {
 // RF-14: situação da entrega, dita pelo solicitante, numa faixa acima do cartão. Ícone + linha principal + linha pequena.
 const SITUACOES_ENTREGA = {
   // v4 [U]: mensagens diretas, que dizem o que aconteceu e o que vem a seguir.
-  recebida: { principal: 'Última solicitação recebida.', detalhe: (data, m) => 'Recebida em ' + formatarData(m.data) + '. A equipe ainda não respondeu.' },
+  recebida: { principal: 'Solicitação recebida. Resposta pendente.', detalhe: (data, m) => 'Recebida em ' + formatarData(m.data) + '. A equipe ainda não respondeu.' },
   sem: { principal: 'Aguardando a confirmação do solicitante.', detalhe: (data, m) => 'Resposta enviada em ' + formatarData(m.resposta_enviada_em) + '. Falta o solicitante dizer se a demanda foi entregue.' },
-  sim: { principal: 'Entrega validada pelo solicitante.', detalhe: (data) => 'Validada em ' + data + '. A demanda será encerrada automaticamente em instantes.' },
+  sim: { principal: 'Entrega validada pelo solicitante.', detalhe: (data) => 'Validada em ' + data + '. O encerramento é feito na próxima verificação da caixa.' },
   nao: { principal: 'O solicitante contestou a entrega.', detalhe: (data) => 'Contestada em ' + data + '. Responda de novo ou encerre a demanda.' },
   // Versão 4 (RF-18): encerrada vale acima de tudo. Azul-escuro da marca [U] 06/12/2026 (substitui "mesmo verde da validada").
   encerrada: { principal: 'Demanda encerrada.', detalhe: (data, m) => m.encerrada_por === 'equipe'
@@ -234,7 +236,7 @@ function mostrarResposta(m) {
     criarElemento('label', { class: 'resposta__rotulo', for: 'resposta-texto' }, 'Resposta'),
     // Texto para o usuário [U] 06/12/2026; Para e Assunto ficam numa linha pequena, só para conferência.
     criarElemento('p', { class: 'resposta__ajuda', id: 'resposta-ajuda' },
-      'Escreva sua resposta abaixo. A resposta será enviada pela sua caixa de e-mail.'),
+      'A resposta abre no e-mail da equipe, numa nova aba, para conferir e enviar.'),
     montarConferencia(m),
     campo, situacao,
     criarElemento('div', { class: 'resposta__acoes' }, enviar, marcar, cancelar), informacao, sucesso);
@@ -258,7 +260,7 @@ function mostrarResposta(m) {
   // RF-11: só um retorno visual. Não grava nada e não impede responder de novo.
   marcar.addEventListener('click', () => {
     informacao.textContent = '';
-    sucesso.textContent = 'Solicitação marcada como respondida.';
+    sucesso.textContent = 'Marcada como respondida só nesta tela. Nada foi gravado.';
   });
 
   cancelar.addEventListener('click', () => {   // fecha a caixa e limpa o texto
@@ -286,7 +288,7 @@ function mostrarResposta(m) {
       return;
     }
     aba.opener = null;   // a aba do e-mail não controla o Órbita
-    avisar('Sua resposta abriu numa nova aba do e-mail. Confira e clique em Enviar por lá.', false);
+    avisar('Resposta aberta numa nova aba do e-mail. O envio é feito por lá.', false);
     marcar.hidden = false;
   });
 
@@ -350,10 +352,10 @@ function mostrarEncerrar(m) {
       if (r.erro) throw new Error(r.mensagem);
       buscarSolicitacao(r.exemplo ? 'Modo de exemplo: demanda encerrada só nesta tela. Nenhum e-mail foi enviado.'
         : r.ja_estava_encerrada ? 'Esta demanda já estava encerrada. Nada foi enviado de novo.'
-        : 'Demanda encerrada. O solicitante vai receber um e-mail com a justificativa.');
+        : 'Demanda encerrada. E-mail com a justificativa enviado ao solicitante.');
     }).catch((erro) => {
       const aviso = AVISOS_DO_LEITOR[erro.codigo];   // E01, E04: mesmo texto da busca
-      avisar('Não foi possível encerrar agora. ' + (aviso ? aviso.principal + ' ' + aviso.detalhe : erro.message));
+      avisar('Não foi possível encerrar agora. ' + (aviso ? aviso.principal + ' ' + aviso.detalhe : erro.message + (erro.detalhe ? ' ' + erro.detalhe : '')));
       confirmar.disabled = false;
       cancelar.disabled = false;
       textoConfirmar.textContent = 'Confirmar encerramento';
@@ -389,6 +391,12 @@ function mostrarAvisoDoLeitor(dados) {
 
 function mostrarErro(erro) {
   if (erro.codigo) { mostrarAvisoDoLeitor({ erro: erro.codigo }); return; }   // E01, E04
+  if (erro.detalhe) {   // leitor inacessível: principal + linha pequena [U] 09/12/2026
+    raiz.append(criarElemento('div', { class: 'aviso' },
+      criarElemento('p', { class: 'aviso__principal' }, erro.message),
+      criarElemento('p', { class: 'aviso__detalhe' }, erro.detalhe)));
+    return;
+  }
   raiz.append(criarElemento('p', { class: 'aviso' }, 'Não foi possível ler os e-mails agora. ' + erro.message));
 }
 
