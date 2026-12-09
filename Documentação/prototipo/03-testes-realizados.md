@@ -112,7 +112,7 @@ Antes de todos: o `Codigo.gs` da versão 1 publicado em Gerenciar implantações
 - O remetente e o destinatário da caixa de teste apareceram com nome e endereço reais das contas (R-04).
 - T-02 e T-04 registram o texto que existia na versão 0 ("Nenhum e-mail recebido."). Na versão 1 o texto passou a ser "Nenhuma solicitação encontrada." [U] 05/12/2026.
 
-## Testes da versão 2 (executados em 06/12/2026; T-20 em 08/12/2026; T-21 e o passo 2 do T-18 a executar)
+## Testes da versão 2 (executados em 06/12/2026; T-20 em 08/12/2026; T-21 e o passo 2 do T-18 em 09/12/2026)
 Nos testes abaixo, "Enviar resposta" é o nome que o botão tinha quando eles rodaram; desde 06/12/2026 ele se chama "Responder via e-mail" [U].
 Antes de todos:
 - O leitor (`Codigo.gs`) **não muda** na versão 2: nada a publicar no Apps Script.
@@ -212,7 +212,7 @@ Antes de todos:
   3. `PALAVRAS_CHAVE` = `;`: aviso do E03, sem o botão "Responder solicitação" (T-06).
   - Ocorrência: numa troca de valor, o valor foi escrito no campo Propriedade (o nome), e a propriedade `PALAVRAS_CHAVE` deixou de existir. A tela mostrou o E03: confirma que **propriedade ausente = lista vazia = E03** (RN-06). O valor foi refeito em seguida.
   - Passo 2 do plano (buscar com a resposta aberta e um texto escrito): não informado nesta rodada.
-  - 09/12/2026: o passo 2 passou a ser feito dentro do T-21 (passo 4). Na retomada, com o leitor v6, uma busca mostrou o E01 ("A busca não obteve resposta.") uma vez; a busca seguinte funcionou.
+  - **Passo 2 (09/12/2026): passou**, dentro do T-21 (passo 4): buscar com a resposta aberta e texto escrito fecha a seção e apaga o texto. Na retomada, com o leitor v6, uma busca mostrou o E01 ("A busca não obteve resposta.") uma vez; a busca seguinte funcionou.
 
 ### T-19 · Ponta a ponta: a espinha dorsal · RF-01 a RF-04, RF-10, RN-08
 - **Objetivo:** provar o caminho inteiro, de verdade: a solicitação chega, é lida, é respondida e a resposta chega ao solicitante (entrada → processamento → saída). [U] 06/12/2026: é a prova principal do alpha e o último teste da versão 2.
@@ -255,7 +255,12 @@ Antes de todos:
 | 3 | Clicar de novo em "Responder via e-mail"; descartar e fechar a aba. | O Gmail abre de novo; volta "Sua resposta abriu numa nova aba do e-mail…". |
 | 4 | Com o texto ainda escrito, clicar uma vez em "Buscar solicitação" (passo 2 do T-18). | A seção fecha, o texto e a marcação somem e volta o botão "Responder solicitação" (nada foi gravado). |
 
-- **Resultado:** pendente.
+- **Resultado (09/12/2026): passou.** Leitor real (v6), "Reunião L · regressão".
+  1. A seção ficou aberta com o aviso azul e o botão "Marcar como respondida".
+  2. Apareceu "Solicitação marcada como respondida."; nenhum e-mail saiu.
+  3. O Gmail abriu de novo; voltou o aviso azul e o botão continuou.
+  4. "Buscar solicitação" fechou a seção e apagou o texto; a faixa "Aguardando a confirmação do solicitante." continuou (fecha o passo 2 do T-18).
+  - Achado (ambiente de teste): descartar pela tela não basta; 3 rascunhos de teste ficaram em Rascunhos do Gmail da caixa de teste. Apagar à mão depois dos testes.
 - Ocorrência (09/12/2026, 1ª tentativa do passo 1): ao voltar à tela, a seção estava fechada, sem o aviso e sem o botão. A tela tinha sido recarregada ou buscada de novo depois de abrir o Gmail: qualquer recarga fecha a seção e perde o texto (nada é guardado, como previsto na v2).
 
 ## Testes da versão 3 (executados em 06/12/2026)
