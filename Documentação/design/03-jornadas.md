@@ -25,7 +25,8 @@ Ações e sentimentos: sem insumo, pelo mesmo motivo da jornada 1.
 | 3. Escreve | Escreve a resposta. | caixa de texto | sem insumo | sem insumo |
 | 4. Leva | Clica em "Responder via e-mail". | botão Responder via e-mail | sem insumo | sem insumo |
 | 5. Confere e envia | Confere e envia no serviço de e-mail. | serviço de e-mail do usuário (fora do Órbita) | sem insumo | sem insumo |
-| 6. Marca | Clica em "Marcar como respondida". | botão Marcar como respondida e mensagem de sucesso | sem insumo | sem insumo |
+| 6. Marca | Clica em "Marcar como enviada". | botão Marcar como enviada e mensagem de sucesso | sem insumo | sem insumo |
+| 7. Fecha | Clica em "Complementar resposta" (outra resposta) ou em "Encerrar e voltar ao início" (RN-22). | botões Complementar resposta e Encerrar e voltar ao início | sem insumo | sem insumo |
 
 ## Jornada 3 · Confirmar a entrega (versão 3)
 Dois atores: o solicitante confirma; o usuário vê o resultado. Ações e sentimentos: sem insumo, pelo mesmo motivo da jornada 1.

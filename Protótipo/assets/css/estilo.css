@@ -91,7 +91,7 @@ a { color: var(--cor-azul); }
 .botao:disabled { color: var(--cor-texto-2); box-shadow: var(--sombra-pressionada); cursor: progress; }
 .botao--largo { width: 100%; justify-content: center; }
 .botao--secundario { color: var(--cor-texto-2); }
-.botao--destaque { background: var(--cor-azul); color: var(--cor-destaque-texto); } /* v6 [U] 09/12: Marcar como respondida; mantém a sombra (relevo) do neomorfismo */
+.botao--destaque { background: var(--cor-azul); color: var(--cor-destaque-texto); } /* v6 [U] 09/12: Marcar como enviada; mantém a sombra (relevo) do neomorfismo */
 .botao[hidden] { display: none; }
 
 .cartao { background: var(--cor-fundo); border-radius: var(--raio); box-shadow: var(--sombra-elevada); padding: var(--espaco-5); }

@@ -14,7 +14,7 @@ Regra dos avisos [U] 06/12/2026: todo aviso diz ao usuário o que aconteceu, em 
 - Rótulos, botões e títulos: só quando houver risco de erro ou dúvida (ex.: botão que parece enviar e não envia). O que já é claro fica curto (ex.: "Solicitação").
 - Texto sem destino é proibido: se não informa estado, ação ou resultado, sai.
 - Linguagem de sistema: estado dito como fato, frase curta com ponto, sem "eu" e sem "aguarde".
-- Texto de teste (o que se cola num campo durante um teste): `TESTE <ID> · <o que faz> · Espera: <o que deve acontecer>`. Ex.: "TESTE T-21 · abre o e-mail sem enviar · Espera: botão Marcar como respondida na tela".
+- Texto de teste (o que se cola num campo durante um teste): `TESTE <ID> · <o que faz> · Espera: <o que deve acontecer>`. Ex.: "TESTE T-21 · abre o e-mail sem enviar · Espera: botão Marcar como enviada na tela".
 - Textos atuais que ainda não cumprem: lista de sugestões para o dono do projeto aprovar; nunca bloqueia teste nem versão.
 - 1ª revisão aplicada [U] 09/12/2026: 9 textos trocados (marcados [U] 09/12/2026 nas tabelas abaixo). Mantidos por decisão do dono do projeto: "Aguardando a confirmação do solicitante." e "Responder via e-mail".
 
@@ -53,7 +53,7 @@ Regra dos avisos [U] 06/12/2026: todo aviso diz ao usuário o que aconteceu, em 
 | Botão · abrir | "Responder solicitação" |
 | Caixa · rótulo | "Resposta" |
 | Caixa · ajuda | "A resposta abre no e-mail da equipe, numa nova aba, para conferir e enviar." [U] 09/12/2026 |
-| Aviso de para e assunto | "Para: [endereço do remetente] · Assunto: [assunto da resposta]. Ao clicar em "Responder via e-mail", o seu e-mail abre numa nova aba com a resposta pronta. Confira e envie por lá." |
+| Conferência (uma linha cada) | "De" [conta que responde, só se configurada] · "Para" [endereço do remetente] · "Assunto" [assunto da resposta, RN-08] |
 | Botão · abrir o e-mail | "Responder via e-mail" [U] 06/12/2026 (antes "Enviar resposta": o botão não envia, só abre o e-mail) |
 | Botão · cancelar | "Cancelar" |
 | Resposta vazia (E05) | "Escreva a resposta antes de enviar." [IA>U] 06/12/2026 |
@@ -73,17 +73,25 @@ Regra dos avisos [U] 06/12/2026: todo aviso diz ao usuário o que aconteceu, em 
 | Faixa · recebida (v4) | Principal: "Solicitação recebida. Resposta pendente." [U] 09/12/2026 Linha pequena: "Recebida em [data e hora]. A equipe ainda não respondeu." |
 | Faixa · aguardando | Principal: "Aguardando a confirmação do solicitante." Linha pequena (v4): "Resposta enviada em [data e hora]. Falta o solicitante dizer se a demanda foi entregue." |
 | Faixa · validada | Principal: "Entrega validada pelo solicitante." Linha pequena: "Validada em [data e hora]. O encerramento é feito na próxima verificação da caixa." [U] 09/12/2026 |
-| Faixa · contestada | Principal: "O solicitante contestou a entrega." Linha pequena: "Contestada em [data e hora]." [U] 06/12/2026 |
-| Aviso de para e assunto · acréscimo | " No fim do e-mail vai a pergunta "Sua demanda foi entregue?", com os links Sim e Não para o solicitante responder." [IA] |
-| Fim da resposta (vai no e-mail) | "---", "Sua demanda foi entregue?", "Sim: [link]", "Não: [link]" (RN-12) |
-| Confirmação · corpo Sim | "Sim, a minha demanda foi entregue." + "Envie este e-mail sem mudar o assunto" (RN-12) |
-| Confirmação · corpo Não | "Não, a minha demanda não foi entregue." + "Envie este e-mail sem mudar o assunto" (RN-12) |
+| Faixa · contestada | Principal: "O solicitante contestou a entrega." Linha pequena: "Contestada em [data e hora]. Responda de novo ou encerre a demanda." [U] 06/12/2026 |
+| Faixa · encerrada (v4) | Principal: "Demanda encerrada." Linha pequena: pela equipe, "Encerrada pela equipe em [data e hora]. Justificativa: [justificativa]"; pelo Sim, "Encerrada em [data e hora], depois que o solicitante confirmou a entrega." |
+| Fim da resposta (vai no e-mail) | "---", "Sua demanda foi entregue? Responda este e-mail com Sim ou Não, ou use um dos links:", "Sim: [link]", "Não: [link]", "Código da demanda: [código]" (RN-12; resposta escrita e código desde a v4) |
+| Confirmação · corpo Sim | "Sim, a minha demanda foi entregue." + "Envie este e-mail sem mudar o assunto." (RN-12) |
+| Confirmação · corpo Não | "Não, a minha demanda não foi entregue." + "Envie este e-mail sem mudar o assunto." (RN-12) |
 
-Por que "aguardando" não diz "resposta enviada": o Órbita ainda não sabe se a resposta saiu (nada é gravado; R-13). Quando o leitor enxergar a resposta da caixa na conversa, a frase pode virar "Resposta enviada. Aguardando a confirmação do solicitante." (backlog).
+Desde a versão 4, o leitor enxerga a resposta da caixa na conversa: a faixa "recebida" vale antes da resposta e a "aguardando" diz na linha pequena "Resposta enviada em [data e hora]" (antes, backlog; ver PAINEL, backlog item 2).
 
 ## Encerramento (versão 4)
 | Lugar | Texto |
 |---|---|
+| Botão · abrir | "Encerrar solicitação" (encerra a demanda; não confundir com "Encerrar e voltar ao início", da resposta) |
+| Caixa · rótulo | "Justificativa" |
+| Caixa · ajuda | "Explique por que a demanda está sendo encerrada (até 500 caracteres). A justificativa vai por e-mail para o solicitante. Depois de encerrada, a demanda não pode ser reaberta." |
+| Botão · confirmar | "Confirmar encerramento"; durante o envio, "Encerrando…" |
+| Justificativa vazia (E07) | "Escreva a justificativa antes de encerrar." |
 | Sucesso | "Demanda encerrada. E-mail com a justificativa enviado ao solicitante." [U] 09/12/2026 (o início "Demanda encerrada." não muda) |
+| Já encerrada | "Esta demanda já estava encerrada. Nada foi enviado de novo." |
+| Modo exemplo | "Modo de exemplo: demanda encerrada só nesta tela. Nenhum e-mail foi enviado." |
+| Falha | "Não foi possível encerrar agora." seguido do motivo |
 
 Mensagens planejadas para cada erro: `../requisitos/10-catalogo-de-erros.md`.

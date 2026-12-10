@@ -64,16 +64,16 @@ Aqui ficam o design: valores, uso, componentes e estados. Como isso vira código
 | | Aviso | Mensagem de erro ou de aviso. Pode ter duas linhas: a principal, para o usuário, e uma linha pequena, em texto secundário e no menor tamanho, com a informação técnica (E03). |
 | Componentes | Botão | Texto, com ícone opcional antes (lupa em "Buscar solicitação", seta de responder em "Responder solicitação"). Estados: normal, pressionado e desativado ("Buscando…"). |
 | | Botão largo | Variação do botão com a largura do cartão e conteúdo centralizado. Usado em "Responder solicitação". |
-| | Botão secundário | Variação do botão com texto na cor de texto secundário. Usado em "Cancelar". |
+| | Botão secundário | Variação do botão com texto na cor de texto secundário. Usado em "Cancelar" e "Encerrar e voltar ao início". |
 | | Informação | Próximo passo em destaque: fundo de aviso, texto principal, borda esquerda de 6 px na cor de destaque, tamanho 4, negrito, sinal ↗ antes. Usada depois de "Responder via e-mail". |
-| | Sucesso | Ação concluída: fundo de sucesso, texto de sucesso, tamanho 4, negrito, sinal ✓ antes. Usada em "Marcar como respondida". Informação e sucesso nunca usam o mesmo estilo. |
+| | Sucesso | Ação concluída: fundo de sucesso, texto de sucesso, tamanho 4, negrito, sinal ✓ antes. Usada em "Marcar como enviada". Informação e sucesso nunca usam o mesmo estilo. |
 | | Caixa de texto | Campo de várias linhas em relevo interno, com rótulo visível. Estados: normal, com foco e inválido (E05). |
 | | Barra | Voltar (alinhado à borda esquerda do conteúdo) e "Buscar solicitação" (alinhado à borda direita) na mesma linha. |
 | | Faixa de entrega | Fundo de aviso (ou de sucesso, na validada), raio pequeno, sem borda; ícone à esquerda e, ao lado, a frase principal (tamanho 4, negrito) e a linha pequena (tamanho 2, texto secundário). Estados: aguardando, validada, contestada (versão 3). |
 | | Atalho | Cartão da capa com cabeçalho, ícone, título e texto. Estado pressionado no clique. |
 | | Cartão | Superfície em relevo. |
 | Bloco da tela | Solicitação | Rótulo, título (assunto), remetente com avatar, metadados (data e destinatário) e corpo. |
-| | Resposta | Abaixo do cartão: botão largo "Responder solicitação"; aberto, rótulo, aviso de para e assunto, caixa de texto, situação, os botões "Responder via e-mail", "Marcar como respondida" (depois de abrir o e-mail) e "Cancelar" (o texto dos botões não quebra; se faltar espaço, o botão desce de linha), informação e sucesso (versão 2). |
+| | Resposta | Abaixo do cartão: botão largo "Responder solicitação"; aberto, rótulo, aviso de para e assunto, caixa de texto, situação, os botões "Responder via e-mail", "Marcar como enviada" (depois de abrir o e-mail), "Cancelar", "Complementar resposta" e "Encerrar e voltar ao início" (depois de marcar; RN-22) (o texto dos botões não quebra; se faltar espaço, o botão desce de linha), informação e sucesso (versão 2). |
 | Layout | Página | Página comum e variação de capa. |
 | Capa e tela | Entrada (capa), Solicitação (tela) | |
 

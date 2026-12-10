@@ -14,7 +14,7 @@ O código está no repositório `viniciusassunes/orbita-beta` no GitHub (públic
 1. Entre em script.google.com com a conta Gmail de **teste**.
 2. Crie um projeto novo e cole todo o conteúdo de `Protótipo/apps-script/Codigo.gs` no editor. Salve.
 3. Clique na engrenagem (Configurações do projeto) → Propriedades do script → Adicionar propriedade. Nome: `PALAVRAS_CHAVE`. Valor: as palavras separadas por ponto e vírgula, por exemplo `reunião;alinhamento`. Salve. Sem ela, o leitor recusa a leitura (E03). Para testar a lista vazia, use `;` (o Apps Script não aceita valor vazio).
-4. Volte ao editor, escolha a função `testar` e clique em Executar. Autorize o acesso de leitura ao Gmail. Para ver só as confirmações de entrega lidas (versão 3), rode `testarConfirmacoes`.
+4. Volte ao editor, escolha a função `testar` e clique em Executar. Autorize o acesso ao Gmail (leitura e, desde a v4, envio do e-mail de encerramento). Para ver só as confirmações de entrega lidas (versão 3), rode `testarConfirmacoes`.
 5. Confira no registro de execução se os e-mails com palavra-chave aparecem.
 6. Clique em Implantar → Nova implantação → tipo **App da web**, com "Executar como: eu" e "Quem pode acessar: qualquer pessoa".
 7. Copie o endereço que termina em `/exec`.
@@ -26,7 +26,7 @@ Ao mudar só as palavras-chave: edite a propriedade e salve. Vale na próxima bu
 - Propriedades do script: `PALAVRAS_CHAVE` (ex.: `reunião;alinhamento`) e `DEPARTAMENTO` (opcional; sem ela, vale "ABC", usado no assunto "Solicitação ABC", RN-18). Ao trocar um valor, mexer **só no campo Valor**: escrever no campo Propriedade apaga a propriedade (ocorrido no T-18 e no T-20).
 - Encerramento: o acionador de tempo foi removido em 08/12/2026 por causa da cota diária do Gmail. Para encerrar as demandas com Sim, rodar `processarEncerramentos` à mão no editor.
 - CAU: `testarCaus` no editor lista cada CAU lida, o número e a qual solicitação ficou ligada (ou "complementar").
-- Cota: cada busca e cada rodada do encerramento gastam chamadas ao Gmail. Se a tela mostrar "Não foi possível ler os e-mails agora…" e o registro de execução disser "Serviço chamado muitas vezes no mesmo dia: gmail", esperar o limite zerar (até ~24 h).
+- Cota: cada busca e cada rodada do encerramento gastam chamadas ao Gmail. Se a tela mostrar "A busca falhou: o leitor não pôde ser acessado." e o registro de execução disser "Serviço chamado muitas vezes no mesmo dia: gmail", esperar o limite zerar (até ~24 h).
 - Testes no modo exemplo (`leitorUrl` vazio) não usam o leitor nem a cota (ex.: T-21, passo 2 do T-18).
 - Contas: solicitante e caixa de teste em janelas separadas do navegador, cada uma com a sua conta.
 
@@ -49,7 +49,7 @@ Nunca suba o `config.js` para o GitHub: o repositório é público e o link devo
 1. Abra a capa, `Protótipo/entrada.html`, com duplo clique.
 2. Clique no atalho Solicitação. Deve aparecer o e-mail de teste mais recente com palavra-chave.
 3. Para buscar de novo sem recarregar a página, clique em "Buscar solicitação".
-4. Para responder: "Responder solicitação" → escreva → "Responder via e-mail". O Gmail abre em nova aba, preenchido; confira a conta (canto de cima) e envie por lá. Depois, "Marcar como enviada".
+4. Para responder: "Responder solicitação" → escreva → "Responder via e-mail". O Gmail abre em nova aba, preenchido; confira a conta (canto de cima) e envie por lá. Depois, "Marcar como enviada"; para outra resposta, "Complementar resposta"; para fechar, "Encerrar e voltar ao início" (RN-22).
 5. Versão 3: na conta do solicitante, abra a resposta e clique em "Sim" ou "Não"; o Gmail abre a confirmação pronta; envie sem mudar o assunto. Na tela, "Buscar solicitação" mostra a faixa de entrega.
 6. Para voltar à capa, clique no logo ou na seta de voltar.
 

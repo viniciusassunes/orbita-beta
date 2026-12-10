@@ -20,10 +20,12 @@ Clique em **Buscar solicitação**. Enquanto busca, o botão mostra "Buscando…
 
 1. Abaixo da solicitação, clique em **Responder solicitação**.
 2. Escreva a resposta na caixa **Resposta**.
-3. Clique em **Responder via e-mail**. O seu e-mail abre numa nova aba, com o destinatário, o assunto ("Re: …") e o texto já preenchidos.
+3. Clique em **Responder via e-mail**. O seu e-mail abre numa nova aba, com o destinatário, o assunto ("Re: …") e o texto já preenchidos. Na tela, o botão **Responder via e-mail** some e o texto fica só para leitura: uma resposta aberta por vez.
 4. Na nova aba, confira **de qual conta** a resposta vai sair, o destinatário e o texto.
 5. Envie por lá.
-6. Volte ao Órbita e clique em **Marcar como enviada**. Aparece "Marcada como enviada só nesta tela. Nada foi gravado." Isso é só um aviso na tela: o Órbita ainda não guarda o que foi respondido. Para mandar outra resposta, clique em **Complementar resposta**.
+6. Volte ao Órbita e clique em **Marcar como enviada**. Aparece "Marcada como enviada só nesta tela. Nada foi gravado." Isso é só um aviso na tela: o Órbita ainda não guarda o que foi respondido. Depois de marcar, escolha:
+   - **Complementar resposta**: a caixa reabre limpa para outra resposta à mesma solicitação.
+   - **Encerrar e voltar ao início**: a tela fica sem solicitação, com "Resposta encerrada. Nada foi gravado." Para ver a solicitação de novo, clique em **Buscar solicitação**. A demanda não é encerrada.
 
 Desistiu na nova aba? Descarte o rascunho lá: o seu e-mail pode guardar a resposta como rascunho assim que abre.
 
@@ -36,8 +38,10 @@ Para ver a resposta dele, clique em **Buscar solicitação**. A faixa acima do c
 | Faixa | O que quer dizer |
 |---|---|
 | "Aguardando a confirmação do solicitante." | O solicitante ainda não respondeu à pergunta. |
+| "Solicitação recebida. Resposta pendente." | A equipe ainda não respondeu. |
 | "Entrega validada pelo solicitante." | Ele clicou em Sim. A data aparece embaixo. |
-| "O solicitante contestou a entrega." | Ele clicou em Não. A data aparece embaixo. |
+| "O solicitante contestou a entrega." | Ele clicou em Não. A data aparece embaixo. Responda de novo ou encerre a demanda. |
+| "Demanda encerrada." | A demanda foi encerrada pelo Sim do solicitante ou pela equipe (com justificativa). |
 
 ## Voltar para a capa
 Clique no logo, no canto de cima, ou no botão redondo com a seta de voltar.
@@ -47,13 +51,15 @@ Clique no logo, no canto de cima, ou no botão redondo com a seta de voltar.
 |---|---|---|
 | "Nenhuma solicitação encontrada." | Nenhum e-mail com palavra-chave na caixa. | Esperar e buscar de novo. |
 | "Não foi possível ler os e-mails agora." | O sistema não conseguiu falar com o leitor. | Buscar de novo. Se continuar, avisar o suporte. |
+| "A busca falhou: o leitor não pôde ser acessado." (com uma linha pequena embaixo) | O leitor não abriu; causa comum: limite diário do serviço de e-mail. | Tentar de novo mais tarde. |
+| "Resposta encerrada. Nada foi gravado." | Você clicou em "Encerrar e voltar ao início". | Clicar em "Buscar solicitação" para atuar de novo. |
 | "Escreva a resposta antes de enviar." | A caixa de resposta está vazia. | Escrever a resposta e clicar de novo. |
-| "A resposta foi aberta numa nova aba do e-mail. Confira e envie por lá." | O seu e-mail abriu com a resposta pronta. | Ir para a nova aba, conferir e enviar. |
+| "Resposta aberta numa nova aba do e-mail. O envio é feito por lá." | O seu e-mail abriu com a resposta pronta. | Ir para a nova aba, conferir e enviar. |
 | "Não foi possível abrir o e-mail. Permita novas abas neste navegador e tente de novo." | O navegador bloqueou a nova aba. | Permitir novas abas (janelas pop-up) e clicar de novo. |
 | "Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação." (com uma linha pequena embaixo) | O sistema ainda não sabe como reconhecer as solicitações e não busca nada. | Avisar o suporte: quem configura o sistema cadastra as palavras-chave. |
 
 ## Bom saber
-- O Órbita só **lê** a caixa. Ele não apaga e não marca nada como lido.
+- O Órbita não apaga e não marca nada como lido na caixa. O único e-mail que ele envia sozinho é o de encerramento da demanda.
 - O Órbita **não envia** a resposta: ele prepara, e **você** envia pelo seu e-mail.
 - Depois de responder, a mesma solicitação continua na tela: o Órbita ainda não registra o que já foi respondido.
 - Ele mostra só **a mais recente**.

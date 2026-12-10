@@ -37,6 +37,9 @@
   - 4b. O usuário clica em "Cancelar": a caixa fecha e o texto é apagado (RF-09).
   - 5a. O navegador bloqueia a nova aba: o sistema avisa (E06) e mantém o texto.
   - 5b. O usuário clica em "Buscar solicitação": a seção fecha e o texto é descartado (RF-09).
+  - 5c. Com a resposta aberta, "Responder via e-mail" some e o texto fica só para leitura: uma resposta aberta por vez (RN-22, ficha `../operacao/versoes/v6.md`).
+  - 7a. O usuário clica em "Complementar resposta": a caixa reabre limpa para outra resposta (RN-09, RN-22).
+  - 7b. O usuário clica em "Encerrar e voltar ao início": a tela fica sem solicitação, com "Resposta encerrada. Nada foi gravado."; a demanda não é encerrada (RN-22).
 - **Pós-condição:** a solicitação original e a caixa continuam iguais (RN-03). O Órbita não registra que houve resposta: a marcação do passo 7 é só visual (RN-09).
 
 ## UC-03 · Confirmar a entrega (versão 3)

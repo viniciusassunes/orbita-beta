@@ -39,7 +39,7 @@ O texto vai preenchido no endereço de abertura do serviço de e-mail, que tem t
 - **Mitigação:** aceito na versão 2, sem regra nem aviso na tela [U] 06/12/2026. Some com o envio direto (versão posterior à 3, ADR-17).
 
 ### R-13 · O Órbita não sabe que a solicitação foi respondida
-Nada é gravado: depois de responder, a mesma solicitação continua na tela. Fora do escopo da versão 2. "Marcar como respondida" (RF-11) dá retorno visual, mas não grava (RN-09).
+Nada é gravado: depois de responder, a mesma solicitação continua na tela. Fora do escopo da versão 2. "Marcar como enviada" (RF-11; antes "Marcar como respondida") dá retorno visual, mas não grava (RN-09).
 - **Mitigação:** registrar e listar as solicitações, numa etapa própria (o registro também vai servir a outras partes do sistema) [U] 06/12/2026.
 
 ### R-14 · Links de confirmação longos e crus

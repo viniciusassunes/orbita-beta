@@ -36,11 +36,11 @@ Só existe no estado "Com e-mail" da Solicitação.
 | Estado | O que aparece |
 |---|---|
 | Fechada | Botão "Responder solicitação", da largura do cartão, com ícone de responder. |
-| Aberta | Rótulo "Resposta", aviso de para quem e com que assunto vai sair, caixa de texto (com o foco) e os botões "Responder via e-mail" e "Cancelar". |
+| Aberta | Rótulo "Resposta", conferência (De, Para e Assunto), caixa de texto (com o foco) e os botões "Responder via e-mail" e "Cancelar". |
 | Resposta vazia | Aberta + aviso do E05; a caixa de texto fica marcada como inválida. |
-| Aberta no e-mail | Aberta + informação em destaque, abaixo dos botões (fundo de aviso, borda na cor de destaque, sinal ↗): a resposta foi aberta numa nova aba. "Responder via e-mail" some e aparece o botão "Marcar como enviada" (RN-22). O texto continua na caixa, só para leitura. [U] 06/12/2026: toda ação tem retorno visível. |
+| Aberta no e-mail | Aberta + informação em destaque, abaixo dos botões (fundo de aviso, borda na cor de destaque, sinal ↗): a resposta foi aberta numa nova aba. "Responder via e-mail" some; ficam "Marcar como enviada" e "Cancelar", com a linha pequena "Nova resposta liberada depois de "Marcar como enviada" ou "Cancelar"." (RN-22). O texto continua na caixa, só para leitura. [U] 06/12/2026: toda ação tem retorno visível. |
 | Marcada como enviada | Mensagem de sucesso no lugar da informação (fundo de sucesso, sinal ✓). "Marcar como enviada" e "Cancelar" somem; aparecem "Complementar resposta", que reabre a caixa limpa para outra resposta (RN-09), e "Encerrar e voltar ao início" (RN-22). |
-| Resposta encerrada | Tela sem solicitação e sem a seção Resposta, só com "Buscar solicitação" e o aviso "Resposta encerrada. Nada foi gravado." (RN-22). |
+| Resposta encerrada | Depois de "Encerrar e voltar ao início": tela sem solicitação e sem a seção Resposta, só com "Buscar solicitação" e o aviso "Resposta encerrada. Nada foi gravado.", com a linha pequena "Para atuar de novo, clique em "Buscar solicitação"." (RN-22). A demanda não é encerrada. |
 | Aba bloqueada | Aberta + aviso do E06; o texto continua na caixa. |
 
 ## Estados da faixa de entrega (versão 3)
@@ -48,8 +48,10 @@ Só existe no estado "Com e-mail" da Solicitação. Fica fora do cartão, acima 
 
 | Estado | O que aparece |
 |---|---|
+| Recebida (v4) | Antes da resposta da equipe: frase principal e linha pequena com a data e a hora do pedido. |
 | Aguardando | Fundo de aviso, ícone pessoa + relógio na cor de destaque, frase principal e linha pequena. |
 | Validada | Fundo de sucesso, ícone pessoa + ✓, frase principal e linha pequena com data e hora. |
 | Contestada | Fundo de aviso, ícone pessoa + ✕ na cor de destaque, frase principal e linha pequena com data e hora. |
+| Encerrada (v4) | Azul-escuro da marca, texto e ícone claros; vale acima de todas as outras (ficha `../operacao/versoes/v4.md`). |
 
 Textos exatos de cada estado: `07-conteudo-e-mensagens.md`.

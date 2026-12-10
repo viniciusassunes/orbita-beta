@@ -15,7 +15,7 @@
 | — | RF-07 | Tela Solicitação · modo exemplo; configuração do ambiente | `07` · RF-07 |
 | RN-04 | RF-08 | Tela Solicitação · botão "Buscar solicitação" | `07` · RF-08 |
 | RN-08 | RF-09 | Tela Solicitação · seção de resposta (botão "Responder solicitação", caixa de texto, "Cancelar") | `07` · RF-09 |
-| RN-09 | RF-11 | Tela Solicitação · botão "Marcar como respondida" e mensagem de sucesso | `07` · RF-11 |
+| RN-09 | RF-11 | Tela Solicitação · botão "Marcar como enviada", mensagem de sucesso e "Complementar resposta" (RN-22, ficha v6) | `07` · RF-11 |
 | RN-12 | RF-12 | Tela Solicitação · resposta preparada (pergunta e links Sim/Não) | `07` · RF-12 |
 | RN-03, RN-10, RN-11 | RF-13 | Leitor · leitura das confirmações e ligação à solicitação | `07` · RF-13, RN-10, RN-11 |
 | RN-11 | RF-14 | Tela Solicitação · faixa de entrega | `07` · RF-14 |

@@ -13,6 +13,8 @@ Sem insumo: ainda não há perguntas reais de usuários. As perguntas abaixo vê
 | Respondi um e-mail antigo. Por que ele não voltou para a tela? | Resposta não muda a ordem. Vale a data e a hora em que o primeiro e-mail da conversa chegou. | RN-04 |
 | O Órbita apaga ou responde e-mails? | Não apaga. Ele prepara a resposta, mas quem envia é você, pelo seu e-mail. | RN-03, RN-08 |
 | Cliquei em "Responder via e-mail". A resposta já foi? | Ainda não. O seu e-mail abriu com ela pronta; confira e envie por lá. | RF-10 |
+| O botão "Responder via e-mail" sumiu. Por quê? | Há uma resposta aberta. Clique em "Marcar como enviada" (depois de enviar) ou em "Cancelar". Para mandar outra, use "Complementar resposta". | RN-22 |
+| "Encerrar e voltar ao início" encerra a demanda? | Não. Só fecha a resposta e limpa a tela. Para encerrar a demanda, use "Encerrar solicitação". | RN-22 |
 | A resposta abriu na conta errada. | A conta que responde precisa estar com login neste navegador. Entre nela e clique de novo em "Responder via e-mail". Não envie pela conta errada. | R-11 |
 | Fechei a aba sem enviar. Ficou algo guardado? | Pode ter ficado um rascunho no seu e-mail. Apague por lá. | R-11 |
 | A resposta chegou separada do pedido original. Por quê? | Ela sai como um e-mail novo, com "Re:" no assunto. | R-10 |
