@@ -33,7 +33,7 @@
 | ISO/IEC 40500 | Norma internacional idêntica à WCAG 2.0, com as regras de acessibilidade para conteúdo web. |
 | Leitor | Componente somente leitura que lê a caixa de solicitações, filtra por palavra-chave e entrega o resultado à tela. |
 | Mais recente | Definição exata em RN-04 (`requisitos/03-regras-de-negocio.md`): maior data e hora da mensagem original. |
-| Marcar como respondida | Botão que mostra, só na tela, que a solicitação foi respondida. Não grava nada (RF-11, RN-09). |
+| Marcar como enviada | Botão que mostra, só na tela, que a resposta foi enviada (a 1ª ou um complemento). Não grava nada (RF-11, RN-09). Antes "Marcar como respondida" (até 09/12/2026). |
 | Modo exemplo | Funcionamento da tela sem leitor configurado: ela mostra um e-mail fictício (RF-07). |
 | MVP | Versão mínima, feita para provar que a lógica funciona. |
 | Palavra-chave | Termo que precisa estar no assunto ou no corpo para o e-mail passar pelo leitor. |

@@ -31,7 +31,7 @@
   4. O usuário escreve a resposta e clica em "Responder via e-mail".
   5. O sistema abre, em nova aba, a tela de escrever do serviço de e-mail, já preenchida (RF-10, RN-08), e avisa na tela.
   6. O usuário confere e envia pelo serviço de e-mail.
-  7. De volta à tela, o usuário clica em "Marcar como respondida" e vê a mensagem de sucesso (RF-11, RN-09).
+  7. De volta à tela, o usuário clica em "Marcar como enviada" e vê a mensagem de sucesso (RF-11, RN-09).
 - **Fluxos alternativos:**
   - 4a. A resposta está vazia: o sistema não abre nada e avisa (RN-07, E05).
   - 4b. O usuário clica em "Cancelar": a caixa fecha e o texto é apagado (RF-09).

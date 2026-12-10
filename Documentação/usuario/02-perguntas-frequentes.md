@@ -16,7 +16,7 @@ Sem insumo: ainda não há perguntas reais de usuários. As perguntas abaixo vê
 | A resposta abriu na conta errada. | A conta que responde precisa estar com login neste navegador. Entre nela e clique de novo em "Responder via e-mail". Não envie pela conta errada. | R-11 |
 | Fechei a aba sem enviar. Ficou algo guardado? | Pode ter ficado um rascunho no seu e-mail. Apague por lá. | R-11 |
 | A resposta chegou separada do pedido original. Por quê? | Ela sai como um e-mail novo, com "Re:" no assunto. | R-10 |
-| Respondi. Por que a solicitação ainda está na tela? | O Órbita ainda não registra o que já foi respondido. "Marcar como respondida" só mostra um aviso na tela. | R-13, RN-09 |
+| Respondi. Por que a solicitação ainda está na tela? | O Órbita ainda não registra o que já foi respondido. "Marcar como enviada" só mostra um aviso na tela. | R-13, RN-09 |
 | O solicitante respondeu Sim, mas a faixa continua "aguardando". Por quê? | Clique em "Buscar solicitação". Se continuar, ele pode ter mudado o assunto do e-mail ou enviado de outro endereço: nesses casos a resposta não vale. | RN-11, R-15 |
 | O solicitante respondeu Sim e depois Não. O que vale? | A resposta mais recente. | RN-11 |
 | A resposta de confirmação aparece como solicitação nova? | Não. E-mail com assunto começando por "Confirmação de entrega:" nunca vira solicitação. | RN-10 |

@@ -3,6 +3,7 @@
    Lê o e-mail mais recente pelo leitor (Apps Script) ou, sem endereço em config.js, usa um exemplo fictício.
    A resposta não é enviada pelo Órbita: abre a tela de escrever do Gmail já preenchida, e a pessoa envia por lá.
    Avisos E01, E02 e E04 (tela, 08/12/2026) seguem o padrão do E03: frase principal + linha de detalhe.
+   RN-22 (09/12/2026): uma resposta aberta por vez; a demanda continua aceitando respostas em sequência (RN-09).
    Nada é gravado. Todo texto de e-mail entra na página como TEXTO, nunca como HTML. */
 'use strict';
 
@@ -227,11 +228,21 @@ function mostrarResposta(m) {
   const campo = criarElemento('textarea', { class: 'resposta__campo', id: 'resposta-texto', rows: '4', 'aria-describedby': 'resposta-ajuda resposta-situacao' });
   const situacao = criarElemento('p', { class: 'resposta__situacao', id: 'resposta-situacao', role: 'status' });
   const informacao = criarElemento('p', { class: 'resposta__informacao', role: 'status' });   // próximo passo (e-mail aberto), em destaque, abaixo dos botões
-  const sucesso = criarElemento('p', { class: 'resposta__sucesso', role: 'status' });   // sucesso de verdade: marcada como respondida (RF-11)
+  const sucesso = criarElemento('p', { class: 'resposta__sucesso', role: 'status' });   // sucesso de verdade: marcada como enviada (RF-11)
+  // RN-22: linha pequena que diz como liberar uma nova resposta enquanto a resposta está aberta.
+  const trava = criarElemento('p', { class: 'aviso__detalhe', id: 'resposta-trava' },
+    'Nova resposta liberada depois de "Marcar como enviada" ou "Cancelar".');
+  trava.hidden = true;
   const enviar = criarBotao('botao', 'submit', ICONE_ENVIAR, 'Responder via e-mail');
-  const marcar = criarBotao('botao botao--destaque', 'button', ICONE_MARCAR, 'Marcar como respondida');
+  const marcar = criarBotao('botao botao--destaque', 'button', ICONE_MARCAR, 'Marcar como enviada');
   marcar.hidden = true;   // só aparece depois de abrir o e-mail
   const cancelar = criarBotao('botao botao--secundario', 'button', ICONE_CANCELAR, 'Cancelar');
+  // RN-22 [U] 09/12/2026: depois de marcada, uma nova resposta à mesma solicitação começa por aqui (RN-09).
+  const complementar = criarBotao('botao', 'button', ICONE_RESPONDER, 'Complementar resposta');
+  complementar.hidden = true;
+  // RN-22 [U] 09/12/2026: fecha a operação de resposta e volta a tela ao início (não é "Encerrar solicitação", que encerra a demanda).
+  const encerrarResposta = criarBotao('botao botao--secundario', 'button', ICONE_MARCAR, 'Encerrar e voltar ao início');
+  encerrarResposta.hidden = true;
   const formulario = criarElemento('form', { class: 'resposta__formulario', novalidate: '' },
     criarElemento('label', { class: 'resposta__rotulo', for: 'resposta-texto' }, 'Resposta'),
     // Texto para o usuário [U] 06/12/2026; Para e Assunto ficam numa linha pequena, só para conferência.
@@ -239,8 +250,17 @@ function mostrarResposta(m) {
       'A resposta abre no e-mail da equipe, numa nova aba, para conferir e enviar.'),
     montarConferencia(m),
     campo, situacao,
-    criarElemento('div', { class: 'resposta__acoes' }, enviar, marcar, cancelar), informacao, sucesso);
+    criarElemento('div', { class: 'resposta__acoes' }, enviar, marcar, cancelar, complementar, encerrarResposta), informacao, trava, sucesso);
   formulario.hidden = true;
+
+  // RN-22: resposta aberta = de "Responder via e-mail" até "Marcar como enviada" ou "Cancelar".
+  // Aberta: o texto fica só para leitura e "Responder via e-mail" some [U] 09/12/2026. Fechada: o botão volta.
+  const travarResposta = (aberta) => {
+    enviar.hidden = aberta;
+    campo.readOnly = aberta;
+    marcar.hidden = !aberta;
+    trava.hidden = !aberta;
+  };
 
   // Erro (E05, E06): junto da caixa de texto. Informação (e-mail aberto) e sucesso: abaixo dos botões.
   const avisar = (texto, ehErro) => {
@@ -257,16 +277,42 @@ function mostrarResposta(m) {
     campo.focus();
   });
 
-  // RF-11: só um retorno visual. Não grava nada e não impede responder de novo.
+  // RF-11: só um retorno visual, sem gravar. RN-22 [U] 09/12/2026: marcar fecha a resposta; "Responder via e-mail",
+  // "Marcar" e "Cancelar" somem, fica o aviso e aparece "Complementar resposta" (RN-09: várias respostas em sequência).
   marcar.addEventListener('click', () => {
+    [enviar, marcar, cancelar, trava].forEach((elemento) => { elemento.hidden = true; });
+    complementar.hidden = false;
+    encerrarResposta.hidden = false;
     informacao.textContent = '';
-    sucesso.textContent = 'Marcada como respondida só nesta tela. Nada foi gravado.';
+    sucesso.textContent = 'Marcada como enviada só nesta tela. Nada foi gravado.';
+    complementar.focus();
+  });
+
+  // Complementar: reabre o formulário para uma nova resposta, com o campo limpo (uma resposta aberta por vez, RN-22).
+  complementar.addEventListener('click', () => {
+    complementar.hidden = true;
+    encerrarResposta.hidden = true;
+    campo.value = '';
+    avisar('', false);
+    travarResposta(false);
+    cancelar.hidden = false;
+    campo.focus();
+  });
+
+  // Encerrar e voltar ao início [U] 09/12/2026: a tela de Solicitação volta ao estado inicial, sem solicitação e sem resposta,
+  // sem recarregar e sem nova busca. Só o aviso diz o que aconteceu; para atuar de novo, "Buscar solicitação". Nada é gravado.
+  encerrarResposta.addEventListener('click', () => {
+    raiz.replaceChildren(criarElemento('div', { class: 'vazio', role: 'status' },
+      criarElemento('p', { class: 'aviso__principal' }, 'Resposta encerrada. Nada foi gravado.'),
+      criarElemento('p', { class: 'aviso__detalhe' }, 'Para atuar de novo, clique em "Buscar solicitação".')));
+    areaResposta.replaceChildren();
+    botaoBuscar.focus();
   });
 
   cancelar.addEventListener('click', () => {   // fecha a caixa e limpa o texto
     campo.value = '';
     avisar('', false);
-    marcar.hidden = true;
+    travarResposta(false);
     formulario.hidden = true;
     abrir.hidden = false;
     abrir.focus();
@@ -276,6 +322,7 @@ function mostrarResposta(m) {
 
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
+    if (enviar.hidden) return;   // RN-22: com a resposta aberta, não abre outra
     const texto = campo.value.trim();
     if (!texto) {   // RN-07: resposta vazia não sai (E05)
       avisar('Escreva a resposta antes de enviar.', true);
@@ -289,7 +336,8 @@ function mostrarResposta(m) {
     }
     aba.opener = null;   // a aba do e-mail não controla o Órbita
     avisar('Resposta aberta numa nova aba do e-mail. O envio é feito por lá.', false);
-    marcar.hidden = false;
+    travarResposta(true);   // RN-22
+    marcar.focus();
   });
 
   areaResposta.append(criarElemento('section', { class: 'resposta', 'aria-label': 'Responder solicitação' }, abrir, formulario));

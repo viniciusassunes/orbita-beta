@@ -38,8 +38,9 @@ Só existe no estado "Com e-mail" da Solicitação.
 | Fechada | Botão "Responder solicitação", da largura do cartão, com ícone de responder. |
 | Aberta | Rótulo "Resposta", aviso de para quem e com que assunto vai sair, caixa de texto (com o foco) e os botões "Responder via e-mail" e "Cancelar". |
 | Resposta vazia | Aberta + aviso do E05; a caixa de texto fica marcada como inválida. |
-| Aberta no e-mail | Aberta + informação em destaque, abaixo dos botões (fundo de aviso, borda na cor de destaque, sinal ↗): a resposta foi aberta numa nova aba. Aparece o botão "Marcar como respondida". O texto continua na caixa. [U] 06/12/2026: toda ação tem retorno visível. |
-| Marcada como respondida | Aberta no e-mail + mensagem de sucesso no lugar da informação (fundo de sucesso, sinal ✓). Os botões continuam ativos: dá para responder de novo (RN-09). |
+| Aberta no e-mail | Aberta + informação em destaque, abaixo dos botões (fundo de aviso, borda na cor de destaque, sinal ↗): a resposta foi aberta numa nova aba. "Responder via e-mail" some e aparece o botão "Marcar como enviada" (RN-22). O texto continua na caixa, só para leitura. [U] 06/12/2026: toda ação tem retorno visível. |
+| Marcada como enviada | Mensagem de sucesso no lugar da informação (fundo de sucesso, sinal ✓). "Marcar como enviada" e "Cancelar" somem; aparecem "Complementar resposta", que reabre a caixa limpa para outra resposta (RN-09), e "Encerrar e voltar ao início" (RN-22). |
+| Resposta encerrada | Tela sem solicitação e sem a seção Resposta, só com "Buscar solicitação" e o aviso "Resposta encerrada. Nada foi gravado." (RN-22). |
 | Aba bloqueada | Aberta + aviso do E06; o texto continua na caixa. |
 
 ## Estados da faixa de entrega (versão 3)

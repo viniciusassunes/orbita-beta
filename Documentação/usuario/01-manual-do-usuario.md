@@ -23,7 +23,7 @@ Clique em **Buscar solicitação**. Enquanto busca, o botão mostra "Buscando…
 3. Clique em **Responder via e-mail**. O seu e-mail abre numa nova aba, com o destinatário, o assunto ("Re: …") e o texto já preenchidos.
 4. Na nova aba, confira **de qual conta** a resposta vai sair, o destinatário e o texto.
 5. Envie por lá.
-6. Volte ao Órbita e clique em **Marcar como respondida**. Aparece "Solicitação marcada como respondida." Isso é só um aviso na tela: o Órbita ainda não guarda o que foi respondido, e dá para responder de novo.
+6. Volte ao Órbita e clique em **Marcar como enviada**. Aparece "Marcada como enviada só nesta tela. Nada foi gravado." Isso é só um aviso na tela: o Órbita ainda não guarda o que foi respondido. Para mandar outra resposta, clique em **Complementar resposta**.
 
 Desistiu na nova aba? Descarte o rascunho lá: o seu e-mail pode guardar a resposta como rascunho assim que abre.
 

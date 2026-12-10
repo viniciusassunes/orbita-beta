@@ -58,8 +58,12 @@ Regra dos avisos [U] 06/12/2026: todo aviso diz ao usuário o que aconteceu, em 
 | Botão · cancelar | "Cancelar" |
 | Resposta vazia (E05) | "Escreva a resposta antes de enviar." [IA>U] 06/12/2026 |
 | Aberta no e-mail (informação em destaque) | "Resposta aberta numa nova aba do e-mail. O envio é feito por lá." [U] 09/12/2026 |
-| Botão · marcar | "Marcar como respondida" [IA>U] 06/12/2026 |
-| Marcada (sucesso) | "Marcada como respondida só nesta tela. Nada foi gravado." [U] 09/12/2026 |
+| Botão · marcar | "Marcar como enviada" [U] 09/12/2026 (antes "Marcar como respondida"; um nome só para a 1ª resposta e o complemento) |
+| Resposta aberta · trava (RN-22) | Linha pequena abaixo do aviso azul, só com a resposta aberta: "Nova resposta liberada depois de "Marcar como enviada" ou "Cancelar"." [IA] 09/12/2026 (regra na ficha `../operacao/versoes/v6.md`) |
+| Botão · encerrar e voltar (RN-22) | "Encerrar e voltar ao início" [U] 09/12/2026: aparece depois de "Marcar como enviada", fecha a operação de resposta e devolve a tela ao início (não encerra a demanda) |
+| Resposta encerrada (RN-22) | Principal: "Resposta encerrada. Nada foi gravado." Linha pequena: "Para atuar de novo, clique em "Buscar solicitação"." [IA] 09/12/2026 |
+| Botão · complementar (RN-22) | "Complementar resposta" [U] 09/12/2026: aparece depois de "Marcar como enviada" e reabre o formulário para outra resposta |
+| Marcada (sucesso) | "Marcada como enviada só nesta tela. Nada foi gravado." [U] 09/12/2026 (antes "Marcada como respondida…") |
 | Aba bloqueada (E06) | "Não foi possível abrir o e-mail. Permita novas abas neste navegador e tente de novo." [IA] |
 | Seção · nome acessível | "Responder solicitação" |
 
