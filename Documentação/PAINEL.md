@@ -55,6 +55,7 @@ Primeira leitura de qualquer chat novo. O sistema antigo está fora (arquivado e
 - Objetivo da v5 [U]: provar que o sistema capta uma CAU com número e a liga à solicitação. Nada além.
 
 ## 📋 Backlog (aprovado, ainda não aplicado)
+- **Achados da revisão geral da v6 (10/12/2026), sem código agora:** (a) o cabeçalho do `Codigo.gs` diz que o leitor roda sozinho por acionador de tempo, que foi removido em 08/12/2026: corrigir o comentário na próxima vez que o leitor for colado; (b) "Encerrar e voltar ao início" usa o mesmo ícone ✓ de "Marcar como enviada": trocar por um ícone de voltar; (c) a faixa validada diz "O encerramento é feito na próxima verificação da caixa.", mas a verificação hoje só roda à mão (`processarEncerramentos`): rever o texto ou religar o acionador.
 - **Aviso de CAU sem número (regra decidida, construir depois da v5):** ver "Versão 5 · decisões".
 - **Critério de origem da CAU (a definir):** no ambiente real, a CAU será reconhecida por vir da caixa do sistema que a cria, e não só pela chave no assunto. Genérico por enquanto, sem endereço de teste [U].
 - **Ordem das próximas versões [U] 06/12/2026:** v6 = 3º ambiente (gestão de projetos); depois, a lista de solicitações. Atualizado [U] 08/12/2026: a v6 passou a ser "várias CAUs na mesma demanda"; o 3º ambiente vem depois dela. Atualizado [U] 08/12/2026 22:25: v7 = registro (= 3º ambiente; ⚠ a confirmar, ver "Começar por aqui").
