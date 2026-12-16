@@ -8,7 +8,8 @@
  * da equipe; o primeiro Sim encerra a demanda; a equipe pode encerrar pela tela, com justificativa.
  * Encerrar = enviar o e-mail de encerramento na conversa da solicitação, para o solicitante e com cópia
  * para a caixa. Esse e-mail é o registro: o leitor o reconhece pela primeira linha "Demanda encerrada.".
- * Roda sozinho pela função processarEncerramentos (acionador de tempo). Não apaga, não move e não marca como lido.
+ * O encerramento pelo Sim roda pela função processarEncerramentos, executada à mão no editor (acionador de tempo
+ * removido em 08/12/2026: estourou o limite diário do Gmail na conta de teste). Não apaga, não move e não marca como lido.
  * Versão 5: liga a solicitação ao número da CAU (sistema de atendimento da tecnologia). A CAU chega depois, como
  * e-mail com a chave "CAU<número>" no assunto e o mesmo texto do pedido. Ela não abre demanda nova: complementa a solicitação (RN-19); o leitor a liga
  * à solicitação cujo texto está contido no texto da CAU (RN-20). Ler a CAU não muda nada na caixa.
@@ -105,8 +106,8 @@ function testarCaus() {
   });
 }
 
-// v4: função do acionador de tempo. Para cada solicitação com Sim e ainda aberta, envia o encerramento (RN-14).
-// Também pode ser rodada à mão no editor; o Registro de execução mostra o que foi encerrado.
+// v4: encerramento pelo Sim. Para cada solicitação com Sim e ainda aberta, envia o encerramento (RN-14).
+// Roda à mão no editor (sem acionador de tempo desde 08/12/2026); o Registro de execução mostra o que foi encerrado.
 function processarEncerramentos() {
   var palavras = lerPalavrasChave_();
   if (!palavras.length) return;
