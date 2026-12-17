@@ -18,6 +18,10 @@ const EXEMPLO = {
     corpo: 'Olá, equipe.\n\nGostaria de marcar uma reunião de alinhamento para preparar o material de divulgação do próximo evento.\n\nPrecisamos da diagramação do documento e das peças para as redes. A publicação deve sair cerca de uma semana antes do evento.\n\nAgradeço o apoio.\nSolicitante Exemplo'
   }]
 };
+// Modo de exemplo: solicitacao.html?exemplo=validada mostra a faixa validada (só para ver o visual; com leitor, não vale).
+if (new URLSearchParams(location.search).get('exemplo') === 'validada') {
+  Object.assign(EXEMPLO.itens[0], { entrega: 'sim', entrega_em: '2026-10-29T14:30:00-03:00', resposta_enviada_em: '2026-10-28T11:00:00-03:00' });
+}
 
 // E01: tempo máximo de espera pelo leitor (limite configurável; no protótipo, 20 s).
 const LIMITE_LEITOR_MS = 20000;
@@ -110,7 +114,8 @@ const SITUACOES_ENTREGA = {
   // v4 [U]: mensagens diretas, que dizem o que aconteceu e o que vem a seguir.
   recebida: { principal: 'Solicitação recebida. Resposta pendente.', detalhe: (data, m) => 'Recebida em ' + formatarData(m.data) + '. A equipe ainda não respondeu.' },
   sem: { principal: 'Aguardando a confirmação do solicitante.', detalhe: (data, m) => 'Resposta enviada em ' + formatarData(m.resposta_enviada_em) + '. Falta o solicitante dizer se a demanda foi entregue.' },
-  sim: { principal: 'Entrega validada pelo solicitante.', detalhe: (data) => 'Validada em ' + data + '. O encerramento é feito na próxima verificação da caixa.' },
+  sim: { principal: 'Entrega validada pelo solicitante.', detalhe: (data) => 'Validada em ' + data + '.',
+    pendencia: 'Encerramento pendente.' },   // [U] 16/12/2026: segundo alerta, dentro da faixa (o encerramento roda à mão)
   nao: { principal: 'O solicitante contestou a entrega.', detalhe: (data) => 'Contestada em ' + data + '. Responda de novo ou encerre a demanda.' },
   // Versão 4 (RF-18): encerrada vale acima de tudo. Azul-escuro da marca [U] 06/12/2026 (substitui "mesmo verde da validada").
   encerrada: { principal: 'Demanda encerrada.', detalhe: (data, m) => m.encerrada_por === 'equipe'
@@ -130,8 +135,17 @@ function montarEntrega(m) {
   faixa.innerHTML = ICONES_ENTREGA[chave];   // só o ícone fixo; o texto entra como texto
   faixa.append(criarElemento('div', { class: 'entrega__texto' },
     criarElemento('p', { class: 'entrega__principal' }, situacao.principal),
-    criarElemento('p', { class: 'entrega__detalhe' }, situacao.detalhe(quando ? formatarData(quando) : '', m))));
+    criarElemento('p', { class: 'entrega__detalhe' }, situacao.detalhe(quando ? formatarData(quando) : '', m)),
+    situacao.pendencia ? montarPendencia(situacao.pendencia) : ''));
   return faixa;
+}
+
+// Alerta dentro da faixa [U] 16/12/2026: caixa âmbar com ícone de relógio (pendente) + texto.
+function montarPendencia(texto) {
+  const alerta = criarElemento('p', { class: 'entrega__pendencia' });
+  alerta.innerHTML = '<svg class="entrega__pendencia-icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>';   // só o ícone fixo
+  alerta.append(texto);
+  return alerta;
 }
 
 // Endereço que recebe a confirmação: contaResposta (config.js); vazio = primeiro endereço do campo "Para" da solicitação.

@@ -13,6 +13,9 @@
   --cor-azul: #334EAC;
   --cor-verde: #DCEFE3;
   --cor-verde-texto: #14532D;
+  --cor-alerta: #FDECC8;       /* [U] 16/12/2026: alerta âmbar dentro da faixa verde */
+  --cor-alerta-borda: #E8A33D;
+  --cor-alerta-texto: #7A3E00;
   --cor-aviso: #E4EAF7;
   --cor-sombra-escura: #C8CFDD;
   --cor-sombra-clara: #FAFBFE;
@@ -174,6 +177,9 @@ a { color: var(--cor-azul); }
 .entrega__detalhe { margin: 0; /* v4: sem espaço acima [U] */ font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); }
 .entrega--sim { background: var(--cor-verde); color: var(--cor-verde-texto); }
 .entrega--sim .entrega__icone { color: var(--cor-verde-texto); }
+/* alerta dentro da faixa [U] 16/12/2026: caixa âmbar menor, com ícone, abaixo da linha pequena (ex.: "Encerramento pendente.") */
+.entrega__pendencia { display: inline-flex; align-items: center; gap: var(--espaco-2); margin: var(--espaco-2) 0 0; padding: var(--espaco-1) var(--espaco-3); border: 1px solid var(--cor-alerta-borda); border-radius: var(--raio-pequeno); background: var(--cor-alerta); color: var(--cor-alerta-texto); font-size: var(--fonte-tamanho-2); font-weight: 600; }
+.entrega__pendencia-icone { width: 16px; height: 16px; flex: 0 0 auto; }
 /* encerrada (versão 4): azul-escuro da marca, texto claro [U] (antes: mesmo verde da validada) */
 .entrega--encerrada { background: var(--cor-texto); color: var(--cor-fundo); }
 .entrega--encerrada .entrega__icone, .entrega--encerrada .entrega__detalhe { color: var(--cor-fundo); }

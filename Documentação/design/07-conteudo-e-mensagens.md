@@ -72,7 +72,7 @@ Regra dos avisos [U] 06/12/2026: todo aviso diz ao usuário o que aconteceu, em 
 |---|---|
 | Faixa · recebida (v4) | Principal: "Solicitação recebida. Resposta pendente." [U] 09/12/2026 Linha pequena: "Recebida em [data e hora]. A equipe ainda não respondeu." |
 | Faixa · aguardando | Principal: "Aguardando a confirmação do solicitante." Linha pequena (v4): "Resposta enviada em [data e hora]. Falta o solicitante dizer se a demanda foi entregue." |
-| Faixa · validada | Principal: "Entrega validada pelo solicitante." Linha pequena: "Validada em [data e hora]. O encerramento é feito na próxima verificação da caixa." [U] 09/12/2026 |
+| Faixa · validada | Principal: "Entrega validada pelo solicitante." Linha pequena: "Validada em [data e hora]." Alerta dentro da faixa (caixa âmbar com ícone de relógio): "Encerramento pendente." [U] 16/12/2026 (antes: "O encerramento é feito na próxima verificação da caixa."; o encerramento roda à mão) |
 | Faixa · contestada | Principal: "O solicitante contestou a entrega." Linha pequena: "Contestada em [data e hora]. Responda de novo ou encerre a demanda." [U] 06/12/2026 |
 | Faixa · encerrada (v4) | Principal: "Demanda encerrada." Linha pequena: pela equipe, "Encerrada pela equipe em [data e hora]. Justificativa: [justificativa]"; pelo Sim, "Encerrada em [data e hora], depois que o solicitante confirmou a entrega." |
 | Fim da resposta (vai no e-mail) | "---", "Sua demanda foi entregue? Responda este e-mail com Sim ou Não, ou use um dos links:", "Sim: [link]", "Não: [link]", "Código da demanda: [código]" (RN-12; resposta escrita e código desde a v4) |
