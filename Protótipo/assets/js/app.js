@@ -1,28 +1,61 @@
 /* ÓRBITA · tela de Solicitação (o e-mail recebido), resposta rústica (versão 2), confirmação de entrega (versão 3)
    e encerramento da demanda (versão 4: faixa "Demanda encerrada." e botão "Encerrar solicitação" com justificativa).
-   Lê o e-mail mais recente pelo leitor (Apps Script) ou, sem endereço em config.js, usa um exemplo fictício.
+   Lê as solicitações pelo leitor (Apps Script) ou, sem endereço em config.js, usa exemplos fictícios.
    A resposta não é enviada pelo Órbita: abre a tela de escrever do Gmail já preenchida, e a pessoa envia por lá.
    Avisos E01, E02 e E04 (tela, 08/12/2026) seguem o padrão do E03: frase principal + linha de detalhe.
    RN-22 (09/12/2026): uma resposta aberta por vez; a demanda continua aceitando respostas em sequência (RN-09).
-   Versão 7 (17/12/2026): linha de registro no cartão, "Registro COM26121 · Recebida em dd/mm hh:mm" (RF-22).
+   Versão 7 (17/12/2026): linha de registro no cartão, "COM261211 │ 16/12 21:39" (RF-22).
+   Versão 8 (17/12/2026): LISTA de solicitações na mesma tela (RN-25, RF-23 a RF-25). Mostra todas as que o leitor devolve,
+   da mais recente para a mais antiga, de 10 em 10 ("Mostrar mais"); abrir um item mostra os detalhes no lugar, com os botões.
    A tela não grava nada: quem grava o registro é o leitor. Todo texto de e-mail entra na página como TEXTO, nunca como HTML. */
 'use strict';
 
-const EXEMPLO = {
-  itens: [{
-    id: 'exemplo', registro: 'COM26101', entrega: null, entrega_em: null, cau: ['12345'], cau_em: '2026-10-28T10:02:00-03:00',
-    estado: 'aberta', encerrada_em: null, encerrada_por: null, justificativa: null,
-    assunto: 'Pedido de reunião de alinhamento — material de divulgação',
-    de_nome: 'Solicitante Exemplo', de_email: 'solicitante@example.com',
-    para: 'Equipe de atendimento <atendimento@example.com>',
-    data: '2026-10-28T09:18:00-03:00',
-    corpo: 'Olá, equipe.\n\nGostaria de marcar uma reunião de alinhamento para preparar o material de divulgação do próximo evento.\n\nPrecisamos da diagramação do documento e das peças para as redes. A publicação deve sair cerca de uma semana antes do evento.\n\nAgradeço o apoio.\nSolicitante Exemplo'
-  }]
-};
-// Modo de exemplo: solicitacao.html?exemplo=validada mostra a faixa validada (só para ver o visual; com leitor, não vale).
+// Modo de exemplo (sem leitor): 12 solicitações fictícias, da mais recente para a mais antiga, para mostrar a lista
+// e o "Mostrar mais" (v8). A primeira é a solicitação de exemplo das versões anteriores.
+const EXEMPLO = { itens: [{
+  id: 'exemplo', registro: 'COM261012', entrega: null, entrega_em: null, cau: ['12345'], cau_em: '2026-10-28T10:02:00-03:00',
+  estado: 'aberta', encerrada_em: null, encerrada_por: null, justificativa: null,
+  assunto: 'Pedido de reunião de alinhamento — material de divulgação',
+  de_nome: 'Solicitante Exemplo', de_email: 'solicitante@example.com',
+  para: 'Equipe de atendimento <atendimento@example.com>',
+  data: '2026-10-28T09:18:00-03:00',
+  corpo: 'Olá, equipe.\n\nGostaria de marcar uma reunião de alinhamento para preparar o material de divulgação do próximo evento.\n\nPrecisamos da diagramação do documento e das peças para as redes. A publicação deve sair cerca de uma semana antes do evento.\n\nAgradeço o apoio.\nSolicitante Exemplo'
+}] };
+// Demais exemplos: [assunto, situação]. Situação: recebida, sem (aguardando), sim (validada), nao (contestada),
+// equipe (encerrada pela equipe), encerrada (encerrada pelo Sim), semcau (sem número de CAU), semregistro.
+[['Reunião de alinhamento do relatório anual', 'sem'], ['Alinhamento das peças da campanha interna', 'sim'],
+  ['Reunião para revisar o boletim mensal', 'nao'], ['Alinhamento do calendário de publicações', 'equipe'],
+  ['Reunião sobre a identidade visual do evento', 'encerrada'], ['Alinhamento do texto do site', 'semcau'],
+  ['Reunião para definir a pauta do informativo', 'semregistro'], ['Alinhamento das fotos da cobertura', 'recebida'],
+  ['Reunião de alinhamento do vídeo institucional', 'sim'], ['Alinhamento do convite da cerimônia', 'recebida'],
+  ['Reunião para revisar a apresentação da diretoria', 'equipe']
+].forEach(([assunto, situacao], i) => {
+  const n = i + 1;
+  const data = new Date(Date.parse('2026-10-28T09:18:00-03:00') - n * 5 * 3600 * 1000).toISOString();
+  const depois = (horas) => new Date(Date.parse(data) + horas * 3600 * 1000).toISOString();
+  EXEMPLO.itens.push(Object.assign({
+    id: 'exemplo-' + n, registro: 'COM2610' + (12 - n), entrega: null, entrega_em: null,
+    cau: [String(20000 + n * 1111)], estado: 'aberta', encerrada_em: null, encerrada_por: null, justificativa: null,
+    assunto, de_nome: 'Solicitante ' + n, de_email: 'solicitante' + n + '@example.com',
+    para: 'Equipe de atendimento <atendimento@example.com>', data,
+    corpo: 'Olá, equipe.\n\nTexto fictício da solicitação "' + assunto + '", para o modo de exemplo da lista.\n\nSolicitante ' + n
+  }, {
+    sem: { resposta_enviada_em: depois(2) },
+    sim: { resposta_enviada_em: depois(2), entrega: 'sim', entrega_em: depois(3) },
+    nao: { resposta_enviada_em: depois(2), entrega: 'nao', entrega_em: depois(3) },
+    equipe: { estado: 'encerrada', encerrada_em: depois(4), encerrada_por: 'equipe', justificativa: 'Demanda atendida em reunião presencial.' },
+    encerrada: { resposta_enviada_em: depois(2), entrega: 'sim', entrega_em: depois(3), estado: 'encerrada', encerrada_em: depois(3), encerrada_por: 'solicitante' },
+    semcau: { cau: [] },
+    semregistro: { registro: null }
+  }[situacao] || {}));
+});
+// Modo de exemplo: solicitacao.html?exemplo=validada mostra a faixa validada na primeira (só para ver o visual; com leitor, não vale).
 if (new URLSearchParams(location.search).get('exemplo') === 'validada') {
   Object.assign(EXEMPLO.itens[0], { entrega: 'sim', entrega_em: '2026-10-29T14:30:00-03:00', resposta_enviada_em: '2026-10-28T11:00:00-03:00' });
 }
+
+// v8 (RN-25): quantidade de solicitações exibidas de cada vez na lista (limite configurável; no protótipo, 10).
+const TAMANHO_PAGINA = 10;
 
 // E01: tempo máximo de espera pelo leitor (limite configurável; no protótipo, 20 s).
 const LIMITE_LEITOR_MS = 20000;
@@ -56,9 +89,9 @@ const formatarData = (iso) => new Date(iso).toLocaleString('pt-BR', { dateStyle:
 const pegarIniciais = (nome) => (nome || '?').split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
 
 const raiz = document.getElementById('conteudo');
-const areaResposta = document.getElementById('resposta');
 const botaoBuscar = document.getElementById('buscar');
 const textoBuscar = botaoBuscar.querySelector('.botao__texto');
+const TEXTO_BUSCAR = textoBuscar.textContent;
 
 function mostrarVazio() {
   raiz.append(criarElemento('div', { class: 'vazio' },
@@ -66,12 +99,13 @@ function mostrarVazio() {
     criarElemento('p', { class: 'aviso__detalhe' }, 'Nenhum e-mail da caixa tem palavra-chave cadastrada.')));
 }
 
-function mostrarSolicitacao(m) {
-  raiz.append(montarEntrega(m), criarElemento('article', { class: 'cartao solicitacao' },
+// v8: o destino é o detalhe do item aberto na lista (antes, a tela inteira).
+function mostrarSolicitacao(m, destino) {
+  destino.append(montarEntrega(m), criarElemento('article', { class: 'cartao solicitacao' },
     montarVinculos(m),   // v5 [U]: número da CAU no topo do cartão, antes do rótulo
     montarRegistro(m),   // v7: número de registro e data de recebimento
     criarElemento('p', { class: 'solicitacao__rotulo' }, 'Solicitação'),
-    criarElemento('h1', { class: 'solicitacao__titulo' }, m.assunto || '(sem assunto)'),
+    criarElemento('h2', { class: 'solicitacao__titulo' }, m.assunto || '(sem assunto)'),
     criarElemento('div', { class: 'solicitacao__remetente' },
       criarElemento('span', { class: 'solicitacao__avatar', 'aria-hidden': 'true' }, pegarIniciais(m.de_nome)),
       criarElemento('div', {},
@@ -130,23 +164,26 @@ const ICONES_ENTREGA = {
 // RF-14: situação da entrega, dita pelo solicitante, numa faixa acima do cartão. Ícone + linha principal + linha pequena.
 const SITUACOES_ENTREGA = {
   // v4 [U]: mensagens diretas, que dizem o que aconteceu e o que vem a seguir.
-  recebida: { principal: 'Solicitação recebida. Resposta pendente.', detalhe: (data, m) => 'Recebida em ' + formatarData(m.data) + '. A equipe ainda não respondeu.' },
-  sem: { principal: 'Aguardando a confirmação do solicitante.', detalhe: (data, m) => 'Resposta enviada em ' + formatarData(m.resposta_enviada_em) + '. Falta o solicitante dizer se a demanda foi entregue.' },
-  sim: { principal: 'Entrega validada pelo solicitante.', detalhe: (data) => 'Validada em ' + data + '.',
+  recebida: { principal: 'Solicitação recebida. Resposta pendente.', detalhe: (data, m) => 'Recebida em ' + formatarData(m.data) + '. Sem resposta da equipe de atendimento.' },   // [U] 17/12: papel explícito, linguagem de sistema,
+  sem: { principal: 'Aguardando a confirmação do solicitante.', detalhe: (data, m) => 'Resposta enviada pela equipe de atendimento em ' + formatarData(m.resposta_enviada_em) + '. Confirmação do solicitante pendente.' },
+  sim: { principal: 'Entrega validada pelo solicitante.', detalhe: (data) => 'Validada pelo solicitante em ' + data + '.',
     pendencia: 'Encerramento pendente.' },   // [U] 16/12/2026: segundo alerta, dentro da faixa (o encerramento roda à mão)
-  nao: { principal: 'O solicitante contestou a entrega.', detalhe: (data) => 'Contestada em ' + data + '. Responda de novo ou encerre a demanda.' },
+  nao: { principal: 'O solicitante contestou a entrega.', detalhe: (data) => 'Contestada pelo solicitante em ' + data + '.' },
   // Versão 4 (RF-18): encerrada vale acima de tudo. Azul-escuro da marca [U] 06/12/2026 (substitui "mesmo verde da validada").
   encerrada: { principal: 'Demanda encerrada.', detalhe: (data, m) => m.encerrada_por === 'equipe'
-    ? 'Encerrada pela equipe em ' + data + '. Justificativa: ' + (m.justificativa || '')
-    : 'Encerrada em ' + data + ', depois que o solicitante confirmou a entrega.' }
+    ? 'Encerrada pela equipe de atendimento em ' + data + '. Justificativa: ' + (m.justificativa || '')
+    : 'Encerrada em ' + data + '. Entrega confirmada pelo solicitante.' }
 };
 
 const estaEncerrada = (m) => m.estado === 'encerrada';
 
+// Situação da demanda: a mesma chave decide a faixa do detalhe e o estado do item da lista (v8).
+const chaveSituacao = (m) => estaEncerrada(m) ? 'encerrada'
+  : (m.entrega === 'sim' || m.entrega === 'nao') ? m.entrega
+  : m.resposta_enviada_em ? 'sem' : 'recebida';
+
 function montarEntrega(m) {
-  const chave = estaEncerrada(m) ? 'encerrada'
-    : (m.entrega === 'sim' || m.entrega === 'nao') ? m.entrega
-    : m.resposta_enviada_em ? 'sem' : 'recebida';
+  const chave = chaveSituacao(m);
   const situacao = SITUACOES_ENTREGA[chave];
   const quando = estaEncerrada(m) ? m.encerrada_em : m.entrega_em;
   const faixa = criarElemento('div', { class: 'entrega entrega--' + chave });
@@ -252,7 +289,7 @@ function criarBotao(classe, tipo, icone, texto) {
   return botao;
 }
 
-function mostrarResposta(m) {
+function mostrarResposta(m, acoes) {
   const abrir = criarElemento('button', { class: 'botao botao--largo', type: 'button' });
   abrir.innerHTML = ICONE_RESPONDER;   // só o ícone fixo; o texto entra como texto
   abrir.append(criarElemento('span', { class: 'botao__texto' }, 'Responder solicitação'));
@@ -279,7 +316,7 @@ function mostrarResposta(m) {
     criarElemento('label', { class: 'resposta__rotulo', for: 'resposta-texto' }, 'Resposta'),
     // Texto para o usuário [U] 06/12/2026; Para e Assunto ficam numa linha pequena, só para conferência.
     criarElemento('p', { class: 'resposta__ajuda', id: 'resposta-ajuda' },
-      'A resposta abre no e-mail da equipe, numa nova aba, para conferir e enviar.'),
+      'A resposta abre no e-mail da equipe de atendimento, em nova aba, para conferência e envio.'),
     montarConferencia(m),
     campo, situacao,
     criarElemento('div', { class: 'resposta__acoes' }, enviar, marcar, cancelar, complementar, encerrarResposta), informacao, trava, sucesso);
@@ -331,14 +368,11 @@ function mostrarResposta(m) {
     campo.focus();
   });
 
-  // Encerrar e voltar ao início [U] 09/12/2026: a tela de Solicitação volta ao estado inicial, sem solicitação e sem resposta,
-  // sem recarregar e sem nova busca. Só o aviso diz o que aconteceu; para atuar de novo, "Buscar solicitação". Nada é gravado.
+  // Encerrar e voltar ao início [U] 09/12/2026: fecha a operação de resposta, sem recarregar e sem nova busca. Nada é gravado.
+  // v8: o início é a lista. O item se fecha e o aviso aparece acima da lista; para atuar de novo, abrir um item.
   encerrarResposta.addEventListener('click', () => {
-    raiz.replaceChildren(criarElemento('div', { class: 'vazio', role: 'status' },
-      criarElemento('p', { class: 'aviso__principal' }, 'Resposta encerrada. A resposta não foi gravada.'),
-      criarElemento('p', { class: 'aviso__detalhe' }, 'Para atuar de novo, clique em "Buscar solicitação".')));
-    areaResposta.replaceChildren();
-    botaoBuscar.focus();
+    fecharItem();
+    avisarNaLista('Resposta encerrada. A resposta não foi gravada.', 'Para atuar de novo, abra uma solicitação da lista.');
   });
 
   cancelar.addEventListener('click', () => {   // fecha a caixa e limpa o texto
@@ -372,14 +406,14 @@ function mostrarResposta(m) {
     marcar.focus();
   });
 
-  areaResposta.append(criarElemento('section', { class: 'resposta', 'aria-label': 'Responder solicitação' }, abrir, formulario));
+  acoes.append(criarElemento('section', { class: 'resposta', 'aria-label': 'Responder solicitação' }, abrir, formulario));
 }
 
 /* ---------- Encerrar solicitação (versão 4: RF-16, RN-16) ---------- */
 
 // Modo de exemplo (sem leitor): simula o encerramento na própria tela; nada sai.
 function encerrarExemplo(parametros) {
-  const item = EXEMPLO.itens[0];
+  const item = EXEMPLO.itens.find((i) => i.id === parametros.id) || EXEMPLO.itens[0];
   if (!parametros.justificativa.trim()) return { erro: 'E07', mensagem: 'Escreva a justificativa antes de encerrar.' };
   const ja = estaEncerrada(item);
   if (!ja) Object.assign(item, { estado: 'encerrada', encerrada_em: new Date().toISOString(), encerrada_por: 'equipe', justificativa: parametros.justificativa.trim() });
@@ -389,7 +423,7 @@ function encerrarExemplo(parametros) {
 // Ícone de encerrar: caixa de arquivo, no mesmo traço do ícone de responder.
 const ICONE_ENCERRAR = '<svg class="botao__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path><path d="M10 13h4"></path></svg>';
 
-function mostrarEncerrar(m) {
+function mostrarEncerrar(m, acoes) {
   const abrir = criarElemento('button', { class: 'botao botao--largo botao--secundario', type: 'button' });
   abrir.innerHTML = ICONE_ENCERRAR;   // só o ícone fixo; o texto entra como texto
   abrir.append(criarElemento('span', { class: 'botao__texto' }, 'Encerrar solicitação'));
@@ -442,7 +476,7 @@ function mostrarEncerrar(m) {
     });
   });
 
-  areaResposta.append(criarElemento('section', { class: 'resposta', 'aria-label': 'Encerrar solicitação' }, abrir, formulario));
+  acoes.append(criarElemento('section', { class: 'resposta', 'aria-label': 'Encerrar solicitação' }, abrir, formulario));
 }
 
 // Avisos da tela (catálogo de erros): linha principal para o usuário + linha pequena com o detalhe.
@@ -450,7 +484,7 @@ function mostrarEncerrar(m) {
 // Código do leitor sem texto aqui = mostra a mensagem do leitor (o leitor não precisa de nova versão para o texto mudar).
 const AVISOS_DO_LEITOR = {
   E01: { principal: 'A busca não obteve resposta.', detalhe: 'O leitor não respondeu em 20 segundos.' },
-  E02: { principal: 'A busca não está configurada.', detalhe: 'Link do leitor não informado. A tela exibe uma solicitação de exemplo.' },
+  E02: { principal: 'A busca não está configurada.', detalhe: 'Link do leitor não informado. A tela exibe solicitações de exemplo.' },
   E04: { principal: 'A busca retornou um dado inválido.', detalhe: 'A resposta do leitor não pôde ser lida.' },
   E03: {
     principal: 'Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação.',
@@ -489,41 +523,174 @@ function respostaValida(dados) {
 const erroE04 = () => Object.assign(new Error('A resposta do leitor não pôde ser lida.'), { codigo: 'E04' });
 const leitorConfigurado = () => Boolean((window.ORBITA_CONFIG || {}).leitorUrl);
 
+/* ---------- Lista de solicitações (versão 8: RN-25, RF-23 a RF-25) ---------- */
+// Estado da lista, só na memória da página (nada é gravado): itens devolvidos pelo leitor, quantos estão
+// exibidos e qual está aberto. Um item aberto por vez: abrir outro fecha o atual e descarta a resposta não marcada.
+const lista = { itens: [], exibidos: 0, abertoId: null, elementos: new Map() };
+
+// RF-23: estado do item, em uma ou duas palavras, com a mesma chave da faixa do detalhe.
+const ESTADOS_ITEM = {
+  recebida: 'Resposta pendente', sem: 'Aguardando confirmação', sim: 'Entrega validada',
+  nao: 'Entrega contestada', encerrada: 'Encerrada'
+};
+const ICONE_ABRIR = '<svg class="item__seta" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>';
+const ICONE_MAIS = '<svg class="botao__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>';
+
+const textoContagem = () => 'Exibindo ' + lista.exibidos + ' de ' + lista.itens.length +
+  (lista.itens.length === 1 ? ' solicitação.' : ' solicitações.');
+
+// RF-23: um item = número de registro │ data e hora, estado, assunto e CAU. O item inteiro é o botão que abre o detalhe.
+function montarItem(m, indice) {
+  const numeros = numerosCau(m);
+  const chave = chaveSituacao(m);
+  const botao = criarElemento('button', { class: 'item', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'detalhe-' + indice },
+    criarElemento('span', { class: 'item__topo' },
+      criarElemento('span', { class: 'registro registro--item' },
+        criarElemento('span', { class: 'registro__numero' + (m.registro ? '' : ' registro__numero--pendente') }, m.registro || 'Registro não gerado'),
+        criarElemento('time', { class: 'registro__recebida', datetime: m.data }, formatarRecebimento(m.data))),
+      criarElemento('span', { class: 'item__estado item__estado--' + chave }, ESTADOS_ITEM[chave])),
+    criarElemento('span', { class: 'item__assunto' }, m.assunto || '(sem assunto)'),
+    criarElemento('span', { class: 'item__cau' + (numeros.length ? '' : ' item__cau--pendente') },
+      numeros.length ? 'CAU: ' + numeros.join(', ') : 'CAU: número não recebido'));
+  botao.insertAdjacentHTML('beforeend', ICONE_ABRIR);   // só o ícone fixo
+  const detalhe = criarElemento('div', { class: 'item__detalhe', id: 'detalhe-' + indice });
+  detalhe.hidden = true;
+  botao.addEventListener('click', () => {
+    if (lista.abertoId === m.id) { fecharItem(); botao.focus(); } else abrirItem(m.id);
+  });
+  const li = criarElemento('li', { class: 'lista__item' }, botao, detalhe);
+  lista.elementos.set(m.id, { li, botao, detalhe, m });
+  return li;
+}
+
+// RF-24: abrir mostra, no lugar, a faixa, o cartão e os botões de hoje. avisoFinal = sucesso do encerramento.
+function abrirItem(id, avisoFinal) {
+  fecharItem();
+  const el = lista.elementos.get(id);
+  if (!el) return;
+  if (el.fechando) limparItem(el);   // reaberto no meio do fade de saída
+  limparAvisoDaLista();
+  const acoes = criarElemento('div', { class: 'acoes' });
+  // [U] 17/12: fechar em destaque no topo do item aberto (clicar no item continua alternando).
+  // "Fechar detalhes", e não "Fechar solicitação", para não confundir com "Encerrar solicitação" (que encerra a demanda).
+  const fechar = criarBotao('botao item__fechar', 'button', ICONE_CANCELAR, 'Fechar detalhes');
+  fechar.addEventListener('click', () => { fecharItem(); el.botao.focus(); });
+  el.detalhe.append(criarElemento('div', { class: 'item__barra' }, fechar));
+  mostrarSolicitacao(el.m, el.detalhe);
+  if (!estaEncerrada(el.m)) {   // encerrada não muda mais: sem responder e sem encerrar (RN-16)
+    mostrarResposta(el.m, acoes);
+    mostrarEncerrar(el.m, acoes);
+  }
+  if (typeof avisoFinal === 'string') acoes.append(criarElemento('section', { class: 'resposta resposta--aviso' },
+    criarElemento('p', { class: 'resposta__sucesso', role: 'status' }, avisoFinal)));
+  if (acoes.childElementCount) el.detalhe.append(acoes);
+  el.detalhe.hidden = false;
+  el.botao.setAttribute('aria-expanded', 'true');
+  el.li.classList.add('lista__item--aberto');
+  lista.abertoId = id;
+}
+
+// [U] 17/12: fade de saída. O item já conta como fechado na hora; o detalhe encolhe e some em 320 ms e só depois é apagado.
+// Com "reduzir movimento" ligado no sistema, fecha na hora.
+const TEMPO_FECHAR_MS = 320;   // [U] 17/12: refino, saída mais lenta que a entrada (200 ms)
+const reduzirMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function limparItem(el) {
+  clearTimeout(el.fechando);
+  el.fechando = null;
+  el.detalhe.replaceChildren();
+  el.detalhe.hidden = true;
+  el.detalhe.style.height = '';
+  el.li.classList.remove('lista__item--aberto', 'lista__item--fechando');
+}
+
+function fecharItem() {
+  const el = lista.elementos.get(lista.abertoId);
+  lista.abertoId = null;
+  if (!el) return;
+  el.botao.setAttribute('aria-expanded', 'false');
+  if (reduzirMovimento()) { limparItem(el); return; }
+  el.detalhe.style.height = el.detalhe.scrollHeight + 'px';
+  void el.detalhe.offsetHeight;   // fixa a altura atual antes de encolher
+  el.li.classList.add('lista__item--fechando');
+  el.detalhe.style.height = '0px';
+  el.fechando = setTimeout(() => limparItem(el), TEMPO_FECHAR_MS);
+}
+
+// Aviso acima da lista (ex.: "Resposta encerrada."). Some quando outro item é aberto.
+function avisarNaLista(principal, detalhe) {
+  const area = raiz.querySelector('.lista__aviso');
+  if (!area) return;
+  area.replaceChildren(criarElemento('p', { class: 'aviso__principal' }, principal), criarElemento('p', { class: 'aviso__detalhe' }, detalhe));
+  area.hidden = false;
+  area.focus();
+}
+function limparAvisoDaLista() {
+  const area = raiz.querySelector('.lista__aviso');
+  if (area) { area.replaceChildren(); area.hidden = true; }
+}
+
+// RF-25: "Mostrar mais N", embaixo da lista, acrescenta os próximos itens sem fechar o que está aberto. Some no fim.
+function mostrarMais(ol, contagem, botaoMais) {
+  const inicio = lista.exibidos;
+  lista.exibidos = Math.min(lista.itens.length, inicio + TAMANHO_PAGINA);
+  lista.itens.slice(inicio, lista.exibidos).forEach((m, i) => ol.append(montarItem(m, inicio + i)));
+  contagem.textContent = textoContagem();
+  const restantes = lista.itens.length - lista.exibidos;
+  botaoMais.hidden = restantes <= 0;
+  botaoMais.querySelector('.botao__texto').textContent = 'Mostrar mais ' + Math.min(TAMANHO_PAGINA, restantes);
+}
+
+function mostrarLista(itens, exibidosAntes) {
+  lista.itens = itens;
+  lista.exibidos = 0;
+  lista.elementos = new Map();
+  const contagem = criarElemento('p', { class: 'lista__contagem', role: 'status' });
+  const aviso = criarElemento('div', { class: 'aviso lista__aviso', role: 'status', tabindex: '-1' });
+  aviso.hidden = true;
+  const ol = criarElemento('ol', { class: 'lista__itens' });
+  const botaoMais = criarBotao('botao botao--largo botao--secundario lista__mais', 'button', ICONE_MAIS, 'Mostrar mais');
+  botaoMais.addEventListener('click', () => {
+    const proximo = lista.exibidos;
+    mostrarMais(ol, contagem, botaoMais);
+    const el = lista.elementos.get((lista.itens[proximo] || {}).id);
+    if (el) el.botao.focus();   // o foco vai para o primeiro item novo
+  });
+  raiz.append(criarElemento('section', { class: 'lista', 'aria-label': 'Solicitações' },
+    // [U] 17/12: sem a seção de título; o título fica só para leitor de tela e a contagem desce para junto do "Mostrar mais".
+    criarElemento('h1', { class: 'lista__titulo' }, 'Solicitações'), aviso, ol, contagem, botaoMais));
+  do mostrarMais(ol, contagem, botaoMais); while (lista.exibidos < Math.min(exibidosAntes || 0, lista.itens.length));
+}
+
 // Busca de novo no leitor sem recarregar a página (RF-08). Também faz a primeira carga.
 // Versão 4: avisoFinal (opcional) = mensagem de sucesso mostrada depois da nova busca (ex.: encerramento).
+// Versão 8: refaz a lista; mantém quantos itens estavam exibidos e reabre o item que estava aberto, se ele ainda vier.
 function buscarSolicitacao(avisoFinal) {
+  const abertoAntes = lista.abertoId;
+  const exibidosAntes = lista.exibidos;
   botaoBuscar.disabled = true;
   textoBuscar.textContent = 'Buscando…';
   raiz.setAttribute('aria-busy', 'true');
   carregarEmails().then((dados) => {
     if (!respostaValida(dados)) throw erroE04();
-    raiz.replaceChildren();
-    areaResposta.replaceChildren();   // nova busca fecha a resposta e descarta o texto (RF-09)
+    raiz.replaceChildren();   // nova busca fecha a resposta e descarta o texto (RF-09)
+    lista.abertoId = null;
     if (!leitorConfigurado()) mostrarAvisoDoLeitor({ erro: 'E02' });   // E02: avisa e segue com o exemplo
     if (dados.erro) {   // erro avisado pelo leitor (ex.: E03): aviso do catálogo, sem prefixo
       mostrarAvisoDoLeitor(dados);
       return;
     }
-    const maisRecente = dados.itens[0];
-    if (maisRecente) {
-      mostrarSolicitacao(maisRecente);
-      if (!estaEncerrada(maisRecente)) {   // encerrada não muda mais: sem responder e sem encerrar (RN-16)
-        mostrarResposta(maisRecente);   // sem e-mail na tela, a seção de resposta não aparece (RF-09)
-        mostrarEncerrar(maisRecente);
-      }
-      if (typeof avisoFinal === 'string') areaResposta.append(criarElemento('section', { class: 'resposta resposta--aviso' },
-        criarElemento('p', { class: 'resposta__sucesso', role: 'status' }, avisoFinal)));
-    } else {
-      mostrarVazio();
-    }
+    if (!dados.itens.length) { mostrarVazio(); return; }
+    mostrarLista(dados.itens, exibidosAntes);
+    if (abertoAntes && lista.elementos.has(abertoAntes)) abrirItem(abertoAntes, avisoFinal);
   }).catch((erro) => {
     raiz.replaceChildren();
-    areaResposta.replaceChildren();
+    lista.abertoId = null;
     mostrarErro(erro);
   }).finally(() => {
     raiz.removeAttribute('aria-busy');
     botaoBuscar.disabled = false;
-    textoBuscar.textContent = 'Buscar solicitação';
+    textoBuscar.textContent = TEXTO_BUSCAR;
   });
 }
 

@@ -24,6 +24,11 @@
   --cor-painel-sombra-escura: #C4CDE3;
   --cor-painel-sombra-clara: #F6F8FD;
   --cor-painel-aviso: #F6F8FD; /* avisos dentro do painel: mais claros que o fundo do painel */
+  /* item aberto da lista (v8 [U] 17/12): faixa de seleção de borda a borda, azul um pouco mais forte que a faixa da lista;
+     sombras no tom da faixa para manter o neomorfismo */
+  --cor-selecao: #D6DFF4; /* [U] 17/12: mais contraste (histórico: #D3DDF3, #DBE3F5, #E0E7F6) */
+  --cor-selecao-sombra-escura: #B8C5E0;
+  --cor-selecao-sombra-clara: #EEF2FB;
   --cor-destaque-texto: #FFFFFF; /* texto do botão em destaque (fundo azul) */
 
   /* fontes */
@@ -82,6 +87,12 @@ a { color: var(--cor-azul); }
 .barra { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); margin-bottom: var(--espaco-secao); }
 .voltar { display: inline-flex; align-items: center; justify-content: center; width: var(--voltar-tamanho); height: var(--voltar-tamanho); border-radius: 50%; background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-azul); } /* v4: neomorfismo padrão dos cartões e botões (antes: fundo --cor-aviso) */
 .voltar__icone { width: var(--icone-voltar-tamanho); height: var(--icone-voltar-tamanho); }
+/* [U] 17/12: em janela larga, a seta de voltar sai da barra e vai para o canto esquerdo da página, alinhada ao meio da barra.
+   Em janela estreita, fica ao lado de "Buscar solicitações" (não cobre o logo). */
+@media (min-width: 1100px) {
+  .barra { position: relative; }
+  .voltar { position: absolute; top: 50%; left: calc((100% - 100vw) / 2 + var(--espaco-5)); transform: translateY(-50%); }
+}
 
 .logo-topo { color: var(--cor-texto); } /* v4: o logo entra na barra, alinhado à coluna do conteúdo (antes: solto no canto da página) */
 .barra__acoes { display: flex; align-items: center; gap: var(--espaco-3); }
@@ -188,3 +199,90 @@ a { color: var(--cor-azul); }
 /* encerrada (versão 4): azul-escuro da marca, texto claro [U] (antes: mesmo verde da validada) */
 .entrega--encerrada { background: var(--cor-texto); color: var(--cor-fundo); }
 .entrega--encerrada .entrega__icone, .entrega--encerrada .entrega__detalhe { color: var(--cor-fundo); }
+
+/* [U] 17/12: na tela Solicitação, o fundo da página inteira (cabeçalho incluído) tem o tom da faixa da lista: o cabeçalho deixa de parecer branco.
+   Superfícies e sombras passam a esse tom (neomorfismo mantido); avisos que usavam o mesmo azul-claro passam ao tom mais claro. A capa não muda. */
+.tela-solicitacao {
+  background: var(--cor-painel);
+  --cor-fundo: var(--cor-painel);
+  --sombra-elevada: 8px 8px 20px var(--cor-painel-sombra-escura), -8px -8px 20px var(--cor-painel-sombra-clara);
+  --sombra-pressionada: inset 4px 4px 10px var(--cor-painel-sombra-escura), inset -4px -4px 10px var(--cor-painel-sombra-clara);
+}
+.tela-solicitacao .aviso { background: var(--cor-painel-aviso); }
+/* lista de solicitações (versão 8): itens em neomorfismo, um aberto por vez, detalhe no lugar, "Mostrar mais" embaixo */
+/* [U] 17/12: faixa de fundo de borda a borda atrás da lista, como o painel da resposta (v6); o conteúdo continua na coluna.
+   Dentro dela, a superfície e as sombras passam ao tom da faixa (itens e cartão mantêm o relevo); o que usava o azul-claro passa ao tom mais claro. */
+.lista {
+  padding: var(--espaco-5) 0 var(--espaco-6); background: var(--cor-painel);
+  box-shadow: 0 0 0 100vmax var(--cor-painel); clip-path: inset(0 -100vmax);
+  --cor-fundo: var(--cor-painel);
+  --sombra-elevada: 8px 8px 20px var(--cor-painel-sombra-escura), -8px -8px 20px var(--cor-painel-sombra-clara);
+  --sombra-pressionada: inset 4px 4px 10px var(--cor-painel-sombra-escura), inset -4px -4px 10px var(--cor-painel-sombra-clara);
+}
+.lista .aviso, .lista .entrega:not(.entrega--sim):not(.entrega--encerrada), .lista .item__estado:not(.item__estado--sim):not(.item__estado--encerrada),
+.lista .resposta__formulario .aviso, .lista .resposta__informacao { background: var(--cor-painel-aviso); }
+.aviso + .lista, .barra + #conteudo > .lista:first-child { margin-top: var(--espaco-secao); } /* E02: aviso acima da lista de exemplo, com respiro */
+.lista__titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* [U] 17/12: título só para leitor de tela */
+.lista__contagem { margin: var(--espaco-5) 0 0; text-align: center; font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); } /* [U] 17/12: abaixo do último item, junto do "Mostrar mais" */
+.lista__aviso { margin-bottom: var(--espaco-4); }
+.lista__aviso[hidden] { display: none; }
+.lista__itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--espaco-5); } /* [U] 17/12: 32 px entre os cards (antes 24) */
+/* item aberto [U] 17/12: faixa de seleção de borda a borda atrás do item inteiro (como a faixa da lista), sem trocar a cor da caixa:
+   a superfície e as sombras passam ao tom da faixa, e o relevo do neomorfismo continua */
+.lista__item--aberto {
+  /* [U] 17/12: a faixa sobe o mesmo tanto que o respiro de cima (margem negativa = padding): o cabeçalho da COM fica no mesmo lugar, aberta ou fechada */
+  /* a faixa começa no meio do espaço entre os cards (16 px acima do card aberto); 48 px de respiro embaixo */
+  margin-top: calc(var(--espaco-5) / -2); padding: calc(var(--espaco-5) / 2) 0 var(--espaco-6); background: var(--cor-selecao);
+  box-shadow: 0 0 0 100vmax var(--cor-selecao); clip-path: inset(0 -100vmax);
+  --cor-fundo: var(--cor-selecao);
+  --sombra-elevada: 8px 8px 20px var(--cor-selecao-sombra-escura), -8px -8px 20px var(--cor-selecao-sombra-clara);
+  --sombra-pressionada: inset 4px 4px 10px var(--cor-selecao-sombra-escura), inset -4px -4px 10px var(--cor-selecao-sombra-clara);
+}
+/* [U] 17/12: dentro da faixa de seleção, a faixa de situação (recebida, aguardando, contestada) tem a cor dos outros cards, com relevo por sombra */
+.lista .lista__item--aberto .entrega:not(.entrega--sim):not(.entrega--encerrada) { background: var(--cor-fundo); box-shadow: var(--sombra-elevada); }
+/* correção [U] 17/12: 1º item aberto = a faixa começa no topo da lista (sem degrau), e o cabeçalho continua no mesmo lugar */
+.lista__item--aberto:first-child { margin-top: calc(-1 * var(--espaco-5)); padding-top: var(--espaco-5); }
+.lista__aviso:not([hidden]) + .lista__itens > .lista__item--aberto:first-child { margin-top: calc(var(--espaco-5) / -2); padding-top: calc(var(--espaco-5) / 2); }
+/* [U] 17/12: os cards fechados ficam por cima da faixa: a sombra do card vizinho não é cortada pela borda da faixa */
+.lista__item { position: relative; z-index: 1; }
+.lista__item--aberto, .lista__item--fechando { z-index: 0; }
+/* dentro da faixa: o painel da resposta fica contido (não vaza para os lados) */
+.lista__item--aberto .resposta__formulario { box-shadow: none; clip-path: none; border-radius: var(--raio); }
+/* fechar em destaque no topo do item aberto */
+.item__barra { display: flex; justify-content: flex-end; margin-bottom: var(--espaco-4); }
+.item__fechar { padding: var(--espaco-3) var(--espaco-4); background: var(--cor-azul); color: var(--cor-destaque-texto); min-height: 48px; }
+.lista__mais { margin-top: var(--espaco-3); }
+.item { position: relative; display: flex; flex-direction: column; gap: var(--espaco-1); width: 100%; padding: var(--espaco-4) var(--espaco-7) var(--espaco-4) var(--espaco-4); border: 0; border-radius: var(--raio); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-texto); font: var(--fonte-tamanho-3)/1.4 var(--fonte-base); text-align: left; cursor: pointer; }
+.item:active { box-shadow: var(--sombra-pressionada); } /* [U] 17/12: o item aberto mantém o relevo normal (antes ficava afundado) */
+.item__topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-2) var(--espaco-3); }
+.registro--item { margin: 0; font-size: var(--fonte-tamanho-2); }
+.item__assunto { font-size: var(--fonte-tamanho-4); font-weight: 600; overflow-wrap: anywhere; }
+.item__cau { font-size: var(--fonte-tamanho-2); color: var(--cor-azul); }
+.item__cau--pendente { color: var(--cor-texto-2); }
+.item__seta { position: absolute; right: var(--espaco-4); top: 50%; width: var(--icone-botao-tamanho); height: var(--icone-botao-tamanho); margin-top: calc(var(--icone-botao-tamanho) / -2); color: var(--cor-azul); transition: transform .15s; }
+.item[aria-expanded="true"] .item__seta { transform: rotate(180deg); }
+/* estado do item: mesmas cores da faixa do detalhe (recebida, aguardando e contestada em azul-claro; validada em verde; encerrada em azul-escuro) */
+.item__estado { padding: 2px var(--espaco-3); border-radius: var(--raio-pequeno); background: var(--cor-aviso); font-size: var(--fonte-tamanho-1); font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+.item__estado--sim { background: var(--cor-verde); color: var(--cor-verde-texto); }
+.item__estado--encerrada { background: var(--cor-texto); color: var(--cor-fundo); }
+.item__detalhe { padding-top: var(--espaco-4); }
+.item__detalhe[hidden] { display: none; }
+/* [U] 17/12: abertura suave do item (só opacidade e leve deslocamento dos detalhes; o cabeçalho da COM não se move) */
+@keyframes item-abrir { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes faixa-abrir { from { background-color: transparent; box-shadow: 0 0 0 100vmax transparent; } }
+.lista__item--aberto { animation: faixa-abrir .2s ease-out; }
+.lista__item--aberto .item__detalhe { animation: item-abrir .2s ease-out; }
+/* fade de saída [U] 17/12, refinado: 320 ms em ease-in-out (o código apaga o detalhe no fim). A opacidade some antes (200 ms) de a altura
+   terminar; a faixa clareia e o item da COM volta ao tom da lista na mesma curva (sem troca brusca de cor no fim); os itens de baixo sobem junto. */
+@keyframes faixa-fechar { to { background-color: transparent; box-shadow: 0 0 0 100vmax transparent; padding-bottom: 0; } }
+.lista__item--fechando {
+  animation: faixa-fechar .32s ease-in-out forwards;
+  --cor-fundo: var(--cor-painel);
+  --sombra-elevada: 8px 8px 20px var(--cor-painel-sombra-escura), -8px -8px 20px var(--cor-painel-sombra-clara);
+}
+.item { transition: background-color .32s ease-in-out; } /* só a cor: o afundar do clique continua imediato */
+.lista__item--fechando .item__detalhe { overflow: hidden; opacity: 0; padding-top: 0; animation: none; transition: height .32s ease-in-out, opacity .2s ease-in-out, padding-top .32s ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+  .lista__item--aberto, .lista__item--aberto .item__detalhe, .lista__item--fechando { animation: none; }
+  .item { transition: none; }
+}

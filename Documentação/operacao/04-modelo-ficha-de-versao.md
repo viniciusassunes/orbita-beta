@@ -15,6 +15,8 @@ Estado: planejada | em construção | fechada · Data: dd/mm/aaaa · Commit: —
 |---|---|---|
 | RN-xx / RF-xx | | [U] / [IA] / [IA>U] |
 
+- Termos novos (glossário): termo, termo. O glossário recebe só estas linhas [U] 17/12/2026.
+
 ## Diagrama da versão
 - Figura: `img/vN-fluxo.svg`.
 - Tipo de diagrama livre, escolhido pela informação. Leitura obrigatória: a história inteira, com entrada, processamento e saída (sem precisar escrever esses nomes).
