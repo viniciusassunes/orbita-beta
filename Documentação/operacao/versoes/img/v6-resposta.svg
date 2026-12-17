@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="Outfit, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B" />
+    </marker>
+    
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  
+  <rect width="1200" height="700" fill="#F1F5F9" />
+
+  
+  <text x="48" y="54" font-size="26" font-weight="700" fill="#1E293B">Órbita · Uma resposta aberta por vez</text>
+  <line x1="48" y1="74" x2="1152" y2="74" stroke="#7F8790" stroke-width="1.5" />
+
+  
+  
+  <rect x="44" y="96" width="212" height="516" rx="12" fill="#7F8790" fill-opacity="0.12" stroke="#7F8790" stroke-opacity="0.5" stroke-width="1" />
+  <text x="150" y="128" font-size="13" font-weight="700" fill="#334155" text-anchor="middle" letter-spacing="1.2">1. ENTRADA</text>
+  <text x="150" y="146" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">(contexto)</text>
+
+  
+  <rect x="280" y="96" width="640" height="516" rx="12" fill="#3B79B8" fill-opacity="0.08" stroke="#3B79B8" stroke-width="1.5" stroke-dasharray="6 4" />
+  <text x="600" y="128" font-size="13" font-weight="700" fill="#08427B" text-anchor="middle" letter-spacing="1.2">2. PROCESSAMENTO</text>
+  <text x="600" y="146" font-size="11" font-weight="500" fill="#3B79B8" text-anchor="middle">(ciclo da resposta na tela)</text>
+
+  
+  <rect x="944" y="96" width="212" height="516" rx="12" fill="#7F8790" fill-opacity="0.12" stroke="#7F8790" stroke-opacity="0.5" stroke-width="1" />
+  <text x="1050" y="128" font-size="13" font-weight="700" fill="#334155" text-anchor="middle" letter-spacing="1.2">3. SAÍDA</text>
+  <text x="1050" y="146" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">(contexto)</text>
+
+  
+  
+  
+  <rect x="304" y="164" width="286" height="28" rx="14" fill="#F1F5F9" stroke="#3B79B8" stroke-width="1.2" />
+  <circle cx="319" cy="178" r="4" fill="#3B79B8" />
+  <text x="330" y="182" font-size="11.5" font-weight="600" fill="#08427B">Nada é gravado: tudo vale só nesta tela</text>
+
+  
+  
+  
+  
+  <g filter="url(#shadow)">
+    <rect x="64" y="218" width="172" height="84" rx="8" fill="#7F8790" />
+    <text x="150" y="255" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Solicitação chega</text>
+    <text x="150" y="275" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">por e-mail</text>
+  </g>
+
+  
+  <line x1="150" y1="302" x2="150" y2="338" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <g filter="url(#shadow)">
+    <rect x="64" y="346" width="172" height="84" rx="8" fill="#7F8790" />
+    <text x="150" y="383" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Leitor identifica e</text>
+    <text x="150" y="403" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">a tela mostra</text>
+  </g>
+
+  
+  <path d="M 236 388 L 266 388 L 266 254 L 300 254" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  
+  
+  
+  <g filter="url(#shadow)">
+    <rect x="308" y="210" width="188" height="88" rx="8" fill="#08427B" />
+    <text x="402" y="246" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Responder via e-mail</text>
+    <text x="402" y="268" font-size="11.5" font-weight="400" fill="#F1F5F9" text-anchor="middle">(abre o e-mail numa nova aba)</text>
+  </g>
+
+  
+  <line x1="496" y1="254" x2="536" y2="254" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <g filter="url(#shadow)">
+    <rect x="544" y="210" width="194" height="88" rx="8" fill="#3B79B8" />
+    <text x="641" y="236" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Resposta aberta</text>
+    <text x="641" y="258" font-size="12" font-weight="400" fill="#F1F5F9" text-anchor="middle">só uma por vez;</text>
+    <text x="641" y="276" font-size="12" font-weight="400" fill="#F1F5F9" text-anchor="middle">o botão de responder some</text>
+  </g>
+
+  
+  <line x1="738" y1="254" x2="764" y2="254" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <g filter="url(#shadow)">
+    <rect x="772" y="206" width="132" height="96" rx="8" fill="#52657A" />
+    <text x="838" y="232" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Cancelar</text>
+    <text x="838" y="254" font-size="11.5" font-weight="400" fill="#F1F5F9" text-anchor="middle">fecha a resposta</text>
+    <text x="838" y="270" font-size="11.5" font-weight="400" fill="#F1F5F9" text-anchor="middle">sem enviar e</text>
+    <text x="838" y="286" font-size="11.5" font-weight="400" fill="#F1F5F9" text-anchor="middle">libera outra</text>
+  </g>
+
+  
+  <line x1="641" y1="298" x2="641" y2="334" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <g filter="url(#shadow)">
+    <rect x="544" y="342" width="194" height="62" rx="8" fill="#08427B" />
+    <text x="641" y="378" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Marcar como enviada</text>
+  </g>
+
+  
+  <line x1="641" y1="404" x2="641" y2="430" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <g filter="url(#shadow)">
+    <rect x="544" y="438" width="194" height="58" rx="8" fill="#3B79B8" />
+    <text x="641" y="472" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Marcada como enviada</text>
+  </g>
+
+  
+  <path d="M 544 467 L 504 467" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <g filter="url(#shadow)">
+    <rect x="316" y="436" width="180" height="62" rx="8" fill="#08427B" />
+    <text x="406" y="463" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Complementar</text>
+    <text x="406" y="481" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">resposta</text>
+  </g>
+
+  
+  <path d="M 402 436 L 402 306" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  
+  <rect x="310" y="346" width="184" height="40" rx="6" fill="#F1F5F9" fill-opacity="0.95" stroke="#7F8790" stroke-width="1" />
+  <text x="402" y="363" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">outra resposta,</text>
+  <text x="402" y="378" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">quantas forem precisas</text>
+
+  
+  <g filter="url(#shadow)">
+    <rect x="348" y="528" width="212" height="60" rx="8" fill="#08427B" />
+    <text x="454" y="554" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Encerrar e voltar</text>
+    <text x="454" y="572" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">ao início</text>
+  </g>
+
+  
+  <path d="M 641 496 L 641 512 L 454 512 L 454 520" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <line x1="560" y1="558" x2="588" y2="558" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <g filter="url(#shadow)">
+    <rect x="596" y="524" width="296" height="68" rx="8" fill="#3B79B8" />
+    <text x="744" y="549" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Tela no início</text>
+    <text x="744" y="568" font-size="11.5" font-weight="400" fill="#F1F5F9" text-anchor="middle">sem solicitação; para atuar de novo, buscar</text>
+  </g>
+
+  
+  <path d="M 738 467 L 932 467 L 932 260 L 956 260" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  
+  
+  
+  <g filter="url(#shadow)">
+    <rect x="964" y="218" width="172" height="84" rx="8" fill="#7F8790" />
+    <text x="1050" y="255" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">A equipe envia</text>
+    <text x="1050" y="275" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">pelo e-mail</text>
+  </g>
+
+  
+  <line x1="1050" y1="302" x2="1050" y2="338" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <g filter="url(#shadow)">
+    <rect x="964" y="346" width="172" height="84" rx="8" fill="#7F8790" />
+    <text x="1050" y="383" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Solicitante recebe</text>
+    <text x="1050" y="403" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">a resposta</text>
+  </g>
+
+  
+  
+  
+  <line x1="48" y1="636" x2="1152" y2="636" stroke="#7F8790" stroke-width="1.5" />
+
+  
+  <rect x="48" y="655" width="14" height="14" rx="3" fill="#08427B" />
+  <rect x="65" y="655" width="14" height="14" rx="3" fill="#3B79B8" />
+  <text x="89" y="667" font-size="13" font-weight="600" fill="#1E293B">Azul = novo nesta etapa</text>
+
+  <text x="255" y="667" font-size="13" font-weight="600" fill="#334155">·</text>
+
+  <rect x="273" y="655" width="14" height="14" rx="3" fill="#7F8790" />
+  <text x="297" y="667" font-size="13" font-weight="600" fill="#334155">Cinza = já existia</text>
+
+  
+  <rect x="1015" y="655" width="14" height="14" rx="3" fill="#52657A" />
+  <text x="1037" y="667" font-size="12" font-weight="500" fill="#334155">Ação de descarte</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozMzNkOGQyNy1jZDFmLTQ3NzAtYWYxMi1lYjcyMjllYjA1MDUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBGMLSb5vjb/1y7DfVezr9QAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1NzFkMGViMy0wNDlhLTQ4ZDUtOTNkYS05YjdjNmIyM2E0MjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNojIHKo+SDOPvLbAwZTKmozQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggF69+HBOkgLJl+8NAyDseAHkREbvZL3vunGq5lGgeQEKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLWjYGrkd07DtkhRVVDeJ4gAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIICZp27WxkEvpkJm4hFy2D3SYzkVZVezSHZDsPZEj0ixZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSSMZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjMzM2Q4ZDI3LWNkMWYtNDc3MC1hZjEyLWViNzIyOWViMDUwNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmI5ZGVlYzgyLWJiZmMtNGRjZC1hOTdhLTEyOWVlZWI5MDYzOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAXr34cE6SAsmX7w0DIOx4AeRERu9kve+6carmUaB5AQqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg7WtPVzjNattJ2YJIgPILWkvVTFUaCr+io9o8+hQMd3miY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggoz8EL3WZh4QeWikByDsz195dWuS7fOR4J/KNiaEcSgB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAI/QOICUhwco9wOoWbrv/8lG914vf+ZdxxdwnFpTjw8luHzkKKPxA0FBOeU1hqCXE196f1k3g7M3e9lDDbbQog=</c2pa:manifest></metadata></svg>
