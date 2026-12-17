@@ -1,5 +1,5 @@
 /**
- * ÓRBITA BETA — leitor de e-mail · versão 6
+ * ÓRBITA BETA — leitor de e-mail · versão 7
  * Busca na caixa de entrada só as conversas com alguma palavra-chave, confirma a palavra-chave
  * na primeira mensagem de cada conversa e devolve JSON, do e-mail mais recente para o mais antigo.
  * Versão 3: e-mail cujo assunto começa com "Confirmação de entrega:" nunca é solicitação (RN-10);
@@ -15,6 +15,9 @@
  * à solicitação cujo texto está contido no texto da CAU (RN-20). Ler a CAU não muda nada na caixa.
  * Versão 6: a mesma solicitação aceita várias CAUs de números diferentes e complementares (RN-21). O campo interno
  * "cau" passa a ser uma lista de números, em ordem de chegada.
+ * Versão 7: registro. Cada solicitação lida ganha um registro gravado nas Propriedades do script (RN-23), com o número
+ * COM + AAMM + sequência do mês, sem zero à esquerda (RN-24). A mesma conversa nunca ganha um segundo número. O registro
+ * nasce no Buscar e também em processarEncerramentos (pronto para voltar a rodar sozinho por acionador de tempo).
  */
 var LIMITE = 20;       // quantidade máxima de conversas por busca (RF-01)
 var CORPO_MAX = 6000;  // tamanho máximo do corpo, em caracteres (RF-01)
@@ -24,6 +27,10 @@ var LIMITE_RESPOSTAS = 50;   // quantidade máxima de conversas de resposta da e
 var JUSTIFICATIVA_MAX = 500; // tamanho máximo da justificativa de encerramento, em caracteres (v4)
 var MARCA_ENCERRAMENTO = 'Demanda encerrada.';     // primeira linha exata do e-mail de encerramento (v4)
 var ROTULO_CODIGO = 'Código da demanda:';          // linha da resposta da equipe que leva o código (v4)
+var PREFIXO_REGISTRO = 'COM';   // v7 (RN-24): início do número de registro
+var CHAVE_REGISTRO = 'REG_';      // v7: propriedade REG_<id da conversa> = registro em JSON (RN-23)
+var CHAVE_CONTADOR = 'CONT_';     // v7: propriedade CONT_<AAMM> = último número do mês (RN-24)
+var ASSUNTO_REGISTRO_MAX = 200;   // v7: assunto guardado no registro, em caracteres (cada valor da propriedade tem limite de ~9 KB)
 var LIMITE_CAU = 50;   // quantidade de conversas mais recentes da caixa de entrada lidas em busca de CAU (v5)
 // v4 (RN-18): nome do departamento, na configuração (Propriedades do script → DEPARTAMENTO). Sem valor = "ABC" (fictício).
 // O link "Abrir nova solicitação" abre o assunto "Solicitação <departamento>"; assunto que começa assim é solicitação.
@@ -114,7 +121,9 @@ function processarEncerramentos() {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) return;   // outra execução já está trabalhando
   try {
-    lerCaixa_(palavras).itens.forEach(function (item) {
+    var itens = lerCaixa_(palavras).itens;
+    registrar_(itens, true);   // v7: com acionador de tempo, o registro passa a nascer sozinho
+    itens.forEach(function (item) {
       if (item.estado === 'encerrada' || !item.primeiro_sim_em) return;
       enviarEncerramento_(item.id, 'solicitante', '', new Date(item.primeiro_sim_em));
       Logger.log('Encerrada pelo Sim do solicitante: ' + item.assunto);
@@ -132,6 +141,7 @@ function responder_() {
       mensagem: 'Nenhuma palavra-chave cadastrada. Cadastre ao menos uma palavra-chave para buscar as solicitações.' };
   }
   var r = lerCaixa_(palavras);
+  registrar_(r.itens, false);   // v7 (RN-23): o registro nasce no Buscar
   delete r.caus;   // v5: a lista de CAUs é só para testarCaus(); a tela recebe o número dentro de cada solicitação
   return r;
 }
@@ -419,6 +429,70 @@ function encerrarPelaEquipe_(id, justificativa) {
   }
 }
 
+/* ---------- Registro (versão 7: RN-23, RN-24) ---------- */
+
+// RN-24: número = COM + AAMM (ano e mês com 2 dígitos) + sequência do mês, sem zero à esquerda. Ex.: COM26121, COM270113.
+// O mês é o da gravação do registro. A sequência recomeça em 1 a cada mês.
+function numeroRegistro_(aamm, sequencia) {
+  return PREFIXO_REGISTRO + aamm + sequencia;
+}
+
+// RN-23: grava ou atualiza o registro de cada solicitação lida. Campos: número, CAU, assunto, remetente, data e hora
+// da solicitação, estado (e a data da gravação). Chave = id da conversa: a mesma conversa nunca ganha um segundo número.
+// Numeração na ordem de chegada (data da solicitação, mais antiga primeiro). Só grava o que é novo ou mudou.
+// jaTemTrava = true quando quem chama já segura a trava do script (processarEncerramentos).
+// Devolve no item: registro (número) e registrada_em. Sem trava livre: devolve só os números já gravados.
+function registrar_(itens, jaTemTrava) {
+  if (!itens.length) return;
+  var props = PropertiesService.getScriptProperties();
+  var lock = jaTemTrava ? null : LockService.getScriptLock();
+  var podeGravar = jaTemTrava || lock.tryLock(10000);
+  try {
+    var todas = props.getProperties();
+    var novas = {};
+    var agora = new Date();
+    var aamm = Utilities.formatDate(agora, Session.getScriptTimeZone(), 'yyMM');
+    var chaveContador = CHAVE_CONTADOR + aamm;
+    var contador = Number(todas[chaveContador] || 0);
+    itens.slice().sort(function (a, b) { return new Date(a.data).getTime() - new Date(b.data).getTime(); })
+      .forEach(function (item) {
+        var chave = CHAVE_REGISTRO + item.conversa;
+        var reg = todas[chave] ? JSON.parse(todas[chave]) : null;
+        if (!reg && !podeGravar) return;   // sem trava: não cria número (evita número repetido)
+        var mudou = false;
+        if (!reg) {
+          contador += 1;
+          novas[chaveContador] = String(contador);
+          reg = { numero: numeroRegistro_(aamm, contador), registrada_em: agora.toISOString() };
+          mudou = true;
+        }
+        var atual = { cau: item.cau.join(', '), assunto: (item.assunto || '').substring(0, ASSUNTO_REGISTRO_MAX),
+          remetente: enderecoDe_(item.de_email), data: item.data, estado: item.estado };
+        Object.keys(atual).forEach(function (k) { if (reg[k] !== atual[k]) { reg[k] = atual[k]; mudou = true; } });
+        if (mudou) novas[chave] = JSON.stringify(reg);
+        item.registro = reg.numero;
+        item.registrada_em = reg.registrada_em;
+      });
+    if (podeGravar && Object.keys(novas).length) props.setProperties(novas);
+  } finally {
+    if (lock && podeGravar) lock.releaseLock();
+  }
+}
+
+// v7: rode no editor para ver os registros gravados e o tamanho ocupado (limite da propriedade: ~500 KB no total).
+function testarRegistros() {
+  var todas = PropertiesService.getScriptProperties().getProperties();
+  var bytes = 0;
+  Object.keys(todas).forEach(function (k) { bytes += k.length + todas[k].length; });
+  var registros = Object.keys(todas).filter(function (k) { return k.indexOf(CHAVE_REGISTRO) === 0; })
+    .map(function (k) { return JSON.parse(todas[k]); })
+    .sort(function (a, b) { return a.registrada_em < b.registrada_em ? -1 : a.registrada_em > b.registrada_em ? 1 : a.numero.length - b.numero.length || (a.numero < b.numero ? -1 : 1); });
+  Logger.log('Registros: ' + registros.length + ' · espaço usado nas propriedades: ~' + Math.round(bytes / 1024) + ' KB de ~500 KB');
+  Object.keys(todas).filter(function (k) { return k.indexOf(CHAVE_CONTADOR) === 0; })
+    .forEach(function (k) { Logger.log('Contador ' + k.substring(CHAVE_CONTADOR.length) + ': ' + todas[k]); });
+  registros.forEach(function (r) { Logger.log(JSON.stringify(r)); });
+}
+
 function lerCaixa_(palavras) {
   var caixa = enderecoCaixa_();
   var itens = GmailApp.search(montarBusca_(palavras), 0, LIMITE).map(function (t) {
@@ -433,6 +507,7 @@ function lerCaixa_(palavras) {
     var enc = lerEncerramento_(t, caixa);
     return {
       id: m.getId(),   // código da solicitação: liga a confirmação (RN-11)
+      conversa: t.getId(),   // v7: chave do registro (a mesma conversa nunca ganha um segundo número)
       assunto: assunto,
       de_nome: de ? de[1].trim() : '',
       de_email: de ? de[2].trim() : enderecoDe_(m.getFrom()),

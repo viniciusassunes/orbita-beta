@@ -36,6 +36,8 @@ Regra dos avisos [U] 06/12/2026: todo aviso diz ao usuário o que aconteceu, em 
 | Cartão · destinatário | "Para: …" |
 | Sem solicitação | Principal: "Nenhuma solicitação encontrada." Linha pequena: "Nenhum e-mail da caixa tem palavra-chave cadastrada." [U] 09/12/2026 |
 | Etiqueta CAU · sem número | "CAU: número não recebido" [U] 09/12/2026 (antes "CAU: registro não identificado"; regra na RF-21, ficha `../operacao/versoes/v6.md`) |
+| Registro (v7) | Abaixo da etiqueta CAU, numa linha, separados por um filete: o número sozinho, sem rótulo (o prefixo COM já o identifica), e o recebimento, sempre em data e hora ("16/12 21:39"; data e hora da solicitação). Dica do mouse e nome acessível: "Recebida em [dd/mm/aaaa hh:mm]". [U] 17/12/2026 (antes numa linha só, "Registro … · Recebida em …"). Número no formato COM + AAMM + sequência do mês, sem zero à esquerda (ex.: COM26121). Regras RN-23, RN-24 e RF-22, ficha `../operacao/versoes/v7.md`. |
+| Registro · sem número (v7) | "Registro não gerado" no lugar do número: o leitor não devolveu número (versão anterior implantada, ou gravação ocupada por outra execução). [IA] 17/12/2026 |
 | Erro sem texto próprio no catálogo | "Não foi possível ler os e-mails agora." seguido do motivo |
 | Logo do topo · nome acessível | "ÓRBITA, ir para a capa" |
 | Seta de voltar · nome acessível | "Voltar para a capa" |

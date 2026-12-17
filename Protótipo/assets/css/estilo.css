@@ -129,6 +129,11 @@ a { color: var(--cor-azul); }
 .solicitacao__vinculos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-bottom: var(--espaco-3); } /* v5 [U]: no topo do cartão */
 .vinculo { display: inline-flex; align-items: center; padding: var(--espaco-1) var(--espaco-3); border-radius: var(--raio-pequeno); background: var(--cor-fundo); box-shadow: var(--sombra-pressionada); font-size: var(--fonte-tamanho-2); font-weight: 600; color: var(--cor-azul); }
 .vinculo--pendente { font-weight: 400; color: var(--cor-texto-2); }
+/* registro (versão 7, ajuste [U] 17/12): só o número e o recebimento (dd/mm hh:mm), separados por um filete */
+.registro { display: flex; align-items: center; gap: var(--espaco-3); margin: 0 0 var(--espaco-4); font-size: var(--fonte-tamanho-3); }
+.registro__numero { font-weight: 600; color: var(--cor-azul); letter-spacing: .02em; }
+.registro__numero--pendente { font-weight: 400; color: var(--cor-texto-2); }
+.registro__recebida { padding-left: var(--espaco-3); border-left: 1px solid var(--cor-sombra-escura); color: var(--cor-texto-2); }
 .solicitacao__corpo { white-space: pre-wrap; margin: var(--espaco-4) 0 0; overflow-wrap: anywhere; }
 
 /* resposta (versão 2: abaixo do cartão da solicitação) */

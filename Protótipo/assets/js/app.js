@@ -4,12 +4,13 @@
    A resposta não é enviada pelo Órbita: abre a tela de escrever do Gmail já preenchida, e a pessoa envia por lá.
    Avisos E01, E02 e E04 (tela, 08/12/2026) seguem o padrão do E03: frase principal + linha de detalhe.
    RN-22 (09/12/2026): uma resposta aberta por vez; a demanda continua aceitando respostas em sequência (RN-09).
-   Nada é gravado. Todo texto de e-mail entra na página como TEXTO, nunca como HTML. */
+   Versão 7 (17/12/2026): linha de registro no cartão, "Registro COM26121 · Recebida em dd/mm hh:mm" (RF-22).
+   A tela não grava nada: quem grava o registro é o leitor. Todo texto de e-mail entra na página como TEXTO, nunca como HTML. */
 'use strict';
 
 const EXEMPLO = {
   itens: [{
-    id: 'exemplo', entrega: null, entrega_em: null, cau: ['12345'], cau_em: '2026-10-28T10:02:00-03:00',
+    id: 'exemplo', registro: 'COM26101', entrega: null, entrega_em: null, cau: ['12345'], cau_em: '2026-10-28T10:02:00-03:00',
     estado: 'aberta', encerrada_em: null, encerrada_por: null, justificativa: null,
     assunto: 'Pedido de reunião de alinhamento — material de divulgação',
     de_nome: 'Solicitante Exemplo', de_email: 'solicitante@example.com',
@@ -68,6 +69,7 @@ function mostrarVazio() {
 function mostrarSolicitacao(m) {
   raiz.append(montarEntrega(m), criarElemento('article', { class: 'cartao solicitacao' },
     montarVinculos(m),   // v5 [U]: número da CAU no topo do cartão, antes do rótulo
+    montarRegistro(m),   // v7: número de registro e data de recebimento
     criarElemento('p', { class: 'solicitacao__rotulo' }, 'Solicitação'),
     criarElemento('h1', { class: 'solicitacao__titulo' }, m.assunto || '(sem assunto)'),
     criarElemento('div', { class: 'solicitacao__remetente' },
@@ -94,6 +96,22 @@ function montarVinculos(m) {
   return criarElemento('div', { class: 'solicitacao__vinculos' },
     criarElemento('span', { class: 'vinculo' + (temCau ? '' : ' vinculo--pendente') },
       temCau ? 'CAU: ' + numeros.join(', ') : 'CAU: número não recebido'));
+}
+
+/* ---------- Registro (versão 7: RF-22) ---------- */
+// Recebimento [U] 17/12/2026: sempre data e hora, dd/mm hh:mm (ex.: 16/12 21:39).
+const formatarRecebimento = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', '');
+
+// [U] 17/12/2026: só o número (sem a palavra "Registro": o prefixo COM já o identifica) e, depois de um filete, o recebimento.
+// Nome acessível e dica do mouse com o ano: "Recebida em 16/12/2026 21:39".
+// Leitor sem registro (v6 ainda implantado, ou trava ocupada): "Registro não gerado" no lugar do número.
+function montarRegistro(m) {
+  const completa = 'Recebida em ' + new Date(m.data).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).replace(',', '');
+  return criarElemento('p', { class: 'solicitacao__registro registro' },
+    criarElemento('span', { class: 'registro__numero' + (m.registro ? '' : ' registro__numero--pendente') },
+      m.registro || 'Registro não gerado'),
+    criarElemento('time', { class: 'registro__recebida', datetime: m.data, title: completa, 'aria-label': completa },
+      formatarRecebimento(m.data)));
 }
 
 /* ---------- Confirmação de entrega (versão 3: RF-12 a RF-14, RN-10 a RN-12) ---------- */
