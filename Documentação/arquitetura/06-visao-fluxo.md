@@ -27,8 +27,8 @@ Fonte: elaboração própria, 06/12/2026 (versão 3).
 12. O usuário clica: o botão some e abre a caixa de texto, com o foco nela e o aviso de para e assunto (RN-08).
 13. O usuário escreve e clica em "Responder via e-mail". Resposta vazia (RN-07) → aviso E05 e volta ao passo 13.
 14. A tela monta a resposta pela RN-08 e abre, em nova aba, a escrita do serviço de e-mail do usuário, na conta que responde (RF-10, I-04). Aba bloqueada → aviso E06, o texto fica.
-15. A tela avisa que a resposta foi aberta e mostra "Marcar como respondida"; o texto continua na caixa. O usuário confere e envia no serviço de e-mail, e a resposta chega ao solicitante.
-16. O usuário clica em "Marcar como respondida": a tela mostra a mensagem de sucesso. Nada é gravado e dá para responder de novo (RF-11, RN-09).
+15. A tela avisa que a resposta foi aberta e mostra "Marcar como enviada" (antes "Marcar como respondida"); o texto continua na caixa. O usuário confere e envia no serviço de e-mail, e a resposta chega ao solicitante.
+16. O usuário clica em "Marcar como enviada": a tela mostra a mensagem de sucesso. Nada é gravado e dá para responder de novo (RF-11, RN-09).
 17. "Cancelar" fecha a caixa e apaga o texto. "Buscar solicitação" fecha a seção e descarta o texto.
 
 ## Confirmação de entrega (versão 3)

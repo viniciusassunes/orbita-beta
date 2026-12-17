@@ -26,7 +26,7 @@ var MARCA_ENCERRAMENTO = 'Demanda encerrada.';     // primeira linha exata do e-
 var ROTULO_CODIGO = 'Código da demanda:';          // linha da resposta da equipe que leva o código (v4)
 var LIMITE_CAU = 50;   // quantidade de conversas mais recentes da caixa de entrada lidas em busca de CAU (v5)
 // v4 (RN-18): nome do departamento, na configuração (Propriedades do script → DEPARTAMENTO). Sem valor = "ABC" (fictício).
-// O link "Abrir nova demanda" abre o assunto "Solicitação <departamento>"; assunto que começa assim é solicitação.
+// O link "Abrir nova solicitação" abre o assunto "Solicitação <departamento>"; assunto que começa assim é solicitação.
 function lerDepartamento_() {
   return (PropertiesService.getScriptProperties().getProperty('DEPARTAMENTO') || 'ABC').trim();
 }
@@ -373,7 +373,7 @@ function formatarDataEmail_(d) {
 }
 
 // v4 (RF-17): envia o e-mail de encerramento em resposta à solicitação, para o solicitante, com cópia
-// para a caixa. Sem a opção Não; com "Abrir nova demanda". Não envia se a demanda já estiver encerrada.
+// para a caixa. Sem a opção Não; com "Abrir nova solicitação". Não envia se a demanda já estiver encerrada.
 function enviarEncerramento_(id, por, justificativa, quando) {
   var caixa = enderecoCaixa_();
   var m = GmailApp.getMessageById(id);

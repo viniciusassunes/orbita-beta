@@ -36,14 +36,16 @@ Regra dos avisos [U] 06/12/2026: todo aviso diz ao usuário o que aconteceu, em 
 | Cartão · destinatário | "Para: …" |
 | Sem solicitação | Principal: "Nenhuma solicitação encontrada." Linha pequena: "Nenhum e-mail da caixa tem palavra-chave cadastrada." [U] 09/12/2026 |
 | Etiqueta CAU · sem número | "CAU: número não recebido" [U] 09/12/2026 (antes "CAU: registro não identificado"; regra na RF-21, ficha `../operacao/versoes/v6.md`) |
-| Erro | "Não foi possível ler os e-mails agora." seguido do motivo |
+| Erro sem texto próprio no catálogo | "Não foi possível ler os e-mails agora." seguido do motivo |
 | Logo do topo · nome acessível | "ÓRBITA, ir para a capa" |
 | Seta de voltar · nome acessível | "Voltar para a capa" |
 
 ## Motivos de erro (hoje)
 | Situação | Motivo mostrado |
 |---|---|
-| Leitor não responde no tempo máximo | "O leitor não respondeu em [tempo máximo de espera] segundos." (o número é o tempo máximo de espera do ambiente; valor do protótipo em `../prototipo/01-correspondencia.md`) |
+| Leitor não responde no tempo máximo (E01) | Sozinho, em duas linhas. Principal: "A busca não obteve resposta." Linha pequena: "O leitor não respondeu em [tempo máximo de espera] segundos." (o número é o tempo máximo de espera do ambiente; valor do protótipo em `../prototipo/01-correspondencia.md`) [U] 08/12/2026 |
+| Leitor não configurado (E02) | Em duas linhas, acima da solicitação de exemplo (não bloqueia). Principal: "A busca não está configurada." Linha pequena: "Link do leitor não informado. A tela exibe uma solicitação de exemplo." [U] 08/12/2026 |
+| Resposta do leitor inválida (E04) | Sozinho, em duas linhas. Principal: "A busca retornou um dado inválido." Linha pequena: "A resposta do leitor não pôde ser lida." [U] 08/12/2026 |
 | Endereço do leitor não abre | Sozinho, sem o texto de erro antes, em duas linhas. Principal: "A busca falhou: o leitor não pôde ser acessado." Linha pequena: "Causa comum: limite diário do serviço de e-mail. Tente de novo mais tarde." [U] 09/12/2026 |
 | Lista de palavras-chave vazia (E03) | Sozinho, sem o texto de erro antes, em duas linhas. Principal: "Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação." Linha pequena: "A busca ainda não tem palavras-chave. Peça ao responsável pelo sistema para cadastrar pelo menos uma." [IA>U] 06/12/2026 |
 

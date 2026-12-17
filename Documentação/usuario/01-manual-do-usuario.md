@@ -37,9 +37,9 @@ A resposta que você envia leva, no fim, a pergunta "Sua demanda foi entregue?" 
 Para ver a resposta dele, clique em **Buscar solicitação**. A faixa acima do cartão mostra:
 | Faixa | O que quer dizer |
 |---|---|
-| "Aguardando a confirmação do solicitante." | O solicitante ainda não respondeu à pergunta. |
 | "Solicitação recebida. Resposta pendente." | A equipe ainda não respondeu. |
-| "Entrega validada pelo solicitante." | Ele clicou em Sim. A data aparece embaixo. |
+| "Aguardando a confirmação do solicitante." | O solicitante ainda não respondeu à pergunta. |
+| "Entrega validada pelo solicitante." | Ele clicou em Sim. A data aparece embaixo. O alerta "Encerramento pendente." indica que o encerramento ainda não foi feito. |
 | "O solicitante contestou a entrega." | Ele clicou em Não. A data aparece embaixo. Responda de novo ou encerre a demanda. |
 | "Demanda encerrada." | A demanda foi encerrada pelo Sim do solicitante ou pela equipe (com justificativa). |
 
@@ -51,6 +51,9 @@ Clique no logo, no canto de cima, ou no botão redondo com a seta de voltar.
 |---|---|---|
 | "Nenhuma solicitação encontrada." | Nenhum e-mail com palavra-chave na caixa. | Esperar e buscar de novo. |
 | "Não foi possível ler os e-mails agora." | O sistema não conseguiu falar com o leitor. | Buscar de novo. Se continuar, avisar o suporte. |
+| "A busca não obteve resposta." (com uma linha pequena embaixo) | O leitor não respondeu no tempo máximo de espera. | Buscar de novo. Se continuar, avisar o suporte. |
+| "A busca não está configurada." (com uma linha pequena embaixo) | A tela não sabe onde está o leitor e mostra uma solicitação de exemplo. | Avisar o suporte: quem configura o sistema informa o endereço do leitor. |
+| "A busca retornou um dado inválido." (com uma linha pequena embaixo) | A resposta do leitor veio num formato que a tela não lê. | Buscar de novo. Se continuar, avisar o suporte. |
 | "A busca falhou: o leitor não pôde ser acessado." (com uma linha pequena embaixo) | O leitor não abriu; causa comum: limite diário do serviço de e-mail. | Tentar de novo mais tarde. |
 | "Resposta encerrada. Nada foi gravado." | Você clicou em "Encerrar e voltar ao início". | Clicar em "Buscar solicitação" para atuar de novo. |
 | "Escreva a resposta antes de enviar." | A caixa de resposta está vazia. | Escrever a resposta e clicar de novo. |
