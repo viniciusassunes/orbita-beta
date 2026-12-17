@@ -316,7 +316,7 @@ function mostrarResposta(m) {
     complementar.hidden = false;
     encerrarResposta.hidden = false;
     informacao.textContent = '';
-    sucesso.textContent = 'Marcada como enviada só nesta tela. Nada foi gravado.';
+    sucesso.textContent = 'Marcada como enviada só nesta tela. A marcação não foi gravada.';
     complementar.focus();
   });
 
@@ -335,7 +335,7 @@ function mostrarResposta(m) {
   // sem recarregar e sem nova busca. Só o aviso diz o que aconteceu; para atuar de novo, "Buscar solicitação". Nada é gravado.
   encerrarResposta.addEventListener('click', () => {
     raiz.replaceChildren(criarElemento('div', { class: 'vazio', role: 'status' },
-      criarElemento('p', { class: 'aviso__principal' }, 'Resposta encerrada. Nada foi gravado.'),
+      criarElemento('p', { class: 'aviso__principal' }, 'Resposta encerrada. A resposta não foi gravada.'),
       criarElemento('p', { class: 'aviso__detalhe' }, 'Para atuar de novo, clique em "Buscar solicitação".')));
     areaResposta.replaceChildren();
     botaoBuscar.focus();

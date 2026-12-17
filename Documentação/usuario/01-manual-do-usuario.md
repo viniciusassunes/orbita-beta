@@ -23,9 +23,9 @@ Clique em **Buscar solicitação**. Enquanto busca, o botão mostra "Buscando…
 3. Clique em **Responder via e-mail**. O seu e-mail abre numa nova aba, com o destinatário, o assunto ("Re: …") e o texto já preenchidos. Na tela, o botão **Responder via e-mail** some e o texto fica só para leitura: uma resposta aberta por vez.
 4. Na nova aba, confira **de qual conta** a resposta vai sair, o destinatário e o texto.
 5. Envie por lá.
-6. Volte ao Órbita e clique em **Marcar como enviada**. Aparece "Marcada como enviada só nesta tela. Nada foi gravado." Isso é só um aviso na tela: o Órbita ainda não guarda o que foi respondido. Depois de marcar, escolha:
+6. Volte ao Órbita e clique em **Marcar como enviada**. Aparece "Marcada como enviada só nesta tela. A marcação não foi gravada." Isso é só um aviso na tela: o Órbita ainda não guarda o que foi respondido. Depois de marcar, escolha:
    - **Complementar resposta**: a caixa reabre limpa para outra resposta à mesma solicitação.
-   - **Encerrar e voltar ao início**: a tela fica sem solicitação, com "Resposta encerrada. Nada foi gravado." Para ver a solicitação de novo, clique em **Buscar solicitação**. A demanda não é encerrada.
+   - **Encerrar e voltar ao início**: a tela fica sem solicitação, com "Resposta encerrada. A resposta não foi gravada." Para ver a solicitação de novo, clique em **Buscar solicitação**. A demanda não é encerrada.
 
 Desistiu na nova aba? Descarte o rascunho lá: o seu e-mail pode guardar a resposta como rascunho assim que abre.
 
@@ -55,7 +55,7 @@ Clique no logo, no canto de cima, ou no botão redondo com a seta de voltar.
 | "A busca não está configurada." (com uma linha pequena embaixo) | A tela não sabe onde está o leitor e mostra uma solicitação de exemplo. | Avisar o suporte: quem configura o sistema informa o endereço do leitor. |
 | "A busca retornou um dado inválido." (com uma linha pequena embaixo) | A resposta do leitor veio num formato que a tela não lê. | Buscar de novo. Se continuar, avisar o suporte. |
 | "A busca falhou: o leitor não pôde ser acessado." (com uma linha pequena embaixo) | O leitor não abriu; causa comum: limite diário do serviço de e-mail. | Tentar de novo mais tarde. |
-| "Resposta encerrada. Nada foi gravado." | Você clicou em "Encerrar e voltar ao início". | Clicar em "Buscar solicitação" para atuar de novo. |
+| "Resposta encerrada. A resposta não foi gravada." | Você clicou em "Encerrar e voltar ao início". | Clicar em "Buscar solicitação" para atuar de novo. |
 | "Escreva a resposta antes de enviar." | A caixa de resposta está vazia. | Escrever a resposta e clicar de novo. |
 | "Resposta aberta numa nova aba do e-mail. O envio é feito por lá." | O seu e-mail abriu com a resposta pronta. | Ir para a nova aba, conferir e enviar. |
 | "Não foi possível abrir o e-mail. Permita novas abas neste navegador e tente de novo." | O navegador bloqueou a nova aba. | Permitir novas abas (janelas pop-up) e clicar de novo. |
