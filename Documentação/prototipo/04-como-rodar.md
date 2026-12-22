@@ -47,12 +47,13 @@ Nunca suba o `config.js` para o GitHub: o repositório é público e o link devo
 
 ## 3 · Abrir a capa e a tela
 1. Abra a capa, `Protótipo/entrada.html`, com duplo clique.
-2. Clique no atalho Solicitação. Deve aparecer o e-mail de teste mais recente com palavra-chave.
-3. Para buscar de novo sem recarregar a página, clique em "Buscar solicitações" (nome desde a v8; antes "Buscar solicitações"). Desde a v8, a tela mostra a lista e cada solicitação abre ao clicar no item.
-4. Para responder: "Responder solicitação" → escreva → "Responder via e-mail". O Gmail abre em nova aba, preenchido; confira a conta (canto de cima) e envie por lá. Depois, "Marcar como enviada"; para outra resposta, "Complementar resposta"; para fechar, "Encerrar e voltar ao início" (RN-22).
-5. Versão 3: na conta do solicitante, abra a resposta e clique em "Sim" ou "Não"; o Gmail abre a confirmação pronta; envie sem mudar o assunto. Na tela, "Buscar solicitações" mostra a faixa de entrega.
-   - Só para ver o visual da faixa validada, sem leitor (modo exemplo): abra `Protótipo/solicitacao.html?exemplo=validada`. Com o leitor configurado, a chave não vale.
-6. Para voltar à capa, clique no logo ou na seta de voltar.
+2. Clique no atalho Solicitação. Deve aparecer a lista das solicitações (e-mails de teste com palavra-chave), a mais recente no topo.
+3. Para buscar de novo sem recarregar a página, clique em "Buscar solicitações".
+4. Para ver uma solicitação, clique no olho do item: ela abre numa janela sobre a lista, com o número COM e as datas no topo. Para sair: X no topo da janela, tecla Esc ou clique fora. O X da faixa de situação esconde o aviso até reabrir a janela.
+5. Para responder, na janela: "Responder solicitação" → escreva → "Responder via e-mail". O Gmail abre em nova aba, preenchido; confira a conta (canto de cima) e envie por lá. Depois, "Marcar como enviada"; para outra resposta, "Complementar resposta"; para fechar, "Encerrar e voltar ao início" (RN-22).
+6. Versão 3: na conta do solicitante, abra a resposta e clique em "Sim" ou "Não"; o Gmail abre a confirmação pronta; envie sem mudar o assunto. Na tela, clique em "Buscar solicitações": a etiqueta do item muda, e a janela mostra a faixa de entrega.
+   - Só para ver o visual da faixa "Entrega confirmada pelo solicitante.", sem leitor (modo exemplo): abra `Protótipo/solicitacao.html?exemplo=validada` e clique no olho do 1º item. Com o leitor configurado, a chave não vale.
+7. Para voltar à capa, clique no logo ou na seta de voltar.
 
 ## 4 · Depois da apresentação
 Desative a implantação (ver R-01 em `../arquitetura/09-questoes-em-aberto-e-riscos.md`).

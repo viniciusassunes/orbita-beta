@@ -17,6 +17,13 @@
   --cor-alerta-borda: #E8A33D;
   --cor-alerta-texto: #7A3E00;
   --cor-aviso: #E4EAF7;
+  /* [U] 20/12: cores da tag de estado do item (fundo tingido + texto escuro da mesma família; contraste AA). A cor nunca é o único sinal: ícone e texto ficam. */
+  --cor-estado-pendente: #FDECC8;          --cor-estado-pendente-texto: #7A3E00;    /* Aguardando equipe: âmbar */
+  --cor-estado-aguardando: #DCE6FA;        --cor-estado-aguardando-texto: #1E3A8A;  /* Aguardando solicitante: azul */
+  --cor-estado-validada: #DCEFE3;          --cor-estado-validada-texto: #14532D;    /* Entrega confirmada: verde claro */
+  --cor-estado-contestada: #FBE0DC;        --cor-estado-contestada-texto: #9B1C1C;  /* Entrega contestada: coral (atenção) */
+  --cor-estado-encerrada: #1F7A45;         --cor-estado-encerrada-texto: #FFFFFF;   /* Demanda encerrada: verde sólido */
+  --cor-estado-encerrada-suave: #BFE0CB;   --cor-estado-encerrada-suave-texto: #14532D; /* faixa "Demanda encerrada." [U] 22/12: verde suave da mesma família, um tom acima da faixa confirmada (#DCEFE3) */
   --cor-sombra-escura: #C8CFDD;
   --cor-sombra-clara: #FAFBFE;
   /* painel da resposta (v6 [U] 09/12): faixa azul-clara na seção inteira; sombras no tom do painel para manter o neomorfismo */
@@ -24,11 +31,6 @@
   --cor-painel-sombra-escura: #C4CDE3;
   --cor-painel-sombra-clara: #F6F8FD;
   --cor-painel-aviso: #F6F8FD; /* avisos dentro do painel: mais claros que o fundo do painel */
-  /* item aberto da lista (v8 [U] 17/12): faixa de seleção de borda a borda, azul um pouco mais forte que a faixa da lista;
-     sombras no tom da faixa para manter o neomorfismo */
-  --cor-selecao: #D6DFF4; /* [U] 17/12: mais contraste (histórico: #D3DDF3, #DBE3F5, #E0E7F6) */
-  --cor-selecao-sombra-escura: #B8C5E0;
-  --cor-selecao-sombra-clara: #EEF2FB;
   --cor-destaque-texto: #FFFFFF; /* texto do botão em destaque (fundo azul) */
 
   /* fontes */
@@ -60,9 +62,21 @@
   --icone-tamanho: 28px;
   --icone-voltar-tamanho: 28px;
   --voltar-tamanho: 56px; /* círculo do botão de voltar */
+  --fechar-tamanho: 44px; /* [U] 22/12: círculo do botão de fechar da janela, só com o X (o olho da lista tem 56 px) */
   --icone-entrega-tamanho: 32px;
+  --olho-tamanho: 56px; /* botão Ver detalhes do item (revisão v8 [U] 20/12) */
+  --olho-icone-tamanho: 26px; /* [U] 22/12: antes 30 px */
+  --janela-largura: 820px; /* janela de detalhes */
+  --janela-fundo: rgba(8, 31, 92, .45); /* fundo escurecido atrás da janela (azul-escuro do texto, translúcido) */
+  /* cabeçalho fixo da janela em vidro claro [U] 21/12: véu em gradiente horizontal, .60 atrás do número e das datas (até 460 px)
+     e .18 a partir de 640 px; desfoque de 4 px; realce branco de 1 px no topo e na base; esmaecimento sob o cabeçalho. */
+  --vidro-desfoque: blur(4px); /* [U] 22/12: sem saturação, que tirava o cabeçalho do tom base */
+  --vidro-sombra: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -1px 0 rgba(255, 255, 255, .6), 0 12px 24px -14px rgba(8, 31, 92, .30);
+  --vidro-esmaecer: linear-gradient(rgba(228, 234, 247, .18), rgba(228, 234, 247, 0));
+  --vidro-fundo-texto: linear-gradient(90deg, rgba(228, 234, 247, .60) 0, rgba(228, 234, 247, .60) 460px, rgba(228, 234, 247, .18) 640px); /* 228, 234, 247 = --cor-painel */
   --icone-botao-tamanho: 26px; /* ícone dos botões (ajuste visual da v4: era 20px, pequeno para o texto) */
-  --icone-responder-ajuste: -2px; /* sobe o ícone de responder para alinhar ao texto */
+  --icone-acao-tamanho: 32px; /* [U] 22/12: responder, encerrar e mostrar mais, de traço fino, maiores para não ficarem apagados */
+  --icone-acao-ajuste: -2px; /* sobe os ícones de responder, encerrar e mostrar mais para alinhar ao texto */
   --botao-fonte-tamanho: 20px; /* texto dos botões (ajuste visual da v3: era 24px) */
   --logo-topo-largura: 120px;
   --campo-altura-minima: 112px; /* caixa de texto da resposta (v4: era 180px) */
@@ -100,7 +114,11 @@ a { color: var(--cor-azul); }
 
 .botao { padding: var(--espaco-4); border: 0; border-radius: var(--raio); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-azul); font: 300 var(--botao-fonte-tamanho)/1 var(--fonte-marca); cursor: pointer; display: inline-flex; align-items: center; gap: var(--espaco-2); }
 .botao__icone { width: var(--icone-botao-tamanho); height: var(--icone-botao-tamanho); flex: 0 0 auto; }
-.botao__icone--responder { position: relative; top: var(--icone-responder-ajuste); }
+.botao__icone--responder, .botao__icone--encerrar, .botao__icone--mais { width: var(--icone-acao-tamanho); height: var(--icone-acao-tamanho); margin: -3px; } /* [U] 22/12: traço fino e desenho maior; a margem negativa mantém a altura e a largura do botão (Responder e Encerrar seguem lado a lado) */
+.botao__icone--mais { color: var(--cor-azul); }
+.botao__icone--responder, .botao__icone--encerrar, .botao__icone--mais { position: relative; top: var(--icone-acao-ajuste); }
+.botao__icone--encerrar { color: var(--cor-estado-encerrada); } /* [U] 22/12: cor pela função: encerrar = verde de "Demanda encerrada"; responder = azul do botão */
+.botao:disabled .botao__icone--encerrar { color: inherit; }
 .botao:active { box-shadow: var(--sombra-pressionada); }
 .botao:disabled { color: var(--cor-texto-2); box-shadow: var(--sombra-pressionada); cursor: progress; }
 .botao--largo { width: 100%; justify-content: center; }
@@ -113,8 +131,7 @@ a { color: var(--cor-azul); }
 .aviso { padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio-pequeno); background: var(--cor-aviso); font-size: var(--fonte-tamanho-2); }
 .aviso__principal { margin: 0; }
 .aviso__detalhe { margin: var(--espaco-1) 0 0; font-size: var(--fonte-tamanho-1); color: var(--cor-texto-2); }
-.aviso + .entrega { margin-top: var(--espaco-secao); } /* E02: aviso acima da solicitação de exemplo, com respiro */
-.vazio { text-align: center; color: var(--cor-texto-2); }
+.vazio { padding-top: var(--espaco-5); text-align: center; color: var(--cor-texto-2); }
 
 /* ========== telas ========== */
 
@@ -131,45 +148,49 @@ a { color: var(--cor-azul); }
 .atalho:active { box-shadow: var(--sombra-pressionada); }
 
 /* solicitação (e-mail recebido) */
-.solicitacao__rotulo { margin: 0 0 var(--espaco-2); font-size: var(--fonte-tamanho-1); letter-spacing: .08em; text-transform: uppercase; color: var(--cor-texto-2); font-weight: 700; }
-.solicitacao__titulo { margin: 0 0 var(--espaco-3); font-size: var(--fonte-tamanho-5); line-height: 1.25; }
+/* [U] 20/12 (5): rótulo "Assunto" com ícone, no tamanho e cor da linha CAU (sem caixa alta), colado ao título: um bloco só */
+.solicitacao__rotulo { display: flex; align-items: center; gap: .4em; margin: 0 0 var(--espaco-1); font-size: var(--fonte-tamanho-2); font-weight: 600; color: var(--cor-texto-2); }
+.solicitacao__titulo { margin: 0 0 var(--espaco-3); font-size: var(--fonte-tamanho-5); line-height: 1.25; overflow-wrap: anywhere; } /* [U] 20/12: assunto longo quebra linha dentro do cartão, como no item da lista */
 .solicitacao__remetente { display: flex; gap: var(--espaco-3); align-items: center; margin-bottom: var(--espaco-1); }
 .solicitacao__avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--cor-verde); color: var(--cor-verde-texto); display: grid; place-items: center; font-weight: 700; font-size: var(--fonte-tamanho-2); }
 .solicitacao__meta { font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); }
 /* vínculos com outros ambientes (versão 5): etiqueta em neomorfismo, uma por ambiente */
 .solicitacao__vinculos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-bottom: var(--espaco-3); } /* v5 [U]: no topo do cartão */
-.vinculo { display: inline-flex; align-items: center; padding: var(--espaco-1) var(--espaco-3); border-radius: var(--raio-pequeno); background: var(--cor-fundo); box-shadow: var(--sombra-pressionada); font-size: var(--fonte-tamanho-2); font-weight: 600; color: var(--cor-azul); }
+.vinculo { display: inline-flex; align-items: center; gap: .4em; padding: var(--espaco-1) var(--espaco-3); border-radius: var(--raio-pequeno); background: var(--cor-fundo); box-shadow: var(--sombra-pressionada); font-size: var(--fonte-tamanho-2); font-weight: 600; color: var(--cor-azul); }
 .vinculo--pendente { font-weight: 400; color: var(--cor-texto-2); }
+.vinculo--pendente .icone-linha { opacity: .8; } /* [U] 20/12: mesmo aviso discreto da lista */
 /* registro (versão 7, ajuste [U] 17/12): só o número e o recebimento (dd/mm hh:mm), separados por um filete */
 .registro { display: flex; align-items: center; gap: var(--espaco-3); margin: 0 0 var(--espaco-4); font-size: var(--fonte-tamanho-3); }
 .registro__numero { font-weight: 600; color: var(--cor-azul); letter-spacing: .02em; }
 .registro__numero--pendente { font-weight: 400; color: var(--cor-texto-2); }
-.registro__recebida { padding-left: var(--espaco-3); border-left: 1px solid var(--cor-sombra-escura); color: var(--cor-texto-2); }
+.registro__recebida { color: var(--cor-texto-2); }
+/* datas de abertura e de encerramento, cada uma com rótulo e ícone, na mesma linha [U] 20/12; o filete separa as datas do número */
+.registro__datas { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: .6em; row-gap: 2px; padding-left: var(--espaco-3); border-left: 1px solid var(--cor-sombra-escura); color: var(--cor-texto-2); }
+/* [U] 20/12 (6): linha de tempo entre Aberta e Encerrada: traço de 1 px e 48 px com bolinha de 7 px em cada ponta, na cor de apoio do texto */
+.registro__linha-tempo { position: relative; flex: 0 0 48px; height: 7px; color: var(--cor-texto-2); opacity: .7; }
+.registro__linha-tempo::before { content: ""; position: absolute; left: 3px; right: 3px; top: 3px; height: 1px; background: currentColor; }
+.registro__linha-tempo::after { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(circle 3.5px at 3.5px 50%, currentColor 98%, transparent) ,
+  radial-gradient(circle 3.5px at calc(100% - 3.5px) 50%, currentColor 98%, transparent); }
+.registro__datas--quebrada .registro__linha-tempo { display: none; } /* datas em duas linhas: sem traço */
 .solicitacao__corpo { white-space: pre-wrap; margin: var(--espaco-4) 0 0; overflow-wrap: anywhere; }
 
 /* resposta (versão 2: abaixo do cartão da solicitação) */
-.resposta { margin-top: var(--espaco-secao); }
 /* ações abaixo do cartão (versão 4): Responder e Encerrar lado a lado; o formulário aberto e o aviso ocupam a linha toda */
-.acoes { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--espaco-4); margin-top: var(--espaco-secao); }
-.acoes > .resposta { flex: 1 1 0; min-width: 300px; margin-top: 0; }
+.acoes { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--espaco-4) var(--espaco-3); margin-top: var(--espaco-4); } /* [U] 21/12 revisão de espaços: 24 px até o cartão (antes 32); 16 px entre os botões lado a lado (antes 24) */
+/* [U] 21/12 revisão de espaços: largura pelo texto e 16 px nas laterais do botão (antes metade para cada e 24): o texto cabe em uma linha; sem espaço para os dois, um fica abaixo do outro */
+.acoes > .resposta { flex: 1 1 auto; }
+.acoes > .resposta > .botao--largo { padding-left: var(--espaco-3); padding-right: var(--espaco-3); }
+@media (min-width: 520px) { .acoes > .resposta > .botao--largo { white-space: nowrap; } }
 .acoes > .resposta:has(.resposta__formulario:not([hidden])), .acoes > .resposta--aviso { flex-basis: 100%; }
-.resposta__formulario { display: flex; flex-direction: column; gap: var(--espaco-3); padding-top: var(--espaco-2); }
-/* v6 [U] 09/12: faixa de fundo de borda a borda da janela atrás da seção inteira da resposta; o conteúdo continua na coluna.
-   A faixa é uma sombra sem desfoque que se estende para os lados (não muda o layout nem cria rolagem lateral); o recorte só limita em cima e embaixo.
-   Dentro dela, a superfície e as sombras passam ao tom da faixa: botões e caixa de texto mantêm o relevo. */
-.resposta__formulario {
-  padding: var(--espaco-5); background: var(--cor-painel); /* mesmo respiro interno do cartão: o conteúdo fica alinhado ao texto do cartão */
-  box-shadow: 0 0 0 100vmax var(--cor-painel); clip-path: inset(0 -100vmax);
-  --cor-fundo: var(--cor-painel);
-  --sombra-elevada: 8px 8px 20px var(--cor-painel-sombra-escura), -8px -8px 20px var(--cor-painel-sombra-clara);
-  --sombra-pressionada: inset 4px 4px 10px var(--cor-painel-sombra-escura), inset -4px -4px 10px var(--cor-painel-sombra-clara);
-}
+/* painel da resposta: mesmo tom da janela, sem borda visível; laterais alinhadas ao texto do cartão, 8 px em cima e embaixo [U] 21/12 */
+.resposta__formulario { display: flex; flex-direction: column; gap: var(--espaco-3); padding: var(--espaco-2) var(--espaco-5); border-radius: var(--raio); background: var(--cor-painel); }
 .resposta__formulario .aviso, .resposta__formulario .resposta__informacao { background: var(--cor-painel-aviso); } /* não somem no fundo do painel */
 .resposta__formulario[hidden] { display: none; }
-.resposta__rotulo { font-size: var(--fonte-tamanho-1); letter-spacing: .08em; text-transform: uppercase; color: var(--cor-texto-2); font-weight: 700; }
+.resposta__rotulo { font-size: var(--fonte-tamanho-1); letter-spacing: .08em; text-transform: uppercase; color: var(--cor-texto-2); font-weight: 700; margin-bottom: calc(-1 * var(--espaco-2)); } /* [U] 21/12 revisão de espaços: 8 px até o texto de ajuda (vão de 16 menos 8) */
 .resposta__ajuda { margin: 0; font-size: var(--fonte-tamanho-3); color: var(--cor-texto-2); overflow-wrap: anywhere; }
 /* v4: conferência De / Para / Assunto, um por linha, fonte grande; rótulo discreto, De e Para em azul */
-.resposta__conferencia { display: grid; grid-template-columns: auto 1fr; gap: var(--espaco-2) var(--espaco-4); margin: 0 0 var(--espaco-3); font-size: var(--conferencia-fonte-tamanho); line-height: 1.3; }
+.resposta__conferencia { display: grid; grid-template-columns: auto 1fr; gap: var(--espaco-2) var(--espaco-4); margin: 0 0 var(--espaco-2); font-size: var(--conferencia-fonte-tamanho); line-height: 1.3; }
 .resposta__conferencia-rotulo { color: var(--cor-texto-2); font-weight: 400; }
 .resposta__conferencia-valor { margin: 0; color: var(--cor-texto); font-weight: 400; overflow-wrap: anywhere; }
 .resposta__conferencia-valor--destaque { color: var(--cor-azul); font-weight: 600; }
@@ -177,7 +198,8 @@ a { color: var(--cor-azul); }
 .resposta__campo[aria-invalid="true"] { outline: 2px solid var(--cor-azul); }
 .resposta__situacao { margin: 0; font-size: var(--fonte-tamanho-2); }
 .resposta__situacao:empty { display: none; }
-.resposta__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-3); } /* v4: espaço entre a caixa de texto e os botões (resposta e encerramento) */
+.resposta__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-2); } /* v4: espaço entre a caixa de texto e os botões (resposta e encerramento); [U] 21/12 revisão de espaços: 24 px no total (antes 32) */
+.resposta__formulario > .aviso__detalhe { margin-top: calc(-1 * var(--espaco-2)); } /* linha pequena a 8 px do aviso acima */
 .resposta__acoes .botao { white-space: nowrap; } /* texto do botão nunca quebra; os botões descem de linha se faltar espaço */
 .resposta__informacao, .resposta__sucesso { margin: 0; padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio-pequeno); font-size: var(--fonte-tamanho-4); font-weight: 700; }
 .resposta__informacao { background: var(--cor-aviso); color: var(--cor-texto); border-left: var(--espaco-2) solid var(--cor-azul); }
@@ -187,7 +209,7 @@ a { color: var(--cor-azul); }
 .resposta__informacao:empty, .resposta__sucesso:empty { display: none; }
 
 /* entrega (versão 3: confirmação do solicitante, faixa acima do cartão) */
-.entrega { display: flex; align-items: center; gap: var(--espaco-3); margin: 0 0 var(--espaco-secao); padding: var(--espaco-4) var(--espaco-5); border-radius: var(--raio-pequeno); background: var(--cor-aviso); }
+.entrega { display: flex; align-items: center; gap: var(--espaco-3); margin: 0 0 var(--espaco-4); padding: var(--espaco-4) var(--espaco-5); border-radius: var(--raio-pequeno); background: var(--cor-aviso); } /* [U] 21/12 revisão de espaços: 24 px até o cartão (antes 32), igual ao vão do cabeçalho */
 .entrega__icone { width: var(--icone-entrega-tamanho); height: var(--icone-entrega-tamanho); flex: 0 0 auto; color: var(--cor-azul); }
 .entrega__principal { margin: 0; font-size: var(--fonte-tamanho-4); font-weight: 700; }
 .entrega__detalhe { margin: 0; /* v4: sem espaço acima [U] */ font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); }
@@ -196,9 +218,16 @@ a { color: var(--cor-azul); }
 /* alerta dentro da faixa [U] 16/12/2026: caixa âmbar menor, com ícone, abaixo da linha pequena (ex.: "Encerramento pendente.") */
 .entrega__pendencia { display: inline-flex; align-items: center; gap: var(--espaco-2); margin: var(--espaco-2) 0 0; padding: var(--espaco-1) var(--espaco-3); border: 1px solid var(--cor-alerta-borda); border-radius: var(--raio-pequeno); background: var(--cor-alerta); color: var(--cor-alerta-texto); font-size: var(--fonte-tamanho-2); font-weight: 600; }
 .entrega__pendencia-icone { width: 16px; height: 16px; flex: 0 0 auto; }
-/* encerrada (versão 4): azul-escuro da marca, texto claro [U] (antes: mesmo verde da validada) */
-.entrega--encerrada { background: var(--cor-texto); color: var(--cor-fundo); }
-.entrega--encerrada .entrega__icone, .entrega--encerrada .entrega__detalhe { color: var(--cor-fundo); }
+/* encerrada [U] 22/12: verde suave, "resolvida" (antes: azul-escuro da marca com texto claro). Difere da confirmada pelo tom mais forte e pelo ícone */
+.entrega--encerrada { background: var(--cor-estado-encerrada-suave); color: var(--cor-estado-encerrada-suave-texto); }
+.entrega--encerrada .entrega__icone, .entrega--encerrada .entrega__detalhe { color: var(--cor-estado-encerrada-suave-texto); }
+/* [U] 20/12: X pequeno que dispensa o aviso da faixa (só na tela); some com a transição da janela */
+.entrega__texto { flex: 1 1 auto; min-width: 0; }
+.entrega__dispensar { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 32px; height: 32px; margin: calc(-1 * var(--espaco-2)) calc(-1 * var(--espaco-3)) 0 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.entrega__dispensar:hover, .entrega__dispensar:focus-visible { background: rgba(127, 135, 144, .18); }
+.entrega__dispensar-icone { width: 18px; height: 18px; color: var(--cor-estado-contestada-texto); } /* [U] 22/12: X vermelho e de traço grosso (3), igual em todas as faixas */
+@keyframes entrega-sair { to { opacity: 0; transform: translateY(-4px); } }
+.entrega--saindo { animation: entrega-sair .2s ease-in-out forwards; }
 
 /* [U] 17/12: na tela Solicitação, o fundo da página inteira (cabeçalho incluído) tem o tom da faixa da lista: o cabeçalho deixa de parecer branco.
    Superfícies e sombras passam a esse tom (neomorfismo mantido); avisos que usavam o mesmo azul-claro passam ao tom mais claro. A capa não muda. */
@@ -209,80 +238,94 @@ a { color: var(--cor-azul); }
   --sombra-pressionada: inset 4px 4px 10px var(--cor-painel-sombra-escura), inset -4px -4px 10px var(--cor-painel-sombra-clara);
 }
 .tela-solicitacao .aviso { background: var(--cor-painel-aviso); }
-/* lista de solicitações (versão 8): itens em neomorfismo, um aberto por vez, detalhe no lugar, "Mostrar mais" embaixo */
-/* [U] 17/12: faixa de fundo de borda a borda atrás da lista, como o painel da resposta (v6); o conteúdo continua na coluna.
-   Dentro dela, a superfície e as sombras passam ao tom da faixa (itens e cartão mantêm o relevo); o que usava o azul-claro passa ao tom mais claro. */
-.lista {
-  padding: var(--espaco-5) 0 var(--espaco-6); background: var(--cor-painel);
-  box-shadow: 0 0 0 100vmax var(--cor-painel); clip-path: inset(0 -100vmax);
-  --cor-fundo: var(--cor-painel);
-  --sombra-elevada: 8px 8px 20px var(--cor-painel-sombra-escura), -8px -8px 20px var(--cor-painel-sombra-clara);
-  --sombra-pressionada: inset 4px 4px 10px var(--cor-painel-sombra-escura), inset -4px -4px 10px var(--cor-painel-sombra-clara);
-}
-.lista .aviso, .lista .entrega:not(.entrega--sim):not(.entrega--encerrada), .lista .item__estado:not(.item__estado--sim):not(.item__estado--encerrada),
-.lista .resposta__formulario .aviso, .lista .resposta__informacao { background: var(--cor-painel-aviso); }
+/* lista de solicitações (versão 8): itens em neomorfismo, detalhe na janela (revisão [U] 20/12), "Mostrar mais" embaixo */
 .aviso + .lista, .barra + #conteudo > .lista:first-child { margin-top: var(--espaco-secao); } /* E02: aviso acima da lista de exemplo, com respiro */
 .lista__titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* [U] 17/12: título só para leitor de tela */
 .lista__contagem { margin: var(--espaco-5) 0 0; text-align: center; font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); } /* [U] 17/12: abaixo do último item, junto do "Mostrar mais" */
-.lista__aviso { margin-bottom: var(--espaco-4); }
+.lista__aviso { margin-bottom: var(--espaco-secao); }
 .lista__aviso[hidden] { display: none; }
 .lista__itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--espaco-5); } /* [U] 17/12: 32 px entre os cards (antes 24) */
-/* item aberto [U] 17/12: faixa de seleção de borda a borda atrás do item inteiro (como a faixa da lista), sem trocar a cor da caixa:
-   a superfície e as sombras passam ao tom da faixa, e o relevo do neomorfismo continua */
-.lista__item--aberto {
-  /* [U] 17/12: a faixa sobe o mesmo tanto que o respiro de cima (margem negativa = padding): o cabeçalho da COM fica no mesmo lugar, aberta ou fechada */
-  /* a faixa começa no meio do espaço entre os cards (16 px acima do card aberto); 48 px de respiro embaixo */
-  margin-top: calc(var(--espaco-5) / -2); padding: calc(var(--espaco-5) / 2) 0 var(--espaco-6); background: var(--cor-selecao);
-  box-shadow: 0 0 0 100vmax var(--cor-selecao); clip-path: inset(0 -100vmax);
-  --cor-fundo: var(--cor-selecao);
-  --sombra-elevada: 8px 8px 20px var(--cor-selecao-sombra-escura), -8px -8px 20px var(--cor-selecao-sombra-clara);
-  --sombra-pressionada: inset 4px 4px 10px var(--cor-selecao-sombra-escura), inset -4px -4px 10px var(--cor-selecao-sombra-clara);
-}
-/* [U] 17/12: dentro da faixa de seleção, a faixa de situação (recebida, aguardando, contestada) tem a cor dos outros cards, com relevo por sombra */
-.lista .lista__item--aberto .entrega:not(.entrega--sim):not(.entrega--encerrada) { background: var(--cor-fundo); box-shadow: var(--sombra-elevada); }
-/* correção [U] 17/12: 1º item aberto = a faixa começa no topo da lista (sem degrau), e o cabeçalho continua no mesmo lugar */
-.lista__item--aberto:first-child { margin-top: calc(-1 * var(--espaco-5)); padding-top: var(--espaco-5); }
-.lista__aviso:not([hidden]) + .lista__itens > .lista__item--aberto:first-child { margin-top: calc(var(--espaco-5) / -2); padding-top: calc(var(--espaco-5) / 2); }
-/* [U] 17/12: os cards fechados ficam por cima da faixa: a sombra do card vizinho não é cortada pela borda da faixa */
 .lista__item { position: relative; z-index: 1; }
-.lista__item--aberto, .lista__item--fechando { z-index: 0; }
-/* dentro da faixa: o painel da resposta fica contido (não vaza para os lados) */
-.lista__item--aberto .resposta__formulario { box-shadow: none; clip-path: none; border-radius: var(--raio); }
-/* fechar em destaque no topo do item aberto */
-.item__barra { display: flex; justify-content: flex-end; margin-bottom: var(--espaco-4); }
-.item__fechar { padding: var(--espaco-3) var(--espaco-4); background: var(--cor-azul); color: var(--cor-destaque-texto); min-height: 48px; }
 .lista__mais { margin-top: var(--espaco-3); }
-.item { position: relative; display: flex; flex-direction: column; gap: var(--espaco-1); width: 100%; padding: var(--espaco-4) var(--espaco-7) var(--espaco-4) var(--espaco-4); border: 0; border-radius: var(--raio); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-texto); font: var(--fonte-tamanho-3)/1.4 var(--fonte-base); text-align: left; cursor: pointer; }
-.item:active { box-shadow: var(--sombra-pressionada); } /* [U] 17/12: o item aberto mantém o relevo normal (antes ficava afundado) */
+/* [U] 20/12: item em 3 colunas = texto │ estado │ olho; estado e olho no mesmo eixo vertical, encostados à direita */
+.item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: var(--espaco-3); row-gap: var(--espaco-1); width: 100%; padding: var(--espaco-4); border-radius: var(--raio); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-texto); font: var(--fonte-tamanho-3)/1.4 var(--fonte-base); text-align: left; cursor: pointer; }
+.item__topo, .item__assunto, .item__cau { grid-column: 1; }
 .item__topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-2) var(--espaco-3); }
-.registro--item { margin: 0; font-size: var(--fonte-tamanho-2); }
-.item__assunto { font-size: var(--fonte-tamanho-4); font-weight: 600; overflow-wrap: anywhere; }
+.registro--item { margin: 0; font-size: var(--fonte-tamanho-2); align-items: flex-start; }
+.item__assunto { font-size: var(--fonte-tamanho-4); font-weight: 600; overflow-wrap: anywhere; } /* [U] 20/12: assunto quebra linha dentro da coluna de texto (minmax(0, 1fr)), sem reticências; estado e olho ficam na própria coluna, centralizados na altura do item */
 .item__cau { font-size: var(--fonte-tamanho-2); color: var(--cor-azul); }
 .item__cau--pendente { color: var(--cor-texto-2); }
-.item__seta { position: absolute; right: var(--espaco-4); top: 50%; width: var(--icone-botao-tamanho); height: var(--icone-botao-tamanho); margin-top: calc(var(--icone-botao-tamanho) / -2); color: var(--cor-azul); transition: transform .15s; }
-.item[aria-expanded="true"] .item__seta { transform: rotate(180deg); }
-/* estado do item: mesmas cores da faixa do detalhe (recebida, aguardando e contestada em azul-claro; validada em verde; encerrada em azul-escuro) */
-.item__estado { padding: 2px var(--espaco-3); border-radius: var(--raio-pequeno); background: var(--cor-aviso); font-size: var(--fonte-tamanho-1); font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
-.item__estado--sim { background: var(--cor-verde); color: var(--cor-verde-texto); }
-.item__estado--encerrada { background: var(--cor-texto); color: var(--cor-fundo); }
-.item__detalhe { padding-top: var(--espaco-4); }
-.item__detalhe[hidden] { display: none; }
-/* [U] 17/12: abertura suave do item (só opacidade e leve deslocamento dos detalhes; o cabeçalho da COM não se move) */
-@keyframes item-abrir { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-@keyframes faixa-abrir { from { background-color: transparent; box-shadow: 0 0 0 100vmax transparent; } }
-.lista__item--aberto { animation: faixa-abrir .2s ease-out; }
-.lista__item--aberto .item__detalhe { animation: item-abrir .2s ease-out; }
-/* fade de saída [U] 17/12, refinado: 320 ms em ease-in-out (o código apaga o detalhe no fim). A opacidade some antes (200 ms) de a altura
-   terminar; a faixa clareia e o item da COM volta ao tom da lista na mesma curva (sem troca brusca de cor no fim); os itens de baixo sobem junto. */
-@keyframes faixa-fechar { to { background-color: transparent; box-shadow: 0 0 0 100vmax transparent; padding-bottom: 0; } }
-.lista__item--fechando {
-  animation: faixa-fechar .32s ease-in-out forwards;
-  --cor-fundo: var(--cor-painel);
-  --sombra-elevada: 8px 8px 20px var(--cor-painel-sombra-escura), -8px -8px 20px var(--cor-painel-sombra-clara);
+/* ver detalhes [U] 20/12: olho em círculo de 56 px (área de clique clara), ícone no azul-escuro dos títulos ([U] 22/12: mais contraste). [U] 20/12 (neomorfismo): mesmo padrão do botão voltar e dos botões de ação, sem borda colorida; ao passar o mouse, o relevo afunda (sombra interna); foco por teclado com o contorno padrão */
+.item__olho { grid-column: 3; grid-row: 1 / span 3; display: inline-flex; align-items: center; justify-content: center; width: var(--olho-tamanho); height: var(--olho-tamanho); padding: 0; border: 0; border-radius: 50%; background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-texto); cursor: pointer; transition: box-shadow .15s; }
+.item__olho-icone { width: var(--olho-icone-tamanho); height: var(--olho-icone-tamanho); }
+.item:hover .item__olho, .item__olho:active { box-shadow: var(--sombra-pressionada); }
+/* [U] 20/12: sem anel azul ao voltar da janela (Esc ou Fechar); o foco fica marcado pelo relevo afundado. Navegando com Tab, o anel de foco padrão continua. */
+.item__olho--retorno:focus-visible { outline: none; box-shadow: var(--sombra-pressionada); }
+/* estado do item [U] 20/12: uma cor por estado (variáveis --cor-estado-*), para leitura imediata; antes repetia as cores da faixa do detalhe (azul-claro, verde e azul-escuro) */
+/* [U] 20/12 padrão das etiquetas: todas com a MESMA largura (coluna fixa ao lado do olho), mesma altura, raio e peso; ícone sempre no mesmo lugar (à esquerda) e texto alinhado à esquerda dentro da pílula.
+   Largura: cabe o texto mais longo ("Aguardando solicitante") em uma linha, em qualquer janela [U] 22/12 (antes 17,5rem e, abaixo de 1100 px, 13,5rem em duas linhas). */
+.item__estado { --etiqueta-largura: 12rem; grid-column: 2; grid-row: 1 / span 3; justify-self: end; box-sizing: border-box; width: var(--etiqueta-largura); min-height: 2rem; justify-content: flex-start; padding: var(--espaco-1) var(--espaco-3); border-radius: var(--raio-pequeno); background: var(--cor-estado-pendente); color: var(--cor-estado-pendente-texto); font-size: var(--fonte-tamanho-1); font-weight: 600; line-height: 1.25; letter-spacing: .02em; white-space: nowrap; text-align: left; }
+.item__estado--sem { background: var(--cor-estado-aguardando); color: var(--cor-estado-aguardando-texto); }
+.item__estado--sim { background: var(--cor-estado-validada); color: var(--cor-estado-validada-texto); }
+.item__estado--nao { background: var(--cor-estado-contestada); color: var(--cor-estado-contestada-texto); }
+.item__estado--encerrada { background: var(--cor-estado-encerrada); color: var(--cor-estado-encerrada-texto); }
+/* revisão da v8 [U] 20/12: ícones de linha (decorativos), do tamanho da letra, ao lado do texto */
+.icone-linha { width: 1.15em; height: 1.15em; flex: 0 0 auto; }
+.item__estado, .item__cau, .solicitacao__para, .registro__numero, .registro__data { display: inline-flex; align-items: center; gap: .4em; }
+.item__cau, .solicitacao__para { align-self: flex-start; }
+.item__cau { justify-self: start; }
+.solicitacao__para { display: flex; } /* [U] 21/12 revisão de espaços: 24 px exatos até o texto do e-mail (antes 28) */
+.item__cau--pendente .icone-linha { opacity: .8; } /* aviso discreto: mesma cor cinza do texto */
+/* janela de detalhes (revisão da v8 [U] 20/12): sobre a lista, fundo escurecido, botão Fechar no canto.
+   Tom único [U] 21/12: fundo, cartão, faixa e botões no tom base da tela (--cor-painel); o relevo vem só das sombras. */
+.janela {
+  width: min(var(--janela-largura), calc(100vw - 2 * var(--espaco-4))); max-width: none; max-height: calc(100vh - 2 * var(--espaco-4));
+  padding: 0; border: 0; border-radius: var(--raio); background: var(--cor-painel); color: var(--cor-texto); overflow: hidden;
+  /* [U] 22/12: sombras curtas só na janela (na lista, 8 px e 20 px): o tom base reaparece entre os blocos e a borda, e o cartão não parece de outra cor */
+  --sombra-elevada: 3px 3px 8px var(--cor-painel-sombra-escura), -3px -3px 8px var(--cor-painel-sombra-clara);
 }
-.item { transition: background-color .32s ease-in-out; } /* só a cor: o afundar do clique continua imediato */
-.lista__item--fechando .item__detalhe { overflow: hidden; opacity: 0; padding-top: 0; animation: none; transition: height .32s ease-in-out, opacity .2s ease-in-out, padding-top .32s ease-in-out; }
+.janela::backdrop { background: var(--janela-fundo); }
+.janela__caixa { max-height: calc(100vh - 2 * var(--espaco-4)); overflow-y: auto; padding: 0 var(--espaco-5) var(--espaco-5); }
+/* cabeçalho: número de registro e datas, fora do cartão, na linha do botão Fechar; 24 px até a faixa; Fechar alinhado à borda da faixa e do cartão */
+.janela__barra { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); margin: 0 calc(-1 * var(--espaco-5)) var(--espaco-4); padding: var(--espaco-4) var(--espaco-5); background: var(--cor-painel); } /* fundo opaco: só sem suporte ao desfoque */
+/* [U] 20/12: efeito vidro no cabeçalho fixo: o conteúdo passa desfocado por baixo ao rolar; sombra suave embaixo. Sem suporte ao desfoque, fica o fundo opaco acima. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .janela__barra { background: transparent; }
+  .janela__barra::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--vidro-fundo-texto); -webkit-backdrop-filter: var(--vidro-desfoque); backdrop-filter: var(--vidro-desfoque); pointer-events: none; }
+}
+.janela__barra { box-shadow: var(--vidro-sombra); }
+/* esmaecimento de 8 px sob o cabeçalho: ao rolar, o conteúdo some aos poucos */
+.janela__barra::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--espaco-2); background: var(--vidro-esmaecer); pointer-events: none; }
+/* quem pediu menos transparência no sistema recebe o cabeçalho opaco */
+@media (prefers-reduced-transparency: reduce) {
+  .janela__barra { background: var(--cor-painel); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .janela__barra::before { content: none; }
+}
+.janela__cabecalho { min-width: 0; }
+.janela__registro { margin: 0; font-size: var(--fonte-tamanho-5); line-height: 1.2; flex-direction: column; align-items: flex-start; gap: var(--espaco-1); }
+/* número em peso 400, sem ícone; datas numa linha abaixo, no tamanho padrão do texto (16 px), sem o filete */
+.janela__registro .registro__numero { font-weight: 400; }
+.janela__registro .registro__datas { padding-left: 0; border-left: 0; font-size: var(--fonte-tamanho-3); }
+/* [U] 21/12 vidro claro: número e datas em --cor-texto (o azul e o cinza não chegam a 4,5:1 sobre o véu) */
+.janela__registro .registro__numero, .janela__registro .registro__datas, .janela__registro .registro__recebida { color: var(--cor-texto); }
+/* [U] 22/12: botão de fechar = círculo só com o X vermelho e grosso, no relevo do olho da lista em tamanho menor (antes: pílula com X e texto "Fechar").
+   Maior e com relevo, para não se confundir com o X "Dispensar aviso" da faixa (menor, sem relevo). Fundo opaco, legível com o conteúdo passando por trás do vidro */
+.janela__fechar { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: var(--fechar-tamanho); height: var(--fechar-tamanho); padding: 0; border: 0; border-radius: 50%; background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-estado-contestada-texto); cursor: pointer; transition: box-shadow .15s; }
+.janela__fechar-icone { width: 24px; height: 24px; }
+.janela__fechar:hover, .janela__fechar:active { box-shadow: var(--sombra-pressionada); }
+/* dentro da janela: a faixa de situação (recebida, aguardando, contestada) tem o tom base, com relevo. */
+.janela .entrega:not(.entrega--sim):not(.entrega--encerrada) { background: var(--cor-painel); box-shadow: var(--sombra-elevada); }
+body:has(.janela[open]) { overflow: hidden; } /* a lista atrás não rola com a janela aberta */
+/* abertura 200 ms (fundo e caixa); saída 200 ms (o código fecha no fim) */
+@keyframes janela-abrir { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes janela-fundo { from { opacity: 0; } }
+@keyframes janela-fechar { to { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes janela-fundo-fechar { to { opacity: 0; } }
+.janela[open] { animation: janela-abrir .2s ease-out; }
+.janela[open]::backdrop { animation: janela-fundo .2s ease-out; }
+.janela.janela--fechando { animation: janela-fechar .2s ease-in-out forwards; }
+.janela.janela--fechando::backdrop { animation: janela-fundo-fechar .2s ease-in-out forwards; }
 @media (prefers-reduced-motion: reduce) {
-  .lista__item--aberto, .lista__item--aberto .item__detalhe, .lista__item--fechando { animation: none; }
-  .item { transition: none; }
+  .janela[open], .janela[open]::backdrop, .janela.janela--fechando, .janela.janela--fechando::backdrop { animation: none; }
 }
+
