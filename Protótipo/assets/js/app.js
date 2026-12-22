@@ -7,12 +7,13 @@
    Versão 7 (17/12/2026): linha de registro no cartão, "COM261211 │ 16/12 21:39" (RF-22).
    Versão 8 (17/12/2026): LISTA de solicitações na mesma tela (RN-25, RF-23 a RF-25). Mostra todas as que o leitor devolve,
    da mais recente para a mais antiga, de 10 em 10 ("Mostrar mais"); o olho do item abre os detalhes numa janela sobre a lista, com os botões.
+   Versão 9 (22/12/2026): bloco "Atualização automática das solicitações" acima da lista (RF-27); a tela aberta se atualiza sozinha (RF-28).
    A tela não grava nada: quem grava o registro é o leitor. Todo texto de e-mail entra na página como TEXTO, nunca como HTML. */
 'use strict';
 
 // Modo de exemplo (sem leitor): 12 solicitações fictícias, da mais recente para a mais antiga, para mostrar a lista
 // e o "Mostrar mais" (v8). A primeira é a solicitação de exemplo das versões anteriores.
-const EXEMPLO = { itens: [{
+const EXEMPLO = { leitura_automatica_em: '2026-10-28T09:30:00-03:00', itens: [{
   id: 'exemplo', registro: 'COM261012', entrega: null, entrega_em: null, cau: ['12345'], cau_em: '2026-10-28T10:02:00-03:00',
   estado: 'aberta', encerrada_em: null, encerrada_por: null, justificativa: null,
   assunto: 'Pedido de reunião de alinhamento — material de divulgação',
@@ -57,8 +58,10 @@ if (new URLSearchParams(location.search).get('exemplo') === 'validada') {
 // v8 (RN-25): quantidade de solicitações exibidas de cada vez na lista (limite configurável; no protótipo, 10).
 const TAMANHO_PAGINA = 10;
 
-// E01: tempo máximo de espera pelo leitor (limite configurável; no protótipo, 20 s).
-const LIMITE_LEITOR_MS = 20000;
+// E01: tempo máximo de espera pelo leitor (limite configurável; no protótipo, 60 s desde a v9: leituras reais de até 31 s).
+const LIMITE_LEITOR_MS = 60000;
+
+let contadorChamadas = 0;
 
 // JSONP: o leitor devolve "função(dados)"; funciona também com a página aberta por duplo clique.
 // Versão 4: parametros (opcional) vai na chamada; ex.: { acao: 'encerrar', id, justificativa }.
@@ -66,12 +69,12 @@ function carregarEmails(parametros) {
   const url = (window.ORBITA_CONFIG || {}).leitorUrl;
   if (!url) return Promise.resolve(parametros ? encerrarExemplo(parametros) : EXEMPLO);
   return new Promise((ok, erro) => {
-    const nome = 'orbita_cb_' + Date.now();
+    const nome = 'orbita_cb_' + Date.now() + '_' + (contadorChamadas += 1);   // v9: duas chamadas podem sair no mesmo instante
     const s = document.createElement('script');
     const fim = () => { clearTimeout(t); delete window[nome]; s.remove(); };
-    const t = setTimeout(() => { fim(); erro(Object.assign(new Error('O leitor não respondeu em 20 segundos.'), { codigo: 'E01' })); }, LIMITE_LEITOR_MS);
+    const t = setTimeout(() => { fim(); erro(Object.assign(new Error('O leitor não respondeu em 60 segundos.'), { codigo: 'E01' })); }, LIMITE_LEITOR_MS);
     window[nome] = (dados) => { fim(); ok(dados); };
-    s.onerror = () => { fim(); erro(Object.assign(new Error('A busca falhou: o leitor não pôde ser acessado.'), { detalhe: 'Causa comum: limite diário do serviço de e-mail. Tente de novo mais tarde.' })); };
+    s.onerror = () => { fim(); erro(Object.assign(new Error('A atualização falhou: o leitor não pôde ser acessado.'), { detalhe: 'Causa comum: limite diário do serviço de e-mail. Tente de novo mais tarde.' })); };
     const extra = Object.entries(parametros || {}).map(([n, v]) => '&' + n + '=' + encodeURIComponent(v)).join('');
     s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + nome + extra;
     document.head.appendChild(s);
@@ -558,12 +561,12 @@ function mostrarEncerrar(m) {
 // E01, E02 e E04 nascem na tela [U] 08/12/2026; E03 vem do leitor.
 // Código do leitor sem texto aqui = mostra a mensagem do leitor (o leitor não precisa de nova versão para o texto mudar).
 const AVISOS_DO_LEITOR = {
-  E01: { principal: 'A busca não obteve resposta.', detalhe: 'O leitor não respondeu em 20 segundos.' },
-  E02: { principal: 'A busca não está configurada.', detalhe: 'Link do leitor não informado. A tela exibe solicitações de exemplo.' },
-  E04: { principal: 'A busca retornou um dado inválido.', detalhe: 'A resposta do leitor não pôde ser lida.' },
+  E01: { principal: 'A atualização não obteve resposta.', detalhe: 'O leitor não respondeu em 60 segundos.' },
+  E02: { principal: 'A atualização não está configurada.', detalhe: 'Link do leitor não informado. A tela exibe solicitações de exemplo.' },
+  E04: { principal: 'A atualização retornou um dado inválido.', detalhe: 'A resposta do leitor não pôde ser lida.' },
   E03: {
     principal: 'Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação.',
-    detalhe: 'A busca ainda não tem palavras-chave. Peça ao responsável pelo sistema para cadastrar pelo menos uma.'
+    detalhe: 'A atualização ainda não tem palavras-chave. Peça ao responsável pelo sistema para cadastrar pelo menos uma.'
   }
 };
 
@@ -598,10 +601,86 @@ function respostaValida(dados) {
 const erroE04 = () => Object.assign(new Error('A resposta do leitor não pôde ser lida.'), { codigo: 'E04' });
 const leitorConfigurado = () => Boolean((window.ORBITA_CONFIG || {}).leitorUrl);
 
+/* ---------- Atualização automática (versão 9: RF-27) ---------- */
+// Bloco logo abaixo de "Atualizar solicitações" [U] 22/12: tem de ficar claro que é o cronômetro da atualização das solicitações.
+// Anel que se esvazia até a próxima atualização; título; contagem em destaque; última hora em segundo plano.
+// "min" e "s" na contagem: "3:49" se confundia com hora do dia. Última = última leitura automática concluída, informada pelo leitor.
+// Sem valor: nenhuma leitura automática até agora, e sem contagem.
+const ANEL = '<svg class="leitura__anel" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round"><path class="leitura__anel-fundo" d="M24 5h7a12 12 0 0 1 12 12v14a12 12 0 0 1-12 12H17A12 12 0 0 1 5 31V17A12 12 0 0 1 17 5z"></path><path class="leitura__anel-tempo" pathLength="100" d="M24 5h7a12 12 0 0 1 12 12v14a12 12 0 0 1-12 12H17A12 12 0 0 1 5 31V17A12 12 0 0 1 17 5z"></path><path class="leitura__ponteiros" d="M24 15.5V24l5.5 3.5"></path></svg>';
+const ehHoje = (iso) => new Date(iso).toDateString() === new Date().toDateString();
+function textoUltima(iso) {   // de hoje: só a hora; de outro dia: com a data
+  const hora = new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  return ehHoje(iso) ? 'Última às ' + hora : 'Última em ' + new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' + hora;
+}
+function montarLeitura(iso) {
+  const atributos = { class: 'leitura', 'aria-live': 'off' };   // muda a cada leitura e a cada segundo: não é anunciada
+  if (iso) Object.assign(atributos, { title: 'Última atualização automática: ' + dataCompleta(iso), 'data-em': iso });   // dica do mouse, com o ano
+  const bloco = criarElemento('div', atributos);
+  bloco.innerHTML = ANEL;   // só o desenho fixo
+  const dados = criarElemento('p', { class: 'leitura__dados' });
+  if (iso && leitorConfigurado()) dados.append(criarElemento('span', { class: 'leitura__proxima', role: 'timer' }), ' ');   // no modo exemplo não há próxima
+  dados.append(criarElemento('span', { class: 'leitura__ultima' }, iso ? textoUltima(iso) : 'Nenhuma registrada'));
+  bloco.append(criarElemento('div', { class: 'leitura__texto' },
+    criarElemento('p', { class: 'leitura__titulo' }, 'Atualização automática das solicitações'), dados));
+  pintarCronometro(bloco);
+  return bloco;
+}
+
+// Cronômetro: PREVISÃO feita na tela (o leitor não sabe a hora do próximo disparo; consultá-la pediria permissão nova à conta).
+// Previsão = última leitura + intervalo. O intervalo começa em 5 minutos e passa a ser o observado entre duas leituras seguidas.
+const INTERVALOS_MIN = [1, 5, 10, 15, 30];   // intervalos em minutos que o acionador aceita
+const TOLERANCIA_MS = 90000;                 // atraso aceito antes de retirar a previsão
+const CONSULTA_NO_ZERO_MS = 10000;           // chegou a hora: consulta a cada 10 s, até a leitura aparecer ou a tolerância acabar
+const cronometro = { em: null, intervalo: 5 * 60000, consultaEm: 0, relogio: 0, lendo: false };
+const agoraDoLeitor = () => Date.now() + cronometro.relogio;   // corrige a diferença entre o relógio do computador e o do leitor
+
+function registrarLeitura(iso, geradoEm) {
+  if (geradoEm) cronometro.relogio = Date.parse(geradoEm) - Date.now();
+  const em = iso ? Date.parse(iso) : null;
+  const seguida = Date.now() - cronometro.consultaEm < 1.5 * INTERVALO_CONSULTA_MS;   // sem consultas perdidas (aba oculta, falha)
+  const minutos = em && cronometro.em ? (em - cronometro.em) / 60000 : 0;
+  if (seguida && minutos > .5) {   // menos que isso: leitura rodada à mão, não conta
+    cronometro.intervalo = 60000 * INTERVALOS_MIN.reduce((a, b) => (Math.abs(b - minutos) < Math.abs(a - minutos) ? b : a));
+  }
+  if (!cronometro.em || em > cronometro.em) cronometro.em = em;
+  cronometro.consultaEm = Date.now();
+}
+
+const faltaParaProxima = () => cronometro.em + cronometro.intervalo - agoraDoLeitor();
+function textoProxima() {
+  if (cronometro.lendo) return 'Atualizando agora…';
+  const falta = Math.min(faltaParaProxima(), cronometro.intervalo);
+  if (falta <= -TOLERANCIA_MS) return 'Próxima sem previsão';
+  const segundos = Math.ceil(falta / 1000);
+  if (segundos <= 0) return 'Próxima em instantes';
+  return 'Próxima em ' + (segundos >= 60 ? Math.floor(segundos / 60) + ' min ' : '') + String(segundos % 60).padStart(2, '0') + ' s';
+}
+
+// Escreve a contagem e desenha o anel: cheio = acabou de atualizar; vazio = chegou a hora.
+function pintarCronometro(bloco) {
+  const proxima = bloco.querySelector('.leitura__proxima');
+  if (!proxima) return;
+  const trocar = (alvo, texto) => { if (alvo.textContent !== texto) alvo.textContent = texto; };
+  trocar(proxima, textoProxima());
+  trocar(bloco.querySelector('.leitura__ultima'), textoUltima(bloco.dataset.em));   // virou o dia: passa a mostrar a data
+  bloco.classList.toggle('leitura--lendo', cronometro.lendo);
+  const parte = Math.max(0, Math.min(1, faltaParaProxima() / cronometro.intervalo));
+  bloco.style.setProperty('--falta', (100 * parte).toFixed(1));
+}
+
+function atualizarCronometro() {
+  const bloco = raiz.querySelector('.leitura');
+  if (!bloco || !bloco.dataset.em || document.hidden || !leitorConfigurado()) return;
+  pintarCronometro(bloco);
+  const falta = faltaParaProxima();
+  if (falta <= 0 && falta > -TOLERANCIA_MS && Date.now() - cronometro.consultaEm >= CONSULTA_NO_ZERO_MS && consultasEmEspera === 0) consultarLeitura();
+}
+
 /* ---------- Lista de solicitações (versão 8: RN-25, RF-23 a RF-25) ---------- */
 // Estado da lista, só na memória da página (nada é gravado): itens devolvidos pelo leitor, quantos estão
 // exibidos, qual está aberto na janela e as seções de responder e de encerrar de cada solicitação (secoes: rascunhos, ver montarSecao).
-const lista = { itens: [], exibidos: 0, abertoId: null, elementos: new Map(), devolverFoco: true, faixaDispensada: null, secoes: new Map() };
+const lista = { itens: [], exibidos: 0, abertoId: null, elementos: new Map(), devolverFoco: true, faixaDispensada: null, secoes: new Map(),
+  partes: null, versao: undefined, busca: 0 };   // v9: partes = elementos da lista na tela; versao = caixa_mudou_em da lista exibida; busca = nº da busca
 
 // Revisão da v8 [U] 20/12: ícones de linha, decorativos (aria-hidden), no traço fino dos botões. O texto continua; o ícone só ajuda a achar.
 // Estado do item: relógio, pessoa com relógio, pessoa com check, triângulo, círculo com check [U] 20/12/2026. CAU = etiqueta; CAU sem número = aviso discreto; Para = seta de envio.
@@ -682,7 +761,7 @@ function criarJanela() {
   const fechar = criarElemento('button', { class: 'janela__fechar', type: 'button', title: 'Fechar', 'aria-label': 'Fechar detalhes' });
   fechar.innerHTML = ICONE_FECHAR;   // [U] 22/12: só o X; a dica do mouse e o nome acessível dizem a função
   const conteudo = criarElemento('div', { class: 'janela__conteudo' });
-  // [U] 20/12: cabeçalho = número de registro e data, grandes, fora do cartão, na mesma linha do botão Fechar (círculo de 44 px). Sem faixa vazia em cima.
+  // [U] 20/12: cabeçalho = número de registro e data, grandes, fora do cartão, na mesma linha do botão Fechar (44 px, canto arredondado). Sem faixa vazia em cima.
   const cabecalho = criarElemento('div', { class: 'janela__cabecalho' });
   const dialogo = criarElemento('dialog', { class: 'janela', 'aria-labelledby': 'janela-registro janela-titulo', 'aria-modal': 'true' },
     criarElemento('div', { class: 'janela__caixa' }, criarElemento('div', { class: 'janela__barra' }, cabecalho, fechar), conteudo));
@@ -790,6 +869,10 @@ function mostrarMais(ol, contagem, botaoMais) {
   const inicio = lista.exibidos;
   lista.exibidos = Math.min(lista.itens.length, inicio + TAMANHO_PAGINA);
   lista.itens.slice(inicio, lista.exibidos).forEach((m, i) => ol.append(montarItem(m)));
+  atualizarRodape(contagem, botaoMais);
+}
+
+function atualizarRodape(contagem, botaoMais) {
   contagem.textContent = textoContagem();
   const restantes = lista.itens.length - lista.exibidos;
   botaoMais.hidden = restantes <= 0;
@@ -815,6 +898,7 @@ function mostrarLista(itens, exibidosAntes) {
   raiz.append(criarElemento('section', { class: 'lista', 'aria-label': 'Solicitações' },
     // [U] 17/12: sem a seção de título; o título fica só para leitor de tela e a contagem desce para junto do "Mostrar mais".
     criarElemento('h1', { class: 'lista__titulo' }, 'Solicitações'), aviso, ol, contagem, botaoMais));
+  lista.partes = { ol, contagem, botaoMais };
   do mostrarMais(ol, contagem, botaoMais); while (lista.exibidos < Math.min(exibidosAntes || 0, lista.itens.length));
 }
 
@@ -825,19 +909,25 @@ function mostrarLista(itens, exibidosAntes) {
 // avisoId = solicitação do avisoFinal: se a janela dela já foi fechada, o aviso aparece acima da lista.
 function buscarSolicitacao(avisoFinal, avisoId) {
   const exibidosAntes = lista.exibidos;
+  lista.busca += 1;
   botaoBuscar.disabled = true;
-  textoBuscar.textContent = 'Buscando…';
+  textoBuscar.textContent = 'Atualizando…';
+  botaoBuscar.classList.add('botao--girando');
   raiz.setAttribute('aria-busy', 'true');
   carregarEmails().then((dados) => {
     if (!respostaValida(dados)) throw erroE04();
     const abertoAntes = lista.abertoId;   // lido só agora: a janela pode ter sido fechada durante a busca
     raiz.replaceChildren();   // refaz a lista; os rascunhos continuam (lista.secoes)
+    lista.partes = null;
+    lista.versao = dados.caixa_mudou_em;
     if (!leitorConfigurado()) mostrarAvisoDoLeitor({ erro: 'E02' });   // E02: avisa e segue com o exemplo
     if (dados.erro) {   // erro avisado pelo leitor (ex.: E03): aviso do catálogo, sem prefixo
       fecharItem(false);
       mostrarAvisoDoLeitor(dados);
       return;
     }
+    if ('leitura_automatica_em' in dados) registrarLeitura(dados.leitura_automatica_em, dados.gerado_em);
+    if ('leitura_automatica_em' in dados) raiz.append(montarLeitura(dados.leitura_automatica_em));   // leitor anterior à v9: sem a linha
     if (!dados.itens.length) { fecharItem(false); mostrarVazio(); return; }
     mostrarLista(dados.itens, exibidosAntes);
     if (abertoAntes && lista.elementos.has(abertoAntes)) abrirItem(abertoAntes, abertoAntes === avisoId ? avisoFinal : undefined);   // refaz a janela aberta
@@ -845,6 +935,8 @@ function buscarSolicitacao(avisoFinal, avisoId) {
     if (avisoFinal && abertoAntes !== avisoId) avisarNaLista(avisoFinal);
   }).catch((erro) => {
     raiz.replaceChildren();
+    lista.partes = null;
+    if (lista.versao !== undefined) lista.versao = '';   // sem lista na tela: a próxima consulta tenta de novo
     fecharItem(false);
     mostrarErro(erro);
   }).finally(() => {
@@ -854,5 +946,116 @@ function buscarSolicitacao(avisoFinal, avisoId) {
   });
 }
 
+/* ---------- Tela aberta se atualiza sozinha (versão 9: RF-28) ---------- */
+// De minuto em minuto, com a aba à vista, a tela pergunta ao leitor só as horas da leitura automática (não gasta chamadas
+// ao Gmail). Caixa sem mudança: troca só a hora. Caixa mudou: busca a lista sem mudar o botão e troca só o que mudou.
+// Janela, rascunho, rolagem, quantidade exibida e foco ficam como estavam. Falha não troca nada: a hora antiga continua à vista.
+const INTERVALO_CONSULTA_MS = 60000;      // limite configurável
+const CONSULTAS_APOS_FALHA = 5;           // depois de uma falha, espera 5 consultas antes de tentar de novo
+let consultando = false;
+let consultasEmEspera = 0;
+
+async function consultarLeitura() {
+  // versao indefinida: leitor anterior à v9 ainda implantado (não conhece a consulta) ou primeira busca ainda não terminou.
+  if (consultando || document.hidden || !leitorConfigurado() || lista.versao === undefined || botaoBuscar.disabled) return;
+  if (consultasEmEspera > 0) { consultasEmEspera -= 1; return; }
+  consultando = true;
+  const busca = lista.busca;
+  const superada = () => busca !== lista.busca;   // a pessoa buscou enquanto isso: vale a busca dela
+  try {
+    const situacao = await carregarEmails({ acao: 'situacao' });
+    if (superada() || !situacao || typeof situacao !== 'object' || !('caixa_mudou_em' in situacao)) return;
+    registrarLeitura(situacao.leitura_automatica_em);
+    if (situacao.caixa_mudou_em === lista.versao) { trocarHora(situacao.leitura_automatica_em); return; }
+    cronometro.lendo = true;
+    atualizarCronometro();
+    const dados = await carregarEmails();
+    if (superada()) return;
+    if (!respostaValida(dados) || dados.erro) throw erroE04();
+    cronometro.lendo = false;
+    registrarLeitura(dados.leitura_automatica_em, dados.gerado_em);
+    if (atualizarLista(dados)) lista.versao = dados.caixa_mudou_em;
+  } catch (erro) {
+    consultasEmEspera = CONSULTAS_APOS_FALHA;   // silenciosa: a lista da tela continua valendo
+  } finally {
+    consultando = false;
+    cronometro.lendo = false;
+    atualizarCronometro();
+  }
+}
+
+function trocarHora(iso) {
+  const atual = raiz.querySelector('.leitura');
+  if (atual && atual.dataset.em !== (iso || undefined)) atual.replaceWith(montarLeitura(iso));
+}
+
+// Devolve false quando não dá para atualizar agora (a próxima consulta tenta de novo).
+function atualizarLista(dados) {
+  if (!lista.partes || !dados.itens.length) {   // a tela mostra vazio ou erro, ou a lista ficou vazia: redesenha
+    if (lista.abertoId) return false;           // nunca fecha a janela de quem está usando
+    raiz.replaceChildren(montarLeitura(dados.leitura_automatica_em));
+    lista.partes = null;
+    if (dados.itens.length) mostrarLista(dados.itens, lista.exibidos); else mostrarVazio();
+    return true;
+  }
+  const { ol, contagem, botaoMais } = lista.partes;
+  const antes = lista.elementos;
+  const exibidosAntes = new Set([...antes.keys()]);
+  const focado = [...antes].find(([, el]) => el.olho === document.activeElement);
+  // Rolagem: o primeiro item à vista fica no mesmo lugar. No topo da página, a solicitação nova aparece em cima.
+  const ancora = window.scrollY > 0 ? [...antes].find(([id, el]) => el.li.getBoundingClientRect().bottom > 0 && dados.itens.some((m) => m.id === id)) : null;
+  const alturaAntes = ancora ? ancora[1].li.getBoundingClientRect().top : 0;
+
+  // Quantidade: tudo o que estava exibido continua exibido, mais as solicitações novas acima.
+  const ultimo = dados.itens.reduce((maior, m, i) => (exibidosAntes.has(m.id) ? i : maior), -1);
+  lista.itens = dados.itens;
+  lista.exibidos = Math.min(dados.itens.length, Math.max(ultimo + 1, TAMANHO_PAGINA));
+  lista.elementos = new Map();
+  const itens = dados.itens.slice(0, lista.exibidos).map((m) => {
+    const el = antes.get(m.id);
+    if (!el || JSON.stringify(el.m) !== JSON.stringify(m)) return montarItem(m);
+    lista.elementos.set(m.id, el);   // sem mudança: o mesmo elemento, sem piscar
+    return el.li;
+  });
+  if (itens.length !== ol.children.length || itens.some((li, i) => li !== ol.children[i])) ol.replaceChildren(...itens);
+  atualizarRodape(contagem, botaoMais);
+  trocarHora(dados.leitura_automatica_em);
+
+  if (ancora) window.scrollBy({ top: lista.elementos.get(ancora[0]).li.getBoundingClientRect().top - alturaAntes, behavior: 'instant' });
+  const elFocado = focado && lista.elementos.get(focado[0]);
+  if (elFocado && document.activeElement !== elFocado.olho) devolverFocoAoOlho(elFocado.olho);
+  const antigo = lista.abertoId && antes.get(lista.abertoId);
+  const novo = lista.abertoId && lista.elementos.get(lista.abertoId);
+  if (antigo && novo && antigo !== novo) atualizarJanela(novo.m);
+  return true;
+}
+
+// Janela aberta e solicitação com dado novo: troca o topo, a faixa e o cartão. Os botões e os formulários não são tocados.
+// Demanda encerrada enquanto isso: os botões saem (RN-16), salvo se houver texto digitado, que não se perde.
+function atualizarJanela(m) {
+  const caixa = janela.dialogo.querySelector('.janela__caixa');
+  const acoes = janela.conteudo.querySelector('.acoes');
+  const altura = acoes ? acoes.getBoundingClientRect().top : 0;
+  const comFoco = janela.dialogo.contains(document.activeElement);
+  janela.cabecalho.replaceChildren(montarRegistro(m));
+  [...janela.conteudo.childNodes].forEach((no) => { if (no !== acoes) no.remove(); });
+  const novo = document.createDocumentFragment();
+  mostrarSolicitacao(m, novo, lista.faixaDispensada !== m.id + '|' + chaveSituacao(m));
+  novo.querySelector('.solicitacao__titulo').id = 'janela-titulo';
+  janela.conteudo.prepend(novo);
+  const temTexto = acoes && [...acoes.querySelectorAll('.resposta__campo')].some((campo) => campo.value.trim());
+  if (acoes && estaEncerrada(m) && !temTexto) acoes.remove();
+  else if (acoes && caixa.scrollTop > 0) caixa.scrollTop += acoes.getBoundingClientRect().top - altura;
+  if (comFoco && !janela.dialogo.contains(document.activeElement)) janela.dialogo.querySelector('.janela__fechar').focus();
+}
+
+setInterval(consultarLeitura, INTERVALO_CONSULTA_MS);
+setInterval(atualizarCronometro, 1000);
+document.addEventListener('visibilitychange', () => {   // de volta à aba: consulta na hora
+  if (!document.hidden) { consultasEmEspera = 0; consultarLeitura(); atualizarCronometro(); }
+});
+
+// As setas do botão param no fim da meia-volta em curso, sem tranco.
+botaoBuscar.addEventListener('animationiteration', () => { if (!botaoBuscar.disabled) botaoBuscar.classList.remove('botao--girando'); });
 botaoBuscar.addEventListener('click', () => buscarSolicitacao());
 buscarSolicitacao();

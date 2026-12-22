@@ -1,5 +1,5 @@
 /**
- * ÓRBITA BETA — leitor de e-mail · versão 7
+ * ÓRBITA BETA — leitor de e-mail · versão 9
  * Busca na caixa de entrada só as conversas com alguma palavra-chave, confirma a palavra-chave
  * na primeira mensagem de cada conversa e devolve JSON, do e-mail mais recente para o mais antigo.
  * Versão 3: e-mail cujo assunto começa com "Confirmação de entrega:" nunca é solicitação (RN-10);
@@ -8,8 +8,8 @@
  * da equipe; o primeiro Sim encerra a demanda; a equipe pode encerrar pela tela, com justificativa.
  * Encerrar = enviar o e-mail de encerramento na conversa da solicitação, para o solicitante e com cópia
  * para a caixa. Esse e-mail é o registro: o leitor o reconhece pela primeira linha "Demanda encerrada.".
- * O encerramento pelo Sim roda pela função processarEncerramentos, executada à mão no editor (acionador de tempo
- * removido em 08/12/2026: estourou o limite diário do Gmail na conta de teste). Não apaga, não move e não marca como lido.
+ * O encerramento pelo Sim roda na leitura automática (versão 9) ou à mão, por processarEncerramentos.
+ * Não apaga, não move e não marca como lido.
  * Versão 5: liga a solicitação ao número da CAU (sistema de atendimento da tecnologia). A CAU chega depois, como
  * e-mail com a chave "CAU<número>" no assunto e o mesmo texto do pedido. Ela não abre demanda nova: complementa a solicitação (RN-19); o leitor a liga
  * à solicitação cujo texto está contido no texto da CAU (RN-20). Ler a CAU não muda nada na caixa.
@@ -17,7 +17,11 @@
  * "cau" passa a ser uma lista de números, em ordem de chegada.
  * Versão 7: registro. Cada solicitação lida ganha um registro gravado nas Propriedades do script (RN-23), com o número
  * COM + AAMM + sequência do mês, sem zero à esquerda (RN-24). A mesma conversa nunca ganha um segundo número. O registro
- * nasce no Buscar e também em processarEncerramentos (pronto para voltar a rodar sozinho por acionador de tempo).
+ * nasce no Buscar, na leitura automática (versão 9) e em processarEncerramentos.
+ * Versão 8: lista na tela; o leitor não mudou.
+ * Versão 9: leitura automática (RN-26). A função leituraAutomatica roda por acionador de tempo, em intervalo fixo:
+ * confere se a caixa mudou e, só se mudou, lê, registra as solicitações novas e encerra as demandas com Sim novo (RN-27).
+ * A tela aberta pergunta de minuto em minuto se houve mudança (?acao=situacao), sem gastar chamadas ao Gmail (RF-28).
  */
 var LIMITE = 20;       // quantidade máxima de conversas por busca (RF-01)
 var CORPO_MAX = 6000;  // tamanho máximo do corpo, em caracteres (RF-01)
@@ -31,6 +35,9 @@ var PREFIXO_REGISTRO = 'COM';   // v7 (RN-24): início do número de registro
 var CHAVE_REGISTRO = 'REG_';      // v7: propriedade REG_<id da conversa> = registro em JSON (RN-23)
 var CHAVE_CONTADOR = 'CONT_';     // v7: propriedade CONT_<AAMM> = último número do mês (RN-24)
 var ASSUNTO_REGISTRO_MAX = 200;   // v7: assunto guardado no registro, em caracteres (cada valor da propriedade tem limite de ~9 KB)
+var CHAVE_LEITURA = 'LEITURA_AUTOMATICA';   // v9: propriedade com a última leitura automática, em JSON (RN-26)
+var CHAVE_LEITURA_INICIO = 'LEITURA_AUTOMATICA_INICIO';   // v9: data e hora da primeira leitura automática (RN-27)
+var CONVERSAS_MARCA = 5;   // v9: conversas mais recentes comparadas para saber se a caixa mudou
 var LIMITE_CAU = 50;   // quantidade de conversas mais recentes da caixa de entrada lidas em busca de CAU (v5)
 // v4 (RN-18): nome do departamento, na configuração (Propriedades do script → DEPARTAMENTO). Sem valor = "ABC" (fictício).
 // O link "Abrir nova solicitação" abre o assunto "Solicitação <departamento>"; assunto que começa assim é solicitação.
@@ -52,10 +59,12 @@ function lerPalavrasChave_() {
 }
 
 // Entrada da página web (GET). Devolve JSON, ou JSONP se vier ?callback=nome
+// v9: ?acao=situacao devolve só as horas da leitura automática, sem ler a caixa (RF-28).
 // v4: ?acao=encerrar&id=<código>&justificativa=<texto> encerra pela equipe (devolve o resultado em JSON).
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  var texto = JSON.stringify(p.acao === 'encerrar' ? encerrarPelaEquipe_(p.id, p.justificativa) : responder_());
+  var texto = JSON.stringify(p.acao === 'encerrar' ? encerrarPelaEquipe_(p.id, p.justificativa) :
+    p.acao === 'situacao' ? situacaoDaLeitura_() : responder_());
   var cb = e && e.parameter && e.parameter.callback;
   if (cb && /^[A-Za-z_$][A-Za-z0-9_$.]*$/.test(cb)) {
     return ContentService.createTextOutput(cb + '(' + texto + ');')
@@ -114,7 +123,8 @@ function testarCaus() {
 }
 
 // v4: encerramento pelo Sim. Para cada solicitação com Sim e ainda aberta, envia o encerramento (RN-14).
-// Roda à mão no editor (sem acionador de tempo desde 08/12/2026); o Registro de execução mostra o que foi encerrado.
+// Roda à mão no editor e vale para QUALQUER Sim, inclusive os anteriores à leitura automática (RN-27).
+// O acionador de tempo usa leituraAutomatica, não esta função.
 function processarEncerramentos() {
   var palavras = lerPalavrasChave_();
   if (!palavras.length) return;
@@ -122,7 +132,7 @@ function processarEncerramentos() {
   if (!lock.tryLock(30000)) return;   // outra execução já está trabalhando
   try {
     var itens = lerCaixa_(palavras).itens;
-    registrar_(itens, true);   // v7: com acionador de tempo, o registro passa a nascer sozinho
+    registrar_(itens, true);
     itens.forEach(function (item) {
       if (item.estado === 'encerrada' || !item.primeiro_sim_em) return;
       enviarEncerramento_(item.id, 'solicitante', '', new Date(item.primeiro_sim_em));
@@ -133,6 +143,104 @@ function processarEncerramentos() {
   }
 }
 
+/* ---------- Leitura automática (versão 9: RN-26, RN-27) ---------- */
+
+// RN-26: função do acionador de tempo (o intervalo é escolhido no acionador, criado na página Acionadores do editor).
+// Caixa igual à da última leitura = saída rápida, sem ler as mensagens. Caixa mudou = lê tudo, registra e encerra.
+// A hora só é gravada quando a leitura termina: se o serviço de e-mail falhar, a tela continua com a hora anterior.
+function leituraAutomatica() {
+  var comeco = new Date();
+  var palavras = lerPalavrasChave_();
+  if (!palavras.length) { Logger.log('Leitura automática não realizada: nenhuma palavra-chave cadastrada (E03).'); return; }
+  var props = PropertiesService.getScriptProperties();
+  var desde = props.getProperty(CHAVE_LEITURA_INICIO);
+  if (!desde) {
+    desde = comeco.toISOString();
+    props.setProperty(CHAVE_LEITURA_INICIO, desde);
+  }
+  var ultima = lerLeituraAutomatica_();
+  var marca = marcaDaCaixa_(palavras);   // tirada ANTES da leitura: o que chegar durante ela muda a próxima marca
+  var resumo = 'caixa sem mudança';
+  var mudou_em = ultima ? ultima.mudou_em || ultima.em : null;
+  if (!ultima || ultima.marca !== marca) {
+    var itens = lerCaixa_(palavras).itens;
+    var registro = registrar_(itens, false);
+    var encerramento = encerrarSimNovos_(itens, new Date(desde));
+    if (!registro.gravou || !encerramento.completo) marca = '';   // ficou pendência: a próxima leitura refaz tudo
+    mudou_em = new Date().toISOString();
+    resumo = 'registros novos: ' + (registro.novos.join(', ') || 'nenhum') + ' · demandas encerradas: ' + encerramento.enviados;
+  }
+  props.setProperty(CHAVE_LEITURA, JSON.stringify({ em: new Date().toISOString(), marca: marca, mudou_em: mudou_em }));
+  Logger.log('Leitura automática concluída · ' + resumo + ' · duração: ' + ((Date.now() - comeco.getTime()) / 1000).toFixed(1) + ' s');
+}
+
+// Última leitura automática concluída: { em, marca, mudou_em }, ou null se nunca houve.
+// mudou_em = última leitura automática que encontrou a caixa diferente e leu tudo.
+function lerLeituraAutomatica_() {
+  var valor = PropertiesService.getScriptProperties().getProperty(CHAVE_LEITURA);
+  return valor ? JSON.parse(valor) : null;
+}
+
+// RF-28: o que a tela aberta consulta de minuto em minuto. Lê só uma propriedade do script: nenhuma chamada ao Gmail.
+function situacaoDaLeitura_() {
+  var ultima = lerLeituraAutomatica_();
+  return { leitura_automatica_em: ultima ? ultima.em : null, caixa_mudou_em: ultima ? ultima.mudou_em || ultima.em : null };
+}
+
+// Marca da caixa = palavras-chave + código e hora da última mensagem das conversas mais recentes, recebidas ou enviadas.
+// Qualquer e-mail novo muda a marca, também a resposta da equipe (que só aparece nos Enviados). Compara 5 conversas, e não 1, porque um e-mail pode aparecer na busca com atraso.
+function marcaDaCaixa_(palavras) {
+  return palavras.join(';') + '|' + GmailApp.search('in:inbox OR in:sent', 0, CONVERSAS_MARCA).map(function (t) {
+    return t.getId() + ':' + t.getLastMessageDate().getTime();
+  }).join('|');
+}
+
+// RN-27: a leitura automática só encerra pelo Sim recebido depois da primeira leitura automática.
+// Sim anterior nunca gera e-mail sozinho: fica para processarEncerramentos, à mão.
+function ehSimNovo_(item, desde) {
+  return item.estado !== 'encerrada' && Boolean(item.primeiro_sim_em) && new Date(item.primeiro_sim_em).getTime() >= desde.getTime();
+}
+
+function encerrarSimNovos_(itens, desde) {
+  var novos = itens.filter(function (item) { return ehSimNovo_(item, desde); });
+  var r = { enviados: 0, completo: true };
+  if (!novos.length) return r;
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) { r.completo = false; return r; }
+  try {
+    novos.forEach(function (item) {
+      try {
+        if (enviarEncerramento_(item.id, 'solicitante', '', new Date(item.primeiro_sim_em))) r.enviados += 1;
+      } catch (e) {   // um envio com falha não impede os outros nem o registro
+        r.completo = false;
+        Logger.log('Encerramento não enviado (' + item.assunto + '): ' + e.message);
+      }
+    });
+  } finally {
+    lock.releaseLock();
+  }
+  return r;
+}
+
+// v9: rode no editor para conferir a leitura automática. Só consulta: não envia e-mail e não grava nada.
+function testarLeituraAutomatica() {
+  var fuso = Session.getScriptTimeZone();
+  var data = function (iso) { return Utilities.formatDate(new Date(iso), fuso, 'dd/MM/yyyy HH:mm'); };
+  var desde = PropertiesService.getScriptProperties().getProperty(CHAVE_LEITURA_INICIO);
+  var ultima = lerLeituraAutomatica_();
+  Logger.log('Primeira leitura automática: ' + (desde ? data(desde) : 'nenhuma'));
+  Logger.log('Última leitura automática: ' + (ultima ? data(ultima.em) : 'nenhuma'));
+  var palavras = lerPalavrasChave_();
+  if (!palavras.length) { Logger.log('Nenhuma palavra-chave cadastrada (E03).'); return; }
+  var pendentes = lerCaixa_(palavras).itens.filter(function (i) { return i.estado !== 'encerrada' && i.primeiro_sim_em; });
+  Logger.log('Demandas com Sim e ainda abertas: ' + pendentes.length);
+  pendentes.forEach(function (i) {
+    Logger.log(i.assunto + ' · Sim em ' + data(i.primeiro_sim_em) + ' · ' + (desde && ehSimNovo_(i, new Date(desde))
+      ? 'e-mail de encerramento sai na próxima leitura automática'
+      : 'Sim anterior: nenhum e-mail automático; encerrar à mão com processarEncerramentos'));
+  });
+}
+
 // Sem palavra-chave configurada, nada é lido (RN-06, E03).
 function responder_() {
   var palavras = lerPalavrasChave_();
@@ -140,8 +248,11 @@ function responder_() {
     return { gerado_em: new Date().toISOString(), erro: 'E03',
       mensagem: 'Nenhuma palavra-chave cadastrada. Cadastre ao menos uma palavra-chave para buscar as solicitações.' };
   }
+  var situacao = situacaoDaLeitura_();   // v9: antes da leitura; mudança durante ela faz a tela aberta buscar de novo
   var r = lerCaixa_(palavras);
   registrar_(r.itens, false);   // v7 (RN-23): o registro nasce no Buscar
+  r.leitura_automatica_em = situacao.leitura_automatica_em;   // v9 (RF-27): null = nenhuma leitura automática
+  r.caixa_mudou_em = situacao.caixa_mudou_em;                 // v9 (RF-28)
   delete r.caus;   // v5: a lista de CAUs é só para testarCaus(); a tela recebe o número dentro de cada solicitação
   return r;
 }
@@ -387,7 +498,9 @@ function formatarDataEmail_(d) {
 function enviarEncerramento_(id, por, justificativa, quando) {
   var caixa = enderecoCaixa_();
   var m = GmailApp.getMessageById(id);
-  if (lerEncerramento_(m.getThread(), caixa)) return false;
+  var conversa = m.getThread();
+  conversa.refresh();   // v9: a leitura foi feita antes da trava; relê para não encerrar duas vezes
+  if (lerEncerramento_(conversa, caixa)) return false;
   // Texto direto [U] 06/12/2026: o que aconteceu, por quê e o que fazer se precisar de algo novo.
   var motivo = por === 'equipe'
     ? 'A equipe de atendimento encerrou esta demanda em ' + formatarDataEmail_(quando) + '.\nJustificativa: ' + justificativa
@@ -442,11 +555,14 @@ function numeroRegistro_(aamm, sequencia) {
 // Numeração na ordem de chegada (data da solicitação, mais antiga primeiro). Só grava o que é novo ou mudou.
 // jaTemTrava = true quando quem chama já segura a trava do script (processarEncerramentos).
 // Devolve no item: registro (número) e registrada_em. Sem trava livre: devolve só os números já gravados.
+// v9: retorna { gravou, novos }: gravou = false sem trava livre; novos = números criados nesta leitura.
 function registrar_(itens, jaTemTrava) {
-  if (!itens.length) return;
+  var resultado = { gravou: true, novos: [] };
+  if (!itens.length) return resultado;
   var props = PropertiesService.getScriptProperties();
   var lock = jaTemTrava ? null : LockService.getScriptLock();
   var podeGravar = jaTemTrava || lock.tryLock(10000);
+  resultado.gravou = podeGravar;
   try {
     var todas = props.getProperties();
     var novas = {};
@@ -464,6 +580,7 @@ function registrar_(itens, jaTemTrava) {
           contador += 1;
           novas[chaveContador] = String(contador);
           reg = { numero: numeroRegistro_(aamm, contador), registrada_em: agora.toISOString() };
+          resultado.novos.push(reg.numero);
           mudou = true;
         }
         var atual = { cau: item.cau.join(', '), assunto: (item.assunto || '').substring(0, ASSUNTO_REGISTRO_MAX),
@@ -477,6 +594,7 @@ function registrar_(itens, jaTemTrava) {
   } finally {
     if (lock && podeGravar) lock.releaseLock();
   }
+  return resultado;
 }
 
 // v7: rode no editor para ver os registros gravados e o tamanho ocupado (limite da propriedade: ~500 KB no total).

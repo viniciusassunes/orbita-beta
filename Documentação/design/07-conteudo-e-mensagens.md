@@ -29,8 +29,8 @@ Regra dos avisos [U] 06/12/2026: todo aviso diz ao usuário o que aconteceu, em 
 ## Tela Solicitação
 | Lugar | Texto |
 |---|---|
-| Botão · parado | "Buscar solicitações" [IA] 17/12/2026, v8 (antes "Buscar solicitação": a busca traz a lista inteira) |
-| Botão · buscando | "Buscando…" |
+| Botão · parado | "Atualizar solicitações", com ícone de setas em círculo [U] 22/12/2026, v9 (antes "Buscar solicitações", com lupa) |
+| Botão · atualizando | "Atualizando…", com as setas girando [U] 22/12/2026, v9 (antes "Buscando…"; o giro é [IA] e para com "reduzir movimento") |
 | Cartão · rótulo | "Assunto", com ícone de linhas de texto, colado ao título [U] 20/12/2026 (antes "Solicitação": repetia a janela) |
 | Cartão · sem assunto | "(sem assunto)" |
 | Cartão · destinatário | "Para: …" |
@@ -47,13 +47,15 @@ Regras RN-25, RF-23 a RF-26, ficha `../operacao/versoes/v8.md`. Textos [IA] 17/1
 
 | Lugar | Texto |
 |---|---|
+| Atualização automática (abaixo de "Atualizar solicitações", à direita) | Título "Atualização automática das solicitações" · "Última às hh:mm" · de outro dia, "Última em dd/mm às hh:mm" · nenhuma até agora, "Nenhuma registrada". Dica do mouse com a data completa. [U] 22/12/2026, v9 (RF-27, RF-28, ficha `../operacao/versoes/v9.md`; textos [IA]) |
+| Cronômetro (no mesmo bloco, em destaque) | "Próxima em 3 min 49 s" · "Próxima em 49 s" · "Próxima em instantes" · "Atualizando agora…" · "Próxima sem previsão" [U] 22/12/2026, v9 (textos [IA]; RF-29). Anel que se esvazia até a próxima atualização e gira durante a leitura (não com "reduzir movimento"); rebaixado no fundo, porque não é botão. Contagem maior que o título e que a última hora; largura fixa; não é anunciada a cada segundo pelo leitor de tela |
 | Título da lista | "Solicitações", só para leitor de tela [U] 17/12/2026 |
 | Contagem (abaixo do último item, logo acima de "Mostrar mais") [U] 17/12/2026 | "Exibindo [exibidos] de [total] solicitações." Com total 1: "Exibindo 1 de 1 solicitação." |
 | Item · linha de cima | Número de registro │ datas ("COM261211 │ Aberta 16/12 21:39"); sem número: "Registro não gerado" |
 | Item · estado (etiqueta à esquerda do olho) | Status em duas palavras [U] 22/12/2026: "Aguardando equipe" · "Aguardando solicitante" · "Entrega confirmada" · "Entrega contestada" · "Demanda encerrada" (antes, textos longos com o papel, como "Aguardando confirmação do solicitante"). A etiqueta diz a situação; quem age e o que falta ficam na faixa da janela. Uma cor por estado, sempre com ícone e texto: a cor nunca é o único sinal |
 | Item · assunto | Assunto da solicitação; sem assunto: "(sem assunto)". Assunto longo quebra linha, sem reticências; o mesmo vale para o título no cartão [U] 20/12/2026 |
 | Item · CAU | "CAU: 12345, 67890"; sem número: "CAU: número não recebido" |
-| Janela de detalhes · fechar | Sem texto na tela: botão redondo, com relevo, só com o X vermelho de traço grosso [U] 22/12/2026 (antes, X com o texto "Fechar"). Dica do mouse "Fechar"; nome para leitor de tela "Fechar detalhes". Não é "Fechar solicitação", para não confundir com "Encerrar solicitação" (que encerra a demanda). Esc e clique fora também fecham, sempre [U] 22/12/2026 |
+| Janela de detalhes · fechar | Sem texto na tela: botão quadrado de canto arredondado, com relevo, só com o X vermelho de traço grosso [U] 22/12/2026 (antes, X com o texto "Fechar"). Dica do mouse "Fechar"; nome para leitor de tela "Fechar detalhes". Não é "Fechar solicitação", para não confundir com "Encerrar solicitação" (que encerra a demanda). Esc e clique fora também fecham, sempre [U] 22/12/2026 |
 | Janela de detalhes · rascunho | Sem aviso: ao reabrir a mesma solicitação, a janela já mostra o formulário aberto, com o texto da resposta ou da justificativa e o cursor no campo [U] 22/12/2026 (antes, um aviso impedia a saída com Esc e clique fora). Regra na ficha `../operacao/versoes/v8.md` (RF-26) |
 | Botão · limpar (resposta e justificativa) | "Limpar", com ícone de borracha [U] 22/12/2026: apaga o texto e mantém o formulário aberto ("Cancelar" apaga e fecha). Só aparece com texto no campo; some enquanto a resposta está aberta no e-mail |
 | Datas de abertura e de encerramento | "Aberta dd/mm hh:mm" e, só na demanda encerrada, "Encerrada dd/mm hh:mm", no item da lista e no topo da janela [U] 20/12/2026 (antes: só a data, sem rótulo). Dica do mouse e nome acessível: "Aberta em [dd/mm/aaaa hh:mm]" / "Encerrada em [dd/mm/aaaa hh:mm]". Sem o valor do encerramento, só "Aberta" |
@@ -63,16 +65,20 @@ Regras RN-25, RF-23 a RF-26, ficha `../operacao/versoes/v8.md`. Textos [IA] 17/1
 | Botão · mostrar mais (embaixo do último item) | "Mostrar mais [n] solicitações"; com n = 1, "Mostrar mais 1 solicitação" [U] 22/12/2026 (antes "Mostrar mais [n]"). n = próximos itens, até o tamanho da página (no protótipo, 10). Some quando todos estão exibidos [U] 17/12/2026 |
 | Sem solicitação | O mesmo aviso de antes ("Nenhuma solicitação encontrada."), sem lista |
 | Ícones de ação [U] 22/12/2026 | Traço grosso só nos dois X, em vermelho: fechar a janela e dispensar o aviso. Os demais têm traço fino e cor pela função: responder e complementar = azul · encerrar e confirmar encerramento = verde de "Demanda encerrada" · olho = azul-escuro dos títulos, a cor de maior contraste sobre o fundo, em desenho de 26 px · mostrar mais = círculo com sinal de mais, em azul. Responder, encerrar e mostrar mais têm desenho maior (32 px), sem mudar a altura do botão |
+| Forma das peças [U] 22/12/2026, v9 | Nenhuma peça redonda: retângulo ou quadrado de canto bem arredondado. Botões, cartões, avisos, faixas e campos = 20 px · peças quadradas = 35% do lado · etiquetas = 10 px. Foco e relevo acompanham. Não vale para o desenho dos ícones |
+| Logo e ícone da aba [U] 22/12/2026, v9 | Logo novo nas duas telas, azul-escuro do texto. Ícone da aba: o "Ó" do logo, branco sobre azul (o logo inteiro não se lê em 16 px) |
 | Ícones de linha [U] 20/12/2026 | Decorativos, antes do texto, ocultos ao leitor de tela. Estado: Aguardando equipe = relógio · Aguardando solicitante = pessoa com relógio · Entrega confirmada = pessoa com check · Entrega contestada = triângulo de aviso · Demanda encerrada = círculo com check (o mesmo da data "Encerrada", da faixa e de "Encerrar solicitação"). Demais: número COM no item = documento com cerquilha (no topo da janela, sem ícone) · "Aberta" = calendário · CAU = etiqueta · "CAU: número não recebido" = círculo com ! · "Assunto" = linhas de texto · "Para:" = seta de envio. Sem ícone no título, no corpo e na contagem |
 
 ## Motivos de erro (hoje)
+Desde a v9 [IA] 22/12/2026, os avisos dizem "A atualização…" (antes "A busca…"), como o botão.
+
 | Situação | Motivo mostrado |
 |---|---|
-| Leitor não responde no tempo máximo (E01) | Sozinho, em duas linhas. Principal: "A busca não obteve resposta." Linha pequena: "O leitor não respondeu em [tempo máximo de espera] segundos." (o número é o tempo máximo de espera do ambiente; valor do protótipo em `../prototipo/01-correspondencia.md`) [U] 08/12/2026 |
-| Leitor não configurado (E02) | Em duas linhas, acima da lista de exemplo (não bloqueia). Principal: "A busca não está configurada." Linha pequena: "Link do leitor não informado. A tela exibe solicitações de exemplo." [U] 08/12/2026; plural desde a v8 [IA] 17/12/2026 (antes "uma solicitação de exemplo") |
-| Resposta do leitor inválida (E04) | Sozinho, em duas linhas. Principal: "A busca retornou um dado inválido." Linha pequena: "A resposta do leitor não pôde ser lida." [U] 08/12/2026 |
-| Endereço do leitor não abre | Sozinho, sem o texto de erro antes, em duas linhas. Principal: "A busca falhou: o leitor não pôde ser acessado." Linha pequena: "Causa comum: limite diário do serviço de e-mail. Tente de novo mais tarde." [U] 09/12/2026 |
-| Lista de palavras-chave vazia (E03) | Sozinho, sem o texto de erro antes, em duas linhas. Principal: "Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação." Linha pequena: "A busca ainda não tem palavras-chave. Peça ao responsável pelo sistema para cadastrar pelo menos uma." [IA>U] 06/12/2026 |
+| Leitor não responde no tempo máximo (E01) | Sozinho, em duas linhas. Principal: "A atualização não obteve resposta." Linha pequena: "O leitor não respondeu em [tempo máximo de espera] segundos." (o número é o tempo máximo de espera do ambiente; valor do protótipo em `../prototipo/01-correspondencia.md`) [U] 08/12/2026 |
+| Leitor não configurado (E02) | Em duas linhas, acima da lista de exemplo (não bloqueia). Principal: "A atualização não está configurada." Linha pequena: "Link do leitor não informado. A tela exibe solicitações de exemplo." [U] 08/12/2026; plural desde a v8 [IA] 17/12/2026 (antes "uma solicitação de exemplo") |
+| Resposta do leitor inválida (E04) | Sozinho, em duas linhas. Principal: "A atualização retornou um dado inválido." Linha pequena: "A resposta do leitor não pôde ser lida." [U] 08/12/2026 |
+| Endereço do leitor não abre | Sozinho, sem o texto de erro antes, em duas linhas. Principal: "A atualização falhou: o leitor não pôde ser acessado." Linha pequena: "Causa comum: limite diário do serviço de e-mail. Tente de novo mais tarde." [U] 09/12/2026 |
+| Lista de palavras-chave vazia (E03) | Sozinho, sem o texto de erro antes, em duas linhas. Principal: "Nenhuma solicitação identificada: o sistema ainda não tem critérios para reconhecer e-mails de solicitação." Linha pequena: "A atualização ainda não tem palavras-chave. Peça ao responsável pelo sistema para cadastrar pelo menos uma." [IA>U] 06/12/2026 |
 
 ## Resposta (versão 2)
 | Lugar | Texto |

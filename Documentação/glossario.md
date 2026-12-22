@@ -10,8 +10,8 @@
 | Abrir nova solicitação | Link do e-mail de encerramento que abre um e-mail novo com o assunto "Solicitação <departamento>", reconhecido como solicitação mesmo sem palavra-chave (RN-18). |
 | Acessibilidade | Capacidade de pessoas com deficiência usarem o sistema. Piso: ISO/IEC 40500 nível AA (ADR-12). |
 | ADR | Registro curto de uma decisão: contexto, decisão e consequência. |
+| Atualizar solicitações | Botão da tela Solicitação que lê a caixa de novo sem recarregar a página (RF-08, RF-30). Antes "Buscar solicitações" (versão 8) e "Buscar solicitação". |
 | Busca restrita | Pedido à caixa só das conversas com alguma palavra-chave, antes do limite de quantidade (RF-01, versão 1). |
-| Buscar solicitações | Botão da tela Solicitação que lê a caixa de novo sem recarregar a página (RF-08). Antes "Buscar solicitação" (até a versão 8). |
 | Caixa de solicitações | Caixa de entrada de e-mail que recebe as solicitações. Na produção, é uma caixa dedicada (ADR-02). |
 | Caixa de teste | Caixa de e-mail pessoal usada só para testes, nunca a de trabalho (ADR-03). |
 | Caixa de texto da resposta | Campo de várias linhas, abaixo da solicitação, onde o usuário escreve a resposta (RF-09). |
@@ -30,6 +30,7 @@
 | Conversa | Conjunto de mensagens encadeadas a partir de um e-mail, como a caixa as agrupa; é a chave do registro (RN-04, RN-23). |
 | Correspondência de CAU | Regra que liga a CAU ao pedido: o texto do pedido, normalizado e sem assinatura, está contido no texto da CAU, e o pedido é anterior a ela (RN-20). |
 | Critério de pronto | Lista de 7 itens que uma peça precisa cumprir para contar como pronta (ADR-11). |
+| Cronômetro da próxima atualização | Previsão aproximada do tempo até a próxima leitura automática, no bloco "Atualização automática das solicitações", com um anel que se esvazia (RF-29). |
 | Datas de abertura e de encerramento | "Aberta" = data e hora do recebimento; "Encerrada" = data e hora do encerramento, só na demanda encerrada (RF-23). |
 | Demanda | A solicitação vista como trabalho da equipe de atendimento, do recebimento ao encerramento. |
 | Departamento | Nome da área que recebe as solicitações, usado no assunto "Solicitação <departamento>"; configuração do ambiente (RN-18). |
@@ -58,6 +59,7 @@
 | Janela de detalhes | Janela aberta sobre a lista, na mesma tela, com o número de registro, as datas, a faixa de situação, o cartão e os botões de uma solicitação (RF-24). |
 | Justificativa | Texto obrigatório, até 500 caracteres, com o motivo do encerramento pela equipe de atendimento; vai no e-mail de encerramento (RN-16). |
 | Leitor | Componente que lê a caixa de solicitações, filtra por palavra-chave e entrega o resultado à tela. Até a versão 3, somente leitura; desde a versão 4, também envia o e-mail de encerramento (ficha `operacao/versoes/v4.md`). |
+| Leitura automática | Leitura da caixa feita pelo leitor sozinho, em intervalo fixo, sem ninguém clicar em "Atualizar solicitações" (RN-26). |
 | Limite configurável | Valor numérico definido na configuração de cada ambiente (ex.: quantidade de conversas por busca, tamanho do corpo, tempo de espera, tamanho da página); valores do protótipo em `prototipo/01-correspondencia.md` (ADR-14). |
 | Limpar | Botão que apaga o texto da resposta ou da justificativa e mantém o formulário aberto (RF-26). |
 | Lista de solicitações | Todas as solicitações devolvidas pela leitura, abertas e encerradas, da mais recente para a mais antiga, exibidas por tamanho de página (RN-25). |
@@ -91,10 +93,12 @@
 | Solicitação | Pedido enviado por e-mail à equipe de atendimento. Também é o nome da única tela do sistema, que mostra a lista das solicitações (versão 8). |
 | Solicitante | Papel de quem envia a solicitação por e-mail e confirma ou contesta a entrega (RN-10 a RN-12). |
 | Tamanho da página | Quantidade de itens exibidos de cada vez na lista; limite configurável (no protótipo, 10) (RN-25). |
+| Tela que se atualiza sozinha | Tela Solicitação aberta que consulta o leitor de minuto em minuto e troca só o que mudou, sem clique (RF-28). |
 | Tempo máximo de espera | Tempo que a tela espera a resposta do leitor antes de avisar E01; limite configurável (no protótipo, 20 s). |
 | Teste de leitura | Teste do RF-08: apagar o e-mail na caixa e buscar de novo; ele precisa sumir da tela. |
 | Tratativa | Etapa em que uma pessoa avalia a solicitação e a responde. Na versão 2, de forma rústica; na versão 3, o solicitante confirma a entrega por e-mail (ADR-18); depois, com envio direto (ADR-17). |
 | UC | Caso de uso. |
+| Última atualização automática | Hora da última leitura automática que a lista já reflete, no bloco "Atualização automática das solicitações" (RF-27). |
 | Ver detalhes | Botão de olho do item da lista que abre a janela de detalhes (RF-24). |
 | Verificação da caixa | Leitura da caixa que encerra as demandas com Sim e grava os registros; hoje roda à mão, e a verificação automática fica para a v9 (RF-17, ficha v7). |
 

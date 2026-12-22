@@ -61,8 +61,8 @@
   /* ícones */
   --icone-tamanho: 28px;
   --icone-voltar-tamanho: 28px;
-  --voltar-tamanho: 56px; /* círculo do botão de voltar */
-  --fechar-tamanho: 44px; /* [U] 22/12: círculo do botão de fechar da janela, só com o X (o olho da lista tem 56 px) */
+  --voltar-tamanho: 56px; /* botão de voltar */
+  --fechar-tamanho: 44px; /* [U] 22/12: botão de fechar da janela, só com o X (o olho da lista tem 56 px) */
   --icone-entrega-tamanho: 32px;
   --olho-tamanho: 56px; /* botão Ver detalhes do item (revisão v8 [U] 20/12) */
   --olho-icone-tamanho: 26px; /* [U] 22/12: antes 30 px */
@@ -78,12 +78,13 @@
   --icone-acao-tamanho: 32px; /* [U] 22/12: responder, encerrar e mostrar mais, de traço fino, maiores para não ficarem apagados */
   --icone-acao-ajuste: -2px; /* sobe os ícones de responder, encerrar e mostrar mais para alinhar ao texto */
   --botao-fonte-tamanho: 20px; /* texto dos botões (ajuste visual da v3: era 24px) */
-  --logo-topo-largura: 120px;
+  --logo-topo-largura: 142px; /* [U] 22/12: logo novo, mais largo; mesma altura de antes (69 px) */
   --campo-altura-minima: 112px; /* caixa de texto da resposta (v4: era 180px) */
   --conferencia-fonte-tamanho: 19px; /* De, Para e Assunto da resposta (v4) */
 
   --raio: 20px;
-  --raio-pequeno: 12px;
+  --raio-pequeno: 10px; /* etiquetas (cerca de 30 px de altura) */
+  --raio-quadrado: 35%; /* [U] 22/12: peças quadradas (voltar, olho, fechar, dispensar, avatar, cronômetro) = canto bem arredondado, na proporção dos botões; antes, círculos */
   --sombra-elevada: 8px 8px 20px var(--cor-sombra-escura), -8px -8px 20px var(--cor-sombra-clara);
   --sombra-pressionada: inset 4px 4px 10px var(--cor-sombra-escura), inset -4px -4px 10px var(--cor-sombra-clara);
 }
@@ -99,10 +100,10 @@ a { color: var(--cor-azul); }
 .pagina--capa { max-width: 1040px; }
 
 .barra { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); margin-bottom: var(--espaco-secao); }
-.voltar { display: inline-flex; align-items: center; justify-content: center; width: var(--voltar-tamanho); height: var(--voltar-tamanho); border-radius: 50%; background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-azul); } /* v4: neomorfismo padrão dos cartões e botões (antes: fundo --cor-aviso) */
+.voltar { display: inline-flex; align-items: center; justify-content: center; width: var(--voltar-tamanho); height: var(--voltar-tamanho); border-radius: var(--raio-quadrado); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-azul); } /* v4: neomorfismo padrão dos cartões e botões (antes: fundo --cor-aviso) */
 .voltar__icone { width: var(--icone-voltar-tamanho); height: var(--icone-voltar-tamanho); }
 /* [U] 17/12: em janela larga, a seta de voltar sai da barra e vai para o canto esquerdo da página, alinhada ao meio da barra.
-   Em janela estreita, fica ao lado de "Buscar solicitações" (não cobre o logo). */
+   Em janela estreita, fica ao lado de "Atualizar solicitações" (não cobre o logo). */
 @media (min-width: 1100px) {
   .barra { position: relative; }
   .voltar { position: absolute; top: 50%; left: calc((100% - 100vw) / 2 + var(--espaco-5)); transform: translateY(-50%); }
@@ -116,6 +117,10 @@ a { color: var(--cor-azul); }
 .botao__icone { width: var(--icone-botao-tamanho); height: var(--icone-botao-tamanho); flex: 0 0 auto; }
 .botao__icone--responder, .botao__icone--encerrar, .botao__icone--mais { width: var(--icone-acao-tamanho); height: var(--icone-acao-tamanho); margin: -3px; } /* [U] 22/12: traço fino e desenho maior; a margem negativa mantém a altura e a largura do botão (Responder e Encerrar seguem lado a lado) */
 .botao__icone--mais { color: var(--cor-azul); }
+/* v9: setas em círculo; giram enquanto a tela atualiza. O desenho é igual a cada meia-volta: cada ciclo termina na posição de repouso. */
+.botao--girando .botao__icone--atualizar { animation: girar .8s cubic-bezier(.45, .05, .35, 1) infinite; }
+@keyframes girar { to { transform: rotate(180deg); } }
+@media (prefers-reduced-motion: reduce) { .botao--girando .botao__icone--atualizar { animation: none; } }
 .botao__icone--responder, .botao__icone--encerrar, .botao__icone--mais { position: relative; top: var(--icone-acao-ajuste); }
 .botao__icone--encerrar { color: var(--cor-estado-encerrada); } /* [U] 22/12: cor pela função: encerrar = verde de "Demanda encerrada"; responder = azul do botão */
 .botao:disabled .botao__icone--encerrar { color: inherit; }
@@ -128,7 +133,7 @@ a { color: var(--cor-azul); }
 
 .cartao { background: var(--cor-fundo); border-radius: var(--raio); box-shadow: var(--sombra-elevada); padding: var(--espaco-5); }
 
-.aviso { padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio-pequeno); background: var(--cor-aviso); font-size: var(--fonte-tamanho-2); }
+.aviso { padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio); background: var(--cor-aviso); font-size: var(--fonte-tamanho-2); }
 .aviso__principal { margin: 0; }
 .aviso__detalhe { margin: var(--espaco-1) 0 0; font-size: var(--fonte-tamanho-1); color: var(--cor-texto-2); }
 .vazio { padding-top: var(--espaco-5); text-align: center; color: var(--cor-texto-2); }
@@ -138,7 +143,7 @@ a { color: var(--cor-azul); }
 /* entrada */
 .marca { display: flex; align-items: center; justify-content: center; gap: var(--espaco-5); margin: var(--espaco-7) 0 var(--espaco-6); }
 .logo { margin: 0; flex: 0 0 auto; font-size: var(--fonte-tamanho-6); font-weight: 800; letter-spacing: .02em; }
-.logo__imagem { display: block; width: 280px; max-width: 100%; height: auto; }
+.logo__imagem { display: block; width: 332px; max-width: 100%; height: auto; }
 .frase { color: var(--cor-texto-2); margin: 0; font-family: var(--fonte-marca); font-weight: 300; font-size: var(--frase-tamanho); line-height: var(--entrelinha-frase); position: relative; top: var(--frase-deslocamento); }
 .atalho { display: block; max-width: 480px; margin: 0 auto; text-decoration: none; color: var(--cor-texto); }
 .atalho__cabecalho { display: flex; align-items: center; gap: var(--espaco-3); margin-bottom: var(--espaco-1); }
@@ -152,7 +157,7 @@ a { color: var(--cor-azul); }
 .solicitacao__rotulo { display: flex; align-items: center; gap: .4em; margin: 0 0 var(--espaco-1); font-size: var(--fonte-tamanho-2); font-weight: 600; color: var(--cor-texto-2); }
 .solicitacao__titulo { margin: 0 0 var(--espaco-3); font-size: var(--fonte-tamanho-5); line-height: 1.25; overflow-wrap: anywhere; } /* [U] 20/12: assunto longo quebra linha dentro do cartão, como no item da lista */
 .solicitacao__remetente { display: flex; gap: var(--espaco-3); align-items: center; margin-bottom: var(--espaco-1); }
-.solicitacao__avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--cor-verde); color: var(--cor-verde-texto); display: grid; place-items: center; font-weight: 700; font-size: var(--fonte-tamanho-2); }
+.solicitacao__avatar { width: 40px; height: 40px; border-radius: var(--raio-quadrado); background: var(--cor-verde); color: var(--cor-verde-texto); display: grid; place-items: center; font-weight: 700; font-size: var(--fonte-tamanho-2); }
 .solicitacao__meta { font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); }
 /* vínculos com outros ambientes (versão 5): etiqueta em neomorfismo, uma por ambiente */
 .solicitacao__vinculos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-bottom: var(--espaco-3); } /* v5 [U]: no topo do cartão */
@@ -201,7 +206,7 @@ a { color: var(--cor-azul); }
 .resposta__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-2); } /* v4: espaço entre a caixa de texto e os botões (resposta e encerramento); [U] 21/12 revisão de espaços: 24 px no total (antes 32) */
 .resposta__formulario > .aviso__detalhe { margin-top: calc(-1 * var(--espaco-2)); } /* linha pequena a 8 px do aviso acima */
 .resposta__acoes .botao { white-space: nowrap; } /* texto do botão nunca quebra; os botões descem de linha se faltar espaço */
-.resposta__informacao, .resposta__sucesso { margin: 0; padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio-pequeno); font-size: var(--fonte-tamanho-4); font-weight: 700; }
+.resposta__informacao, .resposta__sucesso { margin: 0; padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio); font-size: var(--fonte-tamanho-4); font-weight: 700; }
 .resposta__informacao { background: var(--cor-aviso); color: var(--cor-texto); border-left: var(--espaco-2) solid var(--cor-azul); }
 .resposta__informacao::before { content: "↗ "; color: var(--cor-azul); }
 .resposta__sucesso { background: var(--cor-verde); color: var(--cor-verde-texto); }
@@ -209,7 +214,7 @@ a { color: var(--cor-azul); }
 .resposta__informacao:empty, .resposta__sucesso:empty { display: none; }
 
 /* entrega (versão 3: confirmação do solicitante, faixa acima do cartão) */
-.entrega { display: flex; align-items: center; gap: var(--espaco-3); margin: 0 0 var(--espaco-4); padding: var(--espaco-4) var(--espaco-5); border-radius: var(--raio-pequeno); background: var(--cor-aviso); } /* [U] 21/12 revisão de espaços: 24 px até o cartão (antes 32), igual ao vão do cabeçalho */
+.entrega { display: flex; align-items: center; gap: var(--espaco-3); margin: 0 0 var(--espaco-4); padding: var(--espaco-4) var(--espaco-5); border-radius: var(--raio); background: var(--cor-aviso); } /* [U] 21/12 revisão de espaços: 24 px até o cartão (antes 32), igual ao vão do cabeçalho */
 .entrega__icone { width: var(--icone-entrega-tamanho); height: var(--icone-entrega-tamanho); flex: 0 0 auto; color: var(--cor-azul); }
 .entrega__principal { margin: 0; font-size: var(--fonte-tamanho-4); font-weight: 700; }
 .entrega__detalhe { margin: 0; /* v4: sem espaço acima [U] */ font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); }
@@ -223,7 +228,7 @@ a { color: var(--cor-azul); }
 .entrega--encerrada .entrega__icone, .entrega--encerrada .entrega__detalhe { color: var(--cor-estado-encerrada-suave-texto); }
 /* [U] 20/12: X pequeno que dispensa o aviso da faixa (só na tela); some com a transição da janela */
 .entrega__texto { flex: 1 1 auto; min-width: 0; }
-.entrega__dispensar { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 32px; height: 32px; margin: calc(-1 * var(--espaco-2)) calc(-1 * var(--espaco-3)) 0 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.entrega__dispensar { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 32px; height: 32px; margin: calc(-1 * var(--espaco-2)) calc(-1 * var(--espaco-3)) 0 0; padding: 0; border: 0; border-radius: var(--raio-quadrado); background: transparent; color: inherit; cursor: pointer; }
 .entrega__dispensar:hover, .entrega__dispensar:focus-visible { background: rgba(127, 135, 144, .18); }
 .entrega__dispensar-icone { width: 18px; height: 18px; color: var(--cor-estado-contestada-texto); } /* [U] 22/12: X vermelho e de traço grosso (3), igual em todas as faixas */
 @keyframes entrega-sair { to { opacity: 0; transform: translateY(-4px); } }
@@ -242,6 +247,25 @@ a { color: var(--cor-azul); }
 .aviso + .lista, .barra + #conteudo > .lista:first-child { margin-top: var(--espaco-secao); } /* E02: aviso acima da lista de exemplo, com respiro */
 .lista__titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* [U] 17/12: título só para leitor de tela */
 .lista__contagem { margin: var(--espaco-5) 0 0; text-align: center; font-size: var(--fonte-tamanho-2); color: var(--cor-texto-2); } /* [U] 17/12: abaixo do último item, junto do "Mostrar mais" */
+/* v9: cronômetro da atualização automática, à direita, junto de "Atualizar solicitações": anel que se esvazia, título, contagem e última hora.
+   Rebaixado no fundo (sombra interna), e não em relevo: é mostrador, não botão. */
+.leitura { display: flex; align-items: center; justify-content: flex-end; gap: var(--espaco-3); margin: calc(-1 * var(--espaco-2)) 0 var(--espaco-4); color: var(--cor-texto-2); }
+.leitura__anel { flex: 0 0 auto; width: 48px; height: 48px; border-radius: var(--raio-quadrado); box-shadow: inset 2px 2px 5px var(--cor-painel-sombra-escura), inset -2px -2px 5px var(--cor-painel-sombra-clara); }
+.leitura__anel-fundo { stroke: var(--cor-sombra-escura); }
+.leitura__anel-tempo { stroke: var(--cor-azul); stroke-dasharray: var(--falta, 0) 100; transition: stroke-dasharray 1s linear; }
+.leitura[style*="--falta: 0.0"] .leitura__anel-tempo, .leitura:not([style]) .leitura__anel-tempo { opacity: 0; } /* vazio: sem o ponto da ponta arredondada */
+.leitura__ponteiros { stroke: var(--cor-azul); stroke-width: 2; }
+.leitura.leitura--lendo .leitura__anel-tempo { stroke-dasharray: 25 75; opacity: 1; animation: percorrer-anel 1.2s linear infinite; }
+.leitura--lendo .leitura__ponteiros { opacity: 0; }
+@keyframes percorrer-anel { to { stroke-dashoffset: -100; } } /* o traço percorre o contorno; a peça não gira */
+.leitura__titulo, .leitura__dados { margin: 0; }
+.leitura__titulo { font-size: var(--fonte-tamanho-2); line-height: 1.4; }
+.leitura__dados { display: flex; align-items: center; font-size: var(--fonte-tamanho-2); line-height: 1.4; }
+.leitura__proxima { min-width: 10.4em; font-size: var(--fonte-tamanho-4); color: var(--cor-texto); font-variant-numeric: tabular-nums; white-space: nowrap; } /* algarismos e coluna de largura fixa: nada se move a cada segundo */
+.leitura__proxima + .leitura__ultima { margin-left: var(--espaco-2); padding-left: var(--espaco-3); border-left: 1px solid var(--cor-sombra-escura); }
+.leitura__ultima { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .leitura__anel-tempo { transition: none; } .leitura.leitura--lendo .leitura__anel-tempo { animation: none; } }
+.aviso + .leitura { margin-top: var(--espaco-4); }
 .lista__aviso { margin-bottom: var(--espaco-secao); }
 .lista__aviso[hidden] { display: none; }
 .lista__itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--espaco-5); } /* [U] 17/12: 32 px entre os cards (antes 24) */
@@ -255,8 +279,8 @@ a { color: var(--cor-azul); }
 .item__assunto { font-size: var(--fonte-tamanho-4); font-weight: 600; overflow-wrap: anywhere; } /* [U] 20/12: assunto quebra linha dentro da coluna de texto (minmax(0, 1fr)), sem reticências; estado e olho ficam na própria coluna, centralizados na altura do item */
 .item__cau { font-size: var(--fonte-tamanho-2); color: var(--cor-azul); }
 .item__cau--pendente { color: var(--cor-texto-2); }
-/* ver detalhes [U] 20/12: olho em círculo de 56 px (área de clique clara), ícone no azul-escuro dos títulos ([U] 22/12: mais contraste). [U] 20/12 (neomorfismo): mesmo padrão do botão voltar e dos botões de ação, sem borda colorida; ao passar o mouse, o relevo afunda (sombra interna); foco por teclado com o contorno padrão */
-.item__olho { grid-column: 3; grid-row: 1 / span 3; display: inline-flex; align-items: center; justify-content: center; width: var(--olho-tamanho); height: var(--olho-tamanho); padding: 0; border: 0; border-radius: 50%; background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-texto); cursor: pointer; transition: box-shadow .15s; }
+/* ver detalhes [U] 20/12: olho em quadrado de canto arredondado, 56 px (área de clique clara), ícone no azul-escuro dos títulos ([U] 22/12: mais contraste). [U] 20/12 (neomorfismo): mesmo padrão do botão voltar e dos botões de ação, sem borda colorida; ao passar o mouse, o relevo afunda (sombra interna); foco por teclado com o contorno padrão */
+.item__olho { grid-column: 3; grid-row: 1 / span 3; display: inline-flex; align-items: center; justify-content: center; width: var(--olho-tamanho); height: var(--olho-tamanho); padding: 0; border: 0; border-radius: var(--raio-quadrado); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-texto); cursor: pointer; transition: box-shadow .15s; }
 .item__olho-icone { width: var(--olho-icone-tamanho); height: var(--olho-icone-tamanho); }
 .item:hover .item__olho, .item__olho:active { box-shadow: var(--sombra-pressionada); }
 /* [U] 20/12: sem anel azul ao voltar da janela (Esc ou Fechar); o foco fica marcado pelo relevo afundado. Navegando com Tab, o anel de foco padrão continua. */
@@ -308,9 +332,9 @@ a { color: var(--cor-azul); }
 .janela__registro .registro__datas { padding-left: 0; border-left: 0; font-size: var(--fonte-tamanho-3); }
 /* [U] 21/12 vidro claro: número e datas em --cor-texto (o azul e o cinza não chegam a 4,5:1 sobre o véu) */
 .janela__registro .registro__numero, .janela__registro .registro__datas, .janela__registro .registro__recebida { color: var(--cor-texto); }
-/* [U] 22/12: botão de fechar = círculo só com o X vermelho e grosso, no relevo do olho da lista em tamanho menor (antes: pílula com X e texto "Fechar").
+/* [U] 22/12: botão de fechar = quadrado de canto arredondado só com o X vermelho e grosso, no relevo do olho da lista em tamanho menor (antes: pílula com X e texto "Fechar").
    Maior e com relevo, para não se confundir com o X "Dispensar aviso" da faixa (menor, sem relevo). Fundo opaco, legível com o conteúdo passando por trás do vidro */
-.janela__fechar { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: var(--fechar-tamanho); height: var(--fechar-tamanho); padding: 0; border: 0; border-radius: 50%; background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-estado-contestada-texto); cursor: pointer; transition: box-shadow .15s; }
+.janela__fechar { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: var(--fechar-tamanho); height: var(--fechar-tamanho); padding: 0; border: 0; border-radius: var(--raio-quadrado); background: var(--cor-fundo); box-shadow: var(--sombra-elevada); color: var(--cor-estado-contestada-texto); cursor: pointer; transition: box-shadow .15s; }
 .janela__fechar-icone { width: 24px; height: 24px; }
 .janela__fechar:hover, .janela__fechar:active { box-shadow: var(--sombra-pressionada); }
 /* dentro da janela: a faixa de situação (recebida, aguardando, contestada) tem o tom base, com relevo. */
